@@ -266,13 +266,18 @@ def _mock_response(design, seed, request):
 class _TrackBDriver(ParateraDriver):
     def propose(self, prompt, family, attempt_seed):
         payload = {
-            "model": self.model, "temperature": 0.5, "max_tokens": 16_384, "seed": attempt_seed,
+            "model": self.model, "temperature": 0.5, "max_tokens": 8192,
+            "thinking": {"type": "disabled"},
             "messages": [
                 {"role": "system", "content": f"Design a heuristic hook for {family}. Return one JSON object."},
                 {"role": "user", "content": prompt},
             ],
         }
-        headers = {"Authorization": f"Bearer {self.key}", "Content-Type": "application/json"}
+        headers = {
+            "Authorization": f"Bearer {self.key}",
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+        }
         status, body = http_post_with_deadline(self.endpoint, headers, json.dumps(payload).encode(), self.timeout_s)
         if status != 200:
             raise ProviderFailure("provider_http_status", status=status)
@@ -362,7 +367,7 @@ def _evolve(cell, directory, suite, baseline_rows, options, pin, memory):
             ]
         rules = memory.rules if include_memory else ()
         target = len(checkpoints) if smoke else checkpoints[-1]
-        driver = None if mock or ledger.used >= target else _TrackBDriver(MODEL, 90.0)
+        driver = None if mock or ledger.used >= target else _TrackBDriver(MODEL, 240.0)
         while ledger.used < target:
             request = ledger.used + 1
             champion = state["champion"]
@@ -646,6 +651,8 @@ def _bstop_cell(seed, baseline, options):
         config = b1._arm_config(private_dir, BSTOP_ARM, seed, mode="mock" if options.mock else "live",
                                 endpoint="mock://local" if options.mock else options.endpoint,
                                 api_key_env="PARATERA_API_KEY")
+        if not options.mock:
+            config = replace(config, request_timeout_s=240.0)
         common_start = None
         if not options.mock:
             common_start = b1._seed_common_start(
