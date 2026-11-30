@@ -35,9 +35,10 @@ from agent_skill_loop.interface_design.math_closed_loop import (
 from agent_skill_loop.interface_design.planner import build_interface_design
 from agent_skill_loop.interface_design.runtime import evaluate_frozen_interface_solver
 from agent_skill_loop.interface_design.session_baseline import load_dev_or_public_suite
+from agent_skill_loop.interface_design.templates import get_template_spec
 from agent_skill_loop.interface_design.validator import InterfaceValidator
 from agent_skill_loop.request_budget import PersistentRequestBudget
-from research_agent.contracts import atomic_write_json, sha256_file, sha256_text
+from research_agent.contracts import AgentConfig, atomic_write_json, sha256_file, sha256_text
 from research_agent.loop import run_research_agent
 from research_agent.tools.kb_tools import KnowledgeBaseTool, verify_pinned_release
 from tools.multi_task_mux import _session_lock
@@ -646,6 +647,74 @@ def _frozen_baselines():
     return result
 
 
+def _read_bstop_champion(
+    live_dir: Path,
+    arm: str,
+    seed: int,
+    *,
+    expected_timeout_s: float = 240.0,
+) -> tuple[FrozenInterfaceSolver, dict[str, Any]]:
+    run_id = b1._run_id(arm, seed)
+    run_dir = (live_dir / run_id).resolve()
+    persisted = AgentConfig.from_dict(_read(run_dir / "agent_config.json"))
+    expected = replace(
+        b1._arm_config(live_dir, arm, seed, mode="live", endpoint=persisted.endpoint, api_key_env=persisted.api_key_env),
+        request_timeout_s=expected_timeout_s,
+    )
+    if persisted != expected or persisted.endpoint.startswith("mock://"):
+        raise ValueError(f"invalid_wave2_live_config:{run_id}")
+    summary = _read(run_dir / "research_summary.json")
+    phase = summary["final_phase"]
+    realized = summary["realized_request_spend"]
+    if summary["run_id"] != run_id or phase not in {"completed", "budget_stopped", "early_stopped_global"}:
+        raise ValueError(f"wave2_live_run_not_terminal:{run_id}")
+    db_uri = (run_dir / "agent_budget.sqlite3").resolve().as_uri() + "?mode=ro"
+    with closing(sqlite3.connect(db_uri, uri=True)) as db:
+        requests = db.execute("SELECT idx, state FROM budget_requests WHERE run_id=? ORDER BY idx", (run_id,)).fetchall()
+        if not 0 < realized <= b1.REQUEST_CAP or len(requests) != realized or any(
+            ordinal != expected_ordinal or state in {"reserved", "sent"}
+            for expected_ordinal, (ordinal, state) in enumerate(requests, 1)
+        ):
+            raise ValueError(f"wave2_champion_ledger_mismatch:{run_id}")
+        if realized == b1.REQUEST_CAP:
+            checkpoint = run_dir / "checkpoints" / f"frozen_checkpoint_{b1.REQUEST_CAP}.json"
+            record = db.execute(
+                "SELECT state, payload_sha256, settled_through_ordinal FROM milestone_checkpoints WHERE run_id=? AND ckpt_budget=?",
+                (run_id, b1.REQUEST_CAP),
+            ).fetchone()
+            digest = sha256_file(checkpoint)
+            if record != ("sealed", digest, b1.REQUEST_CAP):
+                raise ValueError(f"wave2_champion_checkpoint_unsealed:{run_id}")
+            payload = _read(checkpoint)["frozen_solver"]
+        else:
+            if phase not in {"early_stopped_global", "completed"}:
+                raise ValueError(f"wave2_run_ended_below_cap_without_valid_completion:{run_id}")
+            ref = Path(summary["best_solver_manifest_ref"])
+            path = (run_dir / ref).resolve()
+            if ref.is_absolute() or not path.is_relative_to(run_dir):
+                raise ValueError(f"wave2_champion_reference_outside_run:{run_id}")
+            payload = _read(path)
+            digest = sha256_file(path)
+            row = db.execute(
+                "SELECT solver_manifest_json FROM candidate_provenance WHERE run_id=? AND global_ordinal<=? AND eligible=1 "
+                "ORDER BY dev_all_feasible DESC, dev_completion_rate DESC, dev_penalized_mean ASC, global_ordinal ASC LIMIT 1",
+                (run_id, realized),
+            ).fetchone()
+            if row is None or json.loads(row[0]) != payload:
+                raise ValueError(f"wave2_below_cap_champion_provenance_mismatch:{run_id}")
+    solver = FrozenInterfaceSolver.from_dict(payload)
+    template = get_template_spec(b1.TEMPLATE_ID, b1.TEMPLATE_VERSION)
+    if (
+        (solver.template_id, solver.template_version, solver.template_source_sha256)
+        != (b1.TEMPLATE_ID, b1.TEMPLATE_VERSION, template.template_source_sha256)
+        or solver.hook_name != template.hook_name
+        or solver.hook_code_sha256 != sha256_text(solver.hook_code)
+        or solver.postprocess_mode != "relocate_2opt"
+    ):
+        raise ValueError(f"wave2_champion_template_mismatch:{run_id}")
+    return solver, {"requests_used": realized, "phase": phase, "champion_source_sha256": digest}
+
+
 def _bstop_cell(seed, baseline, options):
     def run(private_dir):
         config = b1._arm_config(private_dir, BSTOP_ARM, seed, mode="mock" if options.mock else "live",
@@ -669,7 +738,7 @@ def _bstop_cell(seed, baseline, options):
         decisions = [json.loads(line) for line in decision_path.read_text(encoding="utf-8").splitlines()]
         decision = decisions[-1]
         champion = (_read(run_dir / summary["best_solver_manifest_ref"]) if options.mock
-                    else b1._read_champion(private_dir, BSTOP_ARM, seed)[0].to_dict())
+                    else _read_bstop_champion(private_dir, BSTOP_ARM, seed)[0].to_dict())
         spend = summary["realized_request_spend"]
         if options.mock and (not decision["stop"] or decision["excluded_non_candidate_attempts"] <= 0):
             raise RuntimeError("trackb_mock_stopping_fixture_failed")
@@ -835,7 +904,7 @@ def _run_stage(options):
                     raise ValueError("trackb_bstop_report_binding_mismatch")
                 if not mock:
                     private_dir = _private_path(options.private_run_dir / f"s{seed}")
-                    solver, evidence = b1._read_champion(private_dir, BSTOP_ARM, seed)
+                    solver, evidence = _read_bstop_champion(private_dir, BSTOP_ARM, seed)
                     if evidence["requests_used"] != report["realized_request_spend"] or solver.to_dict() != report["champion"]:
                         raise ValueError("trackb_bstop_report_champion_mismatch")
             else:

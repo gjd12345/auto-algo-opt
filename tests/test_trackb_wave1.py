@@ -364,3 +364,53 @@ def test_emit_mux_live_requires_commitment_and_directories(
     assert exc.value.code == 2
     assert message in capsys.readouterr().err
     assert not (tmp_path / "mux_trackb_wave1.json").exists()
+
+
+def test_read_bstop_champion_accepts_live_240s_timeout_and_rejects_mismatch(tmp_path: Path) -> None:
+    import sqlite3
+    from dataclasses import replace
+    from tools import run_m6_wave2_c2_b1 as b1
+
+    live_dir = tmp_path / "live"
+    seed = 20261124
+    run_id = b1._run_id(RISK_ARM, seed)
+    run_dir = live_dir / run_id
+    run_dir.mkdir(parents=True)
+    config = replace(
+        b1._arm_config(live_dir, RISK_ARM, seed, mode="live", endpoint="https://llmapi.paratera.com/v1/chat/completions", api_key_env="PARATERA_API_KEY"),
+        request_timeout_s=240.0,
+    )
+    (run_dir / "agent_config.json").write_text(json.dumps(config.to_dict()), encoding="utf-8")
+    solver = b1._build_initial_baseline_solver(config)
+    manifest = solver.to_dict()
+    (run_dir / "best_solver.json").write_text(json.dumps(manifest), encoding="utf-8")
+    (run_dir / "research_summary.json").write_text(
+        json.dumps({
+            "run_id": run_id,
+            "final_phase": "early_stopped_global",
+            "realized_request_spend": 3,
+            "best_solver_manifest_ref": "best_solver.json",
+        }),
+        encoding="utf-8",
+    )
+    con = sqlite3.connect(str(run_dir / "agent_budget.sqlite3"))
+    con.execute("CREATE TABLE budget_requests (run_id TEXT, idx INTEGER, state TEXT)")
+    con.execute(
+        "CREATE TABLE candidate_provenance (run_id TEXT, global_ordinal INTEGER, eligible INTEGER, "
+        "dev_all_feasible INTEGER, dev_completion_rate REAL, dev_penalized_mean REAL, solver_manifest_json TEXT)"
+    )
+    for idx in (1, 2, 3):
+        con.execute("INSERT INTO budget_requests VALUES (?, ?, 'complete')", (run_id, idx))
+    con.execute(
+        "INSERT INTO candidate_provenance VALUES (?, 1, 1, 1, 1.0, 10.0, ?)",
+        (run_id, json.dumps(manifest)),
+    )
+    con.commit()
+    con.close()
+
+    loaded, evidence = runner._read_bstop_champion(live_dir, RISK_ARM, seed)
+    assert loaded.to_dict() == manifest
+    assert evidence["requests_used"] == 3
+    with pytest.raises(ValueError, match="invalid_wave2_live_config"):
+        runner._read_bstop_champion(live_dir, RISK_ARM, seed, expected_timeout_s=90.0)
+
