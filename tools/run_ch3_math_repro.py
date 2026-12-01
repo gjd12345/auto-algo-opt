@@ -6,9 +6,14 @@ Computes:
    under both strict metric `euc_2d_float` and descriptive `euc_2d_nint`, plus
    depot-involved triangle-inequality violation counts and the real X-n1001-k43
    rounding counterexample.
-2. Controlled radial-asymmetry weight mu ablation (mu in {-0.15, 0.00, 0.15, 0.40},
+2. Non-metric graph shortest-path bound R_layer^sp(I) and nint rounding-error
+   corrected bounds R_layer^rc(I; K) & R_layer^rc,free(I) on the 174 CVRPLIB
+   euc_2d_nint instances (Set A/B/P 74 + Set X 100), checked against both
+   reported and recomputed nint reference costs.
+3. Controlled radial-asymmetry weight mu ablation (mu in {-0.15, 0.00, 0.15, 0.40},
    lambda=1.0, beta=0.0) across all 430 instances under both `postprocess_mode="none"`
-   and `postprocess_mode="relocate_2opt"`, including mean route counts.
+   and `postprocess_mode="relocate_2opt"`, including paired 10k-bootstrap CIs for
+   interaction contrast Gamma(+0.40).
 """
 
 from __future__ import annotations
@@ -132,6 +137,121 @@ def compute_radial_bounds_summary(suites: list[dict[str, Any]]) -> dict[str, Any
     return out
 
 
+def _dense_dijkstra_from_depot(dmat: np.ndarray) -> np.ndarray:
+    """Exact O(n^2) single-source shortest paths from depot 0 on complete non-negative graph."""
+    m = dmat.shape[0]
+    dist = np.full(m, np.inf, dtype=np.float64)
+    dist[0] = 0.0
+    visited = np.zeros(m, dtype=bool)
+    for _ in range(m):
+        masked = np.where(visited, np.inf, dist)
+        u = int(np.argmin(masked))
+        if not np.isfinite(dist[u]):
+            break
+        visited[u] = True
+        cand = dist[u] + dmat[u]
+        dist = np.minimum(dist, cand)
+    return dist
+
+
+def _layered_bound_from_radii(radii: np.ndarray, demands: list[float], capacity: float) -> tuple[float, float]:
+    """Compute (R_classic, R_layer) given per-customer non-negative radial distances."""
+    n = len(radii)
+    r_classic = 2.0 * float(sum(float(demands[i]) * float(radii[i]) for i in range(n))) / float(capacity)
+    pairs = sorted((float(radii[i]), float(demands[i])) for i in range(n))
+    rem_dem = sum(q for _, q in pairs)
+    r_prev = 0.0
+    r_layer = 0.0
+    for r_cur, q_cur in pairs:
+        if r_cur > r_prev:
+            r_layer += 2.0 * math.ceil((rem_dem - 1e-12) / float(capacity)) * (r_cur - r_prev)
+            r_prev = r_cur
+        rem_dem -= q_cur
+    return r_classic, r_layer
+
+
+def compute_nonmetric_bounds_174(suites: list[dict[str, Any]]) -> dict[str, Any]:
+    """Verify Corollaries for R_layer^sp(I) and nint rounding corrections on 174 CVRPLIB instances."""
+    out: dict[str, Any] = {}
+    for suite in suites:
+        if suite.get("distance_convention") != "euc_2d_nint":
+            continue
+        sid = suite["suite_id"]
+        insts = suite["instances"]
+        v_sp_rec = v_sp_rep = gt_rsp = 0
+        v_rc_k_rec = v_rc_k_rep = 0
+        v_rc_free_rec = v_rc_free_rep = 0
+        med_sp, med_rck, med_rcfree = [], [], []
+        for inst in insts:
+            n = len(inst["customer_coordinates"])
+            coords = [inst["depot"]] + inst["customer_coordinates"]
+            dmat = _dist_matrix(coords, "euc_2d_nint")
+            sp_dist = _dense_dijkstra_from_depot(dmat)[1:]
+            r_sp, rl_sp = _layered_bound_from_radii(sp_dist, inst["demands"], float(inst["capacity"]))
+            _, rl_float = cvrp_radial_bounds(inst, "euc_2d_float")
+            k_route = int(inst.get("bks_routes_count") or inst["k_vehicles"])
+            rl_rck = rl_float - 0.5 * (n + k_route)
+            rl_rcfree = rl_float - float(n)
+
+            rec_cost = float(inst["reference_objective"])
+            rep_cost = float(inst.get("bks_recomputed_nint_cost") or rec_cost)
+            if rl_sp > r_sp + 1e-12:
+                gt_rsp += 1
+            if rl_sp > rec_cost + 1e-9:
+                v_sp_rec += 1
+            if rl_sp > rep_cost + 1e-9:
+                v_sp_rep += 1
+            if rl_rck > rec_cost + 1e-9:
+                v_rc_k_rec += 1
+            if rl_rck > rep_cost + 1e-9:
+                v_rc_k_rep += 1
+            if rl_rcfree > rec_cost + 1e-9:
+                v_rc_free_rec += 1
+            if rl_rcfree > rep_cost + 1e-9:
+                v_rc_free_rep += 1
+
+            med_sp.append(100.0 * rl_sp / rec_cost)
+            med_rck.append(100.0 * rl_rck / rec_cost)
+            med_rcfree.append(100.0 * rl_rcfree / rec_cost)
+
+        out[sid] = {
+            "instance_count": len(insts),
+            "r_layer_sp": {
+                "violations_vs_recommended": v_sp_rec,
+                "violations_vs_recomputed": v_sp_rep,
+                "strictly_gt_R_sp": gt_rsp,
+                "median_pct_of_ref": round(statistics.median(med_sp), 4),
+            },
+            "r_layer_rc_k": {
+                "violations_vs_recommended": v_rc_k_rec,
+                "violations_vs_recomputed": v_rc_k_rep,
+                "median_pct_of_ref": round(statistics.median(med_rck), 4),
+            },
+            "r_layer_rc_free": {
+                "violations_vs_recommended": v_rc_free_rec,
+                "violations_vs_recomputed": v_rc_free_rep,
+                "median_pct_of_ref": round(statistics.median(med_rcfree), 4),
+            },
+        }
+    return out
+
+
+def _paired_bootstrap_stats(deltas: list[float], refs: list[float], raw_diffs: list[float], seed: int = 20261124, n_boot: int = 10000) -> dict[str, Any]:
+    arr = np.asarray(deltas, dtype=np.float64)
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, len(arr), size=(n_boot, len(arr)))
+    boot_means = arr[idx].mean(axis=1)
+    lo, hi = np.percentile(boot_means, [2.5, 97.5])
+    p_two = float(2.0 * min(np.mean(boot_means <= 0.0), np.mean(boot_means >= 0.0)))
+    tot_diff = 100.0 * float(sum(raw_diffs)) / float(sum(refs))
+    return {
+        "mean_pp": round(float(arr.mean()), 4),
+        "ci95_pp": [round(float(lo), 4), round(float(hi), 4)],
+        "p_boot_two_sided": round(min(1.0, p_two), 6),
+        "total_ref_weighted_pp": round(tot_diff, 4),
+    }
+
+
 def compute_mu_ablation(suites: list[dict[str, Any]]) -> dict[str, Any]:
     mus = (-0.15, 0.0, 0.15, 0.40)
     out: dict[str, Any] = {}
@@ -141,6 +261,9 @@ def compute_mu_ablation(suites: list[dict[str, Any]]) -> dict[str, Any]:
         conv = suite.get("distance_convention", "euc_2d_float")
         insts = suite["instances"]
         suite_rows: list[dict[str, Any]] = []
+        per_mu_post_gain: dict[float, list[float]] = {}
+        per_mu_raw_gain_len: dict[float, list[float]] = {}
+        refs_list = [float(inst["reference_objective"]) for inst in insts]
         for mu in mus:
             def score_merge_static(distance_matrix, demands, capacity, i_idx, j_idx, _mu=mu):
                 dbar = max(float(np.mean(distance_matrix[0, 1:])), 1e-12)
@@ -150,6 +273,7 @@ def compute_mu_ablation(suites: list[dict[str, Any]]) -> dict[str, Any]:
                 return (d0i + d0j - dij + _mu * np.abs(d0i - d0j)) / dbar
 
             raw_gaps, post_gaps, stem_pcts, raw_ks, post_ks = [], [], [], [], []
+            post_gain_pcts, post_gain_lens = [], []
             for inst in insts:
                 ref = float(inst["reference_objective"])
                 res_raw = evaluate_hook_on_instance_inprocess(
@@ -187,9 +311,13 @@ def compute_mu_ablation(suites: list[dict[str, Any]]) -> dict[str, Any]:
                         stem_len += float(dmat[0, inner[0]] + dmat[inner[-1], 0])
                 raw_gaps.append(100.0 * (raw_len - ref) / ref)
                 post_gaps.append(100.0 * (post_len - ref) / ref)
+                post_gain_pcts.append(100.0 * (raw_len - post_len) / ref)
+                post_gain_lens.append(raw_len - post_len)
                 stem_pcts.append(100.0 * stem_len / raw_len)
                 raw_ks.append(int(res_raw["route_count"]))
                 post_ks.append(int(res_post["route_count"]))
+            per_mu_post_gain[mu] = post_gain_pcts
+            per_mu_raw_gain_len[mu] = post_gain_lens
             suite_rows.append(
                 {
                     "mu": mu,
@@ -198,9 +326,17 @@ def compute_mu_ablation(suites: list[dict[str, Any]]) -> dict[str, Any]:
                     "raw_mean_routes": round(statistics.fmean(raw_ks), 4),
                     "post_gap_pct": round(statistics.fmean(post_gaps), 4),
                     "post_mean_routes": round(statistics.fmean(post_ks), 4),
+                    "postprocess_gain_pct_mean": round(statistics.fmean(post_gain_pcts), 4),
                 }
             )
-        out[sid] = {"distance_convention": conv, "positive_savings_only": True, "rows": suite_rows}
+        gamma_deltas = [a - b for a, b in zip(per_mu_post_gain[0.40], per_mu_post_gain[0.0])]
+        gamma_len_diffs = [a - b for a, b in zip(per_mu_raw_gain_len[0.40], per_mu_raw_gain_len[0.0])]
+        out[sid] = {
+            "distance_convention": conv,
+            "positive_savings_only": True,
+            "rows": suite_rows,
+            "gamma_040_vs_000": _paired_bootstrap_stats(gamma_deltas, refs_list, gamma_len_diffs),
+        }
     return out
 
 
@@ -208,6 +344,7 @@ def main() -> int:
     suites = _load_external()
     summary = {
         "radial_bounds_430": compute_radial_bounds_summary(suites),
+        "nonmetric_bounds_174": compute_nonmetric_bounds_174(suites),
         "mu_ablation_430": compute_mu_ablation(suites),
     }
     out_dir = REPO / "build" / "ch3_math_repro"
