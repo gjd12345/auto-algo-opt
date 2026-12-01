@@ -414,3 +414,10 @@ def test_read_bstop_champion_accepts_live_240s_timeout_and_rejects_mismatch(tmp_
     with pytest.raises(ValueError, match="invalid_wave2_live_config"):
         runner._read_bstop_champion(live_dir, RISK_ARM, seed, expected_timeout_s=90.0)
 
+
+def test_verify_thesis_trackb_parity_passes() -> None:
+    from tools import verify_thesis_trackb_parity as parity
+
+    assert parity.main() == 0
+
+
