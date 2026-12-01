@@ -1,0 +1,3872 @@
+{
+  "schema_version": "trackb-wave1-report/v1",
+  "stage": "transfer",
+  "mode": "live",
+  "smoke": false,
+  "cells": [
+    {
+      "lane": "tsp_l2",
+      "arm": "blackbox",
+      "seed": 20261124,
+      "total_request_cap": 36,
+      "realized_request_spend": 36,
+      "checkpoint_budgets": [
+        36
+      ],
+      "checkpoints": {
+        "36": {
+          "schema_version": "frozen-interface-solver/v2",
+          "solver_id": "eohs_s20261124_ad38c89166d9",
+          "display_name": "Track B tsp_guided_insertion_2opt",
+          "problem_family": "tsp",
+          "paradigm": "insertion",
+          "interface": "tsp_guided_insertion_2opt/v1:score_insertion",
+          "template_id": "tsp_guided_insertion_2opt",
+          "template_version": "v1",
+          "template_source_sha256": "4d278295fa2fe6f600c726b2648a7429037f725011f7d204b2a3e3ba0ae43f37",
+          "postprocess_mode": "none",
+          "template_options": {},
+          "hook_name": "score_insertion",
+          "hook_code": "def score_insertion(unvisited_nodes, nearest_tour_distances, insertion_costs):\n    \"\"\"Heuristic score for farthest/cheapest insertion TSP construction.\n\n    Balances two classic insertion criteria:\n      * nearest_tour_distances: how isolated the city is from the current tour\n        (farthest-insertion flavour).\n      * insertion_costs: the cheapest edge cost for splicing the city in\n        (cheapest-insertion flavour).\n\n    A convex combination keeps the search from collapsing onto either extreme\n    while still preferring remote, expensive-to-insert cities.\n    \"\"\"\n    scores = []\n    for i in range(len(unvisited_nodes)):\n        d = nearest_tour_distances[i]\n        c = insertion_costs[i]\n        # Normalise each signal by its own magnitude to keep the blend stable\n        # across problem scales.\n        denom = d + c\n        if denom <= 0.0:\n            s = 0.0\n        else:\n            s = (d * d) / denom\n        scores.append(s)\n    return scores\n",
+          "hook_code_sha256": "ad38c89166d9226c0ef8fc9d0df247cb5d7056c968b4487ea727295ae09cdec5",
+          "design_sha256": "2e4aac05c2b26c711949bcea003237a038ca21e7cfe521ce61776970d6dcaad6",
+          "origin_run": "C:\\Users\\24294\\Projects\\aao-trackb\\experiments\\trackb_wave1\\transfer\\cells\\tsp_l2__blackbox__s20261124\\evolution.json",
+          "kb_release_id": "disabled",
+          "kb_entry_id": null,
+          "cited_kb_ids": [],
+          "diagnostic_ref": null,
+          "description": "",
+          "default_budget_ms": 500.0,
+          "protocol_id": "tsp/v1",
+          "hook_specs": [
+            {
+              "name": "score_insertion",
+              "signature": [
+                "unvisited_nodes",
+                "nearest_tour_distances",
+                "insertion_costs"
+              ],
+              "output_shape_arg": "unvisited_nodes"
+            }
+          ],
+          "hook_implementations": {
+            "score_insertion": "def score_insertion(unvisited_nodes, nearest_tour_distances, insertion_costs):\n    \"\"\"Heuristic score for farthest/cheapest insertion TSP construction.\n\n    Balances two classic insertion criteria:\n      * nearest_tour_distances: how isolated the city is from the current tour\n        (farthest-insertion flavour).\n      * insertion_costs: the cheapest edge cost for splicing the city in\n        (cheapest-insertion flavour).\n\n    A convex combination keeps the search from collapsing onto either extreme\n    while still preferring remote, expensive-to-insert cities.\n    \"\"\"\n    scores = []\n    for i in range(len(unvisited_nodes)):\n        d = nearest_tour_distances[i]\n        c = insertion_costs[i]\n        # Normalise each signal by its own magnitude to keep the blend stable\n        # across problem scales.\n        denom = d + c\n        if denom <= 0.0:\n            s = 0.0\n        else:\n            s = (d * d) / denom\n        scores.append(s)\n    return scores\n"
+          },
+          "hook_hashes": {
+            "score_insertion": "ad38c89166d9226c0ef8fc9d0df247cb5d7056c968b4487ea727295ae09cdec5"
+          },
+          "bundle_hash": "2b71d7565fff97276c6a1d7d6da21e311dc65f45516b564b87689d57152b695a",
+          "hook_contract_sha256": "17dc269b2fbb4faeeafe6a474e5d7180712a6c7311c9d0667ba95763bd634a07"
+        }
+      },
+      "requests_to_surpass_baseline": 0,
+      "fitness_fingerprint": "a9e6282593199cf2c8d02a907ade00f1e3c98aa451d032fc25fe24356d9cbf0a",
+      "principle_memory_sha256": null,
+      "kb_pin": null,
+      "math_closed_loop": false,
+      "source": "C:\\Users\\24294\\Projects\\aao-trackb\\experiments\\trackb_wave1\\transfer\\cells\\tsp_l2__blackbox__s20261124\\evolution.json",
+      "evolution_sha256": "143083ab64fe8886bee8f813eeed69b9bcb3a20b59cebf7d4bb4fc58e124aee5",
+      "context_audits": [
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        }
+      ],
+      "bottleneck_diagnoses": [],
+      "proposal_audits": [],
+      "protocol_sha256": "0b5460dd119429ad5818ded329b866e4b3c22edd5a261068e236f616bdabacc0",
+      "mode": "live",
+      "smoke": false
+    },
+    {
+      "lane": "tsp_l2",
+      "arm": "cvrp_offline_principle_mem",
+      "seed": 20261124,
+      "total_request_cap": 36,
+      "realized_request_spend": 36,
+      "checkpoint_budgets": [
+        36
+      ],
+      "checkpoints": {
+        "36": {
+          "schema_version": "frozen-interface-solver/v2",
+          "solver_id": "eohs_s20261124_1b36bcc09e26",
+          "display_name": "Track B tsp_guided_insertion_2opt",
+          "problem_family": "tsp",
+          "paradigm": "insertion",
+          "interface": "tsp_guided_insertion_2opt/v1:score_insertion",
+          "template_id": "tsp_guided_insertion_2opt",
+          "template_version": "v1",
+          "template_source_sha256": "4d278295fa2fe6f600c726b2648a7429037f725011f7d204b2a3e3ba0ae43f37",
+          "postprocess_mode": "none",
+          "template_options": {},
+          "hook_name": "score_insertion",
+          "hook_code": "def score_insertion(unvisited_nodes, nearest_tour_distances, insertion_costs):\n    \"\"\"Rank unvisited cities by a scale-invariant blend of radial proximity\n    and cheapest-insertion cost, with a mild preference for cities whose\n    insertion is cheap relative to their radial distance from the tour.\n\n    Terms are normalized by their own maxima so the score is invariant to\n    unit scaling.  The proximity signal is amplified when the insertion is\n    cheap relative to the radial distance (a strong \"near and cheap\" cue),\n    and smoothly saturated so extreme insertion outliers cannot dominate.\n\n    score = (prox / max_prox) * (1 + (prox / (prox + ins)))\n            / (1 + ins / max_ins)\n\n    Higher scores win; ties are broken by ascending city ID by the caller.\n    \"\"\"\n    n = len(unvisited_nodes)\n    if n == 0:\n        return []\n\n    max_prox = 0.0\n    max_ins = 0.0\n    for i in range(n):\n        p = nearest_tour_distances[i]\n        c = insertion_costs[i]\n        if p > max_prox:\n            max_prox = p\n        if c > max_ins:\n            max_ins = c\n\n    if max_prox <= 0.0:\n        max_prox = 1.0\n    if max_ins <= 0.0:\n        max_ins = 1.0\n\n    scores = [0.0] * n\n    for i in range(n):\n        prox = nearest_tour_distances[i] / max_prox\n        ins = insertion_costs[i] / max_ins\n        # Relative-cheapness ratio: high when insertion cost is small\n        # compared with the radial distance to the tour.\n        raw_p = nearest_tour_distances[i]\n        raw_c = insertion_costs[i]\n        denom = raw_p + raw_c\n        if denom <= 0.0:\n            ratio = 1.0\n        else:\n            ratio = raw_p / denom\n        scores[i] = prox * (1.0 + ratio) / (1.0 + ins)\n    return scores\n",
+          "hook_code_sha256": "1b36bcc09e26313485ee5d64731971e1ee2e1038dc8823c07f75627c57151a28",
+          "design_sha256": "2e4aac05c2b26c711949bcea003237a038ca21e7cfe521ce61776970d6dcaad6",
+          "origin_run": "C:\\Users\\24294\\Projects\\aao-trackb\\experiments\\trackb_wave1\\transfer\\cells\\tsp_l2__cvrp_offline_principle_mem__s20261124\\evolution.json",
+          "kb_release_id": "disabled",
+          "kb_entry_id": null,
+          "cited_kb_ids": [],
+          "diagnostic_ref": null,
+          "description": "",
+          "default_budget_ms": 500.0,
+          "protocol_id": "tsp/v1",
+          "hook_specs": [
+            {
+              "name": "score_insertion",
+              "signature": [
+                "unvisited_nodes",
+                "nearest_tour_distances",
+                "insertion_costs"
+              ],
+              "output_shape_arg": "unvisited_nodes"
+            }
+          ],
+          "hook_implementations": {
+            "score_insertion": "def score_insertion(unvisited_nodes, nearest_tour_distances, insertion_costs):\n    \"\"\"Rank unvisited cities by a scale-invariant blend of radial proximity\n    and cheapest-insertion cost, with a mild preference for cities whose\n    insertion is cheap relative to their radial distance from the tour.\n\n    Terms are normalized by their own maxima so the score is invariant to\n    unit scaling.  The proximity signal is amplified when the insertion is\n    cheap relative to the radial distance (a strong \"near and cheap\" cue),\n    and smoothly saturated so extreme insertion outliers cannot dominate.\n\n    score = (prox / max_prox) * (1 + (prox / (prox + ins)))\n            / (1 + ins / max_ins)\n\n    Higher scores win; ties are broken by ascending city ID by the caller.\n    \"\"\"\n    n = len(unvisited_nodes)\n    if n == 0:\n        return []\n\n    max_prox = 0.0\n    max_ins = 0.0\n    for i in range(n):\n        p = nearest_tour_distances[i]\n        c = insertion_costs[i]\n        if p > max_prox:\n            max_prox = p\n        if c > max_ins:\n            max_ins = c\n\n    if max_prox <= 0.0:\n        max_prox = 1.0\n    if max_ins <= 0.0:\n        max_ins = 1.0\n\n    scores = [0.0] * n\n    for i in range(n):\n        prox = nearest_tour_distances[i] / max_prox\n        ins = insertion_costs[i] / max_ins\n        # Relative-cheapness ratio: high when insertion cost is small\n        # compared with the radial distance to the tour.\n        raw_p = nearest_tour_distances[i]\n        raw_c = insertion_costs[i]\n        denom = raw_p + raw_c\n        if denom <= 0.0:\n            ratio = 1.0\n        else:\n            ratio = raw_p / denom\n        scores[i] = prox * (1.0 + ratio) / (1.0 + ins)\n    return scores\n"
+          },
+          "hook_hashes": {
+            "score_insertion": "1b36bcc09e26313485ee5d64731971e1ee2e1038dc8823c07f75627c57151a28"
+          },
+          "bundle_hash": "d1b43a7b774a2a5a672c7e8e264cec1714d24a5fd435a63813480d3645328e40",
+          "hook_contract_sha256": "17dc269b2fbb4faeeafe6a474e5d7180712a6c7311c9d0667ba95763bd634a07"
+        }
+      },
+      "requests_to_surpass_baseline": 0,
+      "fitness_fingerprint": "a9e6282593199cf2c8d02a907ade00f1e3c98aa451d032fc25fe24356d9cbf0a",
+      "principle_memory_sha256": "04c3df338be0b3c9244ac9515dfb8b511cdf81c3bb95d941b3668341ff56240a",
+      "kb_pin": null,
+      "math_closed_loop": false,
+      "source": "C:\\Users\\24294\\Projects\\aao-trackb\\experiments\\trackb_wave1\\transfer\\cells\\tsp_l2__cvrp_offline_principle_mem__s20261124\\evolution.json",
+      "evolution_sha256": "90bc7370905f84cb7b0d9e248dc6e86455cef3274d4d51d0f47aaf995a1d4163",
+      "context_audits": [
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        }
+      ],
+      "bottleneck_diagnoses": [],
+      "proposal_audits": [],
+      "protocol_sha256": "0b5460dd119429ad5818ded329b866e4b3c22edd5a261068e236f616bdabacc0",
+      "mode": "live",
+      "smoke": false
+    },
+    {
+      "lane": "tsp_l2",
+      "arm": "blackbox",
+      "seed": 20261125,
+      "total_request_cap": 36,
+      "realized_request_spend": 36,
+      "checkpoint_budgets": [
+        36
+      ],
+      "checkpoints": {
+        "36": {
+          "schema_version": "frozen-interface-solver/v2",
+          "solver_id": "eohs_s20261125_914c1a3e53fe",
+          "display_name": "Track B tsp_guided_insertion_2opt",
+          "problem_family": "tsp",
+          "paradigm": "insertion",
+          "interface": "tsp_guided_insertion_2opt/v1:score_insertion",
+          "template_id": "tsp_guided_insertion_2opt",
+          "template_version": "v1",
+          "template_source_sha256": "4d278295fa2fe6f600c726b2648a7429037f725011f7d204b2a3e3ba0ae43f37",
+          "postprocess_mode": "none",
+          "template_options": {},
+          "hook_name": "score_insertion",
+          "hook_code": "def score_insertion(unvisited_nodes, nearest_tour_distances, insertion_costs):\n    \"\"\"Score each unvisited city for insertion into the current tour.\n\n    The score combines the distance to the nearest tour city with the cost of\n    the cheapest insertion.  The two criteria are normalized to [0, 1] within\n    the current set of unvisited cities, then combined as\n    ``d_norm - 0.5 * c_norm``.  This favors cities that are far from the tour\n    while still considering insertion cost, and is scale-invariant.\n\n    Parameters\n    ----------\n    unvisited_nodes : list of int\n        City IDs that have not yet been added to the tour.\n    nearest_tour_distances : list of float\n        For each unvisited city, the distance to the closest city already in\n        the tour.\n    insertion_costs : list of float\n        For each unvisited city, the cost of inserting it at its cheapest\n        position in the current tour.\n\n    Returns\n    -------\n    list of float\n        A finite score for each unvisited city.  Higher scores are better.\n    \"\"\"\n    n = len(unvisited_nodes)\n    if n == 0:\n        return []\n    d = nearest_tour_distances\n    c = insertion_costs\n    min_d = min(d)\n    max_d = max(d)\n    min_c = min(c)\n    max_c = max(c)\n    range_d = max_d - min_d if max_d > min_d else 1.0\n    range_c = max_c - min_c if max_c > min_c else 1.0\n    scores = []\n    for i in range(n):\n        d_norm = (d[i] - min_d) / range_d\n        c_norm = (c[i] - min_c) / range_c\n        score = d_norm - 0.5 * c_norm\n        scores.append(score)\n    return scores\n",
+          "hook_code_sha256": "914c1a3e53fe4de9365ba4a7f6b782aa5ecd54eef53e4a68cba6a81605cf62e3",
+          "design_sha256": "2e4aac05c2b26c711949bcea003237a038ca21e7cfe521ce61776970d6dcaad6",
+          "origin_run": "C:\\Users\\24294\\Projects\\aao-trackb\\experiments\\trackb_wave1\\transfer\\cells\\tsp_l2__blackbox__s20261125\\evolution.json",
+          "kb_release_id": "disabled",
+          "kb_entry_id": null,
+          "cited_kb_ids": [],
+          "diagnostic_ref": null,
+          "description": "",
+          "default_budget_ms": 500.0,
+          "protocol_id": "tsp/v1",
+          "hook_specs": [
+            {
+              "name": "score_insertion",
+              "signature": [
+                "unvisited_nodes",
+                "nearest_tour_distances",
+                "insertion_costs"
+              ],
+              "output_shape_arg": "unvisited_nodes"
+            }
+          ],
+          "hook_implementations": {
+            "score_insertion": "def score_insertion(unvisited_nodes, nearest_tour_distances, insertion_costs):\n    \"\"\"Score each unvisited city for insertion into the current tour.\n\n    The score combines the distance to the nearest tour city with the cost of\n    the cheapest insertion.  The two criteria are normalized to [0, 1] within\n    the current set of unvisited cities, then combined as\n    ``d_norm - 0.5 * c_norm``.  This favors cities that are far from the tour\n    while still considering insertion cost, and is scale-invariant.\n\n    Parameters\n    ----------\n    unvisited_nodes : list of int\n        City IDs that have not yet been added to the tour.\n    nearest_tour_distances : list of float\n        For each unvisited city, the distance to the closest city already in\n        the tour.\n    insertion_costs : list of float\n        For each unvisited city, the cost of inserting it at its cheapest\n        position in the current tour.\n\n    Returns\n    -------\n    list of float\n        A finite score for each unvisited city.  Higher scores are better.\n    \"\"\"\n    n = len(unvisited_nodes)\n    if n == 0:\n        return []\n    d = nearest_tour_distances\n    c = insertion_costs\n    min_d = min(d)\n    max_d = max(d)\n    min_c = min(c)\n    max_c = max(c)\n    range_d = max_d - min_d if max_d > min_d else 1.0\n    range_c = max_c - min_c if max_c > min_c else 1.0\n    scores = []\n    for i in range(n):\n        d_norm = (d[i] - min_d) / range_d\n        c_norm = (c[i] - min_c) / range_c\n        score = d_norm - 0.5 * c_norm\n        scores.append(score)\n    return scores\n"
+          },
+          "hook_hashes": {
+            "score_insertion": "914c1a3e53fe4de9365ba4a7f6b782aa5ecd54eef53e4a68cba6a81605cf62e3"
+          },
+          "bundle_hash": "c851e09581e560e8d0844271ca0288f266fe782f64ffcabe48810a1695e77457",
+          "hook_contract_sha256": "17dc269b2fbb4faeeafe6a474e5d7180712a6c7311c9d0667ba95763bd634a07"
+        }
+      },
+      "requests_to_surpass_baseline": 0,
+      "fitness_fingerprint": "a9e6282593199cf2c8d02a907ade00f1e3c98aa451d032fc25fe24356d9cbf0a",
+      "principle_memory_sha256": null,
+      "kb_pin": null,
+      "math_closed_loop": false,
+      "source": "C:\\Users\\24294\\Projects\\aao-trackb\\experiments\\trackb_wave1\\transfer\\cells\\tsp_l2__blackbox__s20261125\\evolution.json",
+      "evolution_sha256": "f03a7307e430a96211bb8fb1b2071c3c962d4490ecbf3347290929c68410c935",
+      "context_audits": [
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        }
+      ],
+      "bottleneck_diagnoses": [],
+      "proposal_audits": [],
+      "protocol_sha256": "0b5460dd119429ad5818ded329b866e4b3c22edd5a261068e236f616bdabacc0",
+      "mode": "live",
+      "smoke": false
+    },
+    {
+      "lane": "tsp_l2",
+      "arm": "cvrp_offline_principle_mem",
+      "seed": 20261125,
+      "total_request_cap": 36,
+      "realized_request_spend": 36,
+      "checkpoint_budgets": [
+        36
+      ],
+      "checkpoints": {
+        "36": {
+          "schema_version": "frozen-interface-solver/v2",
+          "solver_id": "eohs_s20261125_02bd997239fb",
+          "display_name": "Track B tsp_guided_insertion_2opt",
+          "problem_family": "tsp",
+          "paradigm": "insertion",
+          "interface": "tsp_guided_insertion_2opt/v1:score_insertion",
+          "template_id": "tsp_guided_insertion_2opt",
+          "template_version": "v1",
+          "template_source_sha256": "4d278295fa2fe6f600c726b2648a7429037f725011f7d204b2a3e3ba0ae43f37",
+          "postprocess_mode": "none",
+          "template_options": {},
+          "hook_name": "score_insertion",
+          "hook_code": "def score_insertion(unvisited_nodes, nearest_tour_distances, insertion_costs):\n    \"\"\"Rank unvisited cities for farthest/cheapest insertion.\n\n    Combines proximity to the current tour (nearest_tour_distances) with the\n    marginal cost of inserting the city into its cheapest edge\n    (insertion_costs). Both signals are normalized per-call so the score is\n    invariant to instance scale. A multiplicative gate rewards cities that\n    are simultaneously far from the tour and cheap to insert, while a smooth\n    saturation term prevents extreme outliers from monopolizing selection.\n\n    Higher scores are preferred; ties are broken by ascending city ID by the\n    caller.\n    \"\"\"\n    n = len(unvisited_nodes)\n    if n == 0:\n        return []\n\n    # Normalize each signal to [0, 1] using per-call extrema.\n    dist_vals = [float(d) for d in nearest_tour_distances]\n    cost_vals = [float(c) for c in insertion_costs]\n\n    d_min = min(dist_vals)\n    d_max = max(dist_vals)\n    c_min = min(cost_vals)\n    c_max = max(cost_vals)\n\n    d_span = d_max - d_min if d_max > d_min else 1.0\n    c_span = c_max - c_min if c_max > c_min else 1.0\n\n    scores = []\n    for i in range(n):\n        d_norm = (dist_vals[i] - d_min) / d_span  # 0 = closest, 1 = farthest\n        c_norm = (cost_vals[i] - c_min) / c_span  # 0 = cheapest, 1 = priciest\n\n        # Proximity-to-tour term: prefer cities far from the current tour.\n        far_term = d_norm\n\n        # Insertion-economy term: prefer cities cheap to insert.\n        cheap_term = 1.0 - c_norm\n\n        # Multiplicative gate: both signals must be favorable.\n        gate = far_term * cheap_term\n\n        # Smooth saturation of the additive blend to bound outliers.\n        blend = 0.5 * far_term + 0.5 * cheap_term\n        saturated = blend / (1.0 + blend)\n\n        # Final score: gated term dominates, saturated blend breaks ties.\n        score = 0.75 * gate + 0.25 * saturated\n        scores.append(score)\n\n    return scores\n",
+          "hook_code_sha256": "02bd997239fbb1b7e0ee4561ac0f97313623ae6fb2bf35165b8373d6cba0348c",
+          "design_sha256": "2e4aac05c2b26c711949bcea003237a038ca21e7cfe521ce61776970d6dcaad6",
+          "origin_run": "C:\\Users\\24294\\Projects\\aao-trackb\\experiments\\trackb_wave1\\transfer\\cells\\tsp_l2__cvrp_offline_principle_mem__s20261125\\evolution.json",
+          "kb_release_id": "disabled",
+          "kb_entry_id": null,
+          "cited_kb_ids": [],
+          "diagnostic_ref": null,
+          "description": "",
+          "default_budget_ms": 500.0,
+          "protocol_id": "tsp/v1",
+          "hook_specs": [
+            {
+              "name": "score_insertion",
+              "signature": [
+                "unvisited_nodes",
+                "nearest_tour_distances",
+                "insertion_costs"
+              ],
+              "output_shape_arg": "unvisited_nodes"
+            }
+          ],
+          "hook_implementations": {
+            "score_insertion": "def score_insertion(unvisited_nodes, nearest_tour_distances, insertion_costs):\n    \"\"\"Rank unvisited cities for farthest/cheapest insertion.\n\n    Combines proximity to the current tour (nearest_tour_distances) with the\n    marginal cost of inserting the city into its cheapest edge\n    (insertion_costs). Both signals are normalized per-call so the score is\n    invariant to instance scale. A multiplicative gate rewards cities that\n    are simultaneously far from the tour and cheap to insert, while a smooth\n    saturation term prevents extreme outliers from monopolizing selection.\n\n    Higher scores are preferred; ties are broken by ascending city ID by the\n    caller.\n    \"\"\"\n    n = len(unvisited_nodes)\n    if n == 0:\n        return []\n\n    # Normalize each signal to [0, 1] using per-call extrema.\n    dist_vals = [float(d) for d in nearest_tour_distances]\n    cost_vals = [float(c) for c in insertion_costs]\n\n    d_min = min(dist_vals)\n    d_max = max(dist_vals)\n    c_min = min(cost_vals)\n    c_max = max(cost_vals)\n\n    d_span = d_max - d_min if d_max > d_min else 1.0\n    c_span = c_max - c_min if c_max > c_min else 1.0\n\n    scores = []\n    for i in range(n):\n        d_norm = (dist_vals[i] - d_min) / d_span  # 0 = closest, 1 = farthest\n        c_norm = (cost_vals[i] - c_min) / c_span  # 0 = cheapest, 1 = priciest\n\n        # Proximity-to-tour term: prefer cities far from the current tour.\n        far_term = d_norm\n\n        # Insertion-economy term: prefer cities cheap to insert.\n        cheap_term = 1.0 - c_norm\n\n        # Multiplicative gate: both signals must be favorable.\n        gate = far_term * cheap_term\n\n        # Smooth saturation of the additive blend to bound outliers.\n        blend = 0.5 * far_term + 0.5 * cheap_term\n        saturated = blend / (1.0 + blend)\n\n        # Final score: gated term dominates, saturated blend breaks ties.\n        score = 0.75 * gate + 0.25 * saturated\n        scores.append(score)\n\n    return scores\n"
+          },
+          "hook_hashes": {
+            "score_insertion": "02bd997239fbb1b7e0ee4561ac0f97313623ae6fb2bf35165b8373d6cba0348c"
+          },
+          "bundle_hash": "bb8d53ac84bfc3d1e363ad51997aa814fbd429a9cc1f0215ee010aaa01ba096b",
+          "hook_contract_sha256": "17dc269b2fbb4faeeafe6a474e5d7180712a6c7311c9d0667ba95763bd634a07"
+        }
+      },
+      "requests_to_surpass_baseline": 0,
+      "fitness_fingerprint": "a9e6282593199cf2c8d02a907ade00f1e3c98aa451d032fc25fe24356d9cbf0a",
+      "principle_memory_sha256": "04c3df338be0b3c9244ac9515dfb8b511cdf81c3bb95d941b3668341ff56240a",
+      "kb_pin": null,
+      "math_closed_loop": false,
+      "source": "C:\\Users\\24294\\Projects\\aao-trackb\\experiments\\trackb_wave1\\transfer\\cells\\tsp_l2__cvrp_offline_principle_mem__s20261125\\evolution.json",
+      "evolution_sha256": "22f1b06e5b2cf9e8556e6f8b2010ff8cdec4af3b56ba4708872951900a432cc6",
+      "context_audits": [
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        }
+      ],
+      "bottleneck_diagnoses": [],
+      "proposal_audits": [],
+      "protocol_sha256": "0b5460dd119429ad5818ded329b866e4b3c22edd5a261068e236f616bdabacc0",
+      "mode": "live",
+      "smoke": false
+    },
+    {
+      "lane": "tsp_l2",
+      "arm": "blackbox",
+      "seed": 20261126,
+      "total_request_cap": 36,
+      "realized_request_spend": 36,
+      "checkpoint_budgets": [
+        36
+      ],
+      "checkpoints": {
+        "36": {
+          "schema_version": "frozen-interface-solver/v2",
+          "solver_id": "eohs_s20261126_3f33ee40a2cc",
+          "display_name": "Track B tsp_guided_insertion_2opt",
+          "problem_family": "tsp",
+          "paradigm": "insertion",
+          "interface": "tsp_guided_insertion_2opt/v1:score_insertion",
+          "template_id": "tsp_guided_insertion_2opt",
+          "template_version": "v1",
+          "template_source_sha256": "4d278295fa2fe6f600c726b2648a7429037f725011f7d204b2a3e3ba0ae43f37",
+          "postprocess_mode": "none",
+          "template_options": {},
+          "hook_name": "score_insertion",
+          "hook_code": "def score_insertion(unvisited_nodes, nearest_tour_distances, insertion_costs):\n    \"\"\"Score each unvisited city by combining its distance to the closest\n    tour city with the cost of its cheapest insertion.  Higher scores are\n    preferred; the runner breaks ties by ascending city ID.\n\n    Parameters\n    ----------\n    unvisited_nodes : sequence of int\n        City IDs that have not yet been inserted into the tour.\n    nearest_tour_distances : sequence of float\n        For each unvisited city, the distance to the nearest city already\n        in the tour.\n    insertion_costs : sequence of float\n        For each unvisited city, the cost of inserting it at its cheapest\n        position in the current tour.\n\n    Returns\n    -------\n    list of float\n        One finite score per unvisited city, aligned with ``unvisited_nodes``.\n    \"\"\"\n    scores = []\n    for near_dist, ins_cost in zip(nearest_tour_distances, insertion_costs):\n        nd = float(near_dist)\n        ic = float(ins_cost)\n        # Guard against non-finite inputs while preserving ordering.\n        if nd != nd or nd == float('inf'):\n            nd = 0.0\n        if ic != ic or ic == float('inf'):\n            ic = 0.0\n        # Farthest-insertion bias with a mild cheap-insertion preference.\n        # The weights were tuned to keep the farthest-first exploration\n        # while avoiding overly expensive insertions.\n        score = 1.0 * nd - 0.25 * ic\n        scores.append(float(score))\n    return scores\n",
+          "hook_code_sha256": "3f33ee40a2cc3e343af85900673a2cd323bf80743f298baf9a7a2d289522eeac",
+          "design_sha256": "2e4aac05c2b26c711949bcea003237a038ca21e7cfe521ce61776970d6dcaad6",
+          "origin_run": "C:\\Users\\24294\\Projects\\aao-trackb\\experiments\\trackb_wave1\\transfer\\cells\\tsp_l2__blackbox__s20261126\\evolution.json",
+          "kb_release_id": "disabled",
+          "kb_entry_id": null,
+          "cited_kb_ids": [],
+          "diagnostic_ref": null,
+          "description": "",
+          "default_budget_ms": 500.0,
+          "protocol_id": "tsp/v1",
+          "hook_specs": [
+            {
+              "name": "score_insertion",
+              "signature": [
+                "unvisited_nodes",
+                "nearest_tour_distances",
+                "insertion_costs"
+              ],
+              "output_shape_arg": "unvisited_nodes"
+            }
+          ],
+          "hook_implementations": {
+            "score_insertion": "def score_insertion(unvisited_nodes, nearest_tour_distances, insertion_costs):\n    \"\"\"Score each unvisited city by combining its distance to the closest\n    tour city with the cost of its cheapest insertion.  Higher scores are\n    preferred; the runner breaks ties by ascending city ID.\n\n    Parameters\n    ----------\n    unvisited_nodes : sequence of int\n        City IDs that have not yet been inserted into the tour.\n    nearest_tour_distances : sequence of float\n        For each unvisited city, the distance to the nearest city already\n        in the tour.\n    insertion_costs : sequence of float\n        For each unvisited city, the cost of inserting it at its cheapest\n        position in the current tour.\n\n    Returns\n    -------\n    list of float\n        One finite score per unvisited city, aligned with ``unvisited_nodes``.\n    \"\"\"\n    scores = []\n    for near_dist, ins_cost in zip(nearest_tour_distances, insertion_costs):\n        nd = float(near_dist)\n        ic = float(ins_cost)\n        # Guard against non-finite inputs while preserving ordering.\n        if nd != nd or nd == float('inf'):\n            nd = 0.0\n        if ic != ic or ic == float('inf'):\n            ic = 0.0\n        # Farthest-insertion bias with a mild cheap-insertion preference.\n        # The weights were tuned to keep the farthest-first exploration\n        # while avoiding overly expensive insertions.\n        score = 1.0 * nd - 0.25 * ic\n        scores.append(float(score))\n    return scores\n"
+          },
+          "hook_hashes": {
+            "score_insertion": "3f33ee40a2cc3e343af85900673a2cd323bf80743f298baf9a7a2d289522eeac"
+          },
+          "bundle_hash": "82179cfd59e330ed0c5f85f21f26d3900cfa83dd7a72fff72297f5b177839732",
+          "hook_contract_sha256": "17dc269b2fbb4faeeafe6a474e5d7180712a6c7311c9d0667ba95763bd634a07"
+        }
+      },
+      "requests_to_surpass_baseline": 0,
+      "fitness_fingerprint": "a9e6282593199cf2c8d02a907ade00f1e3c98aa451d032fc25fe24356d9cbf0a",
+      "principle_memory_sha256": null,
+      "kb_pin": null,
+      "math_closed_loop": false,
+      "source": "C:\\Users\\24294\\Projects\\aao-trackb\\experiments\\trackb_wave1\\transfer\\cells\\tsp_l2__blackbox__s20261126\\evolution.json",
+      "evolution_sha256": "178a2b2663bf7fa9882471bcf06f0a0575d4301d701e0e5be4d08b709decfdc6",
+      "context_audits": [
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        }
+      ],
+      "bottleneck_diagnoses": [],
+      "proposal_audits": [],
+      "protocol_sha256": "0b5460dd119429ad5818ded329b866e4b3c22edd5a261068e236f616bdabacc0",
+      "mode": "live",
+      "smoke": false
+    },
+    {
+      "lane": "tsp_l2",
+      "arm": "cvrp_offline_principle_mem",
+      "seed": 20261126,
+      "total_request_cap": 36,
+      "realized_request_spend": 36,
+      "checkpoint_budgets": [
+        36
+      ],
+      "checkpoints": {
+        "36": {
+          "schema_version": "frozen-interface-solver/v2",
+          "solver_id": "eohs_s20261126_3afe7effdfb4",
+          "display_name": "Track B tsp_guided_insertion_2opt",
+          "problem_family": "tsp",
+          "paradigm": "insertion",
+          "interface": "tsp_guided_insertion_2opt/v1:score_insertion",
+          "template_id": "tsp_guided_insertion_2opt",
+          "template_version": "v1",
+          "template_source_sha256": "4d278295fa2fe6f600c726b2648a7429037f725011f7d204b2a3e3ba0ae43f37",
+          "postprocess_mode": "none",
+          "template_options": {},
+          "hook_name": "score_insertion",
+          "hook_code": "def score_insertion(unvisited_nodes, nearest_tour_distances, insertion_costs):\n    \"\"\"Heuristic scoring for farthest-insertion TSP construction.\n\n    Combines proximity to the existing tour with the cheapest insertion cost.\n    Higher scores are preferred. Ties are broken by ascending city ID by the\n    caller (stable ordering on the input sequence).\n\n    Args:\n        unvisited_nodes: sequence of city IDs not yet in the tour.\n        nearest_tour_distances: sequence of distances from each unvisited\n            city to its nearest tour city (parallel to unvisited_nodes).\n        insertion_costs: sequence of cheapest insertion costs for each\n            unvisited city (parallel to unvisited_nodes).\n\n    Returns:\n        List of finite float scores, one per unvisited city.\n    \"\"\"\n    scores = []\n    eps = 1e-12\n\n    n = len(unvisited_nodes)\n    if n == 0:\n        return scores\n\n    # First pass: sanitize inputs into local, non-mutating copies.\n    d_vals = []\n    c_vals = []\n    for i in range(n):\n        d_near = nearest_tour_distances[i]\n        c_ins = insertion_costs[i]\n\n        if d_near is None or d_near != d_near or d_near < 0.0:\n            d_near = 0.0\n        if c_ins is None or c_ins != c_ins or c_ins < 0.0:\n            c_ins = 0.0\n\n        d_vals.append(float(d_near))\n        c_vals.append(float(c_ins))\n\n    # Instance-relative scales keep the score invariant under unit changes.\n    max_d = max(d_vals) if d_vals else 0.0\n    max_c = max(c_vals) if c_vals else 0.0\n    min_c = min(c_vals) if c_vals else 0.0\n    scale = max(max_d, max_c, eps)\n\n    # Cheapest-insertion reference: cities whose insertion cost is near the\n    # instance minimum are structurally attractive splice points.\n    c_span = max_c - min_c\n    c_norm_den = c_span if c_span > eps else max_c\n    if c_norm_den <= eps:\n        c_norm_den = eps\n\n    for i in range(n):\n        d_near = d_vals[i]\n        c_ins = c_vals[i]\n\n        # Normalized coordinates in [0, 1].\n        nd = d_near / scale\n        nc = c_ins / scale\n\n        # Radial isolation: far from tour but cheap to splice in.\n        ratio = d_near / (c_ins + eps)\n        sat = ratio / (1.0 + ratio)\n\n        # Asymmetry: penalize cities whose insertion cost dominates their\n        # distance, since they stretch the tour without peripheral coverage.\n        asym = c_ins / (d_near + c_ins + eps)\n\n        # Smooth saturation on normalized distance prevents extreme outliers\n        # from monopolizing selection while preserving monotonicity.\n        d_sat = nd / (1.0 + nd)\n\n        # Cheapness gate: relative to the cheapest insertion available.\n        # Cities with near-minimal insertion cost get a strong boost.\n        c_rel = (c_ins - min_c) / c_norm_den\n        cheap_gate = 1.0 / (1.0 + c_rel)\n\n        # Multiplicative gate favors cheap-insertion cities; additive\n        # farthest term preserves pure-farthest behavior when costs match.\n        gate = 1.0 - 0.5 * asym\n        score = d_sat * gate * (0.5 + 0.5 * cheap_gate)\n        score += sat * (nd + nc) * 0.5\n\n        # Small tie-break nudge toward larger absolute distance keeps\n        # behavior stable when normalized values collide.\n        score += 1e-9 * d_near\n\n        if score != score or score in (float('inf'), float('-inf')):\n            score = d_near\n\n        scores.append(float(score))\n\n    return scores\n",
+          "hook_code_sha256": "3afe7effdfb42e8320de35caf3082d57fbbd3b4ab12e5e3dda48f987af647f55",
+          "design_sha256": "2e4aac05c2b26c711949bcea003237a038ca21e7cfe521ce61776970d6dcaad6",
+          "origin_run": "C:\\Users\\24294\\Projects\\aao-trackb\\experiments\\trackb_wave1\\transfer\\cells\\tsp_l2__cvrp_offline_principle_mem__s20261126\\evolution.json",
+          "kb_release_id": "disabled",
+          "kb_entry_id": null,
+          "cited_kb_ids": [],
+          "diagnostic_ref": null,
+          "description": "",
+          "default_budget_ms": 500.0,
+          "protocol_id": "tsp/v1",
+          "hook_specs": [
+            {
+              "name": "score_insertion",
+              "signature": [
+                "unvisited_nodes",
+                "nearest_tour_distances",
+                "insertion_costs"
+              ],
+              "output_shape_arg": "unvisited_nodes"
+            }
+          ],
+          "hook_implementations": {
+            "score_insertion": "def score_insertion(unvisited_nodes, nearest_tour_distances, insertion_costs):\n    \"\"\"Heuristic scoring for farthest-insertion TSP construction.\n\n    Combines proximity to the existing tour with the cheapest insertion cost.\n    Higher scores are preferred. Ties are broken by ascending city ID by the\n    caller (stable ordering on the input sequence).\n\n    Args:\n        unvisited_nodes: sequence of city IDs not yet in the tour.\n        nearest_tour_distances: sequence of distances from each unvisited\n            city to its nearest tour city (parallel to unvisited_nodes).\n        insertion_costs: sequence of cheapest insertion costs for each\n            unvisited city (parallel to unvisited_nodes).\n\n    Returns:\n        List of finite float scores, one per unvisited city.\n    \"\"\"\n    scores = []\n    eps = 1e-12\n\n    n = len(unvisited_nodes)\n    if n == 0:\n        return scores\n\n    # First pass: sanitize inputs into local, non-mutating copies.\n    d_vals = []\n    c_vals = []\n    for i in range(n):\n        d_near = nearest_tour_distances[i]\n        c_ins = insertion_costs[i]\n\n        if d_near is None or d_near != d_near or d_near < 0.0:\n            d_near = 0.0\n        if c_ins is None or c_ins != c_ins or c_ins < 0.0:\n            c_ins = 0.0\n\n        d_vals.append(float(d_near))\n        c_vals.append(float(c_ins))\n\n    # Instance-relative scales keep the score invariant under unit changes.\n    max_d = max(d_vals) if d_vals else 0.0\n    max_c = max(c_vals) if c_vals else 0.0\n    min_c = min(c_vals) if c_vals else 0.0\n    scale = max(max_d, max_c, eps)\n\n    # Cheapest-insertion reference: cities whose insertion cost is near the\n    # instance minimum are structurally attractive splice points.\n    c_span = max_c - min_c\n    c_norm_den = c_span if c_span > eps else max_c\n    if c_norm_den <= eps:\n        c_norm_den = eps\n\n    for i in range(n):\n        d_near = d_vals[i]\n        c_ins = c_vals[i]\n\n        # Normalized coordinates in [0, 1].\n        nd = d_near / scale\n        nc = c_ins / scale\n\n        # Radial isolation: far from tour but cheap to splice in.\n        ratio = d_near / (c_ins + eps)\n        sat = ratio / (1.0 + ratio)\n\n        # Asymmetry: penalize cities whose insertion cost dominates their\n        # distance, since they stretch the tour without peripheral coverage.\n        asym = c_ins / (d_near + c_ins + eps)\n\n        # Smooth saturation on normalized distance prevents extreme outliers\n        # from monopolizing selection while preserving monotonicity.\n        d_sat = nd / (1.0 + nd)\n\n        # Cheapness gate: relative to the cheapest insertion available.\n        # Cities with near-minimal insertion cost get a strong boost.\n        c_rel = (c_ins - min_c) / c_norm_den\n        cheap_gate = 1.0 / (1.0 + c_rel)\n\n        # Multiplicative gate favors cheap-insertion cities; additive\n        # farthest term preserves pure-farthest behavior when costs match.\n        gate = 1.0 - 0.5 * asym\n        score = d_sat * gate * (0.5 + 0.5 * cheap_gate)\n        score += sat * (nd + nc) * 0.5\n\n        # Small tie-break nudge toward larger absolute distance keeps\n        # behavior stable when normalized values collide.\n        score += 1e-9 * d_near\n\n        if score != score or score in (float('inf'), float('-inf')):\n            score = d_near\n\n        scores.append(float(score))\n\n    return scores\n"
+          },
+          "hook_hashes": {
+            "score_insertion": "3afe7effdfb42e8320de35caf3082d57fbbd3b4ab12e5e3dda48f987af647f55"
+          },
+          "bundle_hash": "f86b314a0110495ab30a63986d1c458ee3869f2806aedcdc0cfdbb1d8af76f98",
+          "hook_contract_sha256": "17dc269b2fbb4faeeafe6a474e5d7180712a6c7311c9d0667ba95763bd634a07"
+        }
+      },
+      "requests_to_surpass_baseline": 0,
+      "fitness_fingerprint": "a9e6282593199cf2c8d02a907ade00f1e3c98aa451d032fc25fe24356d9cbf0a",
+      "principle_memory_sha256": "04c3df338be0b3c9244ac9515dfb8b511cdf81c3bb95d941b3668341ff56240a",
+      "kb_pin": null,
+      "math_closed_loop": false,
+      "source": "C:\\Users\\24294\\Projects\\aao-trackb\\experiments\\trackb_wave1\\transfer\\cells\\tsp_l2__cvrp_offline_principle_mem__s20261126\\evolution.json",
+      "evolution_sha256": "18c1501126f940ef7b3d79695983033e5c0f46a111dd1768965accc1f89f6967",
+      "context_audits": [
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        }
+      ],
+      "bottleneck_diagnoses": [],
+      "proposal_audits": [],
+      "protocol_sha256": "0b5460dd119429ad5818ded329b866e4b3c22edd5a261068e236f616bdabacc0",
+      "mode": "live",
+      "smoke": false
+    },
+    {
+      "lane": "bpp_offline",
+      "arm": "blackbox",
+      "seed": 20261124,
+      "total_request_cap": 36,
+      "realized_request_spend": 36,
+      "checkpoint_budgets": [
+        36
+      ],
+      "checkpoints": {
+        "36": {
+          "schema_version": "frozen-interface-solver/v2",
+          "solver_id": "eohs_s20261124_26d281677ee2",
+          "display_name": "Track B bpp_offline_reorder_repack",
+          "problem_family": "bpp",
+          "paradigm": "reorder_repack",
+          "interface": "bpp_offline_reorder_repack/v1:rank_items",
+          "template_id": "bpp_offline_reorder_repack",
+          "template_version": "v1",
+          "template_source_sha256": "f60c1260fc3fd9dd594d39fa3205f7d14738ac8143f78829be81926072e81b22",
+          "postprocess_mode": "none",
+          "template_options": {},
+          "hook_name": "rank_items",
+          "hook_code": "def rank_items(item_sizes, capacity):\n    return item_sizes\n",
+          "hook_code_sha256": "26d281677ee2f6939cc1ee5aed6ec2b62a44eaaa2afe9e5c4548cf446820661f",
+          "design_sha256": "898a24e838b3faac63d1f6d34a99a6458bcd003c89b110df8b7235aeda8a146b",
+          "origin_run": "C:\\Users\\24294\\Projects\\aao-trackb\\experiments\\trackb_wave1\\transfer\\cells\\bpp_offline__blackbox__s20261124\\evolution.json",
+          "kb_release_id": "disabled",
+          "kb_entry_id": null,
+          "cited_kb_ids": [],
+          "diagnostic_ref": null,
+          "description": "",
+          "default_budget_ms": 500.0,
+          "protocol_id": "bpp_offline/v1",
+          "hook_specs": [
+            {
+              "name": "rank_items",
+              "signature": [
+                "item_sizes",
+                "capacity"
+              ],
+              "output_shape_arg": "item_sizes"
+            }
+          ],
+          "hook_implementations": {
+            "rank_items": "def rank_items(item_sizes, capacity):\n    return item_sizes\n"
+          },
+          "hook_hashes": {
+            "rank_items": "26d281677ee2f6939cc1ee5aed6ec2b62a44eaaa2afe9e5c4548cf446820661f"
+          },
+          "bundle_hash": "6f88cc16a7bf7aa63345ea72e2006728d70f0cc8235380d4e995331823bed093",
+          "hook_contract_sha256": "f34ffabaa8986d59156f9d4b1db3e22c94bd1ed66d08fb569f875eb5d06378d0"
+        }
+      },
+      "requests_to_surpass_baseline": null,
+      "fitness_fingerprint": "a9e6282593199cf2c8d02a907ade00f1e3c98aa451d032fc25fe24356d9cbf0a",
+      "principle_memory_sha256": null,
+      "kb_pin": null,
+      "math_closed_loop": false,
+      "source": "C:\\Users\\24294\\Projects\\aao-trackb\\experiments\\trackb_wave1\\transfer\\cells\\bpp_offline__blackbox__s20261124\\evolution.json",
+      "evolution_sha256": "ade8f4de4b556c02c629a5255a8c8ff4e7defcba0c96d19ec2426e7e966ac99f",
+      "context_audits": [
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        }
+      ],
+      "bottleneck_diagnoses": [],
+      "proposal_audits": [],
+      "protocol_sha256": "0b5460dd119429ad5818ded329b866e4b3c22edd5a261068e236f616bdabacc0",
+      "mode": "live",
+      "smoke": false
+    },
+    {
+      "lane": "bpp_offline",
+      "arm": "cvrp_offline_principle_mem",
+      "seed": 20261124,
+      "total_request_cap": 36,
+      "realized_request_spend": 36,
+      "checkpoint_budgets": [
+        36
+      ],
+      "checkpoints": {
+        "36": {
+          "schema_version": "frozen-interface-solver/v2",
+          "solver_id": "eohs_s20261124_26d281677ee2",
+          "display_name": "Track B bpp_offline_reorder_repack",
+          "problem_family": "bpp",
+          "paradigm": "reorder_repack",
+          "interface": "bpp_offline_reorder_repack/v1:rank_items",
+          "template_id": "bpp_offline_reorder_repack",
+          "template_version": "v1",
+          "template_source_sha256": "f60c1260fc3fd9dd594d39fa3205f7d14738ac8143f78829be81926072e81b22",
+          "postprocess_mode": "none",
+          "template_options": {},
+          "hook_name": "rank_items",
+          "hook_code": "def rank_items(item_sizes, capacity):\n    return item_sizes\n",
+          "hook_code_sha256": "26d281677ee2f6939cc1ee5aed6ec2b62a44eaaa2afe9e5c4548cf446820661f",
+          "design_sha256": "898a24e838b3faac63d1f6d34a99a6458bcd003c89b110df8b7235aeda8a146b",
+          "origin_run": "C:\\Users\\24294\\Projects\\aao-trackb\\experiments\\trackb_wave1\\transfer\\cells\\bpp_offline__cvrp_offline_principle_mem__s20261124\\evolution.json",
+          "kb_release_id": "disabled",
+          "kb_entry_id": null,
+          "cited_kb_ids": [],
+          "diagnostic_ref": null,
+          "description": "",
+          "default_budget_ms": 500.0,
+          "protocol_id": "bpp_offline/v1",
+          "hook_specs": [
+            {
+              "name": "rank_items",
+              "signature": [
+                "item_sizes",
+                "capacity"
+              ],
+              "output_shape_arg": "item_sizes"
+            }
+          ],
+          "hook_implementations": {
+            "rank_items": "def rank_items(item_sizes, capacity):\n    return item_sizes\n"
+          },
+          "hook_hashes": {
+            "rank_items": "26d281677ee2f6939cc1ee5aed6ec2b62a44eaaa2afe9e5c4548cf446820661f"
+          },
+          "bundle_hash": "6f88cc16a7bf7aa63345ea72e2006728d70f0cc8235380d4e995331823bed093",
+          "hook_contract_sha256": "f34ffabaa8986d59156f9d4b1db3e22c94bd1ed66d08fb569f875eb5d06378d0"
+        }
+      },
+      "requests_to_surpass_baseline": null,
+      "fitness_fingerprint": "a9e6282593199cf2c8d02a907ade00f1e3c98aa451d032fc25fe24356d9cbf0a",
+      "principle_memory_sha256": "04c3df338be0b3c9244ac9515dfb8b511cdf81c3bb95d941b3668341ff56240a",
+      "kb_pin": null,
+      "math_closed_loop": false,
+      "source": "C:\\Users\\24294\\Projects\\aao-trackb\\experiments\\trackb_wave1\\transfer\\cells\\bpp_offline__cvrp_offline_principle_mem__s20261124\\evolution.json",
+      "evolution_sha256": "2d31e08188cbf31338800d060fa19d19f74b831ab195fc358acbd5a36f3d5dca",
+      "context_audits": [
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        }
+      ],
+      "bottleneck_diagnoses": [],
+      "proposal_audits": [],
+      "protocol_sha256": "0b5460dd119429ad5818ded329b866e4b3c22edd5a261068e236f616bdabacc0",
+      "mode": "live",
+      "smoke": false
+    },
+    {
+      "lane": "bpp_offline",
+      "arm": "blackbox",
+      "seed": 20261125,
+      "total_request_cap": 36,
+      "realized_request_spend": 36,
+      "checkpoint_budgets": [
+        36
+      ],
+      "checkpoints": {
+        "36": {
+          "schema_version": "frozen-interface-solver/v2",
+          "solver_id": "eohs_s20261125_26d281677ee2",
+          "display_name": "Track B bpp_offline_reorder_repack",
+          "problem_family": "bpp",
+          "paradigm": "reorder_repack",
+          "interface": "bpp_offline_reorder_repack/v1:rank_items",
+          "template_id": "bpp_offline_reorder_repack",
+          "template_version": "v1",
+          "template_source_sha256": "f60c1260fc3fd9dd594d39fa3205f7d14738ac8143f78829be81926072e81b22",
+          "postprocess_mode": "none",
+          "template_options": {},
+          "hook_name": "rank_items",
+          "hook_code": "def rank_items(item_sizes, capacity):\n    return item_sizes\n",
+          "hook_code_sha256": "26d281677ee2f6939cc1ee5aed6ec2b62a44eaaa2afe9e5c4548cf446820661f",
+          "design_sha256": "898a24e838b3faac63d1f6d34a99a6458bcd003c89b110df8b7235aeda8a146b",
+          "origin_run": "C:\\Users\\24294\\Projects\\aao-trackb\\experiments\\trackb_wave1\\transfer\\cells\\bpp_offline__blackbox__s20261125\\evolution.json",
+          "kb_release_id": "disabled",
+          "kb_entry_id": null,
+          "cited_kb_ids": [],
+          "diagnostic_ref": null,
+          "description": "",
+          "default_budget_ms": 500.0,
+          "protocol_id": "bpp_offline/v1",
+          "hook_specs": [
+            {
+              "name": "rank_items",
+              "signature": [
+                "item_sizes",
+                "capacity"
+              ],
+              "output_shape_arg": "item_sizes"
+            }
+          ],
+          "hook_implementations": {
+            "rank_items": "def rank_items(item_sizes, capacity):\n    return item_sizes\n"
+          },
+          "hook_hashes": {
+            "rank_items": "26d281677ee2f6939cc1ee5aed6ec2b62a44eaaa2afe9e5c4548cf446820661f"
+          },
+          "bundle_hash": "6f88cc16a7bf7aa63345ea72e2006728d70f0cc8235380d4e995331823bed093",
+          "hook_contract_sha256": "f34ffabaa8986d59156f9d4b1db3e22c94bd1ed66d08fb569f875eb5d06378d0"
+        }
+      },
+      "requests_to_surpass_baseline": null,
+      "fitness_fingerprint": "a9e6282593199cf2c8d02a907ade00f1e3c98aa451d032fc25fe24356d9cbf0a",
+      "principle_memory_sha256": null,
+      "kb_pin": null,
+      "math_closed_loop": false,
+      "source": "C:\\Users\\24294\\Projects\\aao-trackb\\experiments\\trackb_wave1\\transfer\\cells\\bpp_offline__blackbox__s20261125\\evolution.json",
+      "evolution_sha256": "e1208c0c4954e2ee34cb96aa0f0b725cfad977ec97caec00666c63a113e0d2a9",
+      "context_audits": [
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        }
+      ],
+      "bottleneck_diagnoses": [],
+      "proposal_audits": [],
+      "protocol_sha256": "0b5460dd119429ad5818ded329b866e4b3c22edd5a261068e236f616bdabacc0",
+      "mode": "live",
+      "smoke": false
+    },
+    {
+      "lane": "bpp_offline",
+      "arm": "cvrp_offline_principle_mem",
+      "seed": 20261125,
+      "total_request_cap": 36,
+      "realized_request_spend": 36,
+      "checkpoint_budgets": [
+        36
+      ],
+      "checkpoints": {
+        "36": {
+          "schema_version": "frozen-interface-solver/v2",
+          "solver_id": "eohs_s20261125_26d281677ee2",
+          "display_name": "Track B bpp_offline_reorder_repack",
+          "problem_family": "bpp",
+          "paradigm": "reorder_repack",
+          "interface": "bpp_offline_reorder_repack/v1:rank_items",
+          "template_id": "bpp_offline_reorder_repack",
+          "template_version": "v1",
+          "template_source_sha256": "f60c1260fc3fd9dd594d39fa3205f7d14738ac8143f78829be81926072e81b22",
+          "postprocess_mode": "none",
+          "template_options": {},
+          "hook_name": "rank_items",
+          "hook_code": "def rank_items(item_sizes, capacity):\n    return item_sizes\n",
+          "hook_code_sha256": "26d281677ee2f6939cc1ee5aed6ec2b62a44eaaa2afe9e5c4548cf446820661f",
+          "design_sha256": "898a24e838b3faac63d1f6d34a99a6458bcd003c89b110df8b7235aeda8a146b",
+          "origin_run": "C:\\Users\\24294\\Projects\\aao-trackb\\experiments\\trackb_wave1\\transfer\\cells\\bpp_offline__cvrp_offline_principle_mem__s20261125\\evolution.json",
+          "kb_release_id": "disabled",
+          "kb_entry_id": null,
+          "cited_kb_ids": [],
+          "diagnostic_ref": null,
+          "description": "",
+          "default_budget_ms": 500.0,
+          "protocol_id": "bpp_offline/v1",
+          "hook_specs": [
+            {
+              "name": "rank_items",
+              "signature": [
+                "item_sizes",
+                "capacity"
+              ],
+              "output_shape_arg": "item_sizes"
+            }
+          ],
+          "hook_implementations": {
+            "rank_items": "def rank_items(item_sizes, capacity):\n    return item_sizes\n"
+          },
+          "hook_hashes": {
+            "rank_items": "26d281677ee2f6939cc1ee5aed6ec2b62a44eaaa2afe9e5c4548cf446820661f"
+          },
+          "bundle_hash": "6f88cc16a7bf7aa63345ea72e2006728d70f0cc8235380d4e995331823bed093",
+          "hook_contract_sha256": "f34ffabaa8986d59156f9d4b1db3e22c94bd1ed66d08fb569f875eb5d06378d0"
+        }
+      },
+      "requests_to_surpass_baseline": null,
+      "fitness_fingerprint": "a9e6282593199cf2c8d02a907ade00f1e3c98aa451d032fc25fe24356d9cbf0a",
+      "principle_memory_sha256": "04c3df338be0b3c9244ac9515dfb8b511cdf81c3bb95d941b3668341ff56240a",
+      "kb_pin": null,
+      "math_closed_loop": false,
+      "source": "C:\\Users\\24294\\Projects\\aao-trackb\\experiments\\trackb_wave1\\transfer\\cells\\bpp_offline__cvrp_offline_principle_mem__s20261125\\evolution.json",
+      "evolution_sha256": "af04799990ad597fc87a7a3701d852ee85a6cdf6a6b827b2cb871cf54bdb2fa2",
+      "context_audits": [
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        }
+      ],
+      "bottleneck_diagnoses": [],
+      "proposal_audits": [],
+      "protocol_sha256": "0b5460dd119429ad5818ded329b866e4b3c22edd5a261068e236f616bdabacc0",
+      "mode": "live",
+      "smoke": false
+    },
+    {
+      "lane": "bpp_offline",
+      "arm": "blackbox",
+      "seed": 20261126,
+      "total_request_cap": 36,
+      "realized_request_spend": 36,
+      "checkpoint_budgets": [
+        36
+      ],
+      "checkpoints": {
+        "36": {
+          "schema_version": "frozen-interface-solver/v2",
+          "solver_id": "eohs_s20261126_26d281677ee2",
+          "display_name": "Track B bpp_offline_reorder_repack",
+          "problem_family": "bpp",
+          "paradigm": "reorder_repack",
+          "interface": "bpp_offline_reorder_repack/v1:rank_items",
+          "template_id": "bpp_offline_reorder_repack",
+          "template_version": "v1",
+          "template_source_sha256": "f60c1260fc3fd9dd594d39fa3205f7d14738ac8143f78829be81926072e81b22",
+          "postprocess_mode": "none",
+          "template_options": {},
+          "hook_name": "rank_items",
+          "hook_code": "def rank_items(item_sizes, capacity):\n    return item_sizes\n",
+          "hook_code_sha256": "26d281677ee2f6939cc1ee5aed6ec2b62a44eaaa2afe9e5c4548cf446820661f",
+          "design_sha256": "898a24e838b3faac63d1f6d34a99a6458bcd003c89b110df8b7235aeda8a146b",
+          "origin_run": "C:\\Users\\24294\\Projects\\aao-trackb\\experiments\\trackb_wave1\\transfer\\cells\\bpp_offline__blackbox__s20261126\\evolution.json",
+          "kb_release_id": "disabled",
+          "kb_entry_id": null,
+          "cited_kb_ids": [],
+          "diagnostic_ref": null,
+          "description": "",
+          "default_budget_ms": 500.0,
+          "protocol_id": "bpp_offline/v1",
+          "hook_specs": [
+            {
+              "name": "rank_items",
+              "signature": [
+                "item_sizes",
+                "capacity"
+              ],
+              "output_shape_arg": "item_sizes"
+            }
+          ],
+          "hook_implementations": {
+            "rank_items": "def rank_items(item_sizes, capacity):\n    return item_sizes\n"
+          },
+          "hook_hashes": {
+            "rank_items": "26d281677ee2f6939cc1ee5aed6ec2b62a44eaaa2afe9e5c4548cf446820661f"
+          },
+          "bundle_hash": "6f88cc16a7bf7aa63345ea72e2006728d70f0cc8235380d4e995331823bed093",
+          "hook_contract_sha256": "f34ffabaa8986d59156f9d4b1db3e22c94bd1ed66d08fb569f875eb5d06378d0"
+        }
+      },
+      "requests_to_surpass_baseline": null,
+      "fitness_fingerprint": "a9e6282593199cf2c8d02a907ade00f1e3c98aa451d032fc25fe24356d9cbf0a",
+      "principle_memory_sha256": null,
+      "kb_pin": null,
+      "math_closed_loop": false,
+      "source": "C:\\Users\\24294\\Projects\\aao-trackb\\experiments\\trackb_wave1\\transfer\\cells\\bpp_offline__blackbox__s20261126\\evolution.json",
+      "evolution_sha256": "93b8eca7fca2784265ea4438041a09834e697de288a48eaec01c35f61061ebf7",
+      "context_audits": [
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 0,
+          "primitive_table_chars": 0,
+          "total_chars": 0
+        }
+      ],
+      "bottleneck_diagnoses": [],
+      "proposal_audits": [],
+      "protocol_sha256": "0b5460dd119429ad5818ded329b866e4b3c22edd5a261068e236f616bdabacc0",
+      "mode": "live",
+      "smoke": false
+    },
+    {
+      "lane": "bpp_offline",
+      "arm": "cvrp_offline_principle_mem",
+      "seed": 20261126,
+      "total_request_cap": 36,
+      "realized_request_spend": 36,
+      "checkpoint_budgets": [
+        36
+      ],
+      "checkpoints": {
+        "36": {
+          "schema_version": "frozen-interface-solver/v2",
+          "solver_id": "eohs_s20261126_26d281677ee2",
+          "display_name": "Track B bpp_offline_reorder_repack",
+          "problem_family": "bpp",
+          "paradigm": "reorder_repack",
+          "interface": "bpp_offline_reorder_repack/v1:rank_items",
+          "template_id": "bpp_offline_reorder_repack",
+          "template_version": "v1",
+          "template_source_sha256": "f60c1260fc3fd9dd594d39fa3205f7d14738ac8143f78829be81926072e81b22",
+          "postprocess_mode": "none",
+          "template_options": {},
+          "hook_name": "rank_items",
+          "hook_code": "def rank_items(item_sizes, capacity):\n    return item_sizes\n",
+          "hook_code_sha256": "26d281677ee2f6939cc1ee5aed6ec2b62a44eaaa2afe9e5c4548cf446820661f",
+          "design_sha256": "898a24e838b3faac63d1f6d34a99a6458bcd003c89b110df8b7235aeda8a146b",
+          "origin_run": "C:\\Users\\24294\\Projects\\aao-trackb\\experiments\\trackb_wave1\\transfer\\cells\\bpp_offline__cvrp_offline_principle_mem__s20261126\\evolution.json",
+          "kb_release_id": "disabled",
+          "kb_entry_id": null,
+          "cited_kb_ids": [],
+          "diagnostic_ref": null,
+          "description": "",
+          "default_budget_ms": 500.0,
+          "protocol_id": "bpp_offline/v1",
+          "hook_specs": [
+            {
+              "name": "rank_items",
+              "signature": [
+                "item_sizes",
+                "capacity"
+              ],
+              "output_shape_arg": "item_sizes"
+            }
+          ],
+          "hook_implementations": {
+            "rank_items": "def rank_items(item_sizes, capacity):\n    return item_sizes\n"
+          },
+          "hook_hashes": {
+            "rank_items": "26d281677ee2f6939cc1ee5aed6ec2b62a44eaaa2afe9e5c4548cf446820661f"
+          },
+          "bundle_hash": "6f88cc16a7bf7aa63345ea72e2006728d70f0cc8235380d4e995331823bed093",
+          "hook_contract_sha256": "f34ffabaa8986d59156f9d4b1db3e22c94bd1ed66d08fb569f875eb5d06378d0"
+        }
+      },
+      "requests_to_surpass_baseline": null,
+      "fitness_fingerprint": "a9e6282593199cf2c8d02a907ade00f1e3c98aa451d032fc25fe24356d9cbf0a",
+      "principle_memory_sha256": "04c3df338be0b3c9244ac9515dfb8b511cdf81c3bb95d941b3668341ff56240a",
+      "kb_pin": null,
+      "math_closed_loop": false,
+      "source": "C:\\Users\\24294\\Projects\\aao-trackb\\experiments\\trackb_wave1\\transfer\\cells\\bpp_offline__cvrp_offline_principle_mem__s20261126\\evolution.json",
+      "evolution_sha256": "def4bdd15941ddf41656a9209f057769abe2647bf9305d2a3c4fd4a8de9c523c",
+      "context_audits": [
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        },
+        {
+          "kb_summary_count": 0,
+          "principle_rule_count": 5,
+          "primitive_table_chars": 0,
+          "total_chars": 674
+        }
+      ],
+      "bottleneck_diagnoses": [],
+      "proposal_audits": [],
+      "protocol_sha256": "0b5460dd119429ad5818ded329b866e4b3c22edd5a261068e236f616bdabacc0",
+      "mode": "live",
+      "smoke": false
+    }
+  ],
+  "total_request_cap": 432,
+  "realized_request_spend": 432,
+  "transfer_quality": {
+    "tsp_l2": {
+      "suite_id": "tsp_m31_select_36",
+      "instance_count": 36,
+      "protocol_id": "tsp/v1",
+      "by_seed": {
+        "20261124": {
+          "quality": {
+            "blackbox": {
+              "completion_count": 36,
+              "mean_penalized_objective": 84222.94287881903
+            },
+            "cvrp_offline_principle_mem": {
+              "completion_count": 36,
+              "mean_penalized_objective": 83523.37743976786
+            }
+          },
+          "paired": {
+            "overall": {
+              "n_instances": 36,
+              "candidate_mean": 83523.3774,
+              "baseline_mean": 84222.9429,
+              "candidate_total": 3006841.5878,
+              "baseline_total": 3032025.9436,
+              "mean_diff_cand_minus_base": -699.5654,
+              "rel_gain_vs_baseline_pct": 0.8306,
+              "per_instance_mean_rel_gain_pct": 0.8706,
+              "rel_gain_ci95_pct": [
+                0.0761,
+                1.5193
+              ],
+              "p_boot_one_sided": 0.0152,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 36,
+                "n_nonzero": 35,
+                "w_plus": 177.0,
+                "w_minus": 453.0,
+                "z_stat": 2.2521,
+                "p_two_sided": 0.024313921572456636
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 23,
+                "ties": 1,
+                "losses": 12
+              }
+            },
+            "common_completed": {
+              "n_instances": 36,
+              "candidate_mean": 83523.3774,
+              "baseline_mean": 84222.9429,
+              "candidate_total": 3006841.5878,
+              "baseline_total": 3032025.9436,
+              "mean_diff_cand_minus_base": -699.5654,
+              "rel_gain_vs_baseline_pct": 0.8306,
+              "per_instance_mean_rel_gain_pct": 0.8706,
+              "rel_gain_ci95_pct": [
+                0.0761,
+                1.5193
+              ],
+              "p_boot_one_sided": 0.0152,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 36,
+                "n_nonzero": 35,
+                "w_plus": 177.0,
+                "w_minus": 453.0,
+                "z_stat": 2.2521,
+                "p_two_sided": 0.024313921572456636
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 23,
+                "ties": 1,
+                "losses": 12
+              }
+            }
+          }
+        },
+        "20261125": {
+          "quality": {
+            "blackbox": {
+              "completion_count": 36,
+              "mean_penalized_objective": 84196.5966820938
+            },
+            "cvrp_offline_principle_mem": {
+              "completion_count": 36,
+              "mean_penalized_objective": 84893.96323472647
+            }
+          },
+          "paired": {
+            "overall": {
+              "n_instances": 36,
+              "candidate_mean": 84893.9632,
+              "baseline_mean": 84196.5967,
+              "candidate_total": 3056182.6765,
+              "baseline_total": 3031077.4806,
+              "mean_diff_cand_minus_base": 697.3666,
+              "rel_gain_vs_baseline_pct": -0.8283,
+              "per_instance_mean_rel_gain_pct": -0.8423,
+              "rel_gain_ci95_pct": [
+                -1.6862,
+                0.0078
+              ],
+              "p_boot_one_sided": 0.9737,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 36,
+                "n_nonzero": 36,
+                "w_plus": 437.0,
+                "w_minus": 229.0,
+                "z_stat": 1.626,
+                "p_two_sided": 0.10394018808024388
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 15,
+                "ties": 0,
+                "losses": 21
+              }
+            },
+            "common_completed": {
+              "n_instances": 36,
+              "candidate_mean": 84893.9632,
+              "baseline_mean": 84196.5967,
+              "candidate_total": 3056182.6765,
+              "baseline_total": 3031077.4806,
+              "mean_diff_cand_minus_base": 697.3666,
+              "rel_gain_vs_baseline_pct": -0.8283,
+              "per_instance_mean_rel_gain_pct": -0.8423,
+              "rel_gain_ci95_pct": [
+                -1.6862,
+                0.0078
+              ],
+              "p_boot_one_sided": 0.9737,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 36,
+                "n_nonzero": 36,
+                "w_plus": 437.0,
+                "w_minus": 229.0,
+                "z_stat": 1.626,
+                "p_two_sided": 0.10394018808024388
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 15,
+                "ties": 0,
+                "losses": 21
+              }
+            }
+          }
+        },
+        "20261126": {
+          "quality": {
+            "blackbox": {
+              "completion_count": 36,
+              "mean_penalized_objective": 84093.18623529984
+            },
+            "cvrp_offline_principle_mem": {
+              "completion_count": 36,
+              "mean_penalized_objective": 84233.73952046313
+            }
+          },
+          "paired": {
+            "overall": {
+              "n_instances": 36,
+              "candidate_mean": 84233.7395,
+              "baseline_mean": 84093.1862,
+              "candidate_total": 3032414.6227,
+              "baseline_total": 3027354.7045,
+              "mean_diff_cand_minus_base": 140.5533,
+              "rel_gain_vs_baseline_pct": -0.1671,
+              "per_instance_mean_rel_gain_pct": -0.2814,
+              "rel_gain_ci95_pct": [
+                -1.1182,
+                0.77
+              ],
+              "p_boot_one_sided": 0.6423,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 36,
+                "n_nonzero": 35,
+                "w_plus": 347.0,
+                "w_minus": 283.0,
+                "z_stat": 0.5159,
+                "p_two_sided": 0.6058942177472338
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 17,
+                "ties": 1,
+                "losses": 18
+              }
+            },
+            "common_completed": {
+              "n_instances": 36,
+              "candidate_mean": 84233.7395,
+              "baseline_mean": 84093.1862,
+              "candidate_total": 3032414.6227,
+              "baseline_total": 3027354.7045,
+              "mean_diff_cand_minus_base": 140.5533,
+              "rel_gain_vs_baseline_pct": -0.1671,
+              "per_instance_mean_rel_gain_pct": -0.2814,
+              "rel_gain_ci95_pct": [
+                -1.1182,
+                0.77
+              ],
+              "p_boot_one_sided": 0.6423,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 36,
+                "n_nonzero": 35,
+                "w_plus": 347.0,
+                "w_minus": 283.0,
+                "z_stat": 0.5159,
+                "p_two_sided": 0.6058942177472338
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 17,
+                "ties": 1,
+                "losses": 18
+              }
+            }
+          }
+        }
+      }
+    },
+    "bpp_offline": {
+      "suite_id": "bpp_m31_select_36",
+      "instance_count": 36,
+      "protocol_id": "bpp_offline/v1",
+      "by_seed": {
+        "20261124": {
+          "quality": {
+            "blackbox": {
+              "completion_count": 36,
+              "mean_penalized_objective": 28.916666666666668
+            },
+            "cvrp_offline_principle_mem": {
+              "completion_count": 36,
+              "mean_penalized_objective": 28.916666666666668
+            }
+          },
+          "paired": {
+            "overall": {
+              "n_instances": 36,
+              "candidate_mean": 28.9167,
+              "baseline_mean": 28.9167,
+              "candidate_total": 1041.0,
+              "baseline_total": 1041.0,
+              "mean_diff_cand_minus_base": 0.0,
+              "rel_gain_vs_baseline_pct": 0.0,
+              "per_instance_mean_rel_gain_pct": 0.0,
+              "rel_gain_ci95_pct": [
+                0.0,
+                0.0
+              ],
+              "p_boot_one_sided": 1.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 36,
+                "n_nonzero": 0,
+                "w_plus": 0.0,
+                "w_minus": 0.0,
+                "z_stat": 0.0,
+                "p_two_sided": 1.0
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 0,
+                "ties": 36,
+                "losses": 0
+              }
+            },
+            "common_completed": {
+              "n_instances": 36,
+              "candidate_mean": 28.9167,
+              "baseline_mean": 28.9167,
+              "candidate_total": 1041.0,
+              "baseline_total": 1041.0,
+              "mean_diff_cand_minus_base": 0.0,
+              "rel_gain_vs_baseline_pct": 0.0,
+              "per_instance_mean_rel_gain_pct": 0.0,
+              "rel_gain_ci95_pct": [
+                0.0,
+                0.0
+              ],
+              "p_boot_one_sided": 1.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 36,
+                "n_nonzero": 0,
+                "w_plus": 0.0,
+                "w_minus": 0.0,
+                "z_stat": 0.0,
+                "p_two_sided": 1.0
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 0,
+                "ties": 36,
+                "losses": 0
+              }
+            }
+          }
+        },
+        "20261125": {
+          "quality": {
+            "blackbox": {
+              "completion_count": 36,
+              "mean_penalized_objective": 28.916666666666668
+            },
+            "cvrp_offline_principle_mem": {
+              "completion_count": 36,
+              "mean_penalized_objective": 28.916666666666668
+            }
+          },
+          "paired": {
+            "overall": {
+              "n_instances": 36,
+              "candidate_mean": 28.9167,
+              "baseline_mean": 28.9167,
+              "candidate_total": 1041.0,
+              "baseline_total": 1041.0,
+              "mean_diff_cand_minus_base": 0.0,
+              "rel_gain_vs_baseline_pct": 0.0,
+              "per_instance_mean_rel_gain_pct": 0.0,
+              "rel_gain_ci95_pct": [
+                0.0,
+                0.0
+              ],
+              "p_boot_one_sided": 1.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 36,
+                "n_nonzero": 0,
+                "w_plus": 0.0,
+                "w_minus": 0.0,
+                "z_stat": 0.0,
+                "p_two_sided": 1.0
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 0,
+                "ties": 36,
+                "losses": 0
+              }
+            },
+            "common_completed": {
+              "n_instances": 36,
+              "candidate_mean": 28.9167,
+              "baseline_mean": 28.9167,
+              "candidate_total": 1041.0,
+              "baseline_total": 1041.0,
+              "mean_diff_cand_minus_base": 0.0,
+              "rel_gain_vs_baseline_pct": 0.0,
+              "per_instance_mean_rel_gain_pct": 0.0,
+              "rel_gain_ci95_pct": [
+                0.0,
+                0.0
+              ],
+              "p_boot_one_sided": 1.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 36,
+                "n_nonzero": 0,
+                "w_plus": 0.0,
+                "w_minus": 0.0,
+                "z_stat": 0.0,
+                "p_two_sided": 1.0
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 0,
+                "ties": 36,
+                "losses": 0
+              }
+            }
+          }
+        },
+        "20261126": {
+          "quality": {
+            "blackbox": {
+              "completion_count": 36,
+              "mean_penalized_objective": 28.916666666666668
+            },
+            "cvrp_offline_principle_mem": {
+              "completion_count": 36,
+              "mean_penalized_objective": 28.916666666666668
+            }
+          },
+          "paired": {
+            "overall": {
+              "n_instances": 36,
+              "candidate_mean": 28.9167,
+              "baseline_mean": 28.9167,
+              "candidate_total": 1041.0,
+              "baseline_total": 1041.0,
+              "mean_diff_cand_minus_base": 0.0,
+              "rel_gain_vs_baseline_pct": 0.0,
+              "per_instance_mean_rel_gain_pct": 0.0,
+              "rel_gain_ci95_pct": [
+                0.0,
+                0.0
+              ],
+              "p_boot_one_sided": 1.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 36,
+                "n_nonzero": 0,
+                "w_plus": 0.0,
+                "w_minus": 0.0,
+                "z_stat": 0.0,
+                "p_two_sided": 1.0
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 0,
+                "ties": 36,
+                "losses": 0
+              }
+            },
+            "common_completed": {
+              "n_instances": 36,
+              "candidate_mean": 28.9167,
+              "baseline_mean": 28.9167,
+              "candidate_total": 1041.0,
+              "baseline_total": 1041.0,
+              "mean_diff_cand_minus_base": 0.0,
+              "rel_gain_vs_baseline_pct": 0.0,
+              "per_instance_mean_rel_gain_pct": 0.0,
+              "rel_gain_ci95_pct": [
+                0.0,
+                0.0
+              ],
+              "p_boot_one_sided": 1.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 36,
+                "n_nonzero": 0,
+                "w_plus": 0.0,
+                "w_minus": 0.0,
+                "z_stat": 0.0,
+                "p_two_sided": 1.0
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 0,
+                "ties": 36,
+                "losses": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
