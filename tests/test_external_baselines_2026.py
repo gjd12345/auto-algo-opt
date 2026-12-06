@@ -225,6 +225,10 @@ def test_mux_manifest_is_accepted_by_repository_mux(tmp_path: Path) -> None:
         assert sum(budget in pane["command"] for pane in panes) == 3
     assert all("--with-evolution" in pane["command"] for pane in panes)
 
+    supplement = runner.build_mux_manifest(output_dir=tmp_path, mode="live", methods=("eoh",))
+    assert len(supplement["panes"]) == 3
+    assert all("eoh" in pane["command"] and "100" in pane["command"] for pane in supplement["panes"])
+
 
 def test_paratera_driver_budget_and_prose_json_reply(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("PARATERA_ENDPOINT", "https://example.invalid/v1/chat/completions")
@@ -234,14 +238,102 @@ def test_paratera_driver_budget_and_prose_json_reply(monkeypatch: pytest.MonkeyP
     def fake_post(url: str, headers: dict, body: bytes, timeout_s: float) -> tuple[int, bytes]:
         payload = json.loads(body.decode("utf-8"))
         payloads.append(payload)
-        return 200, json.dumps({"choices": [{"message": {"content": '{"ok": "yes"}'}}]}).encode("utf-8")
+        return 200, json.dumps({
+            "choices": [{"message": {"content": '{"ok": "yes"}'}}],
+            "usage": {"prompt_tokens": 0, "completion_tokens": 9} if len(payloads) == 1 else {},
+        }).encode("utf-8")
 
     monkeypatch.setattr(runner, "http_post_with_deadline", fake_post)
     driver = runner.ParateraDriver("DeepSeek-V4.1-Flash", 120.0)
     assert driver.complete(phase="propose", prompt="p", template_id="cvrp_ruin_recreate", seed=1, request=1) == '{"ok": "yes"}'
+    assert driver.last_usage == {"input_tokens": 0, "output_tokens": 9}
     assert driver.complete(phase="reflect_short", prompt="p", template_id="cvrp_ruin_recreate", seed=1, request=2) == '{"ok": "yes"}'
+    assert driver.last_usage == {}
     assert [p["max_tokens"] for p in payloads] == [16384, 4096]
     assert runner._reply_field('Here is the hook:\n{"hook_code": "return x"}\nThanks.', "hook_code", 100) == "return x"
+
+
+def test_eoh_replays_all_operators_and_records_usage(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(runner, "EOH_POPULATION_SIZE", 2)
+    dev = _suite(DEV_ID, "dev_train")
+    dev["instances"] = dev["instances"][:1]
+
+    class UsageMock(runner.MockDriver):
+        def complete(self, **kwargs):
+            self.last_usage = {"input_tokens": 0, "output_tokens": 2}
+            return super().complete(**kwargs)
+
+    config = dict(seed=SEED, budget_ms=500, request_cap=14, checkpoint_path=tmp_path / "checkpoint.json",
+                  driver=UsageMock())
+    result = runner.evolve("eoh", dev, **config)
+    assert result["status"] == "completed"
+    history = result["history"]
+    assert [row["operation"] for row in history[:4]] == ["I1"] * 4
+    assert all(row["parent_ids"] == [] for row in history[:4])
+    for template in runner.TEMPLATES:
+        assert {row["operation"] for row in history[4:] if row["template_id"] == template} == set(runner.EOH_OPERATORS)
+    initial = {row["candidate_id"] for row in history[:4] if row["status"] == "accepted"}
+    assert all(set(row["parent_ids"]) <= initial for row in history[4:])
+    assert result["search_cost"]["requests"] == result["search_cost"]["requests_sent"] == 14
+    assert result["search_cost"]["prompt_tokens"] == 0
+    assert result["search_cost"]["completion_tokens"] == 28
+    assert runner.evolve("eoh", dev, **config) == result
+
+
+def test_unified_safe_contract_reuses_routes_with_separate_deadline_denominators(monkeypatch: pytest.MonkeyPatch) -> None:
+    def frozen(template):
+        design = runner.build_interface_design(template)
+        spec = runner.get_template_spec(template, "v1")
+        return FrozenInterfaceSolver(
+            solver_id=template, display_name=template, problem_family="cvrp", paradigm=spec.paradigm,
+            template_id=template, template_version="v1", template_source_sha256=spec.template_source_sha256,
+            postprocess_mode=design.postprocess_mode, template_options=dict(design.template_options),
+            hook_name=spec.hook_name, hook_code=design.baseline_hook_code, hook_code_sha256=design.baseline_hook_sha256,
+            design_sha256=design.design_sha256, origin_run="fixture", kb_release_id="fixture",
+        )
+
+    static, ruin = map(frozen, ("cvrp_parallel_merge_static", "cvrp_ruin_recreate"))
+
+    def fake_evaluate(solver, instance, *, solve_deadline_ms, vehicle_limit_policy, **kwargs):
+        assert kwargs["capture_timed_incumbents"] is True
+        guarded = solver.template_id == static.template_id
+        assert solver.template_version == ("v2" if guarded else "v1")
+        assert solver.hook_code_sha256 == (static.hook_code_sha256 if guarded else ruin.hook_code_sha256)
+        return {
+            "valid": True, "completed": guarded, "status": "ok", "tour_length": 13.0,
+            "objective": 13.0, "exact_vehicle_count": guarded, "route_count": 2 if guarded else 3,
+            "solve_ms": 5.0 if guarded else solve_deadline_ms + 0.5,
+            "preprocess_ms": 1.0, "verify_ms": 1.0,
+            "returned_before_deadline": guarded, "returned_before_deadline_objective": 13.0 if guarded else None,
+            "returned_before_deadline_exact_k": guarded,
+            "returned_before_deadline_exact_k_objective": 13.0 if guarded else None,
+            "feasible_before_deadline_objective": 13.0 if guarded else 11.0,
+            "feasible_before_deadline_ms": 5.0,
+            "feasible_before_deadline_exact_k_objective": 13.0 if guarded else None,
+            "feasible_before_deadline_exact_k_ms": 5.0 if guarded else None,
+            "solve_censored": not guarded, "budget_exhausted": not guarded,
+            "timed_incumbent_source_sha256": solver.template_source_sha256,
+        }
+
+    monkeypatch.setattr(runner, "evaluate_frozen_interface_solver", fake_evaluate)
+    suites = [{"suite_id": EXTERNAL_ID, "split": "heldout", "instances": [_instance("tiny")]}]
+    solvers = {"guarded": runner.safe_frozen_set_solver([static], portfolio_size=1),
+               "ruin": runner.safe_frozen_set_solver([ruin], portfolio_size=1),
+               "set": runner.safe_frozen_set_solver([static, ruin], portfolio_size=2)}
+    report = runner.evaluate_safe_external(suites, solvers, seed=SEED, budget_ms=500, bootstrap_samples=24)
+    assert static.template_version == "v1"
+    free = report["pooled"]["free_fleet"]
+    assert free["common_completed_count"] == 0
+    assert free["overall"]["ruin"]["mean_scored_objective"] == 20.0
+    assert free["overall"]["set"]["completion_rate"] == 1.0
+    assert free["overall"]["set"]["solve_ms_p95"] == 255.5
+    assert free["anytime"]["common_completed_case_keys"] == [[EXTERNAL_ID, "tiny"]]
+    assert free["anytime"]["overall"]["ruin"]["mean_scored_objective"] == 11.0
+    assert free["anytime"]["overall"]["ruin"]["solve_ms_p95_is_lower_bound"] is True
+    assert report["pooled"]["exact-k"]["anytime"]["common_completed_count"] == 0
+    rollup = runner.summarize_safe_seeds([report, {**report, "seed": SEED + 1}])
+    latency = rollup["budgets_ms"]["500"]["free_fleet"]["strict"]["across_seed"]["overall"]["ruin"]["solve_ms_p95"]
+    assert latency == {"mean": 500.5, "sample_sd": 0.0, "n_seeds": 2, "has_lower_bound": True}
 
 
 def test_score_penalizes_uncensored_deadline_overrun_and_separates_censored_callback() -> None:

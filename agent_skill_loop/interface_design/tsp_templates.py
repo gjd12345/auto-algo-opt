@@ -8,12 +8,15 @@ from typing import Any
 
 import numpy as np
 
+from agent_skill_loop.cvrp_workbench.tsp_obp import solve_tsp_nn
+
 from .contracts import HookSpec
 from .templates import TemplateSpec, compute_template_source_sha256, register_template
 from .tsp_adapter import TSP_PROTOCOL_ID, _immutable_array
 
 TSP_CONSTRUCTIVE = "tsp_constructive_step"
 TSP_GUIDED_INSERTION = "tsp_guided_insertion_2opt"
+TSP_GUIDED_INSERTION_KNN = "tsp_guided_insertion_knn_2opt"
 TSP_STRONG_COMPARATOR = "tsp_nn_2opt"
 
 _NEXT_CITY = HookSpec("select_next_city", ("current_node", "unvisited_nodes", "distance_matrix"), "unvisited_nodes")
@@ -45,6 +48,7 @@ TSP_MOCK_CANDIDATES_BY_TEMPLATE: dict[str, tuple[str, ...]] = {
 """,
     ),
 }
+TSP_MOCK_CANDIDATES_BY_TEMPLATE[TSP_GUIDED_INSERTION_KNN] = TSP_MOCK_CANDIDATES_BY_TEMPLATE[TSP_GUIDED_INSERTION]
 
 
 def _deadline_reached(deadline: float | None) -> bool:
@@ -199,6 +203,200 @@ def run_tsp_guided_insertion_2opt_v1(
     return _finish_tour(distance_matrix, tour, meta, started, deadline, improve=True, actions=actions)
 
 
+def _nearest_neighbors(
+    distance_matrix: np.ndarray, k: int, deadline: float | None,
+) -> np.ndarray | None:
+    """Select exactly k neighbors with ascending city IDs breaking cutoff ties."""
+    neighbors = np.empty((len(distance_matrix), k), dtype=int)
+    for city, distances in enumerate(distance_matrix):
+        if _deadline_reached(deadline):
+            return None
+        row = distances.astype(float, copy=True)
+        row[city] = np.inf
+        cutoff = np.partition(row, k - 1)[k - 1]
+        closer = np.flatnonzero(row < cutoff)
+        tied = np.flatnonzero(row == cutoff)[:k - len(closer)]
+        neighbors[city] = np.concatenate((closer, tied))
+    return neighbors
+
+
+def _knn_insertion_slots(
+    distance_matrix: np.ndarray, cities: np.ndarray, anchors: np.ndarray, visited: np.ndarray,
+    predecessors: np.ndarray, successors: np.ndarray, positions: np.ndarray,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Evaluate both incident slots of each visited anchor, using tour order for ties."""
+    starts = np.concatenate((anchors, predecessors[anchors]), axis=1)
+    ends = successors[starts]
+    costs = (
+        distance_matrix[cities[:, None], starts] + distance_matrix[cities[:, None], ends]
+        - distance_matrix[starts, ends]
+    )
+    costs = np.where(np.tile(visited[anchors], (1, 2)), costs, np.inf)
+    best_costs = costs.min(axis=1)
+    slots = np.argmin(np.where(costs == best_costs[:, None], positions[starts], len(visited)), axis=1)
+    return starts[np.arange(len(cities)), slots], best_costs
+
+
+def _knn_construct(
+    distance_matrix: np.ndarray, neighbors: np.ndarray, hook: Callable[..., Any],
+    deadline: float | None, meta: dict[str, Any], actions: list[list[int]] | None,
+) -> list[int] | None:
+    n = len(distance_matrix)
+    cities = np.arange(n)
+    farthest = int(np.argmax(distance_matrix[0, 1:])) + 1
+    tour = [0, farthest]
+    visited = np.zeros(n, dtype=bool)
+    visited[tour] = True
+    positions = np.zeros(n, dtype=int)
+    predecessors = np.zeros(n, dtype=int)
+    successors = np.zeros(n, dtype=int)
+    predecessors[tour] = successors[tour] = [farthest, 0]
+    nearest_city = np.where(distance_matrix[0] <= distance_matrix[farthest], 0, farthest)
+    nearest_distances = distance_matrix[cities, nearest_city].copy()
+    membership = np.zeros((n, n), dtype=bool)
+    membership[cities[:, None], neighbors] = True
+    best_start = np.empty(n, dtype=int)
+    insertion_costs = np.empty(n, dtype=float)
+    dirty = ~visited
+
+    for _ in range(n - 2):
+        if _deadline_reached(deadline):
+            return None
+        unvisited = np.flatnonzero(~visited)
+        refresh = unvisited[dirty[unvisited]]
+        positions[tour] = cities[:len(tour)]
+        anchors = np.column_stack((neighbors[refresh], nearest_city[refresh]))
+        best_start[refresh], insertion_costs[refresh] = _knn_insertion_slots(
+            distance_matrix, refresh, anchors, visited, predecessors, successors, positions,
+        )
+        if _deadline_reached(deadline):
+            return None
+        chosen, informative = _choose(hook, *map(_immutable_array, (
+            unvisited, nearest_distances[unvisited], insertion_costs[unvisited],
+        )))
+        meta["hook_call_count"] += 1
+        meta["informative_hook_calls"] += informative
+        if _deadline_reached(deadline):
+            return None
+        city = int(unvisited[chosen])
+        left = int(best_start[city])
+        right = int(successors[left])
+        if actions is not None:
+            actions.append([city, left, right])
+        tour.insert(int(positions[left]) + 1, city)
+        visited[city] = True
+        successors[[left, city]] = [city, right]
+        predecessors[[city, right]] = [left, city]
+
+        # Only slots touching a replaced edge or a changed nearest-tour anchor can differ.
+        distances = distance_matrix[city]
+        nearer = (distances < nearest_distances) | ((distances == nearest_distances) & (city < nearest_city))
+        dirty = (membership[:, left] | membership[:, right] | membership[:, city] | nearer
+                 | (nearest_city == left) | (nearest_city == right))
+        nearest_city[nearer] = city
+        np.minimum(nearest_distances, distances, out=nearest_distances)
+    return tour
+
+
+def _two_opt_knn(
+    distance_matrix: np.ndarray, tour: list[int], neighbors: np.ndarray, deadline: float | None,
+    record: Callable[[list[int]], None],
+) -> int:
+    """Search exchanges for which either added edge joins a listed neighbor."""
+    n = len(tour)
+    if n < 4 or _deadline_reached(deadline):
+        return 0
+    positions = np.empty(n, dtype=int)
+    left = np.arange(n)[:, None]
+    tolerance = float(distance_matrix.max()) * 1e-12
+    moves = 0
+    for _ in range(64):
+        if _deadline_reached(deadline):
+            break
+        nodes = np.asarray(tour)
+        following = np.roll(nodes, -1)
+        positions[nodes] = left[:, 0]
+        neighbor_positions = positions[neighbors[nodes]]
+        right = np.concatenate((neighbor_positions, (np.roll(neighbor_positions, -1, axis=0) - 1) % n), axis=1)
+        offsets = (right - left) % n
+        legal = (offsets >= 2) & (offsets <= n - 2)
+        removed = distance_matrix[nodes, following]
+        gains = removed[:, None] + removed[right] - (
+            distance_matrix[nodes[:, None], nodes[right]] + distance_matrix[following[:, None], following[right]]
+        )
+        gains = np.where(legal, gains, -np.inf)
+        row, column = np.unravel_index(gains.argmax(), gains.shape)
+        if gains[row, column] <= tolerance or _deadline_reached(deadline):
+            break
+        first, second = sorted((int(row), int(right[row, column])))
+        tour[first + 1:second + 1] = tour[first + 1:second + 1][::-1]
+        moves += 1
+        record(tour)
+    return moves
+
+
+def run_tsp_guided_insertion_knn_2opt_v2(
+    distance_matrix: np.ndarray, hook: Callable[..., Any], *, postprocess_mode: str = "none",
+    time_budget_ms: float | None = 500.0, template_options: Mapping[str, Any] | None = None,
+    capture_merge_sequence: bool = False,
+) -> tuple[list[int], dict[str, Any]]:
+    started = time.perf_counter()
+    deadline = None if time_budget_ms is None else started + time_budget_ms / 1000.0
+    # Reserve time to return an already complete tour to the outer evaluator.
+    cutoff = None if deadline is None else deadline - min(5.0, time_budget_ms * 0.10) / 1000.0
+    n = len(distance_matrix)
+    k = min(32, n - 1)
+    incumbent = list(range(n))
+    incumbent_cost = _tour_length(distance_matrix, incumbent)
+    history = [((time.perf_counter() - started) * 1000.0, incumbent_cost)]
+    actions: list[list[int]] | None = [] if capture_merge_sequence else None
+    meta = {"hook_call_count": 0, "informative_hook_calls": 0, "knn_k": k, "two_opt_moves": 0}
+
+    def record(tour: list[int]) -> None:
+        nonlocal incumbent, incumbent_cost
+        cost = _tour_length(distance_matrix, tour)
+        if cost < incumbent_cost:
+            incumbent, incumbent_cost = tour.copy(), cost
+            history.append(((time.perf_counter() - started) * 1000.0, cost))
+
+    if n >= 2 and not _deadline_reached(cutoff):
+        fallback, _ = solve_tsp_nn(
+            distance_matrix, time_budget_ms=None if cutoff is None else (cutoff - time.perf_counter()) * 1000.0,
+        )
+        if len(fallback) == n:
+            record(fallback)
+        neighbors = _nearest_neighbors(distance_matrix, k, cutoff)
+        if neighbors is not None:
+            guided = _knn_construct(distance_matrix, neighbors, hook, cutoff, meta, actions)
+            if guided is not None:
+                record(guided)
+                if actions is not None:
+                    meta["pre_postprocess_tour"] = guided.copy()
+                postprocess_started = time.perf_counter()
+                meta["two_opt_moves"] = _two_opt_knn(distance_matrix, guided, neighbors, cutoff, record)
+                meta["postprocess_ms"] = (time.perf_counter() - postprocess_started) * 1000.0
+
+    if actions is not None:
+        meta.setdefault("pre_postprocess_tour", incumbent.copy())
+        meta.update(first_action=actions[0] if actions else None, construction_actions=actions)
+    returned_at = time.perf_counter()
+    overrun = deadline is not None and returned_at >= deadline
+    truncated = cutoff is not None and returned_at >= cutoff
+    meta.update(
+        budget_exhausted=overrun,
+        stop_reason="solve_deadline" if overrun else "anytime_safety_exit" if truncated else "completed",
+        voluntary_anytime_return=truncated and not overrun,
+        local_search_truncated=truncated,
+        return_margin_ms=None if deadline is None else (deadline - returned_at) * 1000.0,
+        first_feasible_ms=round(history[0][0], 4),
+        anytime_curve={
+            str(checkpoint): next((cost for elapsed, cost in reversed(history) if elapsed <= checkpoint), None)
+            for checkpoint in (10, 25, 100, 250, 500, 1000, 2000)
+        },
+    )
+    return incumbent, meta
+
+
 def _register(
     template_id: str, paradigm: str, spec: HookSpec, runner: Callable[..., Any], baseline: str, task: str,
 ) -> None:
@@ -237,3 +435,29 @@ _register(
     "The runner seeds the tour with city 0 and its farthest city, inserts at the cheapest edge, and applies bounded 2-opt. "
     f"The baseline uses farthest insertion. The workbench comparator is {TSP_STRONG_COMPARATOR}.",
 )
+register_template(TemplateSpec(
+    template_id=TSP_GUIDED_INSERTION_KNN,
+    template_version="v2",
+    problem_family="tsp",
+    paradigm="insertion",
+    hook_name=_INSERTION.name,
+    hook_signature=_INSERTION.signature,
+    allowed_postprocess_modes=frozenset({"none"}),
+    runner=run_tsp_guided_insertion_knn_2opt_v2,
+    default_task_description=(
+        "Score each unvisited city from its distance to the closest tour city and the cheapest insertion "
+        "among slots incident to its k nearest neighbors already in the tour or its nearest tour city. "
+        "The runner uses k = min(32, number of cities - 1). Return one finite score per city. "
+        "Higher scores win, with ties broken by ascending city ID. The runner applies neighbor-list 2-opt "
+        "and returns the best complete tour it has found before the solve deadline."
+    ),
+    default_template_program=_FARTHEST_BASELINE,
+    default_baseline_hook_code=_FARTHEST_BASELINE,
+    template_source_sha256=compute_template_source_sha256(
+        run_tsp_guided_insertion_knn_2opt_v2, _nearest_neighbors, _knn_insertion_slots,
+        _knn_construct, _two_opt_knn, solve_tsp_nn, _deadline_reached, _choose, _immutable_array, _tour_length,
+    ),
+    protocol_id=TSP_PROTOCOL_ID,
+    hook_specs=(_INSERTION,),
+    baseline_hook_implementations={_INSERTION.name: _FARTHEST_BASELINE},
+))

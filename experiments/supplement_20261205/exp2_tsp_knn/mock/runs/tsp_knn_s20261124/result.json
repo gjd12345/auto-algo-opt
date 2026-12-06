@@ -1,0 +1,84 @@
+{
+  "binding": {
+    "cell": "supplement_tsp_knn_s20261124_mock",
+    "mode": "mock",
+    "cap": 4,
+    "template": [
+      "tsp_guided_insertion_knn_2opt",
+      "v2"
+    ],
+    "model": null,
+    "endpoint": null,
+    "operators": [
+      "e1",
+      "e2",
+      "m1",
+      "m2",
+      "m3"
+    ],
+    "solve_deadline_ms": 500,
+    "template_source_sha256": "218174f95363933b79ae8a0d880e58e075c8a2dd0d6eaedcc6f887f5d1d03eba"
+  },
+  "frozen_solver": {
+    "schema_version": "frozen-interface-solver/v2",
+    "solver_id": "supplement_tsp_knn_s20261124_mock",
+    "display_name": "tsp_knn",
+    "problem_family": "tsp",
+    "paradigm": "insertion",
+    "interface": "tsp_guided_insertion_knn_2opt/v2:score_insertion",
+    "template_id": "tsp_guided_insertion_knn_2opt",
+    "template_version": "v2",
+    "template_source_sha256": "218174f95363933b79ae8a0d880e58e075c8a2dd0d6eaedcc6f887f5d1d03eba",
+    "postprocess_mode": "none",
+    "template_options": {},
+    "hook_name": "score_insertion",
+    "hook_code": "def score_insertion(unvisited_nodes, nearest_tour_distances, insertion_costs):\n    return nearest_tour_distances",
+    "hook_code_sha256": "c9894c8b2d23a98d729ca9dea6c0513fb933b645f83489a06887fa11a5ac8ebc",
+    "design_sha256": "ae8ab8dd48b1418f4f172ddb3bd77d587b9c8c4d674ddc426042805531f9784b",
+    "origin_run": "C:\\Users\\24294\\Projects\\auto-algo-opt\\experiments\\supplement_20261205\\exp2_tsp_knn\\mock\\runs\\tsp_knn_s20261124\\eoh",
+    "kb_release_id": "disabled",
+    "kb_entry_id": null,
+    "cited_kb_ids": [],
+    "diagnostic_ref": null,
+    "description": "Milestone 2 EoH (mock) evolved `score_insertion` under `tsp_guided_insertion_knn_2opt/v2` (postprocess=none); tsp_m31_dev_36 mean=64929.0784 vs baseline=64929.0784.",
+    "default_budget_ms": 500.0,
+    "protocol_id": "tsp/v1",
+    "hook_specs": [
+      {
+        "name": "score_insertion",
+        "signature": [
+          "unvisited_nodes",
+          "nearest_tour_distances",
+          "insertion_costs"
+        ],
+        "output_shape_arg": "unvisited_nodes"
+      }
+    ],
+    "hook_implementations": {
+      "score_insertion": "def score_insertion(unvisited_nodes, nearest_tour_distances, insertion_costs):\n    return nearest_tour_distances"
+    },
+    "hook_hashes": {
+      "score_insertion": "c9894c8b2d23a98d729ca9dea6c0513fb933b645f83489a06887fa11a5ac8ebc"
+    },
+    "bundle_hash": "a09b7fb1b575193069e84b22034a815fe6fa0e8023adc2e9fbed4654e316981b",
+    "hook_contract_sha256": "17dc269b2fbb4faeeafe6a474e5d7180712a6c7311c9d0667ba95763bd634a07"
+  },
+  "dev": {
+    "baseline_objective": 64929.078356,
+    "best_objective": 64929.078356,
+    "evaluations_total": 6,
+    "evaluations_valid": 6,
+    "evolved_count": 4,
+    "eoh_status": "completed"
+  },
+  "search_cost": {
+    "requests": 0,
+    "token_records": 0,
+    "prompt_tokens": null,
+    "completion_tokens": null
+  },
+  "artifacts": {
+    "frozen_solver_sha256": "d595724b29197dba36305d39cd748499cfedab5dff5cd1ece3078ad2d35873a9",
+    "resource_ledger_sha256": "e6cff5f41515060efa430fe4fe6b03c4999b277af80a6c460ff1905f577919e6"
+  }
+}

@@ -1,0 +1,30 @@
+[
+    {
+        "sample_order": 1,
+        "operator": "m3",
+        "algorithm": "def priority(current_item, feasible_remaining_capacities, mean_seen, open_bin_residual_histogram):\n    return -feasible_remaining_capacities",
+        "code": "def priority(current_item, feasible_remaining_capacities, mean_seen, open_bin_residual_histogram):\n    return -feasible_remaining_capacities",
+        "objective": 14.0
+    },
+    {
+        "sample_order": 2,
+        "operator": "e1",
+        "algorithm": "def priority(current_item, feasible_remaining_capacities, mean_seen, open_bin_residual_histogram):\n    target_slack = mean_seen * (1.0 - open_bin_residual_histogram[0])\n    return -np.abs(feasible_remaining_capacities - current_item - target_slack)",
+        "code": "def priority(current_item, feasible_remaining_capacities, mean_seen, open_bin_residual_histogram):\n    target_slack = mean_seen * (1.0 - open_bin_residual_histogram[0])\n    return -np.abs(feasible_remaining_capacities - current_item - target_slack)",
+        "objective": 14.5
+    },
+    {
+        "sample_order": 3,
+        "operator": "e1",
+        "algorithm": "def priority(current_item, feasible_remaining_capacities, mean_seen, open_bin_residual_histogram):\n    return -np.arange(len(feasible_remaining_capacities))",
+        "code": "def priority(current_item, feasible_remaining_capacities, mean_seen, open_bin_residual_histogram):\n    return -np.arange(len(feasible_remaining_capacities))",
+        "objective": 14.0
+    },
+    {
+        "sample_order": 4,
+        "operator": "e1",
+        "algorithm": "def priority(current_item, feasible_remaining_capacities, mean_seen, open_bin_residual_histogram):\n    return feasible_remaining_capacities",
+        "code": "def priority(current_item, feasible_remaining_capacities, mean_seen, open_bin_residual_histogram):\n    return feasible_remaining_capacities",
+        "objective": 15.0
+    }
+]

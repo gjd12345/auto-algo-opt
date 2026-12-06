@@ -1,0 +1,121 @@
+{
+  "schema_version": "m2-interface-validation-report/v1",
+  "passed": true,
+  "design_id": "tsp_constructive_step_v1",
+  "design_sha256": "bdfe38ad7a6d9d4b06b7999fad10d476dc9f70d0dd0997084dd0f60ef14f5f96",
+  "template_id": "tsp_constructive_step",
+  "template_version": "v1",
+  "template_source_sha256": "375d1c0196a8f5ad8beff8f8bcf11726078682eb39562ed060e1de87435fca87",
+  "hook_code_sha256": "6fe036ea835e44cf2905d04d5e0faca8d0bca56ae56e606c29fb36bc42168231",
+  "gates": [
+    {
+      "gate_id": 1,
+      "gate_name": "ast_whitelist",
+      "passed": true,
+      "failure_count": 0
+    },
+    {
+      "gate_id": 2,
+      "gate_name": "template_and_signature",
+      "passed": true,
+      "failure_count": 0
+    },
+    {
+      "gate_id": 3,
+      "gate_name": "subprocess_feasibility",
+      "passed": true
+    },
+    {
+      "gate_id": 4,
+      "gate_name": "dual_action_causal_sensitivity",
+      "passed": true
+    },
+    {
+      "gate_id": 5,
+      "gate_name": "budget_and_scale_diagnostics",
+      "passed": true
+    }
+  ],
+  "failures": [],
+  "diagnostics": {
+    "candidate_timeout_s": 20.0,
+    "instance_time_budget_ms": 500.0,
+    "hook_bundle": {
+      "hook_hashes": {
+        "select_next_city": "6fe036ea835e44cf2905d04d5e0faca8d0bca56ae56e606c29fb36bc42168231"
+      },
+      "bundle_hash": "5bdf01c08dc412c732e4a28461c04e230717edd50a1909b8bb49347dc462de13",
+      "hook_contract_sha256": "b1b3d5443c26b634ec25ae449e9829b74695f4819f40103d5c8e006c6628a58d"
+    },
+    "gate2": {
+      "template_source_sha256": "375d1c0196a8f5ad8beff8f8bcf11726078682eb39562ed060e1de87435fca87",
+      "advisory_deadline_supported": true
+    },
+    "gate3": {
+      "n_instances": 3,
+      "objective": 15.118073,
+      "outcomes": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "timeout_kind": null,
+      "outer_timeout_s": 20.0
+    },
+    "gate4": {
+      "instance_id": "tsp-probe-causal-6",
+      "prefer_A_first_action": 1,
+      "prefer_A_pre_postprocess_tour": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "prefer_B_first_action": 2,
+      "prefer_B_pre_postprocess_tour": [
+        0,
+        2,
+        1,
+        3,
+        4,
+        5
+      ],
+      "pre_postprocess_tours_differ": true,
+      "informative_hook_calls": 4
+    },
+    "gate5": {
+      "n_instances": 2,
+      "objective": 40.286066,
+      "outcomes": [
+        "completed",
+        "completed"
+      ],
+      "timeout_kind": null,
+      "outer_timeout_s": 20.0,
+      "stress_solve_ms": [
+        3.0429,
+        3.245
+      ],
+      "solve_deadline_ms": 500.0,
+      "scale_factors": [
+        0.001,
+        1.0,
+        1000.0
+      ],
+      "scale_first_actions": [
+        12,
+        12,
+        12
+      ],
+      "scale_actions_match": true,
+      "scale_adjusted_lengths": [
+        39.23504810551222,
+        39.23504810551221,
+        39.23504810551222
+      ],
+      "scale_max_relative_drift": 1.810989842166842e-16
+    }
+  }
+}

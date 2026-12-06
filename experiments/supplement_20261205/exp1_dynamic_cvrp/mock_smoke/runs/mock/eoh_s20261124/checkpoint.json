@@ -1,0 +1,411 @@
+{
+  "schema_version": "cvrp-baselines-2026-checkpoint/v1",
+  "config": {
+    "method": "eoh",
+    "seed": 20261124,
+    "request_cap": 6,
+    "budget_ms": 500,
+    "member_budget_ms": 500,
+    "portfolio_size": 3,
+    "driver": {
+      "mode": "mock",
+      "model": "deterministic_mock/v1"
+    },
+    "training_suite": {
+      "suite_id": "cvrp_dev_hetero_24",
+      "split": "dev_train",
+      "instance_count": 1,
+      "data_manifest_hash": "971ce96e5b6eef5071d6ac0e02f7039722989270f013e3fc6fc3260d7a0af8ca"
+    },
+    "ordered_dev_cases_sha256": "ba3b89fb2ab57121995761737f80be99a069fd6ecd0a537a9ead50b6123d172b",
+    "template_hashes": {
+      "cvrp_ruin_recreate": "07206f68a07e520fb4099bf9c49e8b5bda881e4678a16b861fba60aa8aacea42",
+      "cvrp_parallel_merge_static": "3bca783d3de8eaf5ec4fe559c71f92ccd98afc89d1e69adeb56a85a2d18e53ac"
+    },
+    "eoh_search": {
+      "population_size_per_template": 10,
+      "operators": [
+        "E1",
+        "E2",
+        "M1",
+        "M2",
+        "M3"
+      ],
+      "initialization": "I1_per_template"
+    }
+  },
+  "population": [
+    {
+      "solver": {
+        "schema_version": "frozen-interface-solver/v2",
+        "solver_id": "eoh_s20261124_fadc010c7e3f",
+        "display_name": "EoH cvrp_ruin_recreate fadc010c",
+        "problem_family": "cvrp",
+        "paradigm": "ruin_recreate",
+        "interface": "cvrp_ruin_recreate/v1:score_ruin_nodes",
+        "template_id": "cvrp_ruin_recreate",
+        "template_version": "v1",
+        "template_source_sha256": "07206f68a07e520fb4099bf9c49e8b5bda881e4678a16b861fba60aa8aacea42",
+        "postprocess_mode": "none",
+        "template_options": {},
+        "hook_name": "score_ruin_nodes",
+        "hook_code": "import numpy as np\n\ndef score_ruin_nodes(distance_matrix, demands, capacity, route_ids, route_loads, route_dists, removal_savings, stagnation_ratio, iter_frac):\n    scale = np.maximum(np.mean(distance_matrix[0, 1:]), 1e-12)\n    return removal_savings / scale\n",
+        "hook_code_sha256": "fadc010c7e3fd0446ececb0d3043382d88b4333079e3e01fd14f37f6c6e7fa5b",
+        "design_sha256": "733b14f46c573afe001e3a479f52f611d04cd2f61e4e31967f378d3c41f756de",
+        "origin_run": "C:\\Users\\24294\\Projects\\auto-algo-opt\\experiments\\supplement_20261205\\exp1_dynamic_cvrp\\mock_smoke\\runs\\mock\\eoh_s20261124\\checkpoint.json",
+        "kb_release_id": "track3_external_baselines_2026",
+        "kb_entry_id": null,
+        "cited_kb_ids": [],
+        "diagnostic_ref": null,
+        "description": "",
+        "default_budget_ms": 500.0,
+        "protocol_id": "cvrp/v1"
+      },
+      "costs": [
+        0.8112445496392456
+      ],
+      "mean_cost": 0.8112445496392456,
+      "feasible_count": 1,
+      "completed_count": 1,
+      "request": 0,
+      "thought": "Registered stock scoring heuristic."
+    },
+    {
+      "solver": {
+        "schema_version": "frozen-interface-solver/v2",
+        "solver_id": "eoh_s20261124_156921ee5ded",
+        "display_name": "EoH cvrp_parallel_merge_static 156921ee",
+        "problem_family": "cvrp",
+        "paradigm": "parallel_merge",
+        "interface": "cvrp_parallel_merge_static/v1:score_merge_static",
+        "template_id": "cvrp_parallel_merge_static",
+        "template_version": "v1",
+        "template_source_sha256": "3bca783d3de8eaf5ec4fe559c71f92ccd98afc89d1e69adeb56a85a2d18e53ac",
+        "postprocess_mode": "none",
+        "template_options": {
+          "positive_savings_only": true
+        },
+        "hook_name": "score_merge_static",
+        "hook_code": "import numpy as np\n\ndef score_merge_static(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n",
+        "hook_code_sha256": "156921ee5ded68cbd2704d51ceeb131af9665aa7ddf3e62419f70da269d62e05",
+        "design_sha256": "3ae0dd2fc106867d99a68751906ba085f2b6db8ee07e70a37cdd3e9adbe03e37",
+        "origin_run": "C:\\Users\\24294\\Projects\\auto-algo-opt\\experiments\\supplement_20261205\\exp1_dynamic_cvrp\\mock_smoke\\runs\\mock\\eoh_s20261124\\checkpoint.json",
+        "kb_release_id": "track3_external_baselines_2026",
+        "kb_entry_id": null,
+        "cited_kb_ids": [],
+        "diagnostic_ref": null,
+        "description": "",
+        "default_budget_ms": 500.0,
+        "protocol_id": "cvrp/v1"
+      },
+      "costs": [
+        0.8184308833401626
+      ],
+      "mean_cost": 0.8184308833401626,
+      "feasible_count": 1,
+      "completed_count": 1,
+      "request": 0,
+      "thought": "Registered stock scoring heuristic."
+    },
+    {
+      "solver": {
+        "schema_version": "frozen-interface-solver/v2",
+        "solver_id": "eoh_s20261124_ea25d42aa2b0",
+        "display_name": "EoH cvrp_ruin_recreate ea25d42a",
+        "problem_family": "cvrp",
+        "paradigm": "ruin_recreate",
+        "interface": "cvrp_ruin_recreate/v1:score_ruin_nodes",
+        "template_id": "cvrp_ruin_recreate",
+        "template_version": "v1",
+        "template_source_sha256": "07206f68a07e520fb4099bf9c49e8b5bda881e4678a16b861fba60aa8aacea42",
+        "postprocess_mode": "none",
+        "template_options": {},
+        "hook_name": "score_ruin_nodes",
+        "hook_code": "import numpy as np\n\ndef score_ruin_nodes(distance_matrix, demands, capacity, route_ids, route_loads, route_dists, removal_savings, stagnation_ratio, iter_frac):\n    scale = np.maximum(np.mean(distance_matrix[0, 1:]), 1e-12)\n    return removal_savings / scale + 0.14210531 * demands[1:] / capacity\n",
+        "hook_code_sha256": "ea25d42aa2b06cf11507311543ac3c4df72fd712cb27f3e31d45f3bc21e6f084",
+        "design_sha256": "733b14f46c573afe001e3a479f52f611d04cd2f61e4e31967f378d3c41f756de",
+        "origin_run": "C:\\Users\\24294\\Projects\\auto-algo-opt\\experiments\\supplement_20261205\\exp1_dynamic_cvrp\\mock_smoke\\runs\\mock\\eoh_s20261124\\checkpoint.json",
+        "kb_release_id": "track3_external_baselines_2026",
+        "kb_entry_id": null,
+        "cited_kb_ids": [],
+        "diagnostic_ref": null,
+        "description": "",
+        "default_budget_ms": 500.0,
+        "protocol_id": "cvrp/v1"
+      },
+      "costs": [
+        0.8112445496392456
+      ],
+      "mean_cost": 0.8112445496392456,
+      "feasible_count": 1,
+      "completed_count": 1,
+      "request": 1,
+      "thought": "Combine the stock score with normalized demand."
+    },
+    {
+      "solver": {
+        "schema_version": "frozen-interface-solver/v2",
+        "solver_id": "eoh_s20261124_d5be09c66ef0",
+        "display_name": "EoH cvrp_parallel_merge_static d5be09c6",
+        "problem_family": "cvrp",
+        "paradigm": "parallel_merge",
+        "interface": "cvrp_parallel_merge_static/v1:score_merge_static",
+        "template_id": "cvrp_parallel_merge_static",
+        "template_version": "v1",
+        "template_source_sha256": "3bca783d3de8eaf5ec4fe559c71f92ccd98afc89d1e69adeb56a85a2d18e53ac",
+        "postprocess_mode": "none",
+        "template_options": {
+          "positive_savings_only": true
+        },
+        "hook_name": "score_merge_static",
+        "hook_code": "import numpy as np\n\ndef score_merge_static(distance_matrix, demands, capacity, i_idx, j_idx):\n    scale = np.maximum(np.mean(distance_matrix[0, 1:]), 1e-12)\n    return (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]) / scale + 0.15430951 * (demands[i_idx] + demands[j_idx]) / capacity\n",
+        "hook_code_sha256": "d5be09c66ef0b7a2525f9484ec03c6a1f12858f09e7f123c91bb7a3d1060919f",
+        "design_sha256": "3ae0dd2fc106867d99a68751906ba085f2b6db8ee07e70a37cdd3e9adbe03e37",
+        "origin_run": "C:\\Users\\24294\\Projects\\auto-algo-opt\\experiments\\supplement_20261205\\exp1_dynamic_cvrp\\mock_smoke\\runs\\mock\\eoh_s20261124\\checkpoint.json",
+        "kb_release_id": "track3_external_baselines_2026",
+        "kb_entry_id": null,
+        "cited_kb_ids": [],
+        "diagnostic_ref": null,
+        "description": "",
+        "default_budget_ms": 500.0,
+        "protocol_id": "cvrp/v1"
+      },
+      "costs": [
+        0.7873251183040569
+      ],
+      "mean_cost": 0.7873251183040569,
+      "feasible_count": 1,
+      "completed_count": 1,
+      "request": 2,
+      "thought": "Combine the stock score with normalized demand."
+    },
+    {
+      "solver": {
+        "schema_version": "frozen-interface-solver/v2",
+        "solver_id": "eoh_s20261124_10a4297b9da4",
+        "display_name": "EoH cvrp_ruin_recreate 10a4297b",
+        "problem_family": "cvrp",
+        "paradigm": "ruin_recreate",
+        "interface": "cvrp_ruin_recreate/v1:score_ruin_nodes",
+        "template_id": "cvrp_ruin_recreate",
+        "template_version": "v1",
+        "template_source_sha256": "07206f68a07e520fb4099bf9c49e8b5bda881e4678a16b861fba60aa8aacea42",
+        "postprocess_mode": "none",
+        "template_options": {},
+        "hook_name": "score_ruin_nodes",
+        "hook_code": "import numpy as np\n\ndef score_ruin_nodes(distance_matrix, demands, capacity, route_ids, route_loads, route_dists, removal_savings, stagnation_ratio, iter_frac):\n    scale = np.maximum(np.mean(distance_matrix[0, 1:]), 1e-12)\n    return removal_savings / scale + 0.19046364 * demands[1:] / capacity\n",
+        "hook_code_sha256": "10a4297b9da4f3ffe3c723b5cda4bc893c07f40cd9e86cdff37158a83588367f",
+        "design_sha256": "733b14f46c573afe001e3a479f52f611d04cd2f61e4e31967f378d3c41f756de",
+        "origin_run": "C:\\Users\\24294\\Projects\\auto-algo-opt\\experiments\\supplement_20261205\\exp1_dynamic_cvrp\\mock_smoke\\runs\\mock\\eoh_s20261124\\checkpoint.json",
+        "kb_release_id": "track3_external_baselines_2026",
+        "kb_entry_id": null,
+        "cited_kb_ids": [],
+        "diagnostic_ref": null,
+        "description": "",
+        "default_budget_ms": 500.0,
+        "protocol_id": "cvrp/v1"
+      },
+      "costs": [
+        0.8112445496392456
+      ],
+      "mean_cost": 0.8112445496392456,
+      "feasible_count": 1,
+      "completed_count": 1,
+      "request": 3,
+      "thought": "Combine the stock score with normalized demand."
+    },
+    {
+      "solver": {
+        "schema_version": "frozen-interface-solver/v2",
+        "solver_id": "eoh_s20261124_cb513be62f58",
+        "display_name": "EoH cvrp_parallel_merge_static cb513be6",
+        "problem_family": "cvrp",
+        "paradigm": "parallel_merge",
+        "interface": "cvrp_parallel_merge_static/v1:score_merge_static",
+        "template_id": "cvrp_parallel_merge_static",
+        "template_version": "v1",
+        "template_source_sha256": "3bca783d3de8eaf5ec4fe559c71f92ccd98afc89d1e69adeb56a85a2d18e53ac",
+        "postprocess_mode": "none",
+        "template_options": {
+          "positive_savings_only": true
+        },
+        "hook_name": "score_merge_static",
+        "hook_code": "import numpy as np\n\ndef score_merge_static(distance_matrix, demands, capacity, i_idx, j_idx):\n    scale = np.maximum(np.mean(distance_matrix[0, 1:]), 1e-12)\n    return (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]) / scale + 0.01244083 * (demands[i_idx] + demands[j_idx]) / capacity\n",
+        "hook_code_sha256": "cb513be62f588d45a55c8aabac648ec5d3817ba908d1ba03246096d4fe580c12",
+        "design_sha256": "3ae0dd2fc106867d99a68751906ba085f2b6db8ee07e70a37cdd3e9adbe03e37",
+        "origin_run": "C:\\Users\\24294\\Projects\\auto-algo-opt\\experiments\\supplement_20261205\\exp1_dynamic_cvrp\\mock_smoke\\runs\\mock\\eoh_s20261124\\checkpoint.json",
+        "kb_release_id": "track3_external_baselines_2026",
+        "kb_entry_id": null,
+        "cited_kb_ids": [],
+        "diagnostic_ref": null,
+        "description": "",
+        "default_budget_ms": 500.0,
+        "protocol_id": "cvrp/v1"
+      },
+      "costs": [
+        0.7888149392809869
+      ],
+      "mean_cost": 0.7888149392809869,
+      "feasible_count": 1,
+      "completed_count": 1,
+      "request": 4,
+      "thought": "Combine the stock score with normalized demand."
+    },
+    {
+      "solver": {
+        "schema_version": "frozen-interface-solver/v2",
+        "solver_id": "eoh_s20261124_f81ac97fdc1d",
+        "display_name": "EoH cvrp_ruin_recreate f81ac97f",
+        "problem_family": "cvrp",
+        "paradigm": "ruin_recreate",
+        "interface": "cvrp_ruin_recreate/v1:score_ruin_nodes",
+        "template_id": "cvrp_ruin_recreate",
+        "template_version": "v1",
+        "template_source_sha256": "07206f68a07e520fb4099bf9c49e8b5bda881e4678a16b861fba60aa8aacea42",
+        "postprocess_mode": "none",
+        "template_options": {},
+        "hook_name": "score_ruin_nodes",
+        "hook_code": "import numpy as np\n\ndef score_ruin_nodes(distance_matrix, demands, capacity, route_ids, route_loads, route_dists, removal_savings, stagnation_ratio, iter_frac):\n    scale = np.maximum(np.mean(distance_matrix[0, 1:]), 1e-12)\n    return removal_savings / scale + 0.30529500 * demands[1:] / capacity\n",
+        "hook_code_sha256": "f81ac97fdc1dcfa22655115a4f874fb2825967b91ea3b81d844f7bcfda0e8613",
+        "design_sha256": "733b14f46c573afe001e3a479f52f611d04cd2f61e4e31967f378d3c41f756de",
+        "origin_run": "C:\\Users\\24294\\Projects\\auto-algo-opt\\experiments\\supplement_20261205\\exp1_dynamic_cvrp\\mock_smoke\\runs\\mock\\eoh_s20261124\\checkpoint.json",
+        "kb_release_id": "track3_external_baselines_2026",
+        "kb_entry_id": null,
+        "cited_kb_ids": [],
+        "diagnostic_ref": null,
+        "description": "",
+        "default_budget_ms": 500.0,
+        "protocol_id": "cvrp/v1"
+      },
+      "costs": [
+        0.8112445496392456
+      ],
+      "mean_cost": 0.8112445496392456,
+      "feasible_count": 1,
+      "completed_count": 1,
+      "request": 5,
+      "thought": "Combine the stock score with normalized demand."
+    },
+    {
+      "solver": {
+        "schema_version": "frozen-interface-solver/v2",
+        "solver_id": "eoh_s20261124_e56a8bb6ddca",
+        "display_name": "EoH cvrp_parallel_merge_static e56a8bb6",
+        "problem_family": "cvrp",
+        "paradigm": "parallel_merge",
+        "interface": "cvrp_parallel_merge_static/v1:score_merge_static",
+        "template_id": "cvrp_parallel_merge_static",
+        "template_version": "v1",
+        "template_source_sha256": "3bca783d3de8eaf5ec4fe559c71f92ccd98afc89d1e69adeb56a85a2d18e53ac",
+        "postprocess_mode": "none",
+        "template_options": {
+          "positive_savings_only": true
+        },
+        "hook_name": "score_merge_static",
+        "hook_code": "import numpy as np\n\ndef score_merge_static(distance_matrix, demands, capacity, i_idx, j_idx):\n    scale = np.maximum(np.mean(distance_matrix[0, 1:]), 1e-12)\n    return (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]) / scale + 0.11560731 * (demands[i_idx] + demands[j_idx]) / capacity\n",
+        "hook_code_sha256": "e56a8bb6ddcad9e2a461430f2b361373d6f3ae3487630b56ea5e6df5fe8800b6",
+        "design_sha256": "3ae0dd2fc106867d99a68751906ba085f2b6db8ee07e70a37cdd3e9adbe03e37",
+        "origin_run": "C:\\Users\\24294\\Projects\\auto-algo-opt\\experiments\\supplement_20261205\\exp1_dynamic_cvrp\\mock_smoke\\runs\\mock\\eoh_s20261124\\checkpoint.json",
+        "kb_release_id": "track3_external_baselines_2026",
+        "kb_entry_id": null,
+        "cited_kb_ids": [],
+        "diagnostic_ref": null,
+        "description": "",
+        "default_budget_ms": 500.0,
+        "protocol_id": "cvrp/v1"
+      },
+      "costs": [
+        0.7883962324336664
+      ],
+      "mean_cost": 0.7883962324336664,
+      "feasible_count": 1,
+      "completed_count": 1,
+      "request": 6,
+      "thought": "Combine the stock score with normalized demand."
+    }
+  ],
+  "history": [
+    {
+      "request": 1,
+      "phase": "propose",
+      "template_id": "cvrp_ruin_recreate",
+      "parent_ids": [],
+      "operation": "I1",
+      "request_id": "975ee03e91234da2b96393d4bcce4c0a",
+      "prompt_sha256": "690c5a9bb9222f5d75ca131cfc53f26e8ceaa2475a91b3febc86159436375f07",
+      "response_sha256": "78b9ae49c5e7bfa70ff6948b4588f4b9d8448e752c607df9676cd1984770dd78",
+      "status": "accepted",
+      "candidate_id": "eoh_s20261124_ea25d42aa2b0",
+      "mean_cost": 0.8112445496392456
+    },
+    {
+      "request": 2,
+      "phase": "propose",
+      "template_id": "cvrp_parallel_merge_static",
+      "parent_ids": [],
+      "operation": "I1",
+      "request_id": "d7c3cdcb0f1b44b29aa318ba39b6a0a4",
+      "prompt_sha256": "f7d2eb2314ec07144038800d68b34b53411dd6938bee4e0f3ad65f1f4e132ca9",
+      "response_sha256": "aab042a5bc134cf5cf9e9992f52903bd5d1bd17305e0eadda018f09299df88e1",
+      "status": "accepted",
+      "candidate_id": "eoh_s20261124_d5be09c66ef0",
+      "mean_cost": 0.7873251183040569
+    },
+    {
+      "request": 3,
+      "phase": "propose",
+      "template_id": "cvrp_ruin_recreate",
+      "parent_ids": [],
+      "operation": "I1",
+      "request_id": "15cc0ac4ecd346979ed463affbf13201",
+      "prompt_sha256": "558b5e7ebfaa6fc018105507fb1013caa6d31c771a83fc5b799bc262ff0af25d",
+      "response_sha256": "0291cc1f3c6d5d94b251622cbe27bd4756523a04b78fe675cf02a52d6419c107",
+      "status": "accepted",
+      "candidate_id": "eoh_s20261124_10a4297b9da4",
+      "mean_cost": 0.8112445496392456
+    },
+    {
+      "request": 4,
+      "phase": "propose",
+      "template_id": "cvrp_parallel_merge_static",
+      "parent_ids": [],
+      "operation": "I1",
+      "request_id": "4eb47fe9d02d4614acf8e7e1645fc8ca",
+      "prompt_sha256": "990bfdf643b3bb77db1f30ae5c1e8ff8cdc206be7176fe0ba8c8d19ba821d2f5",
+      "response_sha256": "6130592441c3ba7b46276c4d02b5f9e9eb207923ef8c2211f6175c7459c03949",
+      "status": "accepted",
+      "candidate_id": "eoh_s20261124_cb513be62f58",
+      "mean_cost": 0.7888149392809869
+    },
+    {
+      "request": 5,
+      "phase": "propose",
+      "template_id": "cvrp_ruin_recreate",
+      "parent_ids": [],
+      "operation": "I1",
+      "request_id": "0aed495d0bad4638ad7172d47ffc084b",
+      "prompt_sha256": "48a76c2f7867c77fbf60d7ea03a3cd809ab00fcadddf26a7f54ce29af80f83fd",
+      "response_sha256": "61d685e53281dba1edb73cc3eb119664b1fab0ebeb8c7459c73f006dc1f5fba4",
+      "status": "accepted",
+      "candidate_id": "eoh_s20261124_f81ac97fdc1d",
+      "mean_cost": 0.8112445496392456
+    },
+    {
+      "request": 6,
+      "phase": "propose",
+      "template_id": "cvrp_parallel_merge_static",
+      "parent_ids": [],
+      "operation": "I1",
+      "request_id": "3e37a1ac927c46278951e6a5e50fc69a",
+      "prompt_sha256": "9c48d108b4d2d8da433ecb462f3d0e69766245539ebef2c15ad505b01a51a09b",
+      "response_sha256": "8f7909934a49e15c02dc8cc3b937606b00e75d103b99f76563bab40a0ca19ac0",
+      "status": "accepted",
+      "candidate_id": "eoh_s20261124_e56a8bb6ddca",
+      "mean_cost": 0.7883962324336664
+    }
+  ],
+  "processed_requests": 6,
+  "pending": null,
+  "short_reflection": "",
+  "long_reflection": ""
+}

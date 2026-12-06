@@ -15,9 +15,14 @@ from pathlib import Path
 from typing import Any
 
 PORTAL_SRC_DIR = Path(__file__).resolve().parent / "kb_portal"
-H003_DATA_JS_PATH = Path(__file__).resolve().parent / "h003_preview" / "data.js"
 DEFAULT_RELEASE_DIR = Path("knowledge_store/releases/20261127-main-co-workbench-m6-final")
 DEFAULT_OUTPUT_DIR = Path("outputs/kb_portal")
+
+# Micro-lab geometry preview is derived from the immutable release bundle instead of
+# embedding frontend/h003_preview/data.js (which stays in place for the dashboard and
+# its regression tests).
+H003_SOURCE_SUITE_ID = "cvrp_hist_p0_120"
+H003_EXAMPLE_INSTANCE_ID = "heldout-50-09"
 
 JS_BUNDLE_FILES: tuple[str, ...] = (
     "renderers.js",
@@ -100,39 +105,296 @@ _JARGON_REPLACEMENTS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"</?(?:i|em|b|strong|sup|sub)>", re.I), ""),
     (re.compile(r"island605[a-z0-9_/-]*", re.I), "多岛演化历史实验集"),
     (re.compile(r"\bY_[01]{2}\b"), "对照实验配置"),
-    (re.compile(r"\bC[12]\b"), "专项治理策略"),
-    (re.compile(r"\bB[123]\b"), "专项消融"),
-    (re.compile(r"\bA[1-4]\b"), "基线审计项"),
-    (re.compile(r"\bL2[ab]?\b"), "并行路径合并层"),
+    # Bare short codes are deliberately NOT mapped 1:1 any more: collapsing a list such as
+    # "A1, A2, A3, A4" or "L2a -> L2b" into one repeated phrase produced false statements.
+    # Only codes whose distinct academic name is verified in CURATED_DISPLAY_TITLES are mapped.
+    (re.compile(r"\bL2a\b"), "全局仓距尺度归一化广义并行合并层"),
+    (re.compile(r"\bL2b\b"), "动态负荷状态反馈并行合并层"),
+    (re.compile(r"\bL2\b"), "并行路径合并层"),
     (re.compile(r"\bL3\b"), "离线破坏修复精炼层"),
-    (re.compile(r"\bR[3457]\b"), "代表构造策略"),
+    (re.compile(r"\bR4\b"), "余弦角相干互补规则"),
+    (re.compile(r"\bR5\b"), "内旋主动早返规则"),
+    (re.compile(r"\bR7\b"), "孤立紧迫早返规则"),
+    (re.compile(r"\bC1\b"), "两段容量切换节约值规则"),
+    # Residual internal dataset / arm identifiers that survived the original scrub.
+    # Only ids whose distinct meaning is verified are mapped; unknown arm ids are left
+    # verbatim on purpose, because collapsing several arms into one phrase would state
+    # that different experimental groups are identical.
+    (re.compile(r"\barm_m35v2_0_base_kb_only\b"), "统一基准知识库基线组"),
+    (re.compile(r"\barm_m35v2_1_online_writeback\b"), "在线即时写回组"),
+    (re.compile(r"\barm_m35v2_2_offline_l3_switch\b"), "离线精炼记忆切换组"),
+    (re.compile(r"\barm_m35v2_3_full_closed_loop\b"), "完整闭环记忆组"),
+    (re.compile(r"\barm_s1_0\b"), "自由工具基线组"),
+    (re.compile(r"\barm_s1_1_slice_only\b"), "结构化信息直供对照组"),
+    (re.compile(r"\barm_s1_2_sandbox_only\b"), "数值沙箱诊断强制门控组"),
+    (re.compile(r"\bdev_24\b"), "24题多样几何开发集"),
+    (re.compile(r"\bdev-24\b"), "24题多样几何开发集"),
+    (re.compile(r"\bselect_64\b"), "64题多尺度筛选集"),
+    (re.compile(r"\bselect-64\b"), "64题多尺度筛选集"),
+    (re.compile(r"(?<![A-Za-z0-9])m[23]_blind_120(?![A-Za-z0-9])"), "120题独立盲测集"),
+    (re.compile(r"(?<![A-Za-z0-9])blind_120(?![A-Za-z0-9])"), "120题独立盲测集"),
+    (re.compile(r"(?<![A-Za-z0-9])blind-120(?![A-Za-z0-9])"), "120题独立盲测集"),
+    (re.compile(r"\bfinal_accept_120\b"), "120题终极盲测集"),
+    (re.compile(r"\bfinal-accept-120\b"), "120题终极盲测集"),
+    (re.compile(r"\bmilestone[-_]\d+(?:\.\d+)?\b", re.I), "受控实验阶段"),
+]
+
+# --- Exposure policy (fail-closed) -------------------------------------------
+# Only publicly published standards and historically exposed regression suites may
+# contribute instance-level geometry, demands, or routes to the shareable portal.
+EXPOSURE_ALLOWLIST: frozenset[str] = frozenset({"public_standard", "historically_exposed"})
+
+# Suites that must never contribute geometry nor appear by name in the payload,
+# even if a future bundle mislabels their exposure_status.
+SEALED_SUITE_DENYLIST: frozenset[str] = frozenset(
+    {
+        "cvrp_m32_blind_120",
+        "cvrp_s1_sandbox_blind_120",
+        "cvrp_s2_multiscale_blind_120",
+    }
+)
+
+# Sealed-suite identifiers in both their registered and short form; none may survive
+# anywhere in the payload text.
+SEALED_SUITE_TEXT_TOKENS: tuple[str, ...] = (
+    "cvrp_m32_blind_120",
+    "m32_blind_120",
+    "cvrp_s1_sandbox_blind_120",
+    "s1_sandbox_blind_120",
+    "cvrp_s2_multiscale_blind_120",
+    "s2_multiscale_blind_120",
+)
+
+# Bundle field names carrying raw instance geometry, demands, or solutions.
+GEOMETRY_KEYS: frozenset[str] = frozenset(
+    {
+        "coords",
+        "customer_coordinates",
+        "coordinates",
+        "demands",
+        "opt_tour",
+        "item_stats",
+        "routes",
+        "routes_by_instance",
+        "route_loads",
+        "route_distances",
+        "tour",
+        "bins_used",
+        "sample_bin_fills",
+        "fill_histogram_10",
+    }
+)
+
+CUSTODY_PATH_TOKENS: tuple[str, ...] = (".secrets", ".agent_skill_custody")
+
+_SENSITIVE_REPLACEMENTS: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"\.secrets/[^\s`\"')]+"), "受控隔离存储中的封存清单"),
+    (re.compile(r"\.agent_skill_custody/[^\s`\"')]+"), "受控隔离存储中的封存清单"),
+    (re.compile(r"\bcvrp_m32_blind_120\b"), "外部隔离盲测集"),
+    (re.compile(r"\bcvrp_s1_sandbox_blind_120\b"), "外部隔离盲测集"),
+    (re.compile(r"\bcvrp_s2_multiscale_blind_120\b"), "外部隔离盲测集"),
+    # Short forms (optionally followed by an identifier suffix such as ``_free_fleet``).
+    (re.compile(r"(?<![A-Za-z0-9])m32_blind_120"), "外部隔离盲测集"),
+    (re.compile(r"(?<![A-Za-z0-9])s1_sandbox_blind_120"), "外部隔离盲测集"),
+    (re.compile(r"(?<![A-Za-z0-9])s2_multiscale_blind_120"), "外部隔离盲测集"),
 ]
 
 
-def scrub_internal_jargon(text: str) -> str:
-    """Replace internal milestone, wave, arm, and hypothesis tokens with clean academic terms."""
+def redact_sensitive(text: str) -> str:
+    """Strip custody-store paths and sealed-suite identifiers from shareable text."""
     out = str(text or "")
+    for pat, repl in _SENSITIVE_REPLACEMENTS:
+        out = pat.sub(repl, out)
+    return out
+
+
+def _redact_deep(node: Any) -> Any:
+    """Apply :func:`redact_sensitive` to every string inside a nested structure."""
+    return _map_deep(node, redact_sensitive)
+
+
+def _scrub_deep(node: Any) -> Any:
+    """Apply :func:`scrub_internal_jargon` to every string inside a nested structure."""
+    return _map_deep(node, scrub_internal_jargon)
+
+
+def _map_deep(node: Any, fn: Any) -> Any:
+    if isinstance(node, str):
+        return fn(node)
+    if isinstance(node, list):
+        return [_map_deep(item, fn) for item in node]
+    if isinstance(node, dict):
+        return {key: _map_deep(value, fn) for key, value in node.items()}
+    return node
+
+
+_MATH_SEGMENT_RE = re.compile(r"\$\$[\s\S]*?\$\$|\$[^$\n]+\$")
+_TAB_MACRO_RE = re.compile(r"\t([A-Za-z]+)")
+# A literal TAB inside a math segment comes from an upstream non-raw Python string, i.e. a
+# macro that started with ``\t``; the escape consumed the backslash *and* that leading "t".
+_T_MACROS: frozenset[str] = frozenset(
+    {
+        "text", "textbf", "textit", "textrm", "texttt", "textsc", "textsf", "textsl",
+        "textup", "textmd", "textnormal", "textstyle", "textdegree",
+        "times", "theta", "vartheta", "tau", "to", "top", "tan", "tanh", "tilde",
+        "tfrac", "tbinom", "therefore", "triangle", "tiny",
+    }
+)
+
+
+def _repair_tab_macro(match: re.Match[str]) -> str:
+    name = match.group(1)
+    if "t" + name in _T_MACROS:
+        return "\\t" + name
+    return "\\" + name
+
+
+def repair_math_text(text: str, *, unconditional: bool = False) -> str:
+    """Restore LaTeX macros whose backslash was eaten upstream.
+
+    A literal TAB followed by letters inside a math segment is always an upstream
+    string-escaping bug (``"\\times"`` / ``"\\text{"`` written in a non-raw Python
+    string), so the backslash and the consumed leading ``t`` are restored.
+    ``unconditional=True`` applies the same repair to raw formula expressions that are
+    not wrapped in ``$``.
+    """
+    raw = str(text or "")
+    if unconditional:
+        return _TAB_MACRO_RE.sub(_repair_tab_macro, raw)
+    return _MATH_SEGMENT_RE.sub(lambda m: _TAB_MACRO_RE.sub(_repair_tab_macro, m.group(0)), raw)
+
+
+def scrub_internal_jargon(text: str) -> str:
+    """Replace internal milestone, wave, arm, and hypothesis tokens with clean academic terms.
+
+    Inline and display math segments are protected verbatim, because the short-code
+    patterns would otherwise rewrite formula variables (``A1``, ``B1``, ``C1``, ``R3`` ...).
+    Inline code spans are deliberately NOT protected: that is exactly where the internal
+    identifiers live.
+    """
+    out = repair_math_text(str(text or ""))
+    protected: list[str] = []
+
+    def _stash(match: re.Match[str]) -> str:
+        protected.append(match.group(0))
+        return f"\u0000MATH{len(protected) - 1}\u0000"
+
+    out = _MATH_SEGMENT_RE.sub(_stash, out)
     for pat, repl in _JARGON_REPLACEMENTS:
         out = pat.sub(repl, out)
     # Collapse accidental doubled spaces created after replacements
     out = re.sub(r"[ \t]{2,}", " ", out)
+    out = redact_sensitive(out)
+    for idx, segment in enumerate(protected):
+        out = out.replace(f"\u0000MATH{idx}\u0000", segment)
     return out.strip()
+
+
+def _assert_no_leakage(payload: dict[str, Any]) -> None:
+    """Fail-closed guard executed before the payload is written to disk.
+
+    Raises when raw geometry appears outside an allowlisted suite block, when a
+    sealed suite id is present anywhere, or when a custody-store path survives.
+    """
+
+    def walk(node: Any, suite_id: str | None, exposure: str | None, path: str) -> None:
+        if isinstance(node, dict):
+            sid = str(node.get("source_suite_id") or node.get("suite_id") or suite_id or "") or None
+            exp = str(node.get("exposure_status") or exposure or "") or None
+            if sid in SEALED_SUITE_DENYLIST:
+                raise ValueError(f"portal payload leak: sealed suite {sid!r} at {path}")
+            for key, value in node.items():
+                if key in GEOMETRY_KEYS and (sid is None or exp not in EXPOSURE_ALLOWLIST):
+                    raise ValueError(
+                        "portal payload leak: geometry key "
+                        f"{key!r} at {path}.{key} (suite={sid!r}, exposure={exp!r})"
+                    )
+                walk(value, sid, exp, f"{path}.{key}")
+        elif isinstance(node, list):
+            for idx, item in enumerate(node):
+                walk(item, suite_id, exposure, f"{path}[{idx}]")
+
+    walk(payload, None, None, "$")
+
+    text = json.dumps(payload, ensure_ascii=False)
+    for token in SEALED_SUITE_TEXT_TOKENS:
+        if token in text:
+            raise ValueError(f"portal payload leak: sealed suite token {token!r} present in payload text")
+    for token in CUSTODY_PATH_TOKENS:
+        if token in text:
+            raise ValueError(f"portal payload leak: custody path token {token!r} present in payload text")
 
 
 def _load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def _load_h003_preview() -> dict[str, Any] | None:
-    if not H003_DATA_JS_PATH.is_file():
+I18N_DIR = PORTAL_SRC_DIR / "i18n"
+
+
+def _load_i18n_overrides() -> dict[str, dict[str, str]]:
+    """Load curated Chinese title/summary overrides from ``kb_portal/i18n/*.json``.
+
+    Each file maps ``entry_id -> {"title": ..., "summary": ...}``. Values are passed
+    through the terminology scrub so a translation can never reintroduce internal codes.
+    """
+    overrides: dict[str, dict[str, str]] = {}
+    if not I18N_DIR.is_dir():
+        return overrides
+    for jp in sorted(I18N_DIR.glob("*.json")):
+        doc = _load_json(jp)
+        if not isinstance(doc, dict):
+            continue
+        for eid, val in doc.items():
+            if not isinstance(val, dict):
+                continue
+            entry = overrides.setdefault(str(eid), {})
+            for field in ("title", "summary"):
+                text = val.get(field)
+                if isinstance(text, str) and text.strip():
+                    entry[field] = scrub_internal_jargon(text)
+    return overrides
+
+
+def _build_h003_preview(release_dir: Path) -> dict[str, Any] | None:
+    """Derive the micro-lab geometry preview from the immutable release bundle.
+
+    Only depot/customer coordinates and demands of one representative instance are
+    needed by the portal, so they are read from ``suites/cvrp_hist_p0_120.json``
+    (exposure_status ``historically_exposed``) rather than embedding the 498 KB
+    ``frontend/h003_preview/data.js`` experiment payload.
+    """
+    suite_path = release_dir / "suites" / f"{H003_SOURCE_SUITE_ID}.json"
+    if not suite_path.is_file():
         return None
-    raw = H003_DATA_JS_PATH.read_text(encoding="utf-8")
-    if "=" not in raw:
+    suite = _load_json(suite_path)
+    exposure = str(suite.get("exposure_status") or "")
+    if exposure not in EXPOSURE_ALLOWLIST:
+        raise ValueError(
+            f"h003 source suite {H003_SOURCE_SUITE_ID} exposure_status={exposure!r} is not allowlisted"
+        )
+    inst = next(
+        (i for i in (suite.get("instances") or []) if i.get("instance_id") == H003_EXAMPLE_INSTANCE_ID),
+        None,
+    )
+    if inst is None:
         return None
-    body = raw.split("=", 1)[1].strip()
-    if body.endswith(";"):
-        body = body[:-1]
-    return json.loads(body)
+    coords = [list(inst.get("depot") or [])] + [list(c) for c in (inst.get("customer_coordinates") or [])]
+    demands = [0] + [int(q) for q in (inst.get("demands") or [])]
+    return {
+        "source_suite_id": H003_SOURCE_SUITE_ID,
+        "exposure_status": exposure,
+        "example": H003_EXAMPLE_INSTANCE_ID,
+        "instances": [
+            {
+                "id": H003_EXAMPLE_INSTANCE_ID,
+                "size": int(inst.get("size") or (len(coords) - 1)),
+                "coords": coords,
+                "demands": demands,
+                "capacity": inst.get("capacity"),
+            }
+        ],
+    }
 
 
 def _safe_js_json(payload: Any) -> str:
@@ -177,13 +439,12 @@ def build_kb_portal(*, release_dir: Path, output_dir: Path) -> dict[str, Any]:
         raw_entries.append(d)
 
     entries_out: list[dict[str, Any]] = []
+    i18n_overrides = _load_i18n_overrides()
     for d in raw_entries:
         eid = str(d.get("id") or "")
         attrs = d.get("attributes") if isinstance(d.get("attributes"), dict) else {}
         rels = d.get("relations") if isinstance(d.get("relations"), dict) else {}
 
-        display_title = CURATED_DISPLAY_TITLES.get(eid) or scrub_internal_jargon(str(d.get("title") or eid))
-        clean_summary = scrub_internal_jargon(str(d.get("summary") or ""))
         clean_body = _clean_markdown_body(d.get("_raw_body") or "")
 
         related_ids: list[str] = []
@@ -198,7 +459,7 @@ def build_kb_portal(*, release_dir: Path, output_dir: Path) -> dict[str, Any]:
         if isinstance(bp, dict):
             bp_clean = {
                 "skeleton_role": scrub_internal_jargon(str(bp.get("skeleton_role") or "")),
-                "evolvable_hook": str(bp.get("evolvable_hook") or ""),
+                "evolvable_hook": redact_sensitive(str(bp.get("evolvable_hook") or "")),
                 "invariants_and_constraints": [scrub_internal_jargon(str(x)) for x in (bp.get("invariants_and_constraints") or [])],
                 "typical_pitfalls": [scrub_internal_jargon(str(x)) for x in (bp.get("typical_pitfalls") or [])],
             }
@@ -206,13 +467,37 @@ def build_kb_portal(*, release_dir: Path, output_dir: Path) -> dict[str, Any]:
             bp_clean = None
 
         math_form = attrs.get("math_formulation") if isinstance(attrs.get("math_formulation"), list) else []
+        # Formula expressions keep their symbols (the short-code patterns that could rewrite
+        # formula variables were removed); they still get macro repair, terminology scrub for
+        # embedded hypothesis labels, and sensitive redaction. Prose fields get the full scrub.
+        math_form = [
+            {
+                key: (scrub_internal_jargon(repair_math_text(str(value), unconditional=True))
+                      if key == "expr" and isinstance(value, str)
+                      else _scrub_deep(value))
+                for key, value in item.items()
+            }
+            if isinstance(item, dict)
+            else _redact_deep(item)
+            for item in math_form
+        ]
+
+        tags_clean = [scrub_internal_jargon(str(t)) for t in (d.get("tags") or [])]
+
+        override = i18n_overrides.get(eid) or {}
+        display_title = (
+            override.get("title")
+            or CURATED_DISPLAY_TITLES.get(eid)
+            or scrub_internal_jargon(str(d.get("title") or eid))
+        )
+        clean_summary = override.get("summary") or scrub_internal_jargon(str(d.get("summary") or ""))
 
         search_text = " ".join([
             display_title,
             clean_summary,
             str(d.get("problem_family") or ""),
             str(d.get("type") or ""),
-            " ".join(str(t) for t in (d.get("tags") or [])),
+            " ".join(tags_clean),
             clean_body[:600],
         ]).lower()
 
@@ -256,8 +541,10 @@ def build_kb_portal(*, release_dir: Path, output_dir: Path) -> dict[str, Any]:
         },
         "entries": entries_out,
         "sources": sources_out,
-        "h003_preview": _load_h003_preview(),
+        "h003_preview": _build_h003_preview(release_dir),
     }
+
+    _assert_no_leakage(portal_payload)
 
     output_dir.mkdir(parents=True, exist_ok=True)
     data_path = output_dir / "portal_data.js"

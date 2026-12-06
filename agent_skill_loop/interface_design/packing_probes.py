@@ -7,18 +7,36 @@ from typing import Any, Mapping, Sequence
 
 from .bpp_templates import BPP_FFD_HOOK_CODE, BPP_TEMPLATE_ID
 from .contracts import GateFailure
-from .obp_templates import OBP_BEST_FIT_HOOK_CODE, OBP_FIRST_FIT_HOOK_CODE, OBP_TEMPLATE_ID
+from .obp_templates import (
+    OBP_BEST_FIT_HOOK_CODE,
+    OBP_DIMENSIONLESS_BEST_FIT_HOOK_CODE,
+    OBP_DIMENSIONLESS_FIRST_FIT_HOOK_CODE,
+    OBP_DIMENSIONLESS_TEMPLATE_ID,
+    OBP_FIRST_FIT_HOOK_CODE,
+    OBP_TEMPLATE_ID,
+)
 from .packing_adapters import BPP_PROTOCOL_ID, OBP_PROTOCOL_ID
 from .validator import GateProbeContext, GateProbeResult, ProblemGateProbeSpec, register_problem_gate_probe
 
 _OBP_WORST_FIT_CODE = """def priority(current_item, feasible_remaining_capacities):
     return feasible_remaining_capacities
 """
+_OBP_DIMENSIONLESS_WORST_FIT_CODE = """def priority(current_item, feasible_remaining_capacities, mean_seen, open_bin_residual_histogram):
+    return feasible_remaining_capacities
+"""
+_OBP_DIMENSIONLESS_CONTEXT_CODE = """def priority(current_item, feasible_remaining_capacities, mean_seen, open_bin_residual_histogram):
+    target_slack = mean_seen * (1.0 - open_bin_residual_histogram[0])
+    return -np.abs(feasible_remaining_capacities - current_item - target_slack)
+"""
 _BPP_ASCENDING_CODE = """def rank_items(item_sizes, capacity):
     return -item_sizes
 """
 PACKING_MOCK_CANDIDATES_BY_TEMPLATE = {
     OBP_TEMPLATE_ID: (OBP_BEST_FIT_HOOK_CODE, OBP_FIRST_FIT_HOOK_CODE, _OBP_WORST_FIT_CODE),
+    OBP_DIMENSIONLESS_TEMPLATE_ID: (
+        OBP_DIMENSIONLESS_BEST_FIT_HOOK_CODE, _OBP_DIMENSIONLESS_CONTEXT_CODE,
+        OBP_DIMENSIONLESS_FIRST_FIT_HOOK_CODE, _OBP_DIMENSIONLESS_WORST_FIT_CODE,
+    ),
     BPP_TEMPLATE_ID: (BPP_FFD_HOOK_CODE, _BPP_ASCENDING_CODE),
 }
 
@@ -62,8 +80,16 @@ def _completed_records(response: Mapping[str, Any], count: int) -> Sequence[Mapp
 
 def _obp_gate4(context: GateProbeContext) -> GateProbeResult:
     prefix = _instance(context.protocol_id, "gate4-prefix-only", _OBP_PREFIX)
-    prefer_first = context.evaluate([prefix], hook_code=OBP_FIRST_FIT_HOOK_CODE, capture_merge_sequence=True)
-    prefer_last = context.evaluate([prefix], hook_code=_OBP_WORST_FIT_CODE, capture_merge_sequence=True)
+    if context.design.template_id == OBP_DIMENSIONLESS_TEMPLATE_ID:
+        first_fit_code = OBP_DIMENSIONLESS_FIRST_FIT_HOOK_CODE
+        worst_fit_code = _OBP_DIMENSIONLESS_WORST_FIT_CODE
+        prefix_hint = "Supply the hook only prefix features and commit on arrival."
+    else:
+        first_fit_code = OBP_FIRST_FIT_HOOK_CODE
+        worst_fit_code = _OBP_WORST_FIT_CODE
+        prefix_hint = "Supply the hook only the current item and feasible residual capacities, and commit on arrival."
+    prefer_first = context.evaluate([prefix], hook_code=first_fit_code, capture_merge_sequence=True)
+    prefer_last = context.evaluate([prefix], hook_code=worst_fit_code, capture_merge_sequence=True)
     controls = []
     for response in (prefer_first, prefer_last):
         records = _completed_records(response, 1)
@@ -96,7 +122,7 @@ def _obp_gate4(context: GateProbeContext) -> GateProbeResult:
         failures.append(_failure(
             context, 4, "prefix_invariance_violation",
             "The decision or bin-opening trace changed across streams sharing the same prefix.",
-            "Supply the hook only the current item and feasible residual capacities, and commit on arrival.",
+            prefix_hint,
         ))
     return GateProbeResult({
         "prefer_first_decisions": controls[0],
@@ -179,9 +205,10 @@ def _bpp_gate5(context: GateProbeContext, records: Sequence[Mapping[str, Any]]) 
     return _gate5(context, records, ("first_order", "pre_repack_bins", "bins"))
 
 
-for family, protocol, template, gate4, gate5 in (
-    ("obp", OBP_PROTOCOL_ID, OBP_TEMPLATE_ID, _obp_gate4, _obp_gate5),
-    ("bpp", BPP_PROTOCOL_ID, BPP_TEMPLATE_ID, _bpp_gate4, _bpp_gate5),
+for family, protocol, template_key, gate4, gate5 in (
+    ("obp", OBP_PROTOCOL_ID, (OBP_TEMPLATE_ID, "v1"), _obp_gate4, _obp_gate5),
+    ("obp", OBP_PROTOCOL_ID, (OBP_DIMENSIONLESS_TEMPLATE_ID, "v2"), _obp_gate4, _obp_gate5),
+    ("bpp", BPP_PROTOCOL_ID, (BPP_TEMPLATE_ID, "v1"), _bpp_gate4, _bpp_gate5),
 ):
     register_problem_gate_probe(ProblemGateProbeSpec(
         problem_family=family,
@@ -190,7 +217,7 @@ for family, protocol, template, gate4, gate5 in (
         gate4=gate4,
         gate5_instances=lambda design: _stress_instances(design.protocol_id),
         gate5=gate5,
-        template_key=(template, "v1"),
+        template_key=template_key,
         distance_convention="not_applicable",
         vehicle_limit_policy="not_applicable",
     ))

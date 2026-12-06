@@ -1,0 +1,322 @@
+{
+  "impl-tsp-final-batch-best": {
+    "title": "TSP构造精英：加权剩余回路与后悔值评分",
+    "summary": "代码仍仅选择下一城市。它混合直接距离、模拟最近邻剩余回路、最差减最优的局部后悔值，以及边长超过1.5×邻居距离中位数时的惩罚。"
+  },
+  "impl-tsp-iterated-2opt": {
+    "title": "确定性双桥后接邻域2-opt重启",
+    "summary": "以带种子的随机数发生器切出四段，交换第2与第4段（双桥），再用邻域受限2-opt重新收敛。重启仅保留严格更优的回路。"
+  },
+  "impl-tsp-neighbor-2opt-repair": {
+    "title": "邻域受限2-opt修复既有TSP回路",
+    "summary": "该脚本是真正的2-opt。它构建几何k近邻图，考察这些邻居诱导的交换，计算Croes式增量，并施加全局最优的严格改进移动，直至无剩余改进移动。"
+  },
+  "impl-tsp-official-broad": {
+    "title": "TSP构造广域训练器（同一原语，更多算例）",
+    "summary": "TSPCONSTBroad 继承构造评估器。适应度仍在邻居列表上使用 select_next_node。Broad 仅改变取平均的随机欧氏算例数量，以及留出 TSPLIB 风格文件的报告方式。"
+  },
+  "impl-tsp-official-construct": {
+    "title": "官方TSP构造：k-NN列表+最近邻模板",
+    "summary": "评估器从城市0开始，每步从最近邻矩阵提供至多 neighbor_size（min(50,n)）个未访问城市，并强制最后一个城市。模板返回距离 argmin：最近邻。"
+  },
+  "impl-tsp-or-opt-2": {
+    "title": "Or-opt-2：重定位2节点段，再2-opt与单节点VND",
+    "summary": "移除两个连续城市，用6边增量将其插入某邻居诱导边之后。与2-opt及重定位交替，直至新邻域不再改进。"
+  },
+  "impl-tsp-outcome-best": {
+    "title": "TSP构造精英：距离上的孤立度与两跳后悔值",
+    "summary": "头注释提及文献卡片 tsp_regret_insertion 与 tsp_farthest_insertion。但函数仍只返回下一城市：孤立度 = 到其余剩余节点的平均距离，后悔值 = 两跳距离减直接距离。"
+  },
+  "impl-tsp-relocation-vnd": {
+    "title": "单节点重定位VND及后续2-opt",
+    "summary": "移除一个节点，若增量严格为负则重插到某邻居诱导边之后；随后执行2-opt。重复直至无重定位可改进。"
+  },
+  "impl-tsp-restricted-3opt": {
+    "title": "受限3-opt：邻居诱导边三元组上的四种重连模式",
+    "summary": "断开三条边。模式：反转B与C；交换B与C；C后反转B；反转C后B。候选第二与第三边取自端点的邻居列表。每次接受后重新收敛较早的邻域。"
+  },
+  "impl-tsp-search-controller": {
+    "title": "TSP控制器：在冻结局部搜索原语上演化计划",
+    "summary": "演化函数仅以整数预算与相对增益停止条件调度冻结原语 two_opt、relocate、or_opt_2、three_opt。底层搜索实现保持冻结。模板为 two_opt/relocate/three_opt。"
+  },
+  "method-lit-tsp-angular-angle-aware-nn": {
+    "title": "角度感知最近邻",
+    "summary": "以 DOI 为种子的 tsp_angular 规范论文。"
+  },
+  "method-lit-tsp-asymmetric-croes-2-opt-on-directed-distances": {
+    "title": "有向距离上的Croes 2-opt",
+    "summary": "Croes 指出2边交换适用于非对称 TSP 与对称 TSP。"
+  },
+  "method-lit-tsp-bottleneck-bottleneck-tsp-heuristic-context": {
+    "title": "瓶颈TSP启发式背景",
+    "summary": "以 DOI 为种子的 tsp_bottleneck 规范论文。"
+  },
+  "method-lit-tsp-clustered-intra-cluster-2-opt": {
+    "title": "簇内2-opt",
+    "summary": "以 DOI 为种子的 tsp_clustered 规范论文。"
+  },
+  "method-lit-tsp-colored-colored-traveling-salesman": {
+    "title": "着色旅行商问题",
+    "summary": "来源待核对：登记 DOI 的题名与方法名不符，步骤已撤回。"
+  },
+  "method-lit-tsp-construct-cheapest-insertion": {
+    "title": "最廉价插入",
+    "summary": "Rosenkrantz 等分析了最廉价插入与最近插入，以及最近邻。"
+  },
+  "method-lit-tsp-covering-covering-salesman-heuristic": {
+    "title": "覆盖旅行商启发式",
+    "summary": "以 DOI 为种子的 tsp_covering 规范论文。"
+  },
+  "method-lit-tsp-drone-agatz-truck-drone-tsp": {
+    "title": "Agatz卡车-无人机TSP",
+    "summary": "以 DOI 为种子的 tsp_drone 规范论文。"
+  },
+  "method-lit-tsp-dynamic-ausiello-et-al-online-tsp": {
+    "title": "Ausiello等在线TSP",
+    "summary": "以 DOI 为种子的 tsp_dynamic 规范论文。"
+  },
+  "method-lit-tsp-euclidean-improved-nn": {
+    "title": "改进最近邻算法",
+    "summary": "摘要描述一种确定性最近邻回路构造：反复加入最近的城市，与目标 Nearest Neighbor / next_node_score 入口一致。"
+  },
+  "method-lit-tsp-forbidden-2-opt-with-infeasible-edges-excluded": {
+    "title": "排除不可行边的2-opt",
+    "summary": "以 DOI 为种子的 tsp_forbidden 规范论文。"
+  },
+  "method-lit-tsp-fuel-khuller-gas-station-refueling": {
+    "title": "Khuller加油站/加油问题",
+    "summary": "来源待核对：登记 DOI 的题名与方法名不符，步骤已撤回。"
+  },
+  "method-lit-tsp-gtsp-two-phase-gtsp-meta-heuristic": {
+    "title": "两阶段GTSP元启发式",
+    "summary": "GTSP 论文：先群组排序，再节点选择。"
+  },
+  "method-lit-tsp-large-chained-lin-kernighan": {
+    "title": "链式Lin-Kernighan",
+    "summary": "面向超大规模 TSPLIB 算例的链式 Lin-Kernighan。"
+  },
+  "method-lit-tsp-large-lin-kernighan": {
+    "title": "Lin-Kernighan",
+    "summary": "原始变深度 TSP 启发式（Lin 与 Kernighan，1973）。"
+  },
+  "method-lit-tsp-local-lin-3-opt": {
+    "title": "Lin 3-opt",
+    "summary": "以 DOI 为种子的 tsp_local 规范论文。"
+  },
+  "method-lit-tsp-metric-nearest-neighbor": {
+    "title": "最近邻",
+    "summary": "Rosenkrantz 等分析了度量 TSP 的最近邻构造。"
+  },
+  "method-lit-tsp-minmax-min-max-multiple-tsp": {
+    "title": "最小最大多旅行商问题",
+    "summary": "以 DOI 为种子的 tsp_minmax 规范论文。"
+  },
+  "method-lit-tsp-mtsp-two-phase-heuristic-algorithm-tpha": {
+    "title": "两阶段启发式算法（TPHA）",
+    "summary": "面向 mTSP：先以 K-Means 划分区域，再逐区域规划路径。"
+  },
+  "method-lit-tsp-mtsp-vns-ga-with-polar-coordinate-classification": {
+    "title": "极坐标分类的VNS-GA",
+    "summary": "均衡 mTSP 元启发式：极坐标初始化加 VNS-GA。"
+  },
+  "method-lit-tsp-multiobjective-weighted-sum-nn": {
+    "title": "加权和最近邻",
+    "summary": "以 DOI 为种子的 tsp_multiobjective 规范论文。"
+  },
+  "method-lit-tsp-neighborhoods-tspn-approximation-heuristic-context": {
+    "title": "TSPN近似/启发式背景",
+    "summary": "以 DOI 为种子的 tsp_neighborhoods 规范论文。"
+  },
+  "method-lit-tsp-noisy-robust-nn": {
+    "title": "鲁棒最近邻",
+    "summary": "以 DOI 为种子的 tsp_noisy 规范论文。"
+  },
+  "method-lit-tsp-open-path-nearest-neighbor": {
+    "title": "路径最近邻",
+    "summary": "同一最近邻构造用作哈密顿路径（不返回）。"
+  },
+  "method-lit-tsp-orienteering-golden-orienteering": {
+    "title": "Golden定向问题",
+    "summary": "以 DOI 为种子的 tsp_orienteering 规范论文。"
+  },
+  "method-lit-tsp-pdp-adaptive-large-neighborhood-search-alns-for-pdptw": {
+    "title": "PDPTW的自适应大邻域搜索（ALNS）",
+    "summary": "Ropke 与 Pisinger 面向带时间窗配对取送货的 ALNS。"
+  },
+  "method-lit-tsp-pdp-network-flow-bulk-pickup-delivery-heuristic": {
+    "title": "网络流大宗取送货启发式",
+    "summary": "面向大宗配对取送货的网络流松弛启发式。"
+  },
+  "method-lit-tsp-prize-balas-prize-collecting-tsp": {
+    "title": "Balas奖励收集TSP",
+    "summary": "以 DOI 为种子的 tsp_prize 规范论文。"
+  },
+  "method-lit-tsp-purchaser-golden-traveling-purchaser": {
+    "title": "Golden旅行采购问题",
+    "summary": "以 DOI 为种子的 tsp_purchaser 规范论文。"
+  },
+  "method-lit-tsp-sop-precedence-insertion": {
+    "title": "优先约束插入",
+    "summary": "以 DOI 为种子的 tsp_sop 规范论文。"
+  },
+  "method-lit-tsp-stochastic-jaillet-a-priori-tsp": {
+    "title": "Jaillet先验TSP",
+    "summary": "面向节点按概率出现的 TSP 的先验优化。"
+  },
+  "method-lit-tsp-time-dependent-malandraki-daskin-time-dependent-tsp": {
+    "title": "Malandraki-Daskin时间依赖TSP",
+    "summary": "以 DOI 为种子的 tsp_time_dependent 规范论文。"
+  },
+  "method-lit-tsp-tw-generalized-insertion-heuristic-tsptw": {
+    "title": "广义插入启发式（TSPTW）",
+    "summary": "原始 TSPTW 插入构造：含邻域插入、再优化、可行性/回溯，以及移除重插后优化。"
+  },
+  "method-tsp-double-bridge-ils": {
+    "title": "双桥扰动加邻域2-opt的ILS",
+    "summary": "确定性四切双桥，再以邻域2-opt重新收敛，仅保留严格改进。"
+  },
+  "method-tsp-nearest-neighbor-construct": {
+    "title": "k-NN候选列表上的最近邻",
+    "summary": "官方 TSP 模板：在至多50个最近未访问城市中取距离 argmin；强制最后一个城市。"
+  },
+  "method-tsp-or-opt-2": {
+    "title": "Or-opt-2双城市段重定位",
+    "summary": "以6边增量将两个连续城市整块重定位，再做2-opt与单节点VND。"
+  },
+  "method-tsp-relocation": {
+    "title": "邻域受限单节点重定位",
+    "summary": "若6项增量严格为负，将一个城市移到某邻居诱导边，再做2-opt。"
+  },
+  "method-tsp-restricted-3opt": {
+    "title": "邻域受限3-opt：四种重连模式",
+    "summary": "以四种非2-opt模式重连三条边；候选边来自邻居列表。"
+  },
+  "method-tsp-two-opt": {
+    "title": "main上的邻域受限2-opt回路修复",
+    "summary": "基于几何k近邻图的最优改进2-opt，作用于已构建的回路。"
+  },
+  "problem-lit-tsp-angular": {
+    "title": "角度度量TSP（文献二级）",
+    "summary": "代价使用转向角。"
+  },
+  "problem-lit-tsp-asymmetric": {
+    "title": "非对称TSP（文献二级）",
+    "summary": "有向距离，d(i,j) 可能不同于 d(j,i)。"
+  },
+  "problem-lit-tsp-bottleneck": {
+    "title": "瓶颈TSP（文献二级）",
+    "summary": "最小化最长边。"
+  },
+  "problem-lit-tsp-clustered": {
+    "title": "聚类TSP（文献二级）",
+    "summary": "城市分组；以簇为单位访问。"
+  },
+  "problem-lit-tsp-colored": {
+    "title": "着色TSP（文献二级）",
+    "summary": "颜色/类别访问约束。"
+  },
+  "problem-lit-tsp-construct": {
+    "title": "纯构造TSP（文献二级）",
+    "summary": "逐城市构建回路。"
+  },
+  "problem-lit-tsp-covering": {
+    "title": "覆盖旅行商（文献二级）",
+    "summary": "一个顶点覆盖其邻居。"
+  },
+  "problem-lit-tsp-drone": {
+    "title": "带无人机TSP（文献二级）",
+    "summary": "卡车加无人机。"
+  },
+  "problem-lit-tsp-dynamic": {
+    "title": "动态/在线TSP（文献二级）",
+    "summary": "城市随时间逐步揭示。"
+  },
+  "problem-lit-tsp-euclidean": {
+    "title": "欧氏TSP（文献二级）",
+    "summary": "带欧氏距离的完全图。"
+  },
+  "problem-lit-tsp-forbidden": {
+    "title": "禁用边（文献二级）",
+    "summary": "部分边不可使用。"
+  },
+  "problem-lit-tsp-fuel": {
+    "title": "燃料/补给TSP（文献二级）",
+    "summary": "必须访问补给点。"
+  },
+  "problem-lit-tsp-gtsp": {
+    "title": "广义TSP（文献二级）",
+    "summary": "每簇恰访问一个城市。"
+  },
+  "problem-lit-tsp-large": {
+    "title": "大规模欧氏TSP（文献二级）",
+    "summary": "n 达数千；局部性很重要。"
+  },
+  "problem-lit-tsp-local": {
+    "title": "局部搜索TSP（文献二级）",
+    "summary": "改进一条完整回路。"
+  },
+  "problem-lit-tsp-metric": {
+    "title": "度量TSP（文献二级）",
+    "summary": "距离满足三角不等式。"
+  },
+  "problem-lit-tsp-minmax": {
+    "title": "最小最大mTSP（文献二级）",
+    "summary": "最小化最长旅行商回路。"
+  },
+  "problem-lit-tsp-mtsp": {
+    "title": "多旅行商问题（文献二级）",
+    "summary": "多名旅行商从一个车场出发。"
+  },
+  "problem-lit-tsp-multiobjective": {
+    "title": "多目标TSP（文献二级）",
+    "summary": "多个代价函数。"
+  },
+  "problem-lit-tsp-neighborhoods": {
+    "title": "带邻域TSP（文献二级）",
+    "summary": "访问区域而非点。"
+  },
+  "problem-lit-tsp-noisy": {
+    "title": "噪声/黑箱距离（文献二级）",
+    "summary": "距离 oracle 含噪声。"
+  },
+  "problem-lit-tsp-open": {
+    "title": "开放TSP/哈密顿路径（文献二级）",
+    "summary": "路径每城恰访问一次，不返回。"
+  },
+  "problem-lit-tsp-orienteering": {
+    "title": "定向/选择性TSP（文献二级）",
+    "summary": "在长度预算内最大化奖励。"
+  },
+  "problem-lit-tsp-pdp": {
+    "title": "带取送货TSP（文献二级）",
+    "summary": "配对取送货。"
+  },
+  "problem-lit-tsp-prize": {
+    "title": "奖励收集TSP（文献二级）",
+    "summary": "可选城市带奖励与惩罚。"
+  },
+  "problem-lit-tsp-purchaser": {
+    "title": "旅行采购问题（文献二级）",
+    "summary": "从各市场购买物品。"
+  },
+  "problem-lit-tsp-sop": {
+    "title": "顺序排序/优先约束（文献二级）",
+    "summary": "访问顺序上的优先约束。"
+  },
+  "problem-lit-tsp-stochastic": {
+    "title": "随机TSP（文献二级）",
+    "summary": "距离或节点出现与否随机。"
+  },
+  "problem-lit-tsp-time-dependent": {
+    "title": "时间依赖TSP（文献二级）",
+    "summary": "行驶时间取决于出发时刻。"
+  },
+  "problem-lit-tsp-tw": {
+    "title": "带时间窗TSP（文献二级）",
+    "summary": "在时间窗内访问城市。"
+  },
+  "problem-tsp": {
+    "title": "TSP构造（k-NN列表上选下一城市）",
+    "summary": "在截断最近邻列表上演化 select_next_node；强制最后一城；从0开始。"
+  }
+}

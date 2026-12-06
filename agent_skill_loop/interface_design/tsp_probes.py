@@ -8,7 +8,7 @@ from typing import Any
 
 from .contracts import GateFailure, InterfaceDesign
 from .tsp_adapter import TSP_PROTOCOL_ID
-from .tsp_templates import TSP_CONSTRUCTIVE, TSP_GUIDED_INSERTION
+from .tsp_templates import TSP_CONSTRUCTIVE, TSP_GUIDED_INSERTION, TSP_GUIDED_INSERTION_KNN
 from .validator import GateProbeContext, GateProbeResult, ProblemGateProbeSpec, register_problem_gate_probe
 
 _GATE4 = "dual_action_causal_sensitivity"
@@ -45,7 +45,7 @@ def _gate4(context: GateProbeContext) -> GateProbeResult:
     design = context.design
     if design.template_id == TSP_CONSTRUCTIVE:
         preferences = (("-unvisited_nodes", 1), ("1.0 * (unvisited_nodes == 2)", 2))
-    elif design.template_id == TSP_GUIDED_INSERTION:
+    elif design.template_id in (TSP_GUIDED_INSERTION, TSP_GUIDED_INSERTION_KNN):
         preferences = (("-unvisited_nodes", [1, 0, 5]), ("unvisited_nodes", [4, 0, 5]))
     else:
         raise ValueError(f"unsupported_tsp_causal_probe:{design.template_id}")

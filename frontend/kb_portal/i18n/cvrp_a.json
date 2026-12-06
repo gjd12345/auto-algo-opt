@@ -1,0 +1,190 @@
+{
+  "evidence-bench-cvrplib-abpx-standard": {
+    "title": "CVRPLib运筹金标准：Set A/B/P（74）加Set X（100）核验",
+    "summary": "锁定完整174算例CVRPLib运筹金标准（74个Set A/B/P加全部100个Uchoa Set X，分层为X-S/X-M/X-L），含TSPLIB EUC_2D最近整数（nint）核验及Set X 100/100零误差.sol重算。"
+  },
+  "evidence-bench-eohs-multi-problem-protocol": {
+    "title": "EoH-S多问题基准协议与表1-3（OBP/TSP/CVRP/OR库）",
+    "summary": "固化EoH-S（AAAI 2026，arXiv:2508.03082）跨OBP（表1）、合成TSP与CVRP（表2）及OR标准库CVRPLib/TSPLib/BPPLib（表3）的多问题CPI协议，并与本地重算物理隔离。"
+  },
+  "evidence-bench-heuragenix-and-cobench": {
+    "title": "HeurAgenix与CO-Bench（36个CO问题）PDF核验基准",
+    "summary": "经原始PDF核验的表格：HeurAgenix（arXiv:2506.15196附录F表5-6：CVRPLib 6算例均值6.49%，TSPLIB 13算例均值0.50%，MKP/JSSP/MaxCut）与CO-Bench（arXiv:2504.04310图3：FunSearch 0.842、EoH 0.840、Classical 0.797、ReEvo 0.774）。"
+  },
+  "evidence-bench-reevo-aco-gls-nco": {
+    "title": "ReEvo（NeurIPS 2024）基准协议与PDF核验表1-3",
+    "summary": "ReEvo（arXiv:2402.01145）经原始PDF核验的基准表：表1（KGLS-ReEvo TSP20-200）、表2（TSPLIB构造）、表3（TSP-NCO与CVRP-NCO 200/500/1000），并对§5.2 ACO图2如实标注待核验。"
+  },
+  "evidence-cvrp-depot-start-phase-h003": {
+    "title": "仓库出发步径向排序相变与反事实因果替换实证",
+    "summary": "对s_alpha(0,j)=(1-alpha)*d(0,j)，最小化排序在alpha=1处切换；严格保留冻结V0的途中代码、仅替换V0的仓库出发步，使P0-120总路长降7.9730%（22.3910→20.6058，95%配对Bootstrap置信区间[6.88%, 9.00%]，94/120胜）；存档V0_decoupled_theory还在1/24,397个途中状态（heldout-200-08）漏用-1e-6*dem平局判据，得7.9628%（20.6081，94/120胜）。"
+  },
+  "evidence-cvrp-scale-collapse-h001": {
+    "title": "绝对带宽门控与二次载荷敏感导致的坐标缩尺崩溃机理",
+    "summary": "证明冻结规则C在坐标缩尺s=1e-3下+207%的崩溃是门控×载荷串联机制：混合单位带宽band=1e-3*(span+1.0)使门控开启率由1.7%升至84.3%，而cap_term/base按O(1/s^2)爆炸（双对数斜率-1.994）。"
+  },
+  "evidence-cvrp-selection-complementarity-h010": {
+    "title": "多尺度互补构造、折外选择边界与迁移局限分析",
+    "summary": "量化SBS相对Oracle（VBS）的互补性随规模收缩、选择器分段计时（feat+infer+solve）、hetero-288上cv12/loro48/loso3的正负折外结果，以及从64算例选择集到外部隔离的120算例最终验收集的冻结跨套件迁移。"
+  },
+  "evidence-cvrp-stage2-math-discoveries-h004-h009": {
+    "title": "径向内旋、负荷率与容量自适应主动早返核心数学规律汇编",
+    "summary": "汇编第1至7轮发现并经核验的6项第2阶段数学机制：主动早返（sigma<tau）、伸长比rho、两阶段rem_routes出发、余弦定理cos(theta_0)、纯状态内旋alpha_eff，以及AST安全的孤立紧迫度d_nn。"
+  },
+  "evidence-m6-wave2-b1-decoupled-pareto-20261127": {
+    "title": "停滞重启与风险上界自适应早停解耦及帕累托前沿",
+    "summary": "4分支审计记录：风险上界早停分支平均节省12.0%请求，并在请求开销与盲测损失上给出2个经验帕累托点；盲测平均带符号后悔值为-0.3866%。"
+  },
+  "evidence-m6-wave4-b2-clean-sandbox-20261127": {
+    "title": "零绕过数值沙箱诊断与自修复消融实证",
+    "summary": "有效脚本执行从首轮试点14/18（77.8%）提升到加固试点10/10（100%），完整30单元消融为62/69（89.86%）；全量审计记录gate_bypass_count=0。"
+  },
+  "impl-cvrp-expert-router": {
+    "title": "CVRP专家路由器：在冻结构造专家上演化select_expert",
+    "summary": "从coords/demands/capacity计算9个数值算例特征；4个冻结构造专家（哈希写入契约）预先评估，候选仅把特征映射到一个expert_id。适应度为平均相对"
+  },
+  "impl-cvrp-final-batch-best": {
+    "title": "CVRP构造精英：最远种子加节约值作下一节点评分",
+    "summary": "从仓库选最远可行客户；途中若rest_capacity/demands.max()>0.4，则最大化dist(depot,u)+dist(depot,current)-dist(current,u)，即把CW节约公式用作下一节点评分。"
+  },
+  "impl-cvrp-official-broad": {
+    "title": "CVRP构造广域训练器（同原语，更多算例）",
+    "summary": "官方构造评估器的广域子类；演化函数仍是在可行客户中选取下一节点的select_next_node。"
+  },
+  "impl-cvrp-official-construct": {
+    "title": "官方CVRP构造：最近可行客户",
+    "summary": "评估器负责容量过滤，并在无客户可装时强制返仓；模板返回最近的可行未访问客户，返回0表示提前返仓。这不是Clarke–Wright合并。"
+  },
+  "impl-cvrp-outcome-best": {
+    "title": "CVRP构造精英：远先种子后最近与离仓距离混合",
+    "summary": "头注引用卡片cvrp_far_first与cvrp_regret_insertion。代码：从仓库选仓库距离最大者；途中最小化归一化到当前点距离减归一化到仓库距离。代码中无后悔插入。"
+  },
+  "impl-cvrp-xfer-local": {
+    "title": "跨问题local_only CVRP精英：远30%后悔种子后节约或返仓",
+    "summary": "从仓库出发：在按仓库距离最远30%的客户中选（次优减最优）插入绕行最大者；途中若capacity_ratio>0.4复用节约公式，否则最近或返仓。"
+  },
+  "impl-cvrp-xfer-mixed": {
+    "title": "跨问题mixed_abstract CVRP精英：最近/节约/后悔/需求加权",
+    "summary": "从仓库选最远客户；途中评分=-0.3*d(current,u)+0.4*savings+0.2*(d(depot,u)-d(current,u))+0.1*demand/rest；若服务绕行>1.5*返程且容量紧张可返仓。"
+  },
+  "method-cvrp-cheapest-regret-insertion": {
+    "title": "标准车辆路径问题最小插入增量与 Regret-k 后悔值构造",
+    "summary": "无时间窗的标准CVRP路径插入：在并行路径间比较最小绕行最省插入与Regret-k（k=2,3）前瞻插入，并与Solomon VRPTW插入明确区分。"
+  },
+  "method-cvrp-far-regret-seed": {
+    "title": "最远30%仓库种子加插入绕行后悔值后节约或返仓",
+    "summary": "从仓库出发，在按距离最远30%的客户中选（次优减最优）绕行最大者；途中复用节约公式或返仓。"
+  },
+  "method-cvrp-frozen-c-near-tie": {
+    "title": "冻结概念验证规则C：线性径向评分与绝对近平局容量带",
+    "summary": "冻结概念验证构造规则C（名义尺度s=1时在shared_diagnostic_6上为10.9197），其混合单位近平局门控带宽band=1e-3*(span+1.0)触发O(1/s^2)容量适配载荷，在坐标尺度s=1e-3下导致+207%崩溃。"
+  },
+  "method-cvrp-inter-2opt-star": {
+    "title": "标准CVRP路径间2-opt*（尾段交换）",
+    "summary": "在两条CVRP路径各断开一条边并交叉重连其尾段（正序或逆序），要求前缀加后缀载荷满足容量Q。"
+  },
+  "method-cvrp-inter-relocate": {
+    "title": "标准CVRP路径间1-0重定位加路径内2-opt（cw_relocate_2opt）",
+    "summary": "Budgeted inter-route 1-0 customer relocation with capacity-feasibility guards alternating with intra-route 2-opt (tested as cw_relocate_2opt across all 7 受控实验阶段 suites)."
+  },
+  "method-cvrp-inter-swap": {
+    "title": "标准CVRP路径间1-1交换（客户互换）",
+    "summary": "当交换后两条路径载荷均满足容量Q且总距离严格下降时，将路径A的一个客户与路径B的一个客户互换。"
+  },
+  "method-cvrp-intra-2opt": {
+    "title": "标准CVRP路径内2-opt边反转（cw_2opt）",
+    "summary": "Deterministic O(1)-delta intra-route 2-opt edge reversal applied per CVRP route (tested as cw_2opt on top of parallel Clarke-Wright across all 7 受控实验阶段 suites)."
+  },
+  "method-cvrp-intra-or-opt": {
+    "title": "标准CVRP路径内Or-opt连续段重定位",
+    "summary": "用O(1)增量评估，将长度L∈{1, 2, 3}的连续链重定位到同一CVRP路径内更优的边位置。"
+  },
+  "method-cvrp-lns-shaw-regret": {
+    "title": "标准CVRP大邻域搜索（LNS/Shaw-Regret破坏修复）",
+    "summary": "标准CVRP的破坏修复元启发式：将Shaw相关性/最差/随机破坏算子与最省插入及Regret-k修复配对，并施加显式时间预算。"
+  },
+  "method-cvrp-nearest-feasible-construct": {
+    "title": "最近可行客户构造",
+    "summary": "官方CVRP模板：在容量可行的未访问客户中选最近者；返回0即返仓。"
+  },
+  "method-cvrp-petal-cluster-construct": {
+    "title": "CVRP花瓣式先聚类后路径与集合划分启发式",
+    "summary": "扩展极角Sweep：枚举可行的连续角度花瓣，并对花瓣求解集合划分动态规划或整数规划，形成完整CVRP路径。"
+  },
+  "method-cvrp-s2-r5-spiral": {
+    "title": "纯状态无量纲内旋角相干与容量自适应早返规则",
+    "summary": "严格尺度不变的CVRP select_next_node启发式，结合两阶段仓库出发、纯状态内旋alpha_eff、伸长比rho、cos(theta_0)与自适应早返；在ana72上选出，相对配对对照使P0-120总路长降4.92%[4.22%, 5.67%]（109/120胜）。"
+  },
+  "method-cvrp-s2-r7-iso": {
+    "title": "孤立客户紧迫度与连续主动早返构造规则",
+    "summary": "第2阶段第7轮自主数学构造规则：结合AST安全的最近未访问孤立紧迫度（-0.24*d_nn）、伸长比rho、余弦定理cos(theta_0)、两阶段仓库出发与连续早返；在聚类分布上是最强的逐点规则。"
+  },
+  "method-cvrp-savings-next-node": {
+    "title": "节约公式用作下一节点评分",
+    "summary": "一个冻结精英在构造路径时最大化dist(depot,u)+dist(depot,current)-dist(current,u)。"
+  },
+  "method-cvrp-vns": {
+    "title": "标准CVRP变邻域搜索（VNS/RVND）",
+    "summary": "标准CVRP通用VNS/随机变邻域下降：抖动扰动与在{2-opt、Or-opt、relocate、swap、2-opt*}上的确定性下降相结合，区别于DARP的VNS条目。"
+  },
+  "method-lit-cvrp-2e-perboli-two-echelon-vrp": {
+    "title": "Perboli两级VRP",
+    "summary": "cvrp_2e的DOI溯源正典论文。"
+  },
+  "method-lit-cvrp-basic-nearest-neighbor-visit-order": {
+    "title": "最近邻访问顺序",
+    "summary": "摘要称用最近邻确定访问顺序，即按邻近度为下一客户评分。"
+  },
+  "method-lit-cvrp-clustered-gillett-miller-sweep": {
+    "title": "Gillett-Miller扫描法",
+    "summary": "扫描法：先极角聚类，再路径构造与改进。"
+  },
+  "method-lit-cvrp-construct-clarke-wright-savings-merge": {
+    "title": "Clarke-Wright节约值合并",
+    "summary": "经典并行Clarke-Wright路径端点节约值合并（1964），含本地全路径实现，及跨合成、EoH-S与CVRPLib A/B/P/X的多套件基准证据。"
+  },
+  "method-lit-cvrp-dynamic-online-feasible-nn": {
+    "title": "在线可行最近邻",
+    "summary": "cvrp_dynamic的DOI溯源正典论文。"
+  },
+  "method-lit-cvrp-large-toth-vigo-granular-tabu": {
+    "title": "Toth-Vigo粒度禁忌搜索",
+    "summary": "cvrp_large的DOI溯源正典论文。"
+  },
+  "method-lit-cvrp-loading-tabu-search-for-2l-cvrp": {
+    "title": "2L-CVRP禁忌搜索",
+    "summary": "带二维装载约束的CVRP；禁忌搜索将装箱与路径耦合。"
+  },
+  "method-lit-cvrp-local-granular-tabu-search": {
+    "title": "粒度禁忌搜索",
+    "summary": "Toth与Vigo的GTS：在大幅缩减的邻域上进行禁忌搜索。"
+  },
+  "method-lit-cvrp-minveh-solomon-insertion-minimise-vehicles": {
+    "title": "Solomon插入（最小化车辆数）",
+    "summary": "以车队规模为首要目标时，Solomon启发式是标准构造族。"
+  },
+  "method-lit-cvrp-mo-jozefowiez-multi-objective-vrp": {
+    "title": "Jozefowiez多目标VRP",
+    "summary": "cvrp_mo的DOI溯源正典论文。"
+  },
+  "method-lit-cvrp-multitrip-multi-trip-vrp-heuristic": {
+    "title": "多行程VRP启发式",
+    "summary": "cvrp_multitrip的DOI溯源正典论文。"
+  },
+  "method-lit-cvrp-prize-prize-distance-greedy": {
+    "title": "收益/距离贪心",
+    "summary": "cvrp_prize的DOI溯源正典论文。"
+  },
+  "method-lit-cvrp-site-site-dependent-vrp": {
+    "title": "站点依赖VRP",
+    "summary": "来源待核对：登记 DOI 的题名与方法名不符，步骤已撤回。"
+  },
+  "method-lit-cvrp-stochastic-expected-demand-nn": {
+    "title": "期望需求最近邻",
+    "summary": "cvrp_stochastic的DOI溯源正典论文。"
+  },
+  "method-lit-cvrp-td-malandraki-daskin-tdvrp-heuristics": {
+    "title": "Malandraki-Daskin时变VRP启发式",
+    "summary": "时变VRP的模型表述与启发式。"
+  }
+}

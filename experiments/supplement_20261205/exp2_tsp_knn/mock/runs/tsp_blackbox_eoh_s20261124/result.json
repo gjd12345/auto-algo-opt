@@ -1,0 +1,84 @@
+{
+  "binding": {
+    "cell": "supplement_tsp_blackbox_eoh_s20261124_mock",
+    "mode": "mock",
+    "cap": 4,
+    "template": [
+      "tsp_constructive_step",
+      "v1"
+    ],
+    "model": null,
+    "endpoint": null,
+    "operators": [
+      "e1",
+      "e2",
+      "m1",
+      "m2",
+      "m3"
+    ],
+    "solve_deadline_ms": 500,
+    "template_source_sha256": "375d1c0196a8f5ad8beff8f8bcf11726078682eb39562ed060e1de87435fca87"
+  },
+  "frozen_solver": {
+    "schema_version": "frozen-interface-solver/v2",
+    "solver_id": "supplement_tsp_blackbox_eoh_s20261124_mock",
+    "display_name": "tsp_blackbox_eoh",
+    "problem_family": "tsp",
+    "paradigm": "sequential_construct",
+    "interface": "tsp_constructive_step/v1:select_next_city",
+    "template_id": "tsp_constructive_step",
+    "template_version": "v1",
+    "template_source_sha256": "375d1c0196a8f5ad8beff8f8bcf11726078682eb39562ed060e1de87435fca87",
+    "postprocess_mode": "none",
+    "template_options": {},
+    "hook_name": "select_next_city",
+    "hook_code": "def select_next_city(current_node, unvisited_nodes, distance_matrix):\n    return -distance_matrix[current_node, unvisited_nodes]",
+    "hook_code_sha256": "6fe036ea835e44cf2905d04d5e0faca8d0bca56ae56e606c29fb36bc42168231",
+    "design_sha256": "bdfe38ad7a6d9d4b06b7999fad10d476dc9f70d0dd0997084dd0f60ef14f5f96",
+    "origin_run": "C:\\Users\\24294\\Projects\\auto-algo-opt\\experiments\\supplement_20261205\\exp2_tsp_knn\\mock\\runs\\tsp_blackbox_eoh_s20261124\\eoh",
+    "kb_release_id": "disabled",
+    "kb_entry_id": null,
+    "cited_kb_ids": [],
+    "diagnostic_ref": null,
+    "description": "Milestone 2 EoH (mock) evolved `select_next_city` under `tsp_constructive_step/v1` (postprocess=none); tsp_m31_dev_36 mean=79221.8831 vs baseline=79221.8831.",
+    "default_budget_ms": 500.0,
+    "protocol_id": "tsp/v1",
+    "hook_specs": [
+      {
+        "name": "select_next_city",
+        "signature": [
+          "current_node",
+          "unvisited_nodes",
+          "distance_matrix"
+        ],
+        "output_shape_arg": "unvisited_nodes"
+      }
+    ],
+    "hook_implementations": {
+      "select_next_city": "def select_next_city(current_node, unvisited_nodes, distance_matrix):\n    return -distance_matrix[current_node, unvisited_nodes]"
+    },
+    "hook_hashes": {
+      "select_next_city": "6fe036ea835e44cf2905d04d5e0faca8d0bca56ae56e606c29fb36bc42168231"
+    },
+    "bundle_hash": "5bdf01c08dc412c732e4a28461c04e230717edd50a1909b8bb49347dc462de13",
+    "hook_contract_sha256": "b1b3d5443c26b634ec25ae449e9829b74695f4819f40103d5c8e006c6628a58d"
+  },
+  "dev": {
+    "baseline_objective": 79221.883115,
+    "best_objective": 79221.883115,
+    "evaluations_total": 6,
+    "evaluations_valid": 6,
+    "evolved_count": 4,
+    "eoh_status": "completed"
+  },
+  "search_cost": {
+    "requests": 0,
+    "token_records": 0,
+    "prompt_tokens": null,
+    "completion_tokens": null
+  },
+  "artifacts": {
+    "frozen_solver_sha256": "1567f1c0f357693706b4de9d6df8e22439f2c5d150cbef5d18bdbf355d77c08b",
+    "resource_ledger_sha256": "fb06e147e7e23cde168fdad1b78272326dff3ff69e81d281ad2f4a5665ac8a63"
+  }
+}

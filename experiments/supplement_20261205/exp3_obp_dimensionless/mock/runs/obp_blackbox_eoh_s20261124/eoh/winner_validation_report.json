@@ -1,0 +1,105 @@
+{
+  "schema_version": "m2-interface-validation-report/v1",
+  "passed": true,
+  "design_id": "obp_online_priority_v1",
+  "design_sha256": "cf031441e16ca806f53de880bceda4a3aef452bcf124119af5dcc6b294c4b6ba",
+  "template_id": "obp_online_priority",
+  "template_version": "v1",
+  "template_source_sha256": "03040ab65322ab04abd19983dc276e2f1a9bb542359b433a08b0392f72418552",
+  "hook_code_sha256": "d7d2c5cb07a124d52825834a84de2b35f1de6fb296745ccb10bbfccaf8998c86",
+  "gates": [
+    {
+      "gate_id": 1,
+      "gate_name": "ast_whitelist",
+      "passed": true,
+      "failure_count": 0
+    },
+    {
+      "gate_id": 2,
+      "gate_name": "template_and_signature",
+      "passed": true,
+      "failure_count": 0
+    },
+    {
+      "gate_id": 3,
+      "gate_name": "subprocess_feasibility",
+      "passed": true
+    },
+    {
+      "gate_id": 4,
+      "gate_name": "dual_action_causal_sensitivity",
+      "passed": true
+    },
+    {
+      "gate_id": 5,
+      "gate_name": "budget_and_scale_diagnostics",
+      "passed": true
+    }
+  ],
+  "failures": [],
+  "diagnostics": {
+    "candidate_timeout_s": 20.0,
+    "instance_time_budget_ms": 500.0,
+    "hook_bundle": {
+      "hook_hashes": {
+        "priority": "d7d2c5cb07a124d52825834a84de2b35f1de6fb296745ccb10bbfccaf8998c86"
+      },
+      "bundle_hash": "1aa41b7a789decb07641799840f57a8d04e178c0cd92ff718d7cf1808c68a86c",
+      "hook_contract_sha256": "ff035f65739bfcd07307433050411ac133227a6fd72f822e3da45b477a1455df"
+    },
+    "gate2": {
+      "template_source_sha256": "03040ab65322ab04abd19983dc276e2f1a9bb542359b433a08b0392f72418552",
+      "advisory_deadline_supported": true
+    },
+    "gate3": {
+      "n_instances": 2,
+      "objective": 2.5,
+      "outcomes": [
+        "completed",
+        "completed"
+      ],
+      "timeout_kind": null,
+      "outer_timeout_s": 20.0
+    },
+    "gate4": {
+      "prefer_first_decisions": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "prefer_last_decisions": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "prefix_length": 4,
+      "prefix_variants": 3,
+      "prefix_trace_equal": true
+    },
+    "gate5": {
+      "n_instances": 2,
+      "objective": 166.0,
+      "outcomes": [
+        "completed",
+        "completed"
+      ],
+      "timeout_kind": null,
+      "outer_timeout_s": 20.0,
+      "solve_deadline_ms": 500.0,
+      "stress_completed": 2,
+      "scale_factors": [
+        0.001,
+        1.0,
+        1000.0
+      ],
+      "scale_equivalent": true,
+      "scale_bins_used": [
+        5,
+        5,
+        5
+      ]
+    }
+  }
+}
