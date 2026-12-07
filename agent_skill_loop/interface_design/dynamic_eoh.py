@@ -460,6 +460,11 @@ class DynamicInterfaceProblem(BaseProblem):
             "worker_wall_ms": resp.get("worker_wall_ms"),
             "subprocess_overhead_ms": resp.get("subprocess_overhead_ms"),
         }
+        if "timed_profile" in resp:
+            row.update({
+                "timed_profile": resp["timed_profile"],
+                "timed_profile_source_sha256": resp["timed_profile_source_sha256"],
+            })
         for key in ("n200_latency_diagnostics", "multiscale_latency_diagnostics", "c2_joint_latency_diagnostics"):
             if key in resp:
                 row[key] = resp[key]

@@ -59,6 +59,7 @@ from .contracts import (
 )
 from .fleet_exact_k import FLEET_EXACT_K_TEMPLATE_KEY
 from .templates import TemplateSpec, get_template_spec, run_cvrp_parallel_merge_static_v2
+from .timed_cvrp import bilevel_phase_budgets, bilevel_timing_enabled, run_bilevel_timed_cvrp
 
 _NUMPY_ROOTS = frozenset({"np", "numpy"})
 _MATH_ROOTS = frozenset({"math"})
@@ -701,14 +702,16 @@ class _TimedCvrpIncumbents:
 
     def __init__(
         self, start_s: float, budget_ms: float, distance_matrix: np.ndarray, target_k: int | None,
-        *, enforce_fleet_cap: bool,
+        *, enforce_fleet_cap: bool, capture_first: bool = False,
     ) -> None:
         self.start_s = start_s
         self.budget_ms = budget_ms
         self.distance_matrix = distance_matrix
         self.target_k = target_k
         self.enforce_fleet_cap = enforce_fleet_cap
+        self.capture_first = capture_first
         self.candidates: dict[str, tuple[float, float, Sequence[Sequence[int]]]] = {}
+        self.first_candidates: dict[str, tuple[float, float, Sequence[Sequence[int]]]] = {}
 
     def record(
         self, routes: Collection[Sequence[int]], objective_hint: float | None = None,
@@ -731,12 +734,18 @@ class _TimedCvrpIncumbents:
         applicable = ("", "_exact_k") if count == self.target_k else ("",)
         for fleet_suffix in applicable:
             current = self.candidates.get(fleet_suffix)
-            if current is None or objective_hint < current[0]:
+            is_best = current is None or objective_hint < current[0]
+            is_first = self.capture_first and fleet_suffix not in self.first_candidates
+            if is_best or is_first:
                 if snapshot is None:
                     # Merge steps replace route lists. Their prior lists can be
                     # borrowed and normalized after the solve clock stops.
                     snapshot = tuple(routes) if stable_routes else normalize_routes(tuple(routes))
-                self.candidates[fleet_suffix] = (objective_hint, elapsed_ms, snapshot)
+                entry = (objective_hint, elapsed_ms, snapshot)
+                if is_best:
+                    self.candidates[fleet_suffix] = entry
+                if is_first:
+                    self.first_candidates[fleet_suffix] = entry
 
     def verified(
         self,
@@ -745,10 +754,12 @@ class _TimedCvrpIncumbents:
         *,
         distance_convention: str,
         vehicle_limit_policy: str,
+        first: bool = False,
     ) -> dict[str, tuple[float, float]]:
         results: dict[str, tuple[float, float]] = {}
         verified_snapshots: dict[int, dict[str, Any]] = {}
-        for suffix, (_, elapsed_ms, routes) in self.candidates.items():
+        candidates = self.first_candidates if first else self.candidates
+        for suffix, (_, elapsed_ms, routes) in candidates.items():
             snapshot_id = id(routes)
             if snapshot_id not in verified_snapshots:
                 verified_snapshots[snapshot_id] = _cvrp_verify_solution(
@@ -787,6 +798,8 @@ def evaluate_hook_on_instance_inprocess(
     if solve_deadline_ms is not None:
         time_budget_ms = solve_deadline_ms
     derive_outer_timeout_s(1, time_budget_ms)
+    bilevel = bilevel_timing_enabled(template_id, template_version, postprocess_mode, template_options)
+    capture_timed_incumbents = capture_timed_incumbents or bilevel
     runner = tpl.runner
     guarded_v2 = runner is run_cvrp_parallel_merge_static_v2
     fleet_exact_k = (template_id, template_version) == FLEET_EXACT_K_TEMPLATE_KEY
@@ -836,19 +849,22 @@ def evaluate_hook_on_instance_inprocess(
         incumbents = _TimedCvrpIncumbents(
             t_solve0, time_budget_ms, solver_args[0], int(target_k) if target_k is not None else None,
             enforce_fleet_cap=vehicle_limit_policy == "strict_max_vehicles",
+            capture_first=bilevel,
         )
         incumbent_kwargs["record_incumbent"] = incumbents.record
+    runner_kwargs = {"postprocess_mode": postprocess_mode, **target_kwargs, **incumbent_kwargs}
+    if bilevel:
+        runner_kwargs = {**incumbent_kwargs, "template_runner": runner, "solve_start_s": t_solve0}
+        runner = run_bilevel_timed_cvrp
     try:
         with contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink), np.errstate(all="ignore"):
             solution, meta = runner(
                 *solver_args,
                 runner_hook,
-                postprocess_mode=postprocess_mode,
                 time_budget_ms=time_budget_ms,
                 template_options=template_options,
                 capture_merge_sequence=capture_merge_sequence,
-                **target_kwargs,
-                **incumbent_kwargs,
+                **runner_kwargs,
             )
     except Exception as exc:
         status = "error"
@@ -908,6 +924,8 @@ def evaluate_hook_on_instance_inprocess(
         budget_exhausted = True
     if fleet_exact_k and time_budget_ms is not None and solve_ms >= time_budget_ms:
         budget_exhausted = True
+    if bilevel and solve_ms > time_budget_ms:
+        budget_exhausted = True
     outcome_class = classify_outcome(
         valid=valid,
         status=status,
@@ -966,6 +984,23 @@ def evaluate_hook_on_instance_inprocess(
             verification.get("exact_vehicle_count") is True, evidence,
             timed_source_sha256=timed_source_sha256,
         ))
+        if bilevel:
+            out.update(bilevel_phase_budgets(time_budget_ms))
+            for key in ("search_stop_reason", "search_stage_cutoff", "search_stage_ms", "search_stage_overrun_ms",
+                        "final_postprocess_ran", "final_postprocess_stop_reason"):
+                out[key] = meta.get(key)
+            if not meta:
+                out["final_postprocess_ran"] = False
+                out["final_postprocess_stop_reason"] = "hook_error"
+            first_evidence = incumbents.verified(
+                instance, orig_refs, distance_convention=distance_convention,
+                vehicle_limit_policy=vehicle_limit_policy, first=True,
+            )
+            for suffix in ("", "_exact_k"):
+                first = first_evidence.get(suffix)
+                out[f"first_feasible_before_deadline{suffix}_ms"] = (
+                    first[1] if first is not None else out[f"feasible_before_deadline{suffix}_ms"]
+                )
         out["verify_ms"] = round(out["verify_ms"] + (time.perf_counter() - started_verify) * 1000.0, 4)
     return out
 
@@ -973,7 +1008,7 @@ def evaluate_hook_on_instance_inprocess(
 def _worker_environment(repo_root: Path) -> dict[str, str]:
     names = ("PATH", "PATHEXT", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "LANG", "LC_ALL")
     env = {name: os.environ[name] for name in names if name in os.environ}
-    return {**env, "PYTHONNOUSERSITE": "1", "PYTHONPATH": str(repo_root)}
+    return {**env, "PYTHONNOUSERSITE": "1", "PYTHONPATH": str(repo_root), "AGENT_SKILL_SKIP_DOTENV": "1"}
 
 
 class DynamicSubprocessEvaluator:
@@ -1007,6 +1042,9 @@ class DynamicSubprocessEvaluator:
     ) -> dict[str, Any]:
         """Evaluate a hook across ``instances`` in a dedicated subprocess with hard kill on timeout."""
         budget = solve_deadline_ms if solve_deadline_ms is not None else instance_time_budget_ms
+        bilevel = bilevel_timing_enabled(template_id, template_version, postprocess_mode, template_options)
+        if bilevel and budget is None:
+            raise ValueError("bilevel_solve_deadline_required")
         timeout = derive_outer_timeout_s(
             len(instances), budget, minimum_s=self.candidate_timeout_s if outer_timeout_s is None else outer_timeout_s,
         )
@@ -1113,6 +1151,16 @@ class DynamicSubprocessEvaluator:
                 "subprocess_overhead_ms": round(total_wall_ms, 4),
             }
 
+        if bilevel and (resp.get("valid") or resp.get("records")):
+            expected = bilevel_phase_budgets(budget)
+            records = resp.get("records") or []
+            if (
+                resp.get("timed_profile") != expected["timed_profile"]
+                or resp.get("timed_profile_source_sha256") != expected["timed_profile_source_sha256"]
+                or len(records) != len(instances)
+                or any(record.get(key) != value for record in records for key, value in expected.items())
+            ):
+                raise ValueError("worker_bilevel_timed_profile_mismatch")
         inner_ms = float(resp.get("inner_compute_ms", 0.0))
         resp["worker_wall_ms"] = round(total_wall_ms, 4)
         resp["subprocess_overhead_ms"] = round(max(0.0, total_wall_ms - inner_ms), 4)
@@ -1234,6 +1282,11 @@ def evaluate_frozen_interface_solver(
     budget = time_budget_ms if time_budget_ms is not None else frozen_solver.default_budget_ms
     if solve_deadline_ms is not None:
         budget = solve_deadline_ms
+    bilevel = bilevel_timing_enabled(
+        frozen_solver.template_id, frozen_solver.template_version,
+        frozen_solver.postprocess_mode, frozen_solver.template_options,
+    )
+    capture_timed_incumbents = capture_timed_incumbents or bilevel
     if capture_timed_incumbents:
         from .timed_cvrp import TIMED_CVRP_PROTOCOL
 
@@ -1282,6 +1335,8 @@ def evaluate_frozen_interface_solver(
             or rec0.get("timed_incumbent_source_sha256") != timed_source_sha256
         ):
             raise ValueError("worker_timed_incumbent_protocol_mismatch")
+        if bilevel and any(rec0.get(key) != value for key, value in bilevel_phase_budgets(budget).items()):
+            raise ValueError("worker_bilevel_timed_profile_mismatch")
         if not enforce_wall_deadline and budget is not None and float(rec0.get("solve_ms") or 0.0) > float(budget):
             rec0["budget_exhausted"] = True
             rec0["timeout_kind"] = "solve_deadline"
@@ -1315,6 +1370,12 @@ def evaluate_frozen_interface_solver(
                 None, budget, status == "timeout", timed_source_sha256=timed_source_sha256,
             ))
             failure["solve_ms"] = None
+        if bilevel:
+            failure.update(bilevel_phase_budgets(budget))
+            failure["final_postprocess_ran"] = False
+            failure["final_postprocess_stop_reason"] = status
+            failure["first_feasible_before_deadline_ms"] = None
+            failure["first_feasible_before_deadline_exact_k_ms"] = None
         legacy = _cvrp_failure_verification(code, response.get("error_detail"), instance, {})
         legacy.pop("capacity")
         return {**legacy, "routes": [], **failure}

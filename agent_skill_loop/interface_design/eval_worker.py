@@ -27,6 +27,7 @@ from .runtime import (
     validate_hook_bundle,
 )
 from .templates import TemplateSpec, get_template_spec
+from .timed_cvrp import bilevel_timed_options, bilevel_timing_enabled
 
 
 def _constant_probe_instances(tpl: TemplateSpec, protocol_id: str) -> list[dict[str, Any]]:
@@ -195,6 +196,9 @@ def _handle_request(
             raise ValueError("invalid_capture_timed_incumbents")
         if postprocess_mode not in tpl.allowed_postprocess_modes:
             raise ValueError("unsupported_postprocess_mode")
+        bilevel = bilevel_timing_enabled(template_id, template_version, postprocess_mode, template_options)
+        if bilevel and time_budget_ms is None:
+            raise ValueError("bilevel_solve_deadline_required")
         if implementations is not None:
             if not isinstance(implementations, Mapping):
                 raise ValueError("invalid_hook_implementations")
@@ -286,6 +290,7 @@ def _handle_request(
 
     records: list[dict[str, Any]] = []
     objectives: list[float] = []
+    ordered_objectives: list[float | None] = []
     all_valid = True
     first_error_code: str | None = None
     first_error_detail: str | None = None
@@ -324,8 +329,15 @@ def _handle_request(
                 "timeout_kind": None,
             }
         records.append(rec)
-        if rec["valid"] and rec["objective"] is not None:
-            objectives.append(float(rec["objective"]))
+        if bilevel:
+            # An on-time incumbent is eligible even if a later cooperative stop overruns.
+            # Hook-contract failures disqualify the candidate even if an earlier route exists.
+            score = rec.get("feasible_before_deadline_objective") if rec.get("status") != "error" else None
+        else:
+            score = rec["objective"] if rec["valid"] else None
+        ordered_objectives.append(score)
+        if score is not None:
+            objectives.append(float(score))
         else:
             all_valid = False
             if first_error_code is None:
@@ -340,13 +352,14 @@ def _handle_request(
         "protocol_id": adapter.protocol_id,
         "objective": round(mean_obj, 6) if mean_obj is not None else None,
         "instance_objectives": [round(x, 6) for x in objectives],
-        "ordered_instance_objectives": [rec["objective"] for rec in records],
+        "ordered_instance_objectives": ordered_objectives if bilevel else [rec["objective"] for rec in records],
         "error_code": first_error_code,
         "error_detail": first_error_detail,
         "failures": [],
         "records": records,
         "template_source_sha256": tpl.template_source_sha256,
         "inner_compute_ms": round(inner_ms, 4),
+        **(bilevel_timed_options() if bilevel else {}),
         **(hook_bundle_metadata(specs, implementations) if implementations is not None else {}),
     }
 

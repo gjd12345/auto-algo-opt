@@ -65,6 +65,7 @@ INTERFACE_SELECTION_KEYS = frozenset({
     "diagnostic_ref",
     "rationale",
     "fresh_template",
+    "bilevel_slot",
 })
 
 
@@ -260,6 +261,11 @@ def parse_interface_selection(raw: Mapping[str, Any]) -> dict[str, Any]:
         )
     if fresh_template:
         parsed["fresh_template"] = True
+    if "bilevel_slot" in raw:
+        slot = raw["bilevel_slot"]
+        if type(slot) is not int or slot < 1:
+            raise ValueError("interface_selection_invalid_bilevel_slot")
+        parsed["bilevel_slot"] = slot
     return parsed
 
 
@@ -400,16 +406,24 @@ def _summarize_records_for_checkpoint(
     *,
     dev_suite_hash: str,
     solve_budget_ms: float,
+    timed_profile: bool = False,
 ) -> dict[str, Any]:
     valid_vals: list[float] = []
     pen_vals: list[float] = []
     for inst, rec in zip(instances, records):
-        obj = rec.get("objective")
-        if obj is None:
-            obj = rec.get("tour_length")
-        if obj is None:
-            obj = rec.get("bins_used")
-        if rec.get("valid") is True and rec.get("completed", True) is True and obj is not None:
+        if timed_profile:
+            if rec.get("instance_id") != inst.get("instance_id"):
+                raise ValueError("timed_checkpoint_instance_order_mismatch")
+            obj = rec.get("feasible_before_deadline_objective")
+            valid = rec.get("feasible_before_deadline") is True and rec.get("status") in {"ok", "infeasible"}
+        else:
+            obj = rec.get("objective")
+            if obj is None:
+                obj = rec.get("tour_length")
+            if obj is None:
+                obj = rec.get("bins_used")
+            valid = rec.get("valid") is True and rec.get("completed", True) is True
+        if valid and obj is not None:
             valid_vals.append(float(obj))
             pen_vals.append(float(obj))
         else:
@@ -586,6 +600,15 @@ class _SessionTrackedDynamicProblem(DynamicInterfaceProblem):
         if self.evaluation_log:
             ev_path = Path(self.evaluation_log)
             ev_path.parent.mkdir(parents=True, exist_ok=True)
+            if self.design.template_options.get("timed_profile"):
+                done_payload["timed_dev_records"] = [
+                    {key: rec.get(key) for key in (
+                        "instance_id", "objective", "status", "solve_ms", "returned_before_deadline",
+                        "feasible_before_deadline", "feasible_before_deadline_objective",
+                        "feasible_before_deadline_ms", "first_feasible_before_deadline_ms", "postprocess_ms",
+                    )}
+                    for rec in resp.get("records") or []
+                ]
             with self._log_lock:
                 with ev_path.open("a", encoding="utf-8") as handle:
                     handle.write(json.dumps(done_payload, ensure_ascii=False, allow_nan=False) + "\n")
@@ -627,6 +650,7 @@ class _SessionTrackedDynamicProblem(DynamicInterfaceProblem):
                             resp.get("records") or [],
                             dev_suite_hash=self.suite_hash or "",
                             solve_budget_ms=self.instance_time_budget_ms,
+                            timed_profile=bool(self.design.template_options.get("timed_profile")),
                         )
                         frozen_manifest = FrozenInterfaceSolver(
                             solver_id=f"ckpt_cand_{code_sha[:10]}",
@@ -1039,7 +1063,7 @@ def _build_session_bridge(
                     choices = parsed.get("choices") or []
                     if not isinstance(choices, list) or not choices or not isinstance(choices[0], dict) or not isinstance(choices[0].get("message"), dict):
                         raise ValueError("invalid_completion_choices")
-                    if not isinstance(parsed.get("usage", {}), dict):
+                    if parsed.get("usage") is not None and not isinstance(parsed.get("usage"), dict):
                         raise ValueError("invalid_completion_usage")
                 except BudgetExhausted:
                     raise
@@ -1181,6 +1205,31 @@ def _build_session_bridge(
     return _RoutedSessionBridge()
 
 
+def write_bilevel_seed_file(
+    path: Path,
+    seed_entries: Sequence[Mapping[str, str]],
+    *,
+    canonical_code: str,
+    pop_size: int,
+) -> dict[str, Any]:
+    """Persist the canonical hook followed by verified, capacity-limited population seeds."""
+    if not seed_entries or seed_entries[0]["code"] != canonical_code or pop_size < 1:
+        raise ValueError("bilevel_canonical_seed_mismatch")
+    selected = list(seed_entries[:pop_size])
+    expected_hashes = [sha256_text(entry["code"]) for entry in selected]
+    if len(set(expected_hashes)) != len(expected_hashes):
+        raise ValueError("bilevel_seed_file_duplicate_code")
+    _atomic_write_text(path, json.dumps(selected, ensure_ascii=False, indent=2) + "\n")
+    raw = path.read_bytes()
+    if json.loads(raw.decode("utf-8")) != selected:
+        raise ValueError("bilevel_seed_file_content_mismatch")
+    return {
+        "seed_file_sha256": hashlib.sha256(raw).hexdigest(),
+        "seed_file_code_sha256": expected_hashes,
+        "canonical_seed_sha256": expected_hashes[0],
+    }
+
+
 def execute_m2_session_task(
     *,
     root: Path,
@@ -1236,7 +1285,8 @@ def execute_m2_session_task(
     options = design.template_options
     no_jump_limit = _early_stop_limit(options)
     extended_numpy = options.get("allow_extended_numpy_whitelist", True)
-    fresh_template = (plan.get("interface_selection") or {}).get("fresh_template") is True
+    selection = plan.get("interface_selection") or {}
+    fresh_template = selection.get("fresh_template") is True
     if fresh_template:
         parent_skill_path = seed_selection_path = None
     kb_release_id, kb_manifest_sha256 = resolve_session_kb_release(config, session_root=root)
@@ -1245,12 +1295,19 @@ def execute_m2_session_task(
     )
 
     pb_cfg = config.get("persistent_budget") if isinstance(config, Mapping) else None
+    slot_policy = pb_cfg.get("slot_policy") if isinstance(pb_cfg, Mapping) else None
+    bilevel_slot = selection.get("bilevel_slot")
+    bilevel = slot_policy is not None
+    if bilevel != (bilevel_slot is not None):
+        raise ValueError("bilevel_slot_policy_binding_required")
     ledger_path = Path(str(pb_cfg["ledger_path"])) if isinstance(pb_cfg, Mapping) and pb_cfg.get("ledger_path") else None
     milestone_run_id = str(pb_cfg.get("run_id") or row["run_id"]) if isinstance(pb_cfg, Mapping) else str(row["run_id"])
     strict_barriers = bool(pb_cfg.get("strict_checkpoint_barriers", False)) if isinstance(pb_cfg, Mapping) else False
     record_candidate_provenance = strict_barriers or (
         isinstance(pb_cfg, Mapping) and bool(pb_cfg.get("record_candidate_provenance", False))
     )
+    if bilevel and (ledger_path is None or not strict_barriers or fresh_template or not options.get("timed_profile")):
+        raise ValueError("invalid_bilevel_worker_contract")
     base_owner_epoch = str(pb_cfg.get("owner_epoch") or "") if isinstance(pb_cfg, Mapping) and pb_cfg.get("owner_epoch") else None
     owner_epoch = f"{base_owner_epoch}:{task_id}" if base_owner_epoch else f"task:{task_id}"
     wall_offset_s = get_run_wall_offset_seconds(ledger_path, milestone_run_id) if ledger_path is not None else 0.0
@@ -1269,7 +1326,7 @@ def execute_m2_session_task(
     model = str(row["eoh_model"])
     api_key_env = str(row["eoh_api_key_env"])
     request_timeout = float(row["request_timeout"])
-    use_mock = endpoint.startswith("mock://") or os.environ.get("AGENT_SKILL_M2_MOCK") == "1"
+    use_mock = endpoint.startswith("mock://") or (not bilevel and os.environ.get("AGENT_SKILL_M2_MOCK") == "1")
 
     parent_budget = None
     if ledger_path is not None:
@@ -1283,7 +1340,11 @@ def execute_m2_session_task(
             strict_checkpoint_barriers=strict_barriers,
             record_candidate_provenance=record_candidate_provenance,
             owner_epoch=owner_epoch,
+            slot_policy=slot_policy,
+            slot_index=bilevel_slot,
         )
+        if bilevel and parent_budget.active_slot != bilevel_slot:
+            raise ValueError("bilevel_worker_slot_not_active")
     budget = SessionRequestBudget(str(root), task_id, parent=parent_budget)
 
     bridge = None
@@ -1325,6 +1386,7 @@ def execute_m2_session_task(
             owner_epoch=owner_epoch,
             run_started_monotonic=t_wall_origin,
         )
+        bridge.thinking = str((config.get("eoh") or {}).get("thinking") or "provider-default")
         local_url = bridge.start()
     else:
         mock_pool = _default_mock_candidates().get(design.template_id, DEFAULT_MOCK_MERGE_CANDIDATES)
@@ -1367,12 +1429,24 @@ def execute_m2_session_task(
 
     baseline_code = tpl.default_template_program if len(tpl.effective_hook_specs) > 1 else design.baseline_hook_code
     baseline_sha = sha256_text(baseline_code)
+    if bilevel and baseline_code != tpl.default_baseline_hook_code:
+        raise ValueError("bilevel_canonical_seed_mismatch")
+    if bilevel and rd["previous_round_id"] is not None and (
+        seed_selection_path is None or previous_design is None
+        or (previous_design.template_id, previous_design.template_version, previous_design.postprocess_mode)
+        != (design.template_id, design.template_version, design.postprocess_mode)
+        or previous_design.template_options != design.template_options
+    ):
+        raise ValueError("bilevel_warm_seed_identity_mismatch")
     seed_origin_by_hash = {baseline_sha: "baseline", design.baseline_hook_sha256: "baseline"}
     seed_entries = [{"algorithm": f"Baseline hook for {design.template_id}/{design.template_version}.",
                      "code": baseline_code}]
     inherited = []
     if seed_selection_path:
-        seed_doc = json.loads(Path(seed_selection_path).read_text(encoding="utf-8"))
+        seed_selection_text = Path(seed_selection_path).read_text(encoding="utf-8")
+        if bilevel and sha256_text(seed_selection_text) != rd["seed_selection_sha256"]:
+            raise ValueError("bilevel_seed_selection_hash_mismatch")
+        seed_doc = json.loads(seed_selection_text)
         inherited = [(m["code"], m["code_sha256"], "population_seed") for m in seed_doc["selected_members"]]
     elif parent_skill_path:
         parent = load_skill(Path(parent_skill_path))
@@ -1399,9 +1473,20 @@ def execute_m2_session_task(
                 allow_extended_numpy_whitelist=extended_numpy,
             )
             if g1 or g2:
+                if bilevel:
+                    raise ValueError("bilevel_inherited_seed_incompatible")
                 continue
         seed_origin_by_hash[checksum] = origin
         seed_entries.append({"algorithm": f"Inherited {origin} ({checksum[:12]}).", "code": code})
+    seed_path = output / "seeds" / "baseline_seed.json"
+    seed_evidence = {}
+    if bilevel:
+        seed_evidence = write_bilevel_seed_file(
+            seed_path, seed_entries, canonical_code=tpl.default_baseline_hook_code, pop_size=int(policy["pop_size"]),
+        )
+        selected_hashes = set(seed_evidence["seed_file_code_sha256"])
+        seed_origin_by_hash = {key: origin for key, origin in seed_origin_by_hash.items() if key in selected_hashes}
+        seed_entries = seed_entries[:int(policy["pop_size"])]
     _atomic_write_text(output / "interface_seed_receipt.json", json.dumps({
         "requested_inherited_seeds": len(inherited),
         "used_inherited_seeds": len(seed_entries) - 1,
@@ -1411,6 +1496,8 @@ def execute_m2_session_task(
             "no_compatible_seed_restarted_from_template" if inherited and len(seed_entries) == 1 else None
         ),
         "seed_origins": seed_origin_by_hash,
+        **seed_evidence,
+        **({"seed_selection_sha256": rd["seed_selection_sha256"], "bilevel_slot": bilevel_slot} if bilevel else {}),
     }, indent=2) + "\n")
     task.seed_origins = seed_origin_by_hash
     baseline_resp = task.evaluate_detailed(baseline_code)
@@ -1421,12 +1508,9 @@ def execute_m2_session_task(
             mock_srv.stop()
         raise ValueError(f"interface_baseline_infeasible:{baseline_resp.get('error_code')}")
 
-    seed_path = output / "seeds" / "baseline_seed.json"
-    seed_path.parent.mkdir(parents=True, exist_ok=True)
-    seed_path.write_text(
-        json.dumps(seed_entries[1:] or seed_entries, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    if not bilevel:
+        seed_path.parent.mkdir(parents=True, exist_ok=True)
+        seed_path.write_text(json.dumps(seed_entries[1:] or seed_entries, indent=2) + "\n", encoding="utf-8")
 
     status = "completed"
     stop_reason = "eoh_completed"
@@ -1481,8 +1565,13 @@ def execute_m2_session_task(
         else:
             engine = _DynamicCandidateEoH(engine_cfg, task)
         base_seed = int(config.get("search_seed", config["suite_generation"]["seed"]))
+        seed_material = f"{base_seed}:{int(rd['round_id'])}"
+        if bilevel:
+            if hashlib.sha256(seed_path.read_bytes()).hexdigest() != seed_evidence["seed_file_sha256"]:
+                raise ValueError("bilevel_seed_file_hash_mismatch")
+            seed_material = f"bilevel-v1:inner:{base_seed}:{design.template_id}:{int(rd['round_id'])}"
         s_seed = int.from_bytes(
-            hashlib.sha256(f"{base_seed}:{int(rd['round_id'])}".encode("utf-8")).digest()[:4],
+            hashlib.sha256(seed_material.encode("utf-8")).digest()[:4],
             "big",
         )
         random.seed(s_seed)
@@ -1505,7 +1594,7 @@ def execute_m2_session_task(
             or (
                 bridge_term
                 and bridge_err is not None
-                and bridge_err not in {"request_budget_exhausted", "wall_time_exhausted", "checkpoint_pending", "repair_request_limit", "budget_exhausted"}
+                and bridge_err not in {"request_budget_exhausted", "round_slot_exhausted", "wall_time_exhausted", "checkpoint_pending", "repair_request_limit", "budget_exhausted"}
             )
         )
         if is_provider_err:
@@ -1516,6 +1605,9 @@ def execute_m2_session_task(
         elif "wall_time_exhausted" in msg or bridge_err == "wall_time_exhausted":
             status = "stopped"
             stop_reason = "wall_time_limit"
+        elif bilevel and bridge_err == "round_slot_exhausted":
+            status = "stopped"
+            stop_reason = "round_slot_exhausted"
         elif (bridge_err == "request_budget_exhausted" or "budget_exhausted" in msg
               or "request_limit" in msg or "checkpoint_pending" in msg):
             status = "stopped"

@@ -45,6 +45,7 @@ from .multiscale import (
     screening_pairs,
 )
 from .runtime import DynamicSubprocessEvaluator, validate_hook_ast, validate_hook_bundle
+from .timed_cvrp import bilevel_phase_budgets, bilevel_timing_enabled
 from .templates import _load_interface_extensions, get_template_spec
 
 
@@ -552,6 +553,19 @@ class InterfaceValidator:
                 "template_source_sha256": tpl.template_source_sha256,
                 "advisory_deadline_supported": tpl.advisory_deadline_supported,
             }
+            try:
+                bilevel = bilevel_timing_enabled(
+                    tpl.template_id, tpl.template_version, design.postprocess_mode, design.template_options,
+                )
+            except ValueError as exc:
+                g2_failures.append(GateFailure(
+                    2, "template_and_signature", str(exc), None, "timed_profile",
+                    "The timed profile does not match the registered configuration and runner source.",
+                    "Use bilevel_timed_options() with one of the four v1 CVRP runners and relocate_2opt.",
+                ))
+            else:
+                if bilevel:
+                    diagnostics["gate2"].update(bilevel_phase_budgets(self.instance_time_budget_ms))
 
         g2_passed = (tpl is not None) and (len(g2_failures) == 0)
         gates_summary.append({

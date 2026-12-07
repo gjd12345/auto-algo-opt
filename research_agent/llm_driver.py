@@ -111,6 +111,80 @@ class OpenAIAgentDriver:
         self._opencode_session_id = str(uuid.uuid4())
         self._is_opencode = (urlsplit(config.endpoint).hostname or "").endswith("opencode.ai")
 
+    def request_bilevel_plan(
+        self,
+        *,
+        attempt: int,
+        messages: Sequence[Mapping[str, str]],
+        mock_response: str | None = None,
+    ) -> dict[str, Any] | None:
+        """Send one physical planner attempt. The controller owns any retry."""
+        if not self.config.bilevel_enabled or type(attempt) is not int or not 1 <= attempt <= 2:
+            raise ValueError("invalid_bilevel_planner_attempt")
+        model = self.config.planner_model
+        mock = self.config.mode == "mock"
+        if not mock:
+            load_local_env()
+            api_key = os.environ.get(self.config.api_key_env, "").strip()
+            if not api_key:
+                raise RuntimeError(f"missing_api_key:{self.config.api_key_env}")
+        slot = self.budget.reserve(purpose="planner", problem="cvrp", attempt=attempt,
+                                   retry_index=attempt - 1, model=model, requested_model=model)
+        if slot is None:
+            return None
+        started = time.monotonic()
+        self.budget.mark_sent(slot)
+        if mock:
+            kwargs = {} if mock_response is None else {"input_tokens": 64, "output_tokens": 32}
+            self.budget.finish(slot, "complete", status=200, requested_model=model,
+                               response_text=mock_response, **kwargs)
+            return {"request_id": slot.request_id, "ordinal": slot.index, "content": mock_response,
+                    "retryable": True}
+        try:
+            status, raw = http_post_with_deadline(
+                self.config.endpoint,
+                {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json",
+                 "Accept": "application/json", "User-Agent": "research-agent/1.0"},
+                json.dumps({"model": model, "messages": list(messages), "temperature": 0.2,
+                            "max_tokens": 2048, "thinking": {"type": "disabled"}}, ensure_ascii=False).encode("utf-8"),
+                timeout=float(self.config.request_timeout_s),
+            )
+        except ProviderFailure as exc:
+            state = "killed_unknown" if exc.error_code == "request_deadline" else "http_error"
+            self.budget.finish(slot, state, status=exc.status, error_code=exc.error_code,
+                               requested_model=model, elapsed_seconds=time.monotonic() - started)
+            return {"request_id": slot.request_id, "ordinal": slot.index, "error": exc.error_code,
+                    "retryable": exc.retryable or exc.error_code == "provider_connectivity_or_protocol_error"}
+        except OSError:
+            self.budget.finish(slot, "failed", error_code="http_worker_unavailable",
+                               requested_model=model, elapsed_seconds=time.monotonic() - started)
+            return {"request_id": slot.request_id, "ordinal": slot.index, "error": "http_worker_unavailable",
+                    "retryable": False}
+
+        try:
+            parsed = json.loads(raw)
+        except (ValueError, UnicodeError):
+            parsed = None
+        usage = extract_provider_usage(parsed)
+        cost, priced, _ = compute_attempt_cost_usd(
+            model_alias=model, input_tokens=usage["input_tokens"], output_tokens=usage["output_tokens"],
+            cached_tokens=usage["cached_tokens"], rate_card=self.config.rate_card,
+        )
+        choices = parsed.get("choices") if isinstance(parsed, Mapping) else None
+        choice = choices[0] if isinstance(choices, list) and choices and isinstance(choices[0], Mapping) else {}
+        message = choice.get("message")
+        content = message.get("content") if isinstance(message, Mapping) else None
+        if isinstance(message, Mapping) and message.get("tool_calls"):
+            content = None
+        self.budget.finish(
+            slot, "complete", status=status, requested_model=model, **usage,
+            rate_card_version=self.config.rate_card_version, estimated_cost_usd=cost if priced else None,
+            elapsed_seconds=time.monotonic() - started,
+            finish_reason=choice.get("finish_reason"), response_text=raw.decode("utf-8", errors="replace"),
+        )
+        return {"request_id": slot.request_id, "ordinal": slot.index, "content": content,
+                "retryable": True}
+
     def decide_step(
         self,
         *,

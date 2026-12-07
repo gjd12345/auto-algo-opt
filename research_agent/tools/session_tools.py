@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 from agent_skill_loop import session_runtime as session_db
-from agent_skill_loop.client import ProviderFailure
+from agent_skill_loop.client import ProviderFailure, load_local_env
 from agent_skill_loop.cvrp_workbench.suites import BENCHMARK_ID
 from agent_skill_loop.interface_design.blind_eval_m32 import assert_milestone_suite_allowed_for_interactive_role
 from agent_skill_loop.interface_design.contracts import FrozenInterfaceSolver
@@ -24,6 +24,7 @@ from agent_skill_loop.interface_design.multiscale import MULTISCALE_DEFAULTS
 from agent_skill_loop.interface_design.runtime import evaluate_frozen_interface_solver
 from agent_skill_loop.interface_design.session_baseline import load_dev_or_public_suite
 from agent_skill_loop.interface_design.session_bridge import resolve_session_kb_release
+from agent_skill_loop.interface_design.timed_cvrp import bilevel_timed_options
 from agent_skill_loop.memory.api import _validate_entry
 from agent_skill_loop.memory.retrieval_m35 import CooldownLedger, admission_allowed, iter_attributed_outcomes, rerank_mmr
 from agent_skill_loop.problems.base import get_problem
@@ -181,6 +182,23 @@ class SessionRunnerTool:
             state = read_state(run=self.session_dir)
             if state["memory"]["online_writeback_enabled"] is not self.config.memory_online_writeback_enabled:
                 raise ValueError("session_memory_online_writeback_enabled_mismatch")
+            if self.config.bilevel_enabled:
+                frozen = json.loads((self.session_dir / "config_frozen.json").read_text(encoding="utf-8"))
+                bound_budget = frozen.get("persistent_budget") or {}
+                benchmark = (state.get("result") or {}).get("benchmark") or {}
+                if (
+                    bound_budget.get("bilevel_template_id") != self.config.initial_template_id
+                    or bound_budget.get("run_id") != self.budget.run_id
+                    or bound_budget.get("ledger_path") != str(self.budget.ledger_path)
+                    or bound_budget.get("slot_policy") != self.budget.slot_policy
+                    or benchmark.get("profile") != self.config.dev_suite_id
+                    or benchmark.get("data_manifest_hash") != self.config.bilevel_dev_suite_sha256
+                    or benchmark.get("inheritance_mode") != "population_seeds"
+                ):
+                    raise ValueError("bilevel_session_binding_mismatch")
+                # A provider-terminal session is evidence. Legacy automatic
+                # restarts would erase this template's warm-start lineage.
+                return state
             if self._kb_pin:
                 frozen = json.loads((self.session_dir / "config_frozen.json").read_text(encoding="utf-8"))
                 lock_path = self.session_dir / "kb_release_lock.json"
@@ -221,8 +239,16 @@ class SessionRunnerTool:
             else:
                 return state
         session_seed = int(self.config.search_seed)
+        if self.config.bilevel_enabled:
+            dev = load_dev_or_public_suite(self.config.dev_suite_id, split="dev_train", role="diagnostic_interactive")
+            if dev.get("data_manifest_hash") != self.config.bilevel_dev_suite_sha256 or self.budget.slot_policy is None:
+                raise ValueError("bilevel_session_development_or_budget_identity_mismatch")
+            identity = f"bilevel-v1:{session_seed}:{self.config.initial_template_id}"
+            session_seed = int.from_bytes(hashlib.sha256(identity.encode("utf-8")).digest()[:4], "big") & 0x7FFFFFFF
+            if self.config.mode == "live":
+                load_local_env()
         offset_path = self.run_dir / "session_round_offset.json"
-        if offset_path.is_file():
+        if not self.config.bilevel_enabled and offset_path.is_file():
             try:
                 offset_doc = json.loads(offset_path.read_text(encoding="utf-8"))
                 restarts = int(offset_doc.get("restarts") or 0)
@@ -251,6 +277,8 @@ class SessionRunnerTool:
             "run_id": self.budget.run_id,
             "strict_checkpoint_barriers": bool(self.config.strict_checkpoint_barriers),
         }
+        if self.config.bilevel_enabled:
+            pb_cfg.update(slot_policy=self.budget.slot_policy, bilevel_template_id=self.config.initial_template_id)
         if self.config.global_early_stop_mode != "off":
             pb_cfg["record_candidate_provenance"] = True
         if self.config.global_early_stop_mode == "naive_patience" and not self.config.basin_restart_on_stagnation:
@@ -281,6 +309,14 @@ class SessionRunnerTool:
             "persistent_budget": pb_cfg,
             **self._kb_pin,
         }
+        if self.config.bilevel_enabled:
+            init_kwargs.update(inheritance_mode="population_seeds", repair_mode="off", eoh_thinking="disabled")
+            if self.config.rate_card:
+                init_kwargs["model_routing"] = {
+                    "enabled": False, "weak_model": self.config.eoh_model,
+                    "strong_model": self.config.eoh_model, "rate_card": self.config.rate_card,
+                    "rate_card_version": self.config.rate_card_version,
+                }
         if self.config.memory_enabled:
             init_kwargs["memory_store"] = self.config.memory_store_path
             init_kwargs["solution_threshold"] = _SOLUTION_THRESHOLD
@@ -602,7 +638,10 @@ class SessionRunnerTool:
         valid_objs: list[float] = []
         penalized_objs: list[float] = []
         for inst, rec in zip(suite["instances"], dev_records):
-            obj = self._extract_obj(rec)
+            if self.config.bilevel_enabled:
+                obj = rec.get("feasible_before_deadline_objective")
+            else:
+                obj = self._extract_obj(rec)
             if obj is not None:
                 valid_objs.append(obj)
                 penalized_objs.append(obj)
@@ -648,11 +687,20 @@ class SessionRunnerTool:
         is_final_round: bool = False,
         eval_dev_suite: bool = True,
         fresh_template: bool = False,
+        bilevel_slot: int | None = None,
     ) -> dict[str, Any]:
         if self.config.allowed_templates and template_id not in self.config.allowed_templates:
             raise ValueError(f"template_not_allowed:{template_id}")
         if self.config.allowed_postprocess_modes and postprocess_mode not in self.config.allowed_postprocess_modes:
             raise ValueError(f"postprocess_not_allowed:{postprocess_mode}")
+        if self.config.bilevel_enabled:
+            if (
+                template_id != self.config.initial_template_id or fresh_template or type(bilevel_slot) is not int
+                or self.budget.active_slot != bilevel_slot
+            ):
+                raise ValueError("bilevel_round_template_or_slot_binding_mismatch")
+        elif bilevel_slot is not None:
+            raise ValueError("bilevel_slot_requires_opt_in")
 
         self.ensure_initialized()
         prev_used = self.budget.used
@@ -702,6 +750,8 @@ class SessionRunnerTool:
                 "crossed_checkpoints": [],
             }
 
+        if self.config.bilevel_enabled and target_round != cur_round:
+            raise ValueError("bilevel_session_visit_number_mismatch")
         if round_state == "WAITING_FOR_PLAN":
             plan_path = self.plans_dir / f"plan_r{cur_round:04d}.json"
             template_options: dict[str, Any] = {
@@ -752,10 +802,16 @@ class SessionRunnerTool:
             }
             if fresh_template and self.config.basin_restart_on_stagnation:
                 plan_doc["interface_selection"]["fresh_template"] = True
+            if self.config.bilevel_enabled:
+                plan_doc["interface_selection"]["bilevel_slot"] = bilevel_slot
+                template_options.update(bilevel_timed_options())
             plan_doc["memory_basis"] = self._memory_basis(
                 f"{template_id} {direction} {hypothesis}", plan_doc["interface_selection"],
             )
-            plan_path.write_text(json.dumps(plan_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            if self.config.bilevel_enabled:
+                atomic_write_json(plan_path, plan_doc)
+            else:
+                plan_path.write_text(json.dumps(plan_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             sub = submit_plan(
                 run=self.session_dir,
                 operation_id=f"plan_r{cur_round}_{self.config.run_id}",
@@ -765,6 +821,16 @@ class SessionRunnerTool:
             ver = int(sub["state_version"])
             st = read_state(run=self.session_dir)
             round_state = str(st.get("state") or "")
+
+        if self.config.bilevel_enabled:
+            saved_plan = self.session_dir / "rounds" / f"round_{cur_round:04d}" / "plan.submitted.json"
+            saved = json.loads(saved_plan.read_text(encoding="utf-8"))
+            selection = saved.get("interface_selection") or {}
+            if (
+                selection.get("bilevel_slot") != bilevel_slot or selection.get("template_id") != template_id
+                or saved.get("direction") != direction or saved.get("hypothesis") != hypothesis
+            ):
+                raise ValueError("bilevel_submitted_plan_identity_mismatch")
 
         if round_state == "READY_TO_EXECUTE" and "execute" in (st.get("allowed_actions") or ()):
             exe = execute(

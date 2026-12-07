@@ -14,12 +14,16 @@ from __future__ import annotations
 
 import datetime as _dt
 import hashlib
+import json
 import sqlite3
 import threading
 import uuid
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable, Sequence
+from typing import Any, Callable, Mapping, Sequence
+
+
+_SLOTTED_INNER_PURPOSES = frozenset({"eoh_probe", "eoh_generation", "eoh_repair"})
 
 
 class BudgetExhausted(RuntimeError):
@@ -275,7 +279,25 @@ class PersistentRequestBudget(RequestBudget):
         strict_checkpoint_barriers: bool = False,
         record_candidate_provenance: bool = False,
         owner_epoch: str | None = None,
+        slot_policy: Mapping[str, int] | None = None,
+        slot_index: int | None = None,
     ) -> None:
+        self._slot_policy = dict(slot_policy) if slot_policy is not None else None
+        if self._slot_policy is not None:
+            if (
+                set(self._slot_policy) != {"slots", "requests_per_slot", "outer_per_slot"}
+                or any(type(value) is not int for value in self._slot_policy.values())
+            ):
+                raise ValueError("invalid_request_slot_policy")
+            slots, requests, outer = (self._slot_policy[key] for key in ("slots", "requests_per_slot", "outer_per_slot"))
+            if slots <= 0 or requests <= 0 or not 0 <= outer < requests or parent is not None:
+                raise ValueError("invalid_request_slot_policy")
+            if max_requests != slots * requests:
+                raise ValueError("request_slot_policy_total_mismatch")
+        self._slot_index = slot_index
+        self._is_slot_worker = slot_index is not None
+        if slot_index is not None:
+            self._validate_slot_index(slot_index)
         self.ledger_path = Path(ledger_path)
         self.ledger_path.parent.mkdir(parents=True, exist_ok=True)
         self.run_id = str(run_id)
@@ -375,15 +397,29 @@ class PersistentRequestBudget(RequestBudget):
             meta_cols = {str(r[1]) for r in con.execute("PRAGMA table_info(budget_meta)")}
             if "active_epoch_seq" not in meta_cols:
                 con.execute("ALTER TABLE budget_meta ADD COLUMN active_epoch_seq INTEGER NOT NULL DEFAULT 1")
+            if self._slot_policy is not None:
+                if "slot_policy_json" not in meta_cols:
+                    con.execute("ALTER TABLE budget_meta ADD COLUMN slot_policy_json TEXT")
+                    con.execute("ALTER TABLE budget_meta ADD COLUMN active_round_slot INTEGER")
+                if "round_slot" not in req_cols:
+                    con.execute("ALTER TABLE budget_requests ADD COLUMN round_slot INTEGER")
             meta = con.execute(
-                "SELECT max_requests, active_epoch_seq FROM budget_meta WHERE run_id=?",
+                "SELECT * FROM budget_meta WHERE run_id=?",
                 (self.run_id,),
             ).fetchone()
+            policy_json = json.dumps(self._slot_policy, sort_keys=True) if self._slot_policy is not None else None
+            stored_policy = meta["slot_policy_json"] if meta is not None and "slot_policy_json" in meta.keys() else None
+            if self._is_slot_worker and meta is None:
+                raise ValueError("request_slot_policy_not_initialized")
+            if meta is not None and stored_policy != policy_json:
+                raise ValueError("request_slot_policy_mismatch")
             if meta is None:
                 con.execute(
                     "INSERT INTO budget_meta(run_id, max_requests, active_epoch_seq, created_at_utc, updated_at_utc) VALUES (?, ?, 1, ?, ?)",
                     (self.run_id, self.max_requests, now, now),
                 )
+                if policy_json is not None:
+                    con.execute("UPDATE budget_meta SET slot_policy_json=? WHERE run_id=?", (policy_json, self.run_id))
                 self._bound_epoch_seq = 1
             else:
                 curr_seq = int(meta["active_epoch_seq"] or 1)
@@ -424,20 +460,23 @@ class PersistentRequestBudget(RequestBudget):
                     (now, self.run_id, self.owner_epoch),
                 )
                 self.reconciled_unknown_count = int(cur.rowcount)
-                if self.reconciled_unknown_count:
-                    con.execute(
-                        """
-                        UPDATE candidate_provenance
-                        SET generation_status='interrupted_unknown',
-                            eligible=0,
-                            settled_at_utc=?
-                        WHERE run_id=? AND generation_status='pending'
-                          AND physical_request_id IN (
-                              SELECT request_id FROM budget_requests WHERE run_id=? AND state='unknown'
+                con.execute(
+                    """
+                    UPDATE candidate_provenance
+                    SET generation_status='interrupted_unknown',
+                        eligible=0,
+                        settled_at_utc=?
+                    WHERE run_id=? AND generation_status='pending'
+                      AND (
+                          physical_request_id IN (
+                              SELECT request_id FROM budget_requests
+                              WHERE run_id=? AND (owner_epoch IS NULL OR owner_epoch != ?)
                           )
-                        """,
-                        (now, self.run_id, self.run_id),
-                    )
+                          OR physical_request_id IS NULL
+                      )
+                    """,
+                    (now, self.run_id, self.run_id, self.owner_epoch),
+                )
             self._used = int(
                 con.execute("SELECT COUNT(*) FROM budget_requests WHERE run_id=?", (self.run_id,)).fetchone()[0]
             )
@@ -455,6 +494,96 @@ class PersistentRequestBudget(RequestBudget):
             raise
         finally:
             con.close()
+        if reconcile_inflight and self._slot_policy is not None and self.strict_checkpoint_barriers:
+            from agent_skill_loop.milestone_checkpoint import try_seal_draining_checkpoints
+
+            try_seal_draining_checkpoints(self.ledger_path, self.run_id)
+
+    @property
+    def slot_policy(self) -> dict[str, int] | None:
+        return self._slot_policy.copy() if self._slot_policy is not None else None
+
+    def _validate_slot_index(self, slot_index: int) -> None:
+        if self._slot_policy is None or type(slot_index) is not int or not 1 <= slot_index <= self._slot_policy["slots"]:
+            raise ValueError("invalid_round_slot")
+
+    @property
+    def active_slot(self) -> int | None:
+        if self._slot_policy is None:
+            return None
+        con = self._connect()
+        try:
+            return con.execute(
+                "SELECT active_round_slot FROM budget_meta WHERE run_id=?", (self.run_id,),
+            ).fetchone()[0]
+        finally:
+            con.close()
+
+    def activate_slot(self, slot_index: int) -> None:
+        """Open the next slot, or rebind the controller to its current slot after recovery."""
+        self._validate_slot_index(slot_index)
+        if self._is_slot_worker:
+            raise ValueError("round_slot_activation_requires_controller")
+        with self._lock:
+            con = self._connect()
+            try:
+                con.execute("BEGIN IMMEDIATE")
+                meta = con.execute(
+                    "SELECT active_epoch_seq, active_round_slot FROM budget_meta WHERE run_id=?", (self.run_id,),
+                ).fetchone()
+                if meta["active_epoch_seq"] != self._bound_epoch_seq:
+                    raise ValueError("stale_owner_superseded")
+                active = meta["active_round_slot"]
+                if active != slot_index:
+                    if slot_index != (active or 0) + 1:
+                        raise ValueError("round_slot_must_advance_sequentially")
+                    if con.execute(
+                        "SELECT 1 FROM budget_requests WHERE run_id=? AND state IN ('reserved','sent') LIMIT 1",
+                        (self.run_id,),
+                    ).fetchone() or con.execute(
+                        "SELECT 1 FROM candidate_provenance WHERE run_id=? AND generation_status='pending' LIMIT 1",
+                        (self.run_id,),
+                    ).fetchone():
+                        raise ValueError("round_slot_has_unsettled_requests")
+                    con.execute(
+                        "UPDATE budget_meta SET active_round_slot=?, updated_at_utc=? WHERE run_id=?",
+                        (slot_index, _utc_now(), self.run_id),
+                    )
+                con.execute("COMMIT")
+                self._slot_index = slot_index
+            finally:
+                con.close()
+
+    def _slot_counts(self, con: sqlite3.Connection, slot_index: int) -> tuple[int, int]:
+        row = con.execute(
+            "SELECT COUNT(*), COALESCE(SUM(purpose='planner'), 0) FROM budget_requests WHERE run_id=? AND round_slot=?",
+            (self.run_id, slot_index),
+        ).fetchone()
+        return int(row[0]), int(row[1])
+
+    def slot_remaining(self, slot_index: int) -> int:
+        self._validate_slot_index(slot_index)
+        con = self._connect()
+        try:
+            used, _ = self._slot_counts(con, slot_index)
+            return max(0, self._slot_policy["requests_per_slot"] - used)
+        finally:
+            con.close()
+
+    def _slot_denial(self, con: sqlite3.Connection, meta: sqlite3.Row, purpose: str) -> str | None:
+        if self._slot_index is None or meta["active_round_slot"] != self._slot_index:
+            return "round_slot_not_active"
+        used, outer = self._slot_counts(con, self._slot_index)
+        if used >= self._slot_policy["requests_per_slot"]:
+            return "round_slot_exhausted"
+        if purpose == "planner" and not self._is_slot_worker:
+            if outer >= self._slot_policy["outer_per_slot"]:
+                return "outer_round_request_budget_exhausted"
+            if used != outer:
+                return "outer_round_phase_closed"
+        elif purpose not in _SLOTTED_INNER_PURPOSES:
+            return "round_slot_purpose_denied"
+        return None
 
     @property
     def used(self) -> int:
@@ -486,6 +615,8 @@ class PersistentRequestBudget(RequestBudget):
             parent_remaining = self._parent.remaining if self._parent is not None else None
             if parent_remaining is not None:
                 limits.append(parent_remaining)
+            if self._is_slot_worker and self._slot_index is not None:
+                limits.append(self.slot_remaining(self._slot_index) if self.active_slot == self._slot_index else 0)
             return max(0, min(limits)) if limits else None
 
     def reconcile_orphaned_inflight(self, *, error_code: str = "worker_interrupted_unknown") -> int:
@@ -604,7 +735,7 @@ class PersistentRequestBudget(RequestBudget):
             con = self._connect()
             try:
                 con.execute("BEGIN IMMEDIATE")
-                meta_row = con.execute("SELECT max_requests, active_epoch_seq FROM budget_meta WHERE run_id=?", (self.run_id,)).fetchone()
+                meta_row = con.execute("SELECT * FROM budget_meta WHERE run_id=?", (self.run_id,)).fetchone()
                 if meta_row is not None and int(meta_row["active_epoch_seq"] or 1) != self._bound_epoch_seq:
                     con.execute("ROLLBACK")
                     self.denial_reason = "stale_owner_superseded"
@@ -616,6 +747,14 @@ class PersistentRequestBudget(RequestBudget):
                 db_used = int(
                     con.execute("SELECT COUNT(*) FROM budget_requests WHERE run_id=?", (self.run_id,)).fetchone()[0]
                 )
+                if self._slot_policy is not None:
+                    denial = self._slot_denial(con, meta_row, purpose)
+                    if denial is not None:
+                        con.execute("ROLLBACK")
+                        self.denial_reason = denial
+                        self._rejected += 1
+                        self._used = db_used
+                        return None
                 if effective_cap is not None and db_used >= int(effective_cap):
                     con.execute("ROLLBACK")
                     self.denial_reason = "request_budget_exhausted"
@@ -679,6 +818,8 @@ class PersistentRequestBudget(RequestBudget):
                         slot.owner_epoch or self.owner_epoch, attempt_token, now,
                     ),
                 )
+                if self._slot_policy is not None:
+                    con.execute("UPDATE budget_requests SET round_slot=? WHERE request_id=?", (self._slot_index, req_id))
                 if self.strict_checkpoint_barriers:
                     con.execute(
                         """
@@ -835,6 +976,10 @@ class PersistentRequestBudget(RequestBudget):
             finally:
                 con.close()
             self.events.append(event)
+        if self._slot_policy is not None and self.strict_checkpoint_barriers and slot.purpose == "planner":
+            from agent_skill_loop.milestone_checkpoint import try_seal_draining_checkpoints
+
+            try_seal_draining_checkpoints(self.ledger_path, self.run_id)
         return event
 
     def request_records(self) -> list[dict[str, Any]]:

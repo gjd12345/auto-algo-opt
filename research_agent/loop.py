@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import sqlite3
 import time
 from contextlib import closing
@@ -11,6 +12,7 @@ from pathlib import Path
 from typing import Any, Callable, Mapping, Sequence
 
 from agent_skill_loop.client import ProviderFailure
+from agent_skill_loop.file_lock import exclusive_file_lock
 from agent_skill_loop.interface_design.contracts import FrozenInterfaceSolver
 from agent_skill_loop.interface_design.model_routing import ModelRoutingPolicy
 from agent_skill_loop.interface_design.planner import build_design_for_template
@@ -28,7 +30,12 @@ from agent_skill_loop.milestone_checkpoint import (
     try_seal_draining_checkpoints,
 )
 from agent_skill_loop.request_budget import PersistentRequestBudget
+from agent_skill_loop.session_contracts import strict_json_object
 from research_agent.contracts import (
+    BILEVEL_NEUTRAL_DIRECTION,
+    BILEVEL_NEUTRAL_HYPOTHESIS,
+    BILEVEL_PLAN_TEXT_LIMIT,
+    BILEVEL_STATIC_TEMPLATE,
     STAGNATION_DIAGNOSTIC_TOOLS,
     AgentCheckpoint,
     AgentConfig,
@@ -39,7 +46,7 @@ from research_agent.contracts import (
     utc_now,
 )
 from research_agent.llm_driver import AgentDriver, OpenAIAgentDriver, ScriptedMockAgentDriver
-from research_agent.prompts import RESEARCH_POLICY_MD, build_round_observation_message
+from research_agent.prompts import RESEARCH_POLICY_MD, build_bilevel_messages, build_round_observation_message
 from research_agent.tools.archive_tools import SteppingStoneArchiveTool
 from research_agent.tools.diagnostic_tools import DiagnosticTool
 from research_agent.tools.interface_tools import InterfaceTool
@@ -51,6 +58,172 @@ from research_agent.tools.math_sandbox import (
     _has_finite_numeric_evidence,
 )
 from research_agent.tools.session_tools import SessionRunnerTool
+
+
+_BILEVEL_DIAGNOSTIC_COUNTS = frozenset({"n", "valid_count", "feasible_count", "strict_count", "source_slot"})
+_BILEVEL_DIAGNOSTIC_MEASURES = frozenset({"mean_relative_gap", "mean_radial_gap", "p50_ms", "p95_ms"})
+_BILEVEL_DECISION_FIELDS = frozenset({"template_id", "direction", "hypothesis", "rationale", "cited_rows"})
+
+
+def _validate_bilevel_diagnostics(config: AgentConfig, diagnostics: Mapping[str, Any]) -> set[str]:
+    if (
+        set(diagnostics) != {"suite_id", "suite_sha256", "rows"}
+        or diagnostics["suite_id"] != config.dev_suite_id
+        or diagnostics["suite_sha256"] != config.bilevel_dev_suite_sha256
+    ):
+        raise ValueError("bilevel_diagnostics_development_identity_mismatch")
+    rows = diagnostics["rows"]
+    if not isinstance(rows, list) or not 1 <= len(rows) <= 64:
+        raise ValueError("bilevel_diagnostics_row_count_invalid")
+    identifiers: set[str] = set()
+    templates: set[str] = set()
+    for row in rows:
+        if not isinstance(row, Mapping) or not {"id", "template_id", "slice"} <= set(row) or (
+            set(row) - {"id", "template_id", "slice"} - _BILEVEL_DIAGNOSTIC_COUNTS - _BILEVEL_DIAGNOSTIC_MEASURES
+        ):
+            raise ValueError("bilevel_diagnostics_row_fields_invalid")
+        row_id, template, slice_name = row["id"], row["template_id"], row["slice"]
+        if not isinstance(row_id, str) or not re.fullmatch(r"[a-zA-Z0-9_.:/-]{1,100}", row_id) or row_id in identifiers:
+            raise ValueError("bilevel_diagnostics_row_id_invalid")
+        if template not in config.allowed_templates:
+            raise ValueError("bilevel_diagnostics_template_invalid")
+        if not isinstance(slice_name, str) or not re.fullmatch(r"[a-zA-Z0-9_.:/ =+-]{1,100}", slice_name):
+            raise ValueError("bilevel_diagnostics_slice_invalid")
+        for key in _BILEVEL_DIAGNOSTIC_COUNTS & row.keys():
+            value = row[key]
+            if value is not None and (type(value) is not int or value < 0):
+                raise ValueError("bilevel_diagnostics_count_invalid")
+        for key in _BILEVEL_DIAGNOSTIC_MEASURES & row.keys():
+            value = row[key]
+            if value is not None and (type(value) not in (int, float) or not math.isfinite(value)):
+                raise ValueError("bilevel_diagnostics_measure_invalid")
+        identifiers.add(row_id)
+        templates.add(template)
+    if templates != set(config.allowed_templates):
+        raise ValueError("bilevel_diagnostics_template_coverage_invalid")
+    return identifiers
+
+
+def _parse_bilevel_plan(content: Any, config: AgentConfig, row_ids: set[str]) -> dict[str, Any]:
+    if not isinstance(content, str) or len(content) > 4000:
+        raise ValueError("bilevel_plan_must_be_bounded_json")
+    content = content.strip()
+    fence = re.fullmatch(r"```(?:json)?[ \t]*\r?\n(.*?)\r?\n```", content, flags=re.DOTALL)
+    if fence is not None:
+        content = fence.group(1).strip()
+    if not content.startswith("{"):
+        raise ValueError("bilevel_plan_must_be_bounded_json")
+    plan = strict_json_object(content)
+    if set(plan) != _BILEVEL_DECISION_FIELDS or plan["template_id"] not in config.allowed_templates:
+        raise ValueError("bilevel_plan_template_or_fields_invalid")
+    for key in ("direction", "hypothesis", "rationale"):
+        value = plan[key]
+        if not isinstance(value, str) or not 1 <= len(value.strip()) <= BILEVEL_PLAN_TEXT_LIMIT or any(
+            ord(char) < 32 for char in value
+        ):
+            raise ValueError("bilevel_plan_text_invalid")
+        try:
+            value.encode("utf-8")
+        except UnicodeEncodeError as exc:
+            raise ValueError("bilevel_plan_text_invalid") from exc
+        plan[key] = value.strip()
+    cited = plan["cited_rows"]
+    if (
+        not isinstance(cited, list) or not 1 <= len(cited) <= 4
+        or any(not isinstance(row_id, str) or row_id not in row_ids for row_id in cited)
+        or len(set(cited)) != len(cited)
+    ):
+        raise ValueError("bilevel_plan_citations_invalid")
+    return plan
+
+
+def plan_bilevel_round(
+    *,
+    config: AgentConfig,
+    budget: PersistentRequestBudget,
+    round_id: int,
+    diagnostics: Mapping[str, Any],
+    previous_template: str | None,
+    receipt_path: Path,
+    mock_responses: Sequence[str | None] = (),
+) -> dict[str, Any]:
+    """Select one interface with at most two charged attempts across restarts."""
+    if not config.bilevel_enabled or budget.slot_policy is None:
+        raise ValueError("bilevel_planner_requires_enabled_slot_policy")
+    if type(round_id) is not int or not 1 <= round_id <= config.max_rounds:
+        raise ValueError("bilevel_planner_round_invalid")
+    if previous_template is not None and previous_template not in config.allowed_templates:
+        raise ValueError("bilevel_previous_template_invalid")
+    row_ids = _validate_bilevel_diagnostics(config, diagnostics)
+    identity = {
+        "schema_version": "bilevel-planning-round/v1", "run_id": budget.run_id, "round_id": round_id,
+        "model": config.planner_model, "mode": config.mode, "previous_template": previous_template,
+        "diagnostics_sha256": sha256_text(json.dumps(diagnostics, sort_keys=True, allow_nan=False)),
+    }
+    path = Path(receipt_path)
+    with exclusive_file_lock(path.with_suffix(path.suffix + ".lock"), busy="bilevel_plan_writer_busy"):
+        if path.is_file():
+            receipt = json.loads(path.read_text(encoding="utf-8"))
+            if any(receipt.get(key) != value for key, value in identity.items()):
+                raise ValueError("bilevel_plan_receipt_identity_mismatch")
+            return receipt
+
+        budget.activate_slot(round_id)
+        prior = [row for row in budget.request_records()
+                 if row.get("round_slot") == round_id and row["purpose"] == "planner"]
+        if len(prior) > 2:
+            raise ValueError("bilevel_planner_ledger_quota_exceeded")
+        attempts: list[dict[str, Any]] = []
+        decision: dict[str, Any] | None = None
+        for number, row in enumerate(prior, 1):
+            attempt_path = path.with_suffix(f".attempt-{number}.json")
+            if attempt_path.is_file():
+                recorded = json.loads(attempt_path.read_text(encoding="utf-8"))
+                if recorded["identity"] != identity or recorded["attempt"]["request_id"] != row["request_id"]:
+                    raise ValueError("bilevel_attempt_receipt_identity_mismatch")
+                attempts.append(recorded["attempt"])
+                decision = recorded["decision"]
+            else:
+                attempts.append({"request_id": row["request_id"], "ordinal": row["idx"],
+                                 "error": "interrupted_without_decision_receipt", "retryable": True})
+
+        driver = OpenAIAgentDriver(config=config, budget=budget, session_dir=path.parent)
+        for number in range(len(attempts) + 1, 3):
+            if decision is not None or (attempts and not attempts[-1]["retryable"]):
+                break
+            messages = build_bilevel_messages(diagnostics, allowed_templates=config.allowed_templates,
+                                              previous_template=previous_template, correction=number > 1)
+            reply = driver.request_bilevel_plan(
+                attempt=number, messages=messages,
+                mock_response=(
+                    mock_responses[number - 1]
+                    if config.mode == "mock" and mock_responses and number <= len(mock_responses)
+                    else None
+                ),
+            )
+            if reply is None:
+                break
+            attempt = {key: value for key, value in reply.items() if key != "content"}
+            if "error" not in reply:
+                try:
+                    decision = _parse_bilevel_plan(reply.get("content"), config, row_ids)
+                except (ValueError, TypeError):
+                    attempt["error"] = "invalid_decision"
+            atomic_write_json(path.with_suffix(f".attempt-{number}.json"),
+                              {"identity": identity, "attempt": attempt, "decision": decision})
+            attempts.append(attempt)
+        fallback = decision is None
+        if fallback:
+            decision = {
+                "template_id": previous_template or BILEVEL_STATIC_TEMPLATE,
+                "direction": BILEVEL_NEUTRAL_DIRECTION,
+                "hypothesis": BILEVEL_NEUTRAL_HYPOTHESIS,
+                "rationale": "Retain the current interface and continue standard EoH.",
+                "cited_rows": [],
+            }
+        receipt = {**identity, **decision, "fallback": fallback, "attempts": attempts}
+        atomic_write_json(path, receipt)
+        return receipt
 
 
 def _resolve_latest_evidence_refs(
@@ -291,6 +464,8 @@ def run_research_agent(
     common_start: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Run or crash-resume the autonomous Research Agent across multi-round Session execution."""
+    if config.bilevel_enabled:
+        raise ValueError("bilevel_uses_bounded_planning_and_experiment_dispatch")
     run_dir = Path(config.output_dir).resolve()
     run_dir.mkdir(parents=True, exist_ok=True)
     cfg_path = run_dir / "agent_config.json"

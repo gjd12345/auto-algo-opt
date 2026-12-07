@@ -1,0 +1,62 @@
+{
+  "schema": "bilevel-gain/v1",
+  "seeds": [20261124, 20261125, 20261126],
+  "templates": [
+    "cvrp_sequential_construct",
+    "cvrp_parallel_merge_static",
+    "cvrp_parallel_merge_dynamic",
+    "cvrp_ruin_recreate"
+  ],
+  "template_version": "v1",
+  "fixed_template": "cvrp_parallel_merge_static",
+  "arms": {
+    "A": {"policy": "fixed_static", "outer_per_round": 0},
+    "B": {"policy": "seeded_uniform_with_replacement", "outer_per_round": 0},
+    "C": {"policy": "diagnostic_selection_and_steering", "outer_per_round": 2}
+  },
+  "random_schedule": {
+    "20261124": ["cvrp_ruin_recreate", "cvrp_parallel_merge_static", "cvrp_parallel_merge_static", "cvrp_sequential_construct", "cvrp_sequential_construct"],
+    "20261125": ["cvrp_ruin_recreate", "cvrp_parallel_merge_dynamic", "cvrp_ruin_recreate", "cvrp_parallel_merge_dynamic", "cvrp_ruin_recreate"],
+    "20261126": ["cvrp_sequential_construct", "cvrp_sequential_construct", "cvrp_parallel_merge_static", "cvrp_parallel_merge_static", "cvrp_ruin_recreate"]
+  },
+  "schedule_rng": "Random(int.from_bytes(sha256(f'bilevel-v1:arm-b:{seed}'.encode()).digest(), 'big')).randrange(4)",
+  "provider": {
+    "model": "DeepSeek-V4.1-Flash",
+    "endpoint": "https://llmapi.paratera.com/v1/chat/completions",
+    "api_key_env": "PARATERA_API_KEY"
+  },
+  "live": {"total_requests": 100, "round_requests": 20, "rounds": 5, "checkpoints": [50, 100]},
+  "mock": {"total_requests": 30, "round_requests": 6, "rounds": 5, "checkpoints": [15, 30]},
+  "inner": {"pop_size": 4, "n_pop": 5, "max_sample_nums": 32, "wall_seconds": 7200, "request_timeout_s": 180, "candidate_timeout_s": 45, "thinking": "disabled"},
+  "timing": {"profile": "bilevel_80_20_v1", "search_fraction": 0.8, "final_postprocess_fraction": 0.2, "postprocess": "relocate_2opt", "training_ms": 500, "offline_ms": [500, 2000]},
+  "suites": {
+    "development": {"id": "cvrp_dev_hetero_24", "split": "dev_train", "count": 24},
+    "selection_excluded": "cvrp_select_multiscale_64",
+    "blind": {"id": "cvrp_bilevel_gain_blind_120", "count": 120},
+    "public": {"cvrp_ext_eohs_256": 256, "cvrp_ext_cvrplib_abp_74": 74, "cvrp_ext_cvrplib_x_100": 100}
+  },
+  "selection": {
+    "fitness": ["all_feasible_desc", "completion_rate_desc", "penalized_mean_dev_tour_length_asc"],
+    "tie_breaks": ["global_request_ordinal_asc", "hook_code_sha256_asc"],
+    "ordinal_zero": "canonical_static",
+    "warm_start": "verified_same_template_population_with_canonical_slot",
+    "underfill": "retain_last_verified_incumbent_at_realized_prefix_and_label_underfill",
+    "first_improvement_tolerance": 0.000001
+  },
+  "metrics": {
+    "fleets": ["free_fleet", "exact_k"],
+    "outcomes": ["strict_return", "feasible_before_deadline"],
+    "denominators": ["common_completed", "penalized_2x"],
+    "lag_metrics": ["solve_ms", "first_feasible_ms"],
+    "reference": "suite_reference_and_frozen_k_else_nearest_neighbor",
+    "bootstrap_resamples": 10000,
+    "bootstrap_stratification": "blind_cell_or_public_source",
+    "wilcoxon": "repository_two_sided_average_ranks_tie_and_continuity_corrected",
+    "contrasts": ["C-A", "C-B"],
+    "primary_holm_family": {
+      "suite": "blind", "checkpoint": 100, "deadline_ms": 500, "fleet": "free_fleet",
+      "outcome": "feasible_before_deadline", "denominator": "penalized_2x", "metric": "relative_gap_pct",
+      "tests": ["20261124:C-A", "20261124:C-B", "20261125:C-A", "20261125:C-B", "20261126:C-A", "20261126:C-B"]
+    }
+  }
+}

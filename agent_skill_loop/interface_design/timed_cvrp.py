@@ -8,6 +8,7 @@ instrumentation here preserves the source identities in frozen v1 manifests.
 from __future__ import annotations
 
 import hashlib
+import math
 import time
 from collections.abc import Collection
 from pathlib import Path
@@ -192,6 +193,7 @@ def _timed_relocate_2opt(
                         src.pop(pos)
                         target_ins = best_ins - 1 if best_ins > pos else best_ins
                         src.insert(target_ins, node)
+                        record_incumbent([r for r in routes if r])
                         routes[r_idx], m2, _, r_stop = _two_opt_single_route_tracked(
                             src, distance_matrix, deadline=deadline, max_passes=50
                         )
@@ -206,6 +208,7 @@ def _timed_relocate_2opt(
                         loads[r_idx] -= dem_node
                         routes[best_dst].insert(best_ins, node)
                         loads[best_dst] += dem_node
+                        record_incumbent([r for r in routes if r])
                         routes[best_dst], m2, _, r_stop = _two_opt_single_route_tracked(
                             routes[best_dst], distance_matrix, deadline=deadline, max_passes=50
                         )
@@ -337,13 +340,16 @@ def run_cvrp_sequential_construct_timed_v1(
     template_options: Mapping[str, Any] | None = None,
     capture_merge_sequence: bool = False,
     record_incumbent: IncumbentRecorder,
+    search_deadline: float | None = None,
 ) -> tuple[list[list[int]], dict[str, Any]]:
     """Execute L1 sequential pointwise construction with exact M1 pointwise semantics."""
     if postprocess_mode not in ALLOWED_POSTPROCESS_MODES:
         raise ValueError(f"unsupported_postprocess_mode:{postprocess_mode}")
 
     t0 = time.perf_counter()
-    deadline = (t0 + time_budget_ms / 1000.0) if time_budget_ms is not None else None
+    deadline = search_deadline if search_deadline is not None else (
+        t0 + time_budget_ms / 1000.0 if time_budget_ms is not None else None
+    )
     n = int(distance_matrix.shape[0] - 1)
     if n <= 0:
         return [], {
@@ -451,6 +457,14 @@ def run_cvrp_sequential_construct_timed_v1(
 
     if budget_exhausted and unvisited:
         # Budget exhausted before finishing construction -> no feasible full incumbent
+        if search_deadline is not None:
+            return [], {
+                "budget_exhausted": True,
+                "stop_reason": "incomplete_construction",
+                "hook_call_count": hook_call_count,
+                "hook_ms": hook_ms,
+                "candidate_gen_ms": cand_gen_ms,
+            }
         raise ValueError("time_budget_exceeded:incomplete_construction")
 
     pre_routes = normalize_routes(routes)
@@ -514,6 +528,7 @@ def run_cvrp_parallel_merge_static_timed_v1(
     template_options: Mapping[str, Any] | None = None,
     capture_merge_sequence: bool = False,
     record_incumbent: IncumbentRecorder,
+    search_deadline: float | None = None,
 ) -> tuple[list[list[int]], dict[str, Any]]:
     """Execute L2a parallel merge with one-shot static pair scoring hook.
 
@@ -530,7 +545,9 @@ def run_cvrp_parallel_merge_static_timed_v1(
     positive_savings_only = bool(opts.get("positive_savings_only", True))
 
     t0 = time.perf_counter()
-    deadline = (t0 + time_budget_ms / 1000.0) if time_budget_ms is not None else None
+    deadline = search_deadline if search_deadline is not None else (
+        t0 + time_budget_ms / 1000.0 if time_budget_ms is not None else None
+    )
     n = int(distance_matrix.shape[0] - 1)
     if n <= 0:
         return [], {
@@ -566,9 +583,15 @@ def run_cvrp_parallel_merge_static_timed_v1(
     j_idx.flags.writeable = False
     candidate_gen_ms = (time.perf_counter() - t_cand0) * 1000.0
 
+    routes: dict[int, list[int]] = {i: [i] for i in range(1, n + 1)}
+    route_load: dict[int, float] = {i: float(demands[i]) for i in range(1, n + 1)}
+    owner: list[int] = list(range(n + 1))
+    incumbent_cost = float(2.0 * np.sum(distance_matrix[0, 1:]))
+    record_incumbent(routes.values(), incumbent_cost, stable_routes=True)
+
     hook_call_count = 0
     hook_ms = 0.0
-    if i_idx.size > 0:
+    if i_idx.size > 0 and (search_deadline is None or time.perf_counter() < search_deadline):
         t_hook0 = time.perf_counter()
         raw_scores = hook_fn(distance_matrix, demands, float(capacity), i_idx, j_idx)
         hook_ms = (time.perf_counter() - t_hook0) * 1000.0
@@ -585,11 +608,6 @@ def run_cvrp_parallel_merge_static_timed_v1(
         order = np.empty(0, dtype=np.int64)
 
     t_merge0 = time.perf_counter()
-    routes: dict[int, list[int]] = {i: [i] for i in range(1, n + 1)}
-    route_load: dict[int, float] = {i: float(demands[i]) for i in range(1, n + 1)}
-    owner: list[int] = list(range(n + 1))
-    incumbent_cost = float(2.0 * np.sum(distance_matrix[0, 1:]))
-    record_incumbent(routes.values(), incumbent_cost, stable_routes=True)
 
     merges = 0
     budget_exhausted = False
@@ -697,6 +715,7 @@ def run_cvrp_parallel_merge_dynamic_timed_v1(
     template_options: Mapping[str, Any] | None = None,
     capture_merge_sequence: bool = False,
     record_incumbent: IncumbentRecorder,
+    search_deadline: float | None = None,
 ) -> tuple[list[list[int]], dict[str, Any]]:
     """Execute L2b dynamic-refresh parallel merge with real-time route state feedback.
 
@@ -720,7 +739,9 @@ def run_cvrp_parallel_merge_dynamic_timed_v1(
     positive_savings_only = bool(opts.get("positive_savings_only", True))
 
     t0 = time.perf_counter()
-    deadline = (t0 + time_budget_ms / 1000.0) if time_budget_ms is not None else None
+    deadline = search_deadline if search_deadline is not None else (
+        t0 + time_budget_ms / 1000.0 if time_budget_ms is not None else None
+    )
     n = int(distance_matrix.shape[0] - 1)
     if n <= 0:
         return [], {
@@ -939,6 +960,7 @@ def run_cvrp_ruin_recreate_timed_v1(
     template_options: Mapping[str, Any] | None = None,
     capture_merge_sequence: bool = False,
     record_incumbent: IncumbentRecorder,
+    search_deadline: float | None = None,
 ) -> tuple[list[list[int]], dict[str, Any]]:
     """Execute L3 Ruin-and-Recreate LNS using evolved ``score_ruin_nodes`` under unified deadline."""
     if postprocess_mode not in ALLOWED_POSTPROCESS_MODES:
@@ -959,7 +981,9 @@ def run_cvrp_ruin_recreate_timed_v1(
         }
 
     t0 = time.perf_counter()
-    deadline = (t0 + float(time_budget_ms) / 1000.0) if (time_budget_ms is not None and float(time_budget_ms) > 0) else None
+    deadline = search_deadline if search_deadline is not None else (
+        t0 + float(time_budget_ms) / 1000.0 if time_budget_ms is not None and float(time_budget_ms) > 0 else None
+    )
     max_iters_opt = opts.get("max_iters")
     max_iters = int(max_iters_opt) if max_iters_opt is not None else max(25, min(180, 3 * n))
     if capture_merge_sequence:
@@ -1199,3 +1223,116 @@ TIMED_CVRP_RUNNERS = {
     ("cvrp_parallel_merge_dynamic", "v1"): run_cvrp_parallel_merge_dynamic_timed_v1,
     ("cvrp_ruin_recreate", "v1"): run_cvrp_ruin_recreate_timed_v1,
 }
+
+BILEVEL_TIMED_PROFILE = "bilevel_80_20_v1"
+_BILEVEL_SEARCH_SHARE = 0.8
+
+
+def bilevel_timed_options() -> dict[str, str]:
+    """Bind the opt-in schedule to the exact runner source in design and solver receipts."""
+    return {"timed_profile": BILEVEL_TIMED_PROFILE, "timed_profile_source_sha256": TIMED_CVRP_SOURCE_SHA256}
+
+
+def bilevel_timing_enabled(
+    template_id: str, template_version: str, postprocess_mode: str,
+    template_options: Mapping[str, Any] | None,
+) -> bool:
+    options = template_options or {}
+    if "timed_profile" not in options and "timed_profile_source_sha256" not in options:
+        return False
+    if options.get("timed_profile") != BILEVEL_TIMED_PROFILE:
+        raise ValueError("unsupported_timed_profile")
+    if options.get("timed_profile_source_sha256") != TIMED_CVRP_SOURCE_SHA256:
+        raise ValueError("timed_profile_source_sha256_mismatch")
+    if (template_id, template_version) not in TIMED_CVRP_RUNNERS or postprocess_mode != "relocate_2opt":
+        raise ValueError("unsupported_bilevel_timed_configuration")
+    return True
+
+
+def bilevel_phase_budgets(budget_ms: float) -> dict[str, Any]:
+    search_ms = budget_ms * _BILEVEL_SEARCH_SHARE
+    return {
+        **bilevel_timed_options(),
+        "search_budget_ms": search_ms,
+        "final_postprocess_budget_ms": budget_ms - search_ms,
+    }
+
+
+def run_bilevel_timed_cvrp(
+    distance_matrix: np.ndarray,
+    demands: np.ndarray,
+    capacity: float,
+    hook_fn: Callable[..., Any],
+    *,
+    template_runner: Callable[..., tuple[list[list[int]], dict[str, Any]]],
+    solve_start_s: float,
+    time_budget_ms: float,
+    template_options: Mapping[str, Any] | None,
+    capture_merge_sequence: bool,
+    record_incumbent: IncumbentRecorder,
+) -> tuple[list[list[int]], dict[str, Any]]:
+    """Run construction and final postprocessing under one absolute solve clock."""
+    phases = bilevel_phase_budgets(time_budget_ms)
+    search_deadline = solve_start_s + phases["search_budget_ms"] / 1000.0
+    solve_deadline = solve_start_s + time_budget_ms / 1000.0
+    phase_deadline = search_deadline
+    best_routes: tuple[Sequence[int], ...] | None = None
+    best_objective = math.inf
+
+    def record(routes: Collection[Sequence[int]], objective_hint: float | None = None,
+               *, stable_routes: bool = False) -> None:
+        nonlocal best_routes, best_objective
+        if not routes or time.perf_counter() > phase_deadline:
+            return
+        if objective_hint is None:
+            objective_hint = sum(_l3_route_distance(route, distance_matrix) for route in routes)
+        record_incumbent(routes, objective_hint, stable_routes=stable_routes)
+        if objective_hint < best_objective:
+            best_objective = objective_hint
+            best_routes = tuple(routes) if stable_routes else tuple(tuple(route) for route in routes)
+
+    _, meta = template_runner(
+        distance_matrix, demands, capacity, hook_fn,
+        postprocess_mode="none", time_budget_ms=time_budget_ms,
+        template_options=template_options, capture_merge_sequence=capture_merge_sequence,
+        record_incumbent=record, search_deadline=search_deadline,
+    )
+    handoff = time.perf_counter()
+    search_cutoff = bool(meta.get("budget_exhausted")) or handoff >= search_deadline
+    search_overrun_ms = max(0.0, (handoff - search_deadline) * 1000.0)
+    final_meta: dict[str, Any] = {}
+    if best_routes is None:
+        post_reason = "no_complete_incumbent"
+    elif handoff >= solve_deadline:
+        post_reason = "solve_deadline_before_postprocess"
+    else:
+        # An early handoff never transfers unused search time to postprocessing.
+        phase_deadline = min(solve_deadline, handoff + phases["final_postprocess_budget_ms"] / 1000.0)
+        seed_routes = normalize_routes(best_routes)
+        final_routes, final_meta = _timed_relocate_2opt(
+            seed_routes, distance_matrix, demands, capacity,
+            deadline=phase_deadline, record_incumbent=record,
+        )
+        record(final_routes)
+        post_reason = str(final_meta["stop_reason"])
+
+    result = normalize_routes(best_routes) if best_routes is not None else []
+    exhausted = time.perf_counter() > solve_deadline
+    meta.update(phases)
+    meta.update({
+        "postprocess_mode": "relocate_2opt",
+        "search_stop_reason": meta.get("stop_reason"),
+        "search_stage_cutoff": search_cutoff,
+        "search_stage_ms": (handoff - solve_start_s) * 1000.0,
+        "search_stage_overrun_ms": search_overrun_ms,
+        "final_postprocess_ran": bool(final_meta),
+        "final_postprocess_stop_reason": post_reason,
+        "postprocess_ms": final_meta.get("postprocess_ms", 0.0),
+        "relocate_moves": final_meta.get("relocate_moves", 0),
+        "two_opt_moves": int(meta.get("two_opt_moves", 0)) + final_meta.get("two_opt_moves", 0),
+        "outer_passes": final_meta.get("outer_passes", 0),
+        "budget_exhausted": exhausted,
+        "stop_reason": "time_budget_exhausted" if exhausted else post_reason,
+        "voluntary_anytime_return": bool(result) and not exhausted and (search_cutoff or bool(final_meta.get("budget_exhausted"))),
+    })
+    return result, meta

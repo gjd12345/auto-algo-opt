@@ -85,6 +85,18 @@ STAGNATION_DIAGNOSTIC_TOOLS = {
     "sandbox_only": ("run_math_sandbox",),
 }
 
+BILEVEL_DEV_SUITE = "cvrp_dev_hetero_24"
+BILEVEL_TEMPLATES = (
+    "cvrp_sequential_construct",
+    "cvrp_parallel_merge_static",
+    "cvrp_parallel_merge_dynamic",
+    "cvrp_ruin_recreate",
+)
+BILEVEL_STATIC_TEMPLATE = "cvrp_parallel_merge_static"
+BILEVEL_PLAN_TEXT_LIMIT = 480
+BILEVEL_NEUTRAL_DIRECTION = "Evolve the scoring hook using the standard EoH operators and development feedback."
+BILEVEL_NEUTRAL_HYPOTHESIS = "A validated hook may reduce the development objective."
+
 
 @dataclass(frozen=True)
 class AgentConfig:
@@ -102,12 +114,7 @@ class AgentConfig:
     eoh_n_pop: int = 2
     eoh_max_sample_nums: int = 8
     instance_time_budget_ms: float = 500.0
-    allowed_templates: tuple[str, ...] = (
-        "cvrp_sequential_construct",
-        "cvrp_parallel_merge_static",
-        "cvrp_parallel_merge_dynamic",
-        "cvrp_ruin_recreate",
-    )
+    allowed_templates: tuple[str, ...] = BILEVEL_TEMPLATES
     allowed_postprocess_modes: tuple[str, ...] = ("none", "intra_2opt", "relocate_2opt")
     initial_template_id: str = "cvrp_parallel_merge_static"
     initial_postprocess_mode: str = "none"
@@ -173,14 +180,39 @@ class AgentConfig:
     risk_stop_cooldown: int = 18
     strict_diagnostic_gate: bool = False
     require_c2_multiscale_admission: bool = False
+    bilevel_enabled: bool = False
+    bilevel_dev_suite_sha256: str | None = None
 
     def __post_init__(self) -> None:
         effective_stagnation_diagnostic_mode(
             self.stagnation_diagnostic_mode, self.enable_stagnation_diagnostic_gate
         )
-        for name in ("strict_diagnostic_gate", "require_c2_multiscale_admission"):
+        for name in ("strict_diagnostic_gate", "require_c2_multiscale_admission", "bilevel_enabled"):
             if type(getattr(self, name)) is not bool:
                 raise ValueError(f"{name}_must_be_boolean")
+        if self.bilevel_enabled:
+            if (self.problem_family, self.dev_suite_id, self.dev_split, self.template_version) != (
+                "cvrp", BILEVEL_DEV_SUITE, "dev_train", "v1",
+            ) or not self.use_benchmark_dev_suite:
+                raise ValueError("bilevel_requires_registered_cvrp_development_profile")
+            if not isinstance(self.bilevel_dev_suite_sha256, str) or re.fullmatch(
+                r"[0-9a-f]{64}", self.bilevel_dev_suite_sha256,
+            ) is None:
+                raise ValueError("bilevel_requires_development_suite_digest")
+            if (
+                (self.initial_postprocess_mode, self.allowed_postprocess_modes) != ("relocate_2opt", ("relocate_2opt",))
+                or self.allowed_templates != BILEVEL_TEMPLATES
+                or self.initial_template_id not in self.allowed_templates
+            ):
+                raise ValueError("bilevel_interface_policy_invalid")
+            if self.memory_enabled or self.kb_enabled or self.tools_enabled or self.model_routing_policy is not None:
+                raise ValueError("bilevel_auxiliary_context_must_be_disabled")
+            if self.mode not in {"live", "mock"} or self.planner_model != self.eoh_model:
+                raise ValueError("bilevel_model_policy_invalid")
+            if self.rate_card and not self.rate_card_version:
+                raise ValueError("bilevel_rate_card_version_required")
+        elif self.bilevel_dev_suite_sha256 is not None:
+            raise ValueError("bilevel_suite_digest_requires_opt_in")
         multiscale_options({
             **{name: getattr(self, name) for name in MULTISCALE_DEFAULTS},
             "enable_n200_latency_screen": self.enable_n200_latency_screen,
@@ -252,7 +284,7 @@ class AgentConfig:
 
     def to_dict(self) -> dict[str, Any]:
         data = asdict(self)
-        for name in ("strict_diagnostic_gate", "require_c2_multiscale_admission"):
+        for name in ("strict_diagnostic_gate", "require_c2_multiscale_admission", "bilevel_enabled", "bilevel_dev_suite_sha256"):
             if not data[name]:
                 del data[name]
         return data
