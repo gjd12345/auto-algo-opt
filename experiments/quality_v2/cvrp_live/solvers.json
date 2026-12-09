@@ -1,0 +1,98 @@
+{
+  "native_eoh_cvrp_s20261124": {
+    "kind": "parallel_merge_static",
+    "programs": [
+      "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    di = demands[i_idx]\n    dj = demands[j_idx]\n    return d0i + d0j - dij + (capacity - di - dj) / (capacity + 1e-9) + (d0i + d0j) / (capacity + 1e-9) - (di + dj) / (capacity + 1e-9) + np.log1p(capacity - di - dj) - np.log1p(dij)\n"
+    ]
+  },
+  "native_eoh_cvrp_s20261125": {
+    "kind": "parallel_merge_static",
+    "programs": [
+      "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n"
+    ]
+  },
+  "native_eoh_cvrp_s20261126": {
+    "kind": "parallel_merge_static",
+    "programs": [
+      "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    di = demands[i_idx]\n    dj = demands[j_idx]\n    combined = di + dj\n    slack = capacity - combined\n    savings = d0i + d0j - dij\n    feasible = (slack >= 0.0) * 1.0\n    tightness = slack / (capacity + 1.0)\n    return feasible * (savings * (1.0 + 0.0031 * tightness) + 0.00135 * slack - 0.00000052 * savings * savings - 0.000245 * combined * dij / (d0i + d0j + 1.0) - 0.00000105 * d0i * d0j) + 0.0008 * (d0i + d0j) - 0.00000085 * d0i * d0j\n"
+    ]
+  },
+  "native_eohs_cvrp_s20261124": {
+    "kind": "parallel_merge_static",
+    "programs": [
+      "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]) * 1.0 + (capacity - demands[i_idx] - demands[j_idx]) * 0.001 + (distance_matrix[0, i_idx] + distance_matrix[0, j_idx]) * 0.0001 + (distance_matrix[i_idx, j_idx] - np.abs(distance_matrix[0, i_idx] - distance_matrix[0, j_idx])) * 0.0002 + (distance_matrix[0, i_idx] * distance_matrix[0, j_idx]) * 0.00001 + (capacity - demands[i_idx] - demands[j_idx]) * (distance_matrix[0, i_idx] + distance_matrix[0, j_idx]) * 0.000001\n",
+      "import numpy as np\nimport math\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    total_demand = demands[i_idx] + demands[j_idx]\n    slack = capacity - total_demand\n    feasible = np.maximum(slack, 0.0) / capacity\n    savings = distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n    pair_dist = distance_matrix[i_idx, j_idx]\n    balance = 1.0 - np.abs(demands[i_idx] - demands[j_idx]) / capacity\n    coverage = feasible * (savings + balance * capacity / (1.0 + pair_dist)) + (savings / (1.0 + total_demand / capacity))\n    return coverage + feasible * savings / (1.0 + pair_dist) + balance * savings / (1.0 + total_demand / capacity)\n",
+      "import numpy as np\nimport math\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    qi = demands[i_idx]\n    qj = demands[j_idx]\n    qsum = qi + qj\n    slack = capacity - qsum\n    feasible = np.maximum(slack, 0.0) / capacity\n    load_ratio = qsum / capacity\n    balance = 1.0 - np.abs(qi - qj) / capacity\n    savings = d0i + d0j - dij\n    radial = d0i + d0j\n    endpoint_penalty = np.abs(d0i - d0j) / (radial + 1.0)\n    compactness = capacity / (capacity + dij)\n    merge_gain = savings * feasible * compactness\n    load_bonus = balance * feasible * capacity / (1.0 + qsum)\n    depot_pull = (d0i + d0j) * (1.0 - feasible) / (1.0 + dij)\n    complementary = (d0i * qj + d0j * qi) / (capacity * (1.0 + dij))\n    return merge_gain + load_bonus - endpoint_penalty * feasible + depot_pull + complementary * feasible\n"
+    ]
+  },
+  "native_eohs_cvrp_s20261125": {
+    "kind": "parallel_merge_static",
+    "programs": [
+      "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    di = demands[i_idx]\n    dj = demands[j_idx]\n    cap = capacity\n    sum_d = di + dj\n    diff_d = np.abs(di - dj)\n    min_d = np.minimum(di, dj)\n    max_d = np.maximum(di, dj)\n    ratio_sum = sum_d / cap\n    ratio_diff = diff_d / cap\n    ratio_min = min_d / cap\n    ratio_max = max_d / cap\n    feasible = (sum_d <= cap)\n    endpoint_gain = d0i + d0j - dij\n    merge_balance = ratio_min - ratio_diff\n    load_penalty = ratio_sum * ratio_sum\n    capacity_bonus = feasible * (1.0 - ratio_max)\n    return endpoint_gain + 0.35 * merge_balance + 0.20 * capacity_bonus - 0.15 * load_penalty\n",
+      "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx] + demands[i_idx] * demands[j_idx] / capacity - distance_matrix[i_idx, j_idx] * (demands[i_idx] + demands[j_idx]) / capacity\n",
+      "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return (\n        distance_matrix[0, i_idx]\n        + distance_matrix[0, j_idx]\n        - distance_matrix[i_idx, j_idx]\n        + (demands[i_idx] + demands[j_idx]) / capacity\n        - np.abs(demands[i_idx] - demands[j_idx]) / capacity\n        + np.minimum(demands[i_idx], demands[j_idx]) / capacity\n        + np.maximum(0, capacity - (demands[i_idx] + demands[j_idx])) / capacity\n        - np.abs(distance_matrix[0, i_idx] - distance_matrix[0, j_idx]) / (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] + 1)\n        + np.minimum(distance_matrix[0, i_idx], distance_matrix[0, j_idx]) / (distance_matrix[i_idx, j_idx] + 1)\n        + (demands[i_idx] * demands[j_idx]) / (capacity * capacity)\n        - (distance_matrix[i_idx, j_idx] * (demands[i_idx] + demands[j_idx])) / (capacity * (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] + 1))\n        + np.minimum(distance_matrix[i_idx, j_idx], capacity - (demands[i_idx] + demands[j_idx])) / (capacity + 1)\n        + np.minimum(demands[i_idx], demands[j_idx]) / (distance_matrix[i_idx, j_idx] + 1)\n        - np.abs(demands[i_idx] - demands[j_idx]) / (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] + 1)\n        - np.maximum(demands[i_idx], demands[j_idx]) / (distance_matrix[i_idx, j_idx] + 1)\n        + np.minimum(distance_matrix[0, i_idx], distance_matrix[0, j_idx]) / (capacity + distance_matrix[i_idx, j_idx] + 1)\n        - np.abs(distance_matrix[0, i_idx] - distance_matrix[0, j_idx]) / (capacity + distance_matrix[i_idx, j_idx] + 1)\n    )\n"
+    ]
+  },
+  "native_eohs_cvrp_s20261126": {
+    "kind": "parallel_merge_static",
+    "programs": [
+      "import numpy as np\nimport math\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    di = demands[i_idx]\n    dj = demands[j_idx]\n    cap = capacity\n    rem = cap - di - dj\n    return (d0i + d0j - dij) * (1.0 + 0.25 * (rem >= 0.0)) + 0.05 * np.maximum(0.0, dij - d0i) + 0.05 * np.maximum(0.0, dij - d0j)\n",
+      "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    cap_left = capacity - demands[i_idx] - demands[j_idx]\n    base = d0i + d0j - dij\n    return (\n        base\n        + (cap_left / capacity) * base * 0.35\n        + (cap_left / capacity) * d0i * 0.18\n        + (cap_left / capacity) * d0j * 0.12\n        + (d0i + d0j) * 0.07\n        - dij * 0.11\n        + (d0i * d0j) / (1.0 + dij) * 0.04\n        + (d0i + d0j) / (1.0 + dij) * 0.06\n        + (cap_left / capacity) * 0.15\n    )\n",
+      "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    qi = demands[i_idx]\n    qj = demands[j_idx]\n    slack = capacity - qi - qj\n    lr = slack / capacity\n    saving = d0i + d0j - dij\n    rule1 = saving * 1.28 + lr * (d0i + d0j) * 0.42 + lr * saving * 0.38\n    rule2 = (d0i * d0j) / (1.0 + dij) * 0.12 + (d0i + d0j) / (1.0 + dij) * 0.10 - dij * 0.19\n    rule3 = np.minimum(d0i, d0j) * 0.16 + np.maximum(d0i, d0j) * 0.06 - np.abs(d0i - d0j) * 0.07\n    return rule1 + rule2 + rule3 + lr * 0.34 + (qi + qj) / capacity * saving * 0.17\n"
+    ]
+  },
+  "native_reevo_cvrp_s20261124": {
+    "kind": "parallel_merge_static",
+    "programs": [
+      "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n"
+    ]
+  },
+  "native_reevo_cvrp_s20261125": {
+    "kind": "parallel_merge_static",
+    "programs": [
+      "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n"
+    ]
+  },
+  "native_reevo_cvrp_s20261126": {
+    "kind": "parallel_merge_static",
+    "programs": [
+      "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n"
+    ]
+  },
+  "ours_v2_bilevel_racing_cvrp_s20261124": {
+    "kind": "single",
+    "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return radial_norm * 0.0 + removal_saving_norm * 0.38 + route_detour_norm * 0.17 + route_angular_detour_norm * 0.11 + route_shell_excess * 0.07 + route_slack_norm * 0.055 + scale_m_norm * 0.04 + fleet_rho_q * 0.03 + iter_frac * 0.02 + stag_ratio * 0.02\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.7 * regret2_norm - delta_len_norm - 0.15 * marginal_detour_norm - 0.12 * radius_increase_norm + 0.1 * radial_norm - 0.08 * after_load_frac - 0.25 * overload_frac - 0.1 * is_new_route + 0.05 * fleet_slack_frac\n"
+  },
+  "ours_v2_bilevel_racing_cvrp_s20261125": {
+    "kind": "single",
+    "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return radial_norm * 0.0 + removal_saving_norm * 0.62 + route_detour_norm * 0.18 + route_angular_detour_norm * 0.12 + route_shell_excess * 0.08 + route_slack_norm * 0.05 + scale_m_norm * 0.04 + fleet_rho_q * 0.03 + iter_frac * 0.02 + stag_ratio * 0.01\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.7 * regret2_norm - delta_len_norm + 0.22 * marginal_detour_norm + 0.16 * radius_increase_norm + 0.11 * radial_norm + 0.09 * after_load_frac - 0.14 * overload_frac + 0.06 * is_new_route + 0.05 * fleet_slack_frac\n"
+  },
+  "ours_v2_bilevel_racing_cvrp_s20261126": {
+    "kind": "single",
+    "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return 0.0 * radial_norm + 0.23 * removal_saving_norm + 0.145 * route_detour_norm + 0.1225 * route_angular_detour_norm + 0.0975 * route_shell_excess + 0.0775 * route_slack_norm + 0.0575 * scale_m_norm + 0.04 * fleet_rho_q + 0.0275 * iter_frac - 0.0325 * stag_ratio\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.36 * regret2_norm - 0.31 * delta_len_norm - 0.125 * marginal_detour_norm - 0.0825 * radius_increase_norm + 0.0625 * radial_norm - 0.0525 * after_load_frac - 0.105 * overload_frac + 0.0725 * is_new_route + 0.0425 * fleet_slack_frac\n"
+  },
+  "ours_v2_math_cvrp_s20261124": {
+    "kind": "single",
+    "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return radial_norm * 0.0 + removal_saving_norm * 0.512 + route_detour_norm * 0.347 + route_angular_detour_norm * 0.296 + route_shell_excess * 0.214 + route_slack_norm * 0.151 + scale_m_norm * 0.086 + fleet_rho_q * 0.131 + iter_frac * 0.061 + stag_ratio * 0.039\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.752 * regret2_norm - 1.061 * delta_len_norm + marginal_detour_norm * 0.263 + radius_increase_norm * 0.198 + radial_norm * 0.154 + after_load_frac * 0.099 - overload_frac * 0.241 + is_new_route * 0.067 + fleet_slack_frac * 0.056\n"
+  },
+  "ours_v2_math_cvrp_s20261125": {
+    "kind": "single",
+    "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return 0.42 * radial_norm + 0.31 * removal_saving_norm - 0.24 * route_detour_norm - 0.18 * route_angular_detour_norm + 0.16 * route_shell_excess - 0.12 * route_slack_norm + 0.09 * scale_m_norm + 0.07 * fleet_rho_q + 0.05 * iter_frac - 0.11 * stag_ratio\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.7 * regret2_norm - delta_len_norm + 0.25 * radial_norm + 0.15 * marginal_detour_norm - 0.2 * radius_increase_norm - 0.3 * overload_frac + 0.12 * after_load_frac + 0.08 * fleet_slack_frac - 0.05 * is_new_route\n"
+  },
+  "ours_v2_math_cvrp_s20261126": {
+    "kind": "single",
+    "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return radial_norm * 0.0\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.7 * regret2_norm - delta_len_norm\n"
+  },
+  "ours_v2_no_math_cvrp_s20261124": {
+    "kind": "single",
+    "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return radial_norm * 0.0\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.7 * regret2_norm - delta_len_norm\n"
+  },
+  "ours_v2_no_math_cvrp_s20261125": {
+    "kind": "single",
+    "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return removal_saving_norm * 0.355 + route_detour_norm * 0.245 + route_angular_detour_norm * 0.205 + route_shell_excess * 0.1 + radial_norm * 0.095 + route_slack_norm * 0.015 + scale_m_norm * 0.0 + fleet_rho_q * 0.0 + iter_frac * 0.0 + stag_ratio * 0.0\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.6085 * regret2_norm - 0.32175 * delta_len_norm - 0.207125 * marginal_detour_norm - 0.15 * radius_increase_norm - 0.1 * overload_frac + 0.05 * after_load_frac + 0.05 * fleet_slack_frac - 0.05 * radial_norm - 0.02 * is_new_route\n"
+  },
+  "ours_v2_no_math_cvrp_s20261126": {
+    "kind": "single",
+    "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return radial_norm * (0.3518 + 0.2488 * removal_saving_norm + 0.2022 * route_detour_norm + 0.0978 * route_angular_detour_norm + 0.0832 * route_shell_excess - 0.1185 * route_slack_norm - 0.0478 * scale_m_norm + 0.1022 * fleet_rho_q + 0.0585 * iter_frac + 0.0422 * stag_ratio) + 0.001 * removal_saving_norm * route_detour_norm + 0.0007 * route_detour_norm * route_shell_excess + 0.0005 * fleet_rho_q * stag_ratio\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.674 * regret2_norm - 0.8022 * delta_len_norm - 0.2385 * marginal_detour_norm - 0.1648 * radius_increase_norm + 0.1208 * radial_norm - 0.0875 * after_load_frac - 0.2908 * overload_frac - 0.1425 * is_new_route + 0.0908 * fleet_slack_frac + 0.001 * regret2_norm * radial_norm + 0.0006 * fleet_slack_frac * radial_norm - 0.0004 * overload_frac * delta_len_norm\n"
+  }
+}

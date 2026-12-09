@@ -1,0 +1,40 @@
+{
+  "solvers": [
+    {
+      "solver_id": "ours_v2_math_obp_af_s20261124",
+      "action_space": "anyfit",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    exact_gate = np.exp(-80.0 * after_norm)\n    nonempty_gate = 1.0 - exact_gate\n    return -after_norm + 0.7 * exact_gate - 0.155 * nonempty_gate * surv_after - 0.58 * delta_comp_pot + 1.6 * match_tight_after + 0.72 * match_wide_after - 0.065 * delta_deadzone + 0.045 * match_tight_before - 0.02 * frac_large_seen - 0.012 * is_new_bin - 0.02 * rem_norm + 0.01 * surv_before\n",
+      "hook_code_sha256": "8e9d0b3881b3c0dd1dec34a342d641ac569dd6962987cd1834acc6efbb28d21b"
+    },
+    {
+      "solver_id": "ours_v2_math_obp_af_s20261125",
+      "action_space": "anyfit",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -after_norm + 0.08 * np.exp(-80.0 * after_norm) - (1.0 - np.exp(-80.0 * after_norm)) * surv_after - 0.35 * delta_comp_pot + 0.25 * match_tight_after + 0.12 * match_wide_after - 0.1 * frac_large_seen - 0.03 * is_new_bin\n",
+      "hook_code_sha256": "535e34d3475b4b0ddc7664f86224301b6c06a5065e79cf8e8afbaf2a4b3938a6"
+    },
+    {
+      "solver_id": "ours_v2_math_obp_af_s20261126",
+      "action_space": "anyfit",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -after_norm + 0.5 * np.exp(-80.0 * after_norm) - (1.0 - np.exp(-80.0 * after_norm)) * surv_after * 0.33 - delta_comp_pot * 0.29 + match_tight_after * 0.28 + match_wide_after * 0.15 - rem_norm * 0.07 + is_new_bin * 0.02 - np.abs(after_norm - mean_seen) * 0.045 - std_seen * 0.007 - frac_large_seen * 0.02 + (1.0 - np.exp(-80.0 * after_norm)) * match_tight_before * 0.05\n",
+      "hook_code_sha256": "51f97fbb8eefdf2a7dfb4bf1ce8616ceb934e33a9f964dd250eceb0f7f0489f4"
+    },
+    {
+      "solver_id": "ours_v2_no_math_obp_af_s20261124",
+      "action_space": "anyfit",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -1.1 * rem_norm + 0.35 * after_norm - 0.55 * surv_after + 0.2 * surv_before + 0.18 * match_tight_after - 0.12 * match_tight_before + 0.09 * match_wide_after - 0.28 * delta_deadzone + 0.17 * delta_comp_pot + 0.05 * np.exp(-((item_norm - mean_seen) / (std_seen + 1e-09)) ** 2.0) - 0.1 * frac_large_seen - 0.1 * is_new_bin\n",
+      "hook_code_sha256": "9c3cbe8a1cec9df115db5638dce951008d26e9b85dfdb3e8ead438e2c945cb35"
+    },
+    {
+      "solver_id": "ours_v2_no_math_obp_af_s20261125",
+      "action_space": "anyfit",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return (-rem_norm * (1.0 + 0.673 * surv_after + 0.323 * match_tight_after + 0.179 * match_wide_after) + 0.429 * match_tight_after + 0.249 * match_wide_after - 0.409 * delta_deadzone + 0.363 * delta_comp_pot - 0.184 * after_norm + 0.125 * surv_before + 0.1 * match_tight_before - 0.067 * mean_seen - 0.055 * std_seen - 0.131 * frac_large_seen - 0.244 * is_new_bin + 0.199 * np.exp(-4.48 * after_norm) + 0.128 * np.exp(-6.58 * (1.0 - item_norm)) + 0.087 * np.exp(-4.98 * abs(item_norm - rem_norm)) - 0.073 * np.exp(-5.33 * match_tight_after) + 0.032 * np.exp(-6.73 * delta_comp_pot)) / (1.0 + np.exp(-5.78 * (item_norm - rem_norm)))\n",
+      "hook_code_sha256": "73a5fbeee5add944e3f079e239e480ad348642831b5d2bf4a1c52cb2d0b9c1ed"
+    },
+    {
+      "solver_id": "ours_v2_no_math_obp_af_s20261126",
+      "action_space": "anyfit",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -0.95 * rem_norm + 0.42 * after_norm + 0.18 * surv_after - 0.12 * surv_before - 0.22 * delta_deadzone + 0.34 * match_tight_after - 0.18 * match_tight_before + 0.12 * match_wide_after + 0.24 * delta_comp_pot - 0.16 * frac_large_seen - 0.08 * std_seen + 0.06 * mean_seen - 0.45 * is_new_bin + 0.11 * item_norm + 0.03 * np.exp(-4.0 * rem_norm) - 0.02 * np.exp(-6.0 * after_norm) + 0.05 * np.exp(-8.0 * after_norm) - 0.03 * np.exp(-5.0 * rem_norm)\n",
+      "hook_code_sha256": "f8d6403fc9a2eff533a72b2562900c5750c68b65a7bf243913f63418269459cd"
+    }
+  ]
+}

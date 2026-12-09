@@ -1,0 +1,692 @@
+{
+  "schema_version": "cvrp-quality-benchmark/v1",
+  "iterations": [
+    100,
+    500
+  ],
+  "seed": 20261124,
+  "bootstrap_resamples": 10000,
+  "holm_family": "SISR iteration budgets compared with CW+LS within each suite",
+  "quality_target_pct": 3.0,
+  "baseline_solver": "cw_relocate_2opt",
+  "baseline_time_budget_ms": null,
+  "workers": 8,
+  "use_numba": true,
+  "api_requests": 0,
+  "suites": {
+    "cvrp_dev_hetero_24": {
+      "split": "dev_train",
+      "role": "diagnostic_interactive",
+      "distance_convention": "euc_2d_float",
+      "fleet_mode": "free_fleet",
+      "data_manifest_hash": "971ce96e5b6eef5071d6ac0e02f7039722989270f013e3fc6fc3260d7a0af8ca",
+      "reference_manifest_hash": "26dc00652dd243bc214777f18a2627d73d267802ac250e01c95c9a0301b7f103",
+      "reference_kind": "solver_reference",
+      "n_instances": 24,
+      "n_instances_with_target_k": 0,
+      "methods": {
+        "cw_ls": {
+          "fleet_mode": "free_fleet",
+          "total_tour_length": 387.3977194082633,
+          "mean_instance_gap_pct": null,
+          "weighted_gap_pct": null,
+          "mean_instance_reference_gap_pct": -21.880611629204694,
+          "weighted_reference_gap_pct": -21.38990562219032,
+          "exact_k_count": 0,
+          "exact_k_rate": null
+        },
+        "manual_sisr_t100": {
+          "fleet_mode": "free_fleet",
+          "total_tour_length": 373.81855602664655,
+          "mean_instance_gap_pct": null,
+          "weighted_gap_pct": null,
+          "mean_instance_reference_gap_pct": -24.854062540881642,
+          "weighted_reference_gap_pct": -24.145366642020523,
+          "exact_k_count": 0,
+          "exact_k_rate": null,
+          "reduction_vs_cw_ls_pct": 3.50522543146574,
+          "meets_quality_target": true,
+          "paired_vs_cw_ls": {
+            "n_instances": 24,
+            "candidate_mean": 15.5758,
+            "baseline_mean": 16.1416,
+            "candidate_total": 373.8186,
+            "baseline_total": 387.3977,
+            "mean_diff_cand_minus_base": -0.5658,
+            "rel_gain_vs_baseline_pct": 3.5052,
+            "per_instance_mean_rel_gain_pct": 3.8008,
+            "rel_gain_ci95_pct": [
+              2.8644,
+              4.2227
+            ],
+            "p_boot_one_sided": 0.0,
+            "wilcoxon_signed_rank": {
+              "n_pairs": 24,
+              "n_nonzero": 24,
+              "w_plus": 0.0,
+              "w_minus": 300.0,
+              "z_stat": 4.2714,
+              "p_two_sided": 1.9422473917313123e-05
+            },
+            "wtl_candidate_vs_baseline": {
+              "wins": 24,
+              "ties": 0,
+              "losses": 0
+            },
+            "p_holm_wilcoxon": 3.8844947834626246e-05
+          }
+        },
+        "manual_sisr_t500": {
+          "fleet_mode": "free_fleet",
+          "total_tour_length": 371.9998547524258,
+          "mean_instance_gap_pct": null,
+          "weighted_gap_pct": null,
+          "mean_instance_reference_gap_pct": -25.20637448681194,
+          "weighted_reference_gap_pct": -24.514414449090538,
+          "exact_k_count": 0,
+          "exact_k_rate": null,
+          "reduction_vs_cw_ls_pct": 3.9746916113386734,
+          "meets_quality_target": true,
+          "paired_vs_cw_ls": {
+            "n_instances": 24,
+            "candidate_mean": 15.5,
+            "baseline_mean": 16.1416,
+            "candidate_total": 371.9999,
+            "baseline_total": 387.3977,
+            "mean_diff_cand_minus_base": -0.6416,
+            "rel_gain_vs_baseline_pct": 3.9747,
+            "per_instance_mean_rel_gain_pct": 4.2303,
+            "rel_gain_ci95_pct": [
+              3.3598,
+              4.6798
+            ],
+            "p_boot_one_sided": 0.0,
+            "wilcoxon_signed_rank": {
+              "n_pairs": 24,
+              "n_nonzero": 24,
+              "w_plus": 0.0,
+              "w_minus": 300.0,
+              "z_stat": 4.2714,
+              "p_two_sided": 1.9422473917313123e-05
+            },
+            "wtl_candidate_vs_baseline": {
+              "wins": 24,
+              "ties": 0,
+              "losses": 0
+            },
+            "p_holm_wilcoxon": 3.8844947834626246e-05
+          }
+        }
+      },
+      "timing_appendix": {
+        "cw_ls": {
+          "solve_ms_p50": 4.5292500872164965,
+          "solve_ms_p95": 10.12117004720494
+        },
+        "manual_sisr_t100": {
+          "solve_ms_p50": 89.59075005259365,
+          "solve_ms_p95": 127.48660994693635
+        },
+        "manual_sisr_t500": {
+          "solve_ms_p50": 424.99920004047453,
+          "solve_ms_p95": 587.3462599935009
+        }
+      },
+      "instances": [
+        {
+          "instance_id": "dev24_n50_uniform_centre_loose_uniform-00",
+          "reference_kind": "solver_reference",
+          "reference_objective": 11.383471424198035,
+          "target_k": null,
+          "results": {
+            "cw_ls": {
+              "tour_length": 9.12803732654334,
+              "route_count": 7,
+              "solve_ms": 2.818400040268898
+            },
+            "manual_sisr_t100": {
+              "tour_length": 8.47528172763294,
+              "route_count": 6,
+              "solve_ms": 61.2809001468122
+            },
+            "manual_sisr_t500": {
+              "tour_length": 8.529800805752947,
+              "route_count": 6,
+              "solve_ms": 294.8066999670118
+            }
+          }
+        },
+        {
+          "instance_id": "dev24_n50_uniform_centre_tight_bimodal-01",
+          "reference_kind": "solver_reference",
+          "reference_objective": 12.333568085941659,
+          "target_k": null,
+          "results": {
+            "cw_ls": {
+              "tour_length": 9.42778178681249,
+              "route_count": 9,
+              "solve_ms": 2.8005000203847885
+            },
+            "manual_sisr_t100": {
+              "tour_length": 9.126667148210297,
+              "route_count": 9,
+              "solve_ms": 57.746300008147955
+            },
+            "manual_sisr_t500": {
+              "tour_length": 9.116212762448948,
+              "route_count": 9,
+              "solve_ms": 300.3271999768913
+            }
+          }
+        },
+        {
+          "instance_id": "dev24_n50_uniform_eccentric_loose_bimodal-02",
+          "reference_kind": "solver_reference",
+          "reference_objective": 15.229647207497367,
+          "target_k": null,
+          "results": {
+            "cw_ls": {
+              "tour_length": 11.508988708559285,
+              "route_count": 6,
+              "solve_ms": 2.531199948862195
+            },
+            "manual_sisr_t100": {
+              "tour_length": 11.086235222609453,
+              "route_count": 6,
+              "solve_ms": 56.134099839255214
+            },
+            "manual_sisr_t500": {
+              "tour_length": 11.086235222609453,
+              "route_count": 6,
+              "solve_ms": 284.43729993887246
+            }
+          }
+        },
+        {
+          "instance_id": "dev24_n50_uniform_eccentric_tight_uniform-03",
+          "reference_kind": "solver_reference",
+          "reference_objective": 21.376587481642744,
+          "target_k": null,
+          "results": {
+            "cw_ls": {
+              "tour_length": 17.851056393496854,
+              "route_count": 10,
+              "solve_ms": 0.735800014808774
+            },
+            "manual_sisr_t100": {
+              "tour_length": 17.41473618028915,
+              "route_count": 10,
+              "solve_ms": 68.36890010163188
+            },
+            "manual_sisr_t500": {
+              "tour_length": 17.342014324680843,
+              "route_count": 10,
+              "solve_ms": 328.8336999248713
+            }
+          }
+        },
+        {
+          "instance_id": "dev24_n50_clustered_centre_loose_bimodal-04",
+          "reference_kind": "solver_reference",
+          "reference_objective": 10.592821397546619,
+          "target_k": null,
+          "results": {
+            "cw_ls": {
+              "tour_length": 8.003528413950393,
+              "route_count": 8,
+              "solve_ms": 2.2728999610990286
+            },
+            "manual_sisr_t100": {
+              "tour_length": 7.537748324276892,
+              "route_count": 7,
+              "solve_ms": 71.76239998079836
+            },
+            "manual_sisr_t500": {
+              "tour_length": 7.524652018132077,
+              "route_count": 7,
+              "solve_ms": 328.5179999656975
+            }
+          }
+        },
+        {
+          "instance_id": "dev24_n50_clustered_centre_tight_uniform-05",
+          "reference_kind": "solver_reference",
+          "reference_objective": 14.875079355823473,
+          "target_k": null,
+          "results": {
+            "cw_ls": {
+              "tour_length": 10.56805007606246,
+              "route_count": 10,
+              "solve_ms": 1.070600003004074
+            },
+            "manual_sisr_t100": {
+              "tour_length": 10.051463983449993,
+              "route_count": 10,
+              "solve_ms": 48.46849991008639
+            },
+            "manual_sisr_t500": {
+              "tour_length": 10.044726543752871,
+              "route_count": 10,
+              "solve_ms": 362.837300170213
+            }
+          }
+        },
+        {
+          "instance_id": "dev24_n50_clustered_eccentric_loose_uniform-06",
+          "reference_kind": "solver_reference",
+          "reference_objective": 11.293471549964305,
+          "target_k": null,
+          "results": {
+            "cw_ls": {
+              "tour_length": 9.369103836152114,
+              "route_count": 6,
+              "solve_ms": 4.604700021445751
+            },
+            "manual_sisr_t100": {
+              "tour_length": 8.950391940112578,
+              "route_count": 6,
+              "solve_ms": 72.91359989903867
+            },
+            "manual_sisr_t500": {
+              "tour_length": 8.950391940112578,
+              "route_count": 6,
+              "solve_ms": 365.0549999438226
+            }
+          }
+        },
+        {
+          "instance_id": "dev24_n50_clustered_eccentric_tight_bimodal-07",
+          "reference_kind": "solver_reference",
+          "reference_objective": 16.875793183672414,
+          "target_k": null,
+          "results": {
+            "cw_ls": {
+              "tour_length": 13.27919815339728,
+              "route_count": 9,
+              "solve_ms": 1.6284000594168901
+            },
+            "manual_sisr_t100": {
+              "tour_length": 13.22439411182331,
+              "route_count": 9,
+              "solve_ms": 75.60710003599524
+            },
+            "manual_sisr_t500": {
+              "tour_length": 13.22439411182331,
+              "route_count": 9,
+              "solve_ms": 375.6830000784248
+            }
+          }
+        },
+        {
+          "instance_id": "dev24_n50_uniform_centre_loose_bimodal-08",
+          "reference_kind": "solver_reference",
+          "reference_objective": 14.308567833728034,
+          "target_k": null,
+          "results": {
+            "cw_ls": {
+              "tour_length": 10.245349857578589,
+              "route_count": 8,
+              "solve_ms": 3.8786998484283686
+            },
+            "manual_sisr_t100": {
+              "tour_length": 9.603810012114819,
+              "route_count": 7,
+              "solve_ms": 70.10819995775819
+            },
+            "manual_sisr_t500": {
+              "tour_length": 9.603810012114817,
+              "route_count": 7,
+              "solve_ms": 349.18919997289777
+            }
+          }
+        },
+        {
+          "instance_id": "dev24_n50_uniform_centre_tight_uniform-09",
+          "reference_kind": "solver_reference",
+          "reference_objective": 17.209457535100178,
+          "target_k": null,
+          "results": {
+            "cw_ls": {
+              "tour_length": 12.06231069003005,
+              "route_count": 11,
+              "solve_ms": 1.7291000112891197
+            },
+            "manual_sisr_t100": {
+              "tour_length": 11.415154029079487,
+              "route_count": 11,
+              "solve_ms": 81.01530000567436
+            },
+            "manual_sisr_t500": {
+              "tour_length": 11.415154029079488,
+              "route_count": 11,
+              "solve_ms": 377.1152999252081
+            }
+          }
+        },
+        {
+          "instance_id": "dev24_n50_uniform_eccentric_loose_uniform-10",
+          "reference_kind": "solver_reference",
+          "reference_objective": 14.397778711812208,
+          "target_k": null,
+          "results": {
+            "cw_ls": {
+              "tour_length": 11.598309399149006,
+              "route_count": 6,
+              "solve_ms": 1.7605999018996954
+            },
+            "manual_sisr_t100": {
+              "tour_length": 10.777023792120081,
+              "route_count": 6,
+              "solve_ms": 80.78100020065904
+            },
+            "manual_sisr_t500": {
+              "tour_length": 10.769352208987831,
+              "route_count": 6,
+              "solve_ms": 348.6355000641197
+            }
+          }
+        },
+        {
+          "instance_id": "dev24_n50_uniform_eccentric_tight_bimodal-11",
+          "reference_kind": "solver_reference",
+          "reference_objective": 19.274351659663008,
+          "target_k": null,
+          "results": {
+            "cw_ls": {
+              "tour_length": 13.583938369621794,
+              "route_count": 10,
+              "solve_ms": 1.893599983304739
+            },
+            "manual_sisr_t100": {
+              "tour_length": 13.431867787475465,
+              "route_count": 10,
+              "solve_ms": 76.95979997515678
+            },
+            "manual_sisr_t500": {
+              "tour_length": 13.308033936253432,
+              "route_count": 10,
+              "solve_ms": 325.4801998846233
+            }
+          }
+        },
+        {
+          "instance_id": "dev24_n100_uniform_centre_loose_bimodal-12",
+          "reference_kind": "solver_reference",
+          "reference_objective": 23.52123212193089,
+          "target_k": null,
+          "results": {
+            "cw_ls": {
+              "tour_length": 14.835040552544392,
+              "route_count": 13,
+              "solve_ms": 11.38320006430149
+            },
+            "manual_sisr_t100": {
+              "tour_length": 14.33260828816885,
+              "route_count": 12,
+              "solve_ms": 98.16620009951293
+            },
+            "manual_sisr_t500": {
+              "tour_length": 14.331708444652614,
+              "route_count": 13,
+              "solve_ms": 494.0909999422729
+            }
+          }
+        },
+        {
+          "instance_id": "dev24_n100_uniform_centre_tight_uniform-13",
+          "reference_kind": "solver_reference",
+          "reference_objective": 25.049839026423687,
+          "target_k": null,
+          "results": {
+            "cw_ls": {
+              "tour_length": 19.489805517818883,
+              "route_count": 20,
+              "solve_ms": 6.270700134336948
+            },
+            "manual_sisr_t100": {
+              "tour_length": 18.795261606289024,
+              "route_count": 19,
+              "solve_ms": 128.0509999487549
+            },
+            "manual_sisr_t500": {
+              "tour_length": 18.6536966066287,
+              "route_count": 19,
+              "solve_ms": 555.7436000090092
+            }
+          }
+        },
+        {
+          "instance_id": "dev24_n100_uniform_eccentric_loose_uniform-14",
+          "reference_kind": "solver_reference",
+          "reference_objective": 26.87038671576284,
+          "target_k": null,
+          "results": {
+            "cw_ls": {
+              "tour_length": 21.526708046731372,
+              "route_count": 12,
+              "solve_ms": 5.5137998424470425
+            },
+            "manual_sisr_t100": {
+              "tour_length": 21.255317681187208,
+              "route_count": 12,
+              "solve_ms": 111.97690013796091
+            },
+            "manual_sisr_t500": {
+              "tour_length": 21.106244845762493,
+              "route_count": 12,
+              "solve_ms": 544.1107000224292
+            }
+          }
+        },
+        {
+          "instance_id": "dev24_n100_uniform_eccentric_tight_bimodal-15",
+          "reference_kind": "solver_reference",
+          "reference_objective": 37.970925903867524,
+          "target_k": null,
+          "results": {
+            "cw_ls": {
+              "tour_length": 30.305554537699958,
+              "route_count": 19,
+              "solve_ms": 7.519500097259879
+            },
+            "manual_sisr_t100": {
+              "tour_length": 29.427031834200562,
+              "route_count": 18,
+              "solve_ms": 130.08060003630817
+            },
+            "manual_sisr_t500": {
+              "tour_length": 29.414997281726773,
+              "route_count": 18,
+              "solve_ms": 592.9231999907643
+            }
+          }
+        },
+        {
+          "instance_id": "dev24_n100_clustered_centre_loose_uniform-16",
+          "reference_kind": "solver_reference",
+          "reference_objective": 13.158929449090953,
+          "target_k": null,
+          "results": {
+            "cw_ls": {
+              "tour_length": 11.549534486642614,
+              "route_count": 11,
+              "solve_ms": 8.788000093773007
+            },
+            "manual_sisr_t100": {
+              "tour_length": 11.145520070194218,
+              "route_count": 10,
+              "solve_ms": 114.43590000271797
+            },
+            "manual_sisr_t500": {
+              "tour_length": 10.723695333309479,
+              "route_count": 10,
+              "solve_ms": 527.0297999959439
+            }
+          }
+        },
+        {
+          "instance_id": "dev24_n100_clustered_centre_tight_bimodal-17",
+          "reference_kind": "solver_reference",
+          "reference_objective": 18.178749920302153,
+          "target_k": null,
+          "results": {
+            "cw_ls": {
+              "tour_length": 15.0753277816122,
+              "route_count": 18,
+              "solve_ms": 8.177499985322356
+            },
+            "manual_sisr_t100": {
+              "tour_length": 14.501071089845077,
+              "route_count": 17,
+              "solve_ms": 106.73150001093745
+            },
+            "manual_sisr_t500": {
+              "tour_length": 14.457103332335844,
+              "route_count": 17,
+              "solve_ms": 502.05749995075166
+            }
+          }
+        },
+        {
+          "instance_id": "dev24_n100_clustered_eccentric_loose_bimodal-18",
+          "reference_kind": "solver_reference",
+          "reference_objective": 26.204060991494476,
+          "target_k": null,
+          "results": {
+            "cw_ls": {
+              "tour_length": 23.043115509175756,
+              "route_count": 13,
+              "solve_ms": 8.559699868783355
+            },
+            "manual_sisr_t100": {
+              "tour_length": 21.6979845450303,
+              "route_count": 12,
+              "solve_ms": 113.07439999654889
+            },
+            "manual_sisr_t500": {
+              "tour_length": 21.613471577216004,
+              "route_count": 12,
+              "solve_ms": 477.4732000660151
+            }
+          }
+        },
+        {
+          "instance_id": "dev24_n100_clustered_eccentric_tight_uniform-19",
+          "reference_kind": "solver_reference",
+          "reference_objective": 30.65328055153301,
+          "target_k": null,
+          "results": {
+            "cw_ls": {
+              "tour_length": 27.498071516589096,
+              "route_count": 20,
+              "solve_ms": 10.200100019574165
+            },
+            "manual_sisr_t100": {
+              "tour_length": 26.25351249754816,
+              "route_count": 19,
+              "solve_ms": 124.28839993663132
+            },
+            "manual_sisr_t500": {
+              "tour_length": 26.178749346862205,
+              "route_count": 19,
+              "solve_ms": 524.938799906522
+            }
+          }
+        },
+        {
+          "instance_id": "dev24_n100_uniform_centre_loose_uniform-20",
+          "reference_kind": "solver_reference",
+          "reference_objective": 19.992041676687215,
+          "target_k": null,
+          "results": {
+            "cw_ls": {
+              "tour_length": 14.684779509126068,
+              "route_count": 12,
+              "solve_ms": 5.890600150451064
+            },
+            "manual_sisr_t100": {
+              "tour_length": 14.117717949219863,
+              "route_count": 12,
+              "solve_ms": 110.68499996326864
+            },
+            "manual_sisr_t500": {
+              "tour_length": 14.041101040579301,
+              "route_count": 12,
+              "solve_ms": 472.883100155741
+            }
+          }
+        },
+        {
+          "instance_id": "dev24_n100_uniform_centre_tight_bimodal-21",
+          "reference_kind": "solver_reference",
+          "reference_objective": 27.230561161612062,
+          "target_k": null,
+          "results": {
+            "cw_ls": {
+              "tour_length": 20.195454574502538,
+              "route_count": 20,
+              "solve_ms": 9.67390020377934
+            },
+            "manual_sisr_t100": {
+              "tour_length": 19.721682499140528,
+              "route_count": 20,
+              "solve_ms": 106.80219996720552
+            },
+            "manual_sisr_t500": {
+              "tour_length": 19.702886381484287,
+              "route_count": 20,
+              "solve_ms": 533.6484999861568
+            }
+          }
+        },
+        {
+          "instance_id": "dev24_n100_uniform_eccentric_loose_bimodal-22",
+          "reference_kind": "solver_reference",
+          "reference_objective": 24.765854718612715,
+          "target_k": null,
+          "results": {
+            "cw_ls": {
+              "tour_length": 19.593778816493643,
+              "route_count": 11,
+              "solve_ms": 9.198600193485618
+            },
+            "manual_sisr_t100": {
+              "tour_length": 19.092994187600084,
+              "route_count": 11,
+              "solve_ms": 111.4138001576066
+            },
+            "manual_sisr_t500": {
+              "tour_length": 18.775851040127847,
+              "route_count": 11,
+              "solve_ms": 502.25339992903173
+            }
+          }
+        },
+        {
+          "instance_id": "dev24_n100_uniform_eccentric_tight_uniform-23",
+          "reference_kind": "solver_reference",
+          "reference_objective": 40.06266879049246,
+          "target_k": null,
+          "results": {
+            "cw_ls": {
+              "tour_length": 32.97489554797314,
+              "route_count": 20,
+              "solve_ms": 4.453800152987242
+            },
+            "manual_sisr_t100": {
+              "tour_length": 32.38307951902824,
+              "route_count": 20,
+              "solve_ms": 120.0246000662446
+            },
+            "manual_sisr_t500": {
+              "tour_length": 32.0855716059916,
+              "route_count": 20,
+              "solve_ms": 616.8848001398146
+            }
+          }
+        }
+      ]
+    }
+  },
+  "benchmark_wall_ms": 5425.476999953389
+}

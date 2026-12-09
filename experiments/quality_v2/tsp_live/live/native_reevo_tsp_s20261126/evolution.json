@@ -1,0 +1,827 @@
+{
+  "schema_version": "tsp-v2-evolution/v1",
+  "status": "complete",
+  "method": "native_reevo_tsp",
+  "seed": 20261126,
+  "mode": "live",
+  "template": [
+    "tsp_native_raw_gls",
+    "v1"
+  ],
+  "model": "DeepSeek-V4.1-Flash",
+  "dev_suite": "tsp_m31_dev_36",
+  "dev_iterations": 60,
+  "request_cap": 60,
+  "api_calls_used": 60,
+  "live_api_calls": 60,
+  "request_ledger": {
+    "run_id": "native_reevo_tsp_s20261126",
+    "ledger_path": "C:\\Users\\24294\\Projects\\auto-algo-opt\\experiments\\quality_v2\\tsp_live\\live\\native_reevo_tsp_s20261126\\requests.sqlite3",
+    "max_requests": 60,
+    "attempted_requests": 60,
+    "remaining": 0,
+    "rejected_requests": 0,
+    "reconciled_unknown_count": 0,
+    "by_state": {
+      "response": 60
+    },
+    "by_purpose": {
+      "reflect_short": 15,
+      "crossover": 15,
+      "reflect_long": 15,
+      "mutation": 15
+    },
+    "input_tokens": 23715,
+    "output_tokens": 3490,
+    "total_tokens": 27205
+  },
+  "early_stopped": false,
+  "windows": [],
+  "window_size": 15,
+  "racing": null,
+  "starting_program": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return edge_len_norm / (1.0 + penalty_norm)\n",
+  "incumbent": {
+    "program": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return edge_len_norm / (1.0 + penalty_norm)\n",
+    "request": 0,
+    "iterations": 60,
+    "dev_total_tour": 3015282.8936781595,
+    "dev_tour_vector": [
+      65315.178911398536,
+      61210.957858363814,
+      63590.33700411503,
+      66288.91362507988,
+      56604.17310286111,
+      54755.621168664744,
+      57827.398736168616,
+      59446.977122910605,
+      64447.25949962905,
+      64045.72531844188,
+      65093.64458380382,
+      63716.70477144951,
+      88945.03387395112,
+      85185.06991282328,
+      88914.60820454868,
+      85910.24670011217,
+      69794.70527629071,
+      65250.66231422311,
+      77377.26019265168,
+      69890.16832297135,
+      85800.6793068724,
+      87291.73541402217,
+      83427.53388772246,
+      89575.33807602029,
+      126126.96787871738,
+      117109.18673434091,
+      121927.05614170243,
+      110632.15758463732,
+      87504.65850152087,
+      88846.59257446656,
+      87447.56535603774,
+      84980.65554636614,
+      118072.10154811633,
+      117300.99537833015,
+      118334.99290599057,
+      117294.03034283698
+    ]
+  },
+  "dev_elites": [
+    {
+      "program": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return edge_len_norm / (1.0 + penalty_norm)\n",
+      "request": 0,
+      "iterations": 60,
+      "dev_total_tour": 3015282.8936781595,
+      "dev_tour_vector": [
+        65315.178911398536,
+        61210.957858363814,
+        63590.33700411503,
+        66288.91362507988,
+        56604.17310286111,
+        54755.621168664744,
+        57827.398736168616,
+        59446.977122910605,
+        64447.25949962905,
+        64045.72531844188,
+        65093.64458380382,
+        63716.70477144951,
+        88945.03387395112,
+        85185.06991282328,
+        88914.60820454868,
+        85910.24670011217,
+        69794.70527629071,
+        65250.66231422311,
+        77377.26019265168,
+        69890.16832297135,
+        85800.6793068724,
+        87291.73541402217,
+        83427.53388772246,
+        89575.33807602029,
+        126126.96787871738,
+        117109.18673434091,
+        121927.05614170243,
+        110632.15758463732,
+        87504.65850152087,
+        88846.59257446656,
+        87447.56535603774,
+        84980.65554636614,
+        118072.10154811633,
+        117300.99537833015,
+        118334.99290599057,
+        117294.03034283698
+      ]
+    }
+  ],
+  "portfolio_members": [],
+  "events": [
+    {
+      "api_call": 1,
+      "request_seed": 20443476135,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "The better rule is `edge_len_norm / (1.0 + penalty_norm)`: it preserves the intended multiplicative tradeoff, so longer edges are penalized more while higher penalty features suppress that score smoothly. The worse alternative is any additive or single-feature rule, which either ignores one signal or lets scale dominate. Actionable insight: keep the denominator strictly positive and combine features multiplicatively, then verify that the score ranking changes only when both edge length and penalty evidence change."
+    },
+    {
+      "api_call": 2,
+      "request_seed": 20443476136,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 3,
+      "request_seed": 20443476137,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "The durable rule is to keep the score as a smooth multiplicative ratio: `edge_len_norm / (1.0 + penalty_norm)`. This makes edge length the primary penalty driver while the penalty feature acts as a positive, bounded suppressor, preserving ranking sensitivity to both signals without letting either dominate additively. Avoid additive or single-feature variants, and ensure the denominator stays strictly positive so the score remains finite and stable."
+    },
+    {
+      "api_call": 4,
+      "request_seed": 20443476138,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 5,
+      "request_seed": 20443476139,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "The better rule is `edge_len_norm / (1.0 + penalty_norm)`: a smooth multiplicative ratio where edge length drives the penalty and the penalty feature suppresses it, keeping both signals influential and the score finite. The worse rules are additive or single-feature variants, which either let one signal dominate or ignore the other. Actionable insight: keep the denominator strictly positive and combine the features multiplicatively so rankings respond to both edge length and penalty evidence."
+    },
+    {
+      "api_call": 6,
+      "request_seed": 20443476140,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 7,
+      "request_seed": 20443476141,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the score as a smooth multiplicative ratio: `edge_len_norm / (1.0 + penalty_norm)`. Edge length should drive the penalty while the penalty feature acts as a positive bounded suppressor, so both signals remain influential and rankings stay sensitive to each. Avoid additive or single-feature variants, and keep the denominator strictly positive to ensure finite, stable scores."
+    },
+    {
+      "api_call": 8,
+      "request_seed": 20443476142,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 9,
+      "request_seed": 20443476143,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the score as a smooth multiplicative ratio: `edge_len_norm / (1.0 + penalty_norm)`. Edge length drives the penalty while the penalty feature acts as a positive bounded suppressor, so both signals remain influential and rankings stay sensitive to each. Avoid additive or single-feature variants, and keep the denominator strictly positive to ensure finite, stable scores."
+    },
+    {
+      "api_call": 10,
+      "request_seed": 20443476144,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 11,
+      "request_seed": 20443476145,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the score as a smooth multiplicative ratio: `edge_len_norm / (1.0 + penalty_norm)`. Edge length should drive the penalty while the penalty feature acts as a positive bounded suppressor, so both signals remain influential and rankings stay sensitive to each. Avoid additive or single-feature variants, and keep the denominator strictly positive to ensure finite, stable scores."
+    },
+    {
+      "api_call": 12,
+      "request_seed": 20443476146,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 13,
+      "request_seed": 20443476147,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the score as a smooth multiplicative ratio: `edge_len_norm / (1.0 + penalty_norm)`. Edge length drives the penalty while the penalty feature acts as a positive bounded suppressor, so both signals remain influential and rankings stay sensitive to each. Avoid additive or single-feature variants, and keep the denominator strictly positive to ensure finite, stable scores."
+    },
+    {
+      "api_call": 14,
+      "request_seed": 20443476148,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 15,
+      "request_seed": 20443476149,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the score as a smooth multiplicative ratio: `edge_len_norm / (1.0 + penalty_norm)`. Edge length should drive the penalty while the penalty feature acts as a positive bounded suppressor, so both signals remain influential and rankings stay sensitive to each. Avoid additive or single-feature variants, and keep the denominator strictly positive to ensure finite, stable scores."
+    },
+    {
+      "api_call": 16,
+      "request_seed": 20443476150,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 17,
+      "request_seed": 20443476151,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the score as a smooth multiplicative ratio: `edge_len_norm / (1.0 + penalty_norm)`. Edge length drives the penalty while the penalty feature acts as a positive bounded suppressor, so both signals remain influential and rankings stay sensitive to each. Avoid additive or single-feature variants, and keep the denominator strictly positive to ensure finite, stable scores."
+    },
+    {
+      "api_call": 18,
+      "request_seed": 20443476152,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 19,
+      "request_seed": 20443476153,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the score as a smooth multiplicative ratio: `edge_len_norm / (1.0 + penalty_norm)`. Edge length should drive the penalty while the penalty feature acts as a positive bounded suppressor, so both signals remain influential and rankings stay sensitive to each. Avoid additive or single-feature variants, and keep the denominator strictly positive to ensure finite, stable scores."
+    },
+    {
+      "api_call": 20,
+      "request_seed": 20443476154,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 21,
+      "request_seed": 20443476155,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the score as a smooth multiplicative ratio: `edge_len_norm / (1.0 + penalty_norm)`. Edge length drives the penalty while the penalty feature acts as a positive bounded suppressor, so both signals stay influential and rankings remain sensitive to each. Avoid additive or single-feature variants, and keep the denominator strictly positive to ensure finite, stable scores."
+    },
+    {
+      "api_call": 22,
+      "request_seed": 20443476156,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 23,
+      "request_seed": 20443476157,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the score as a smooth multiplicative ratio: `edge_len_norm / (1.0 + penalty_norm)`. Edge length should drive the penalty while the penalty feature acts as a positive bounded suppressor, so both signals remain influential and rankings stay sensitive to each. Avoid additive or single-feature variants, and keep the denominator strictly positive to ensure finite, stable scores."
+    },
+    {
+      "api_call": 24,
+      "request_seed": 20443476158,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 25,
+      "request_seed": 20443476159,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the score as a smooth multiplicative ratio: `edge_len_norm / (1.0 + penalty_norm)`. Edge length drives the penalty while the penalty feature acts as a positive bounded suppressor, so both signals stay influential and rankings remain sensitive to each. Avoid additive or single-feature variants, and keep the denominator strictly positive to ensure finite, stable scores.\n\nActionable insight: when combining two read-only features under strict no-control-flow constraints, prefer a ratio with a positive offset denominator over sums or products alone, because it preserves monotonicity in both inputs and cannot blow up or go negative."
+    },
+    {
+      "api_call": 26,
+      "request_seed": 20443476160,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 27,
+      "request_seed": 20443476161,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the score as a smooth multiplicative ratio: `edge_len_norm / (1.0 + penalty_norm)`. Edge length drives the penalty while the penalty feature acts as a positive bounded suppressor, so both signals remain influential and rankings stay sensitive to each. Avoid additive or single-feature variants, and keep the denominator strictly positive to ensure finite, stable scores."
+    },
+    {
+      "api_call": 28,
+      "request_seed": 20443476162,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 29,
+      "request_seed": 20443476163,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the score as a smooth multiplicative ratio: `edge_len_norm / (1.0 + penalty_norm)`. Edge length drives the penalty while the penalty feature acts as a positive bounded suppressor, so both signals stay influential and rankings remain sensitive to each. Avoid additive or single-feature variants, and keep the denominator strictly positive to ensure finite, stable scores."
+    },
+    {
+      "api_call": 30,
+      "request_seed": 20443476164,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 31,
+      "request_seed": 20443476165,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the score as a smooth multiplicative ratio: `edge_len_norm / (1.0 + penalty_norm)`. Edge length drives the penalty while the penalty feature acts as a positive bounded suppressor, so both signals stay influential and rankings remain sensitive to each. Avoid additive or single-feature variants, and keep the denominator strictly positive to ensure finite, stable scores."
+    },
+    {
+      "api_call": 32,
+      "request_seed": 20443476166,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 33,
+      "request_seed": 20443476167,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the score as a smooth multiplicative ratio: `edge_len_norm / (1.0 + penalty_norm)`. Edge length drives the penalty while the penalty feature acts as a positive bounded suppressor, so both signals stay influential and rankings remain sensitive to each. Avoid additive or single-feature variants, and keep the denominator strictly positive to ensure finite, stable scores."
+    },
+    {
+      "api_call": 34,
+      "request_seed": 20443476168,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 35,
+      "request_seed": 20443476169,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the score as a smooth multiplicative ratio: `edge_len_norm / (1.0 + penalty_norm)`. Edge length drives the penalty while the penalty feature acts as a positive bounded suppressor, so both signals stay influential and rankings remain sensitive to each. Avoid additive or single-feature variants, and keep the denominator strictly positive to ensure finite, stable scores."
+    },
+    {
+      "api_call": 36,
+      "request_seed": 20443476170,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 37,
+      "request_seed": 20443476171,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the score as a smooth multiplicative ratio: `edge_len_norm / (1.0 + penalty_norm)`. Edge length drives the penalty while the penalty feature acts as a positive bounded suppressor, so both signals stay influential and rankings remain sensitive to each. Avoid additive or single-feature variants, and keep the denominator strictly positive to ensure finite, stable scores."
+    },
+    {
+      "api_call": 38,
+      "request_seed": 20443476172,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 39,
+      "request_seed": 20443476173,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the score as a smooth multiplicative ratio: `edge_len_norm / (1.0 + penalty_norm)`. Edge length drives the penalty while the penalty feature acts as a positive bounded suppressor, so both signals stay influential and rankings remain sensitive to each. Avoid additive or single-feature variants, and keep the denominator strictly positive to ensure finite, stable scores."
+    },
+    {
+      "api_call": 40,
+      "request_seed": 20443476174,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 41,
+      "request_seed": 20443476175,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the score as a smooth multiplicative ratio: `edge_len_norm / (1.0 + penalty_norm)`. Edge length drives the penalty while the penalty feature acts as a positive bounded suppressor, so both signals stay influential and rankings remain sensitive to each. Avoid additive or single-feature variants, and keep the denominator strictly positive to ensure finite, stable scores."
+    },
+    {
+      "api_call": 42,
+      "request_seed": 20443476176,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 43,
+      "request_seed": 20443476177,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Use a smooth multiplicative ratio: divide the normalized edge length by a strictly positive suppressor built from the normalized penalty, e.g. `edge_len_norm / (1.0 + penalty_norm)`. This keeps edge length as the primary driver and the penalty feature as a bounded, always-positive dampener, so both signals remain influential and rankings stay sensitive to each. Avoid additive, subtractive, or single-feature variants, and ensure the denominator is strictly positive for finite, stable scores."
+    },
+    {
+      "api_call": 44,
+      "request_seed": 20443476178,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 45,
+      "request_seed": 20443476179,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the score as a smooth multiplicative ratio: `edge_len_norm / (1.0 + penalty_norm)`. Edge length drives the penalty while the penalty feature acts as a positive bounded suppressor, so both signals stay influential and rankings remain sensitive to each. Avoid additive or single-feature variants, and keep the denominator strictly positive to ensure finite, stable scores."
+    },
+    {
+      "api_call": 46,
+      "request_seed": 20443476180,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 47,
+      "request_seed": 20443476181,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Use a smooth multiplicative ratio: divide normalized edge length by a strictly positive suppressor built from normalized penalty, e.g. `edge_len_norm / (1.0 + penalty_norm)`. This keeps edge length as the primary driver and penalty as a bounded, always-positive dampener, so both signals stay influential and rankings remain sensitive to each. Avoid additive, subtractive, or single-feature variants, and ensure the denominator is strictly positive for finite, stable scores."
+    },
+    {
+      "api_call": 48,
+      "request_seed": 20443476182,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 49,
+      "request_seed": 20443476183,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the smooth multiplicative ratio `edge_len_norm / (1.0 + penalty_norm)`, where edge length is the primary driver and the penalty feature acts as a strictly positive bounded suppressor; avoid additive, subtractive, or single-feature variants so both signals remain influential and scores stay finite and stable."
+    },
+    {
+      "api_call": 50,
+      "request_seed": 20443476184,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 51,
+      "request_seed": 20443476185,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the smooth multiplicative ratio `edge_len_norm / (1.0 + penalty_norm)`: edge length is the primary ranking driver, while penalty acts as a strictly positive bounded suppressor, so both features stay influential and scores remain finite and stable. Avoid additive, subtractive, or single-feature variants, and ensure the denominator is always positive."
+    },
+    {
+      "api_call": 52,
+      "request_seed": 20443476186,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 53,
+      "request_seed": 20443476187,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the smooth multiplicative ratio `edge_len_norm / (1.0 + penalty_norm)`: edge length is the primary ranking driver, while penalty acts as a strictly positive bounded suppressor, so both features stay influential and scores remain finite and stable. Avoid additive, subtractive, or single-feature variants, and ensure the denominator is always positive."
+    },
+    {
+      "api_call": 54,
+      "request_seed": 20443476188,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 55,
+      "request_seed": 20443476189,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the smooth multiplicative ratio `edge_len_norm / (1.0 + penalty_norm)`: edge length is the primary ranking driver, while penalty acts as a strictly positive bounded suppressor, so both features stay influential and scores remain finite and stable. Avoid additive, subtractive, or single-feature variants, and ensure the denominator is always positive."
+    },
+    {
+      "api_call": 56,
+      "request_seed": 20443476190,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 57,
+      "request_seed": 20443476191,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the smooth multiplicative ratio `edge_len_norm / (1.0 + penalty_norm)`: edge length is the primary ranking driver, while penalty acts as a strictly positive bounded suppressor, so both features stay influential and scores remain finite and stable. Avoid additive, subtractive, or single-feature variants, and ensure the denominator is always positive."
+    },
+    {
+      "api_call": 58,
+      "request_seed": 20443476192,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 59,
+      "request_seed": 20443476193,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the smooth multiplicative ratio `edge_len_norm / (1.0 + penalty_norm)`: edge length is the primary ranking driver, while penalty acts as a strictly positive bounded suppressor, so both features stay influential and scores remain finite and stable. Avoid additive, subtractive, or single-feature variants, and ensure the denominator is always positive."
+    },
+    {
+      "api_call": 60,
+      "request_seed": 20443476194,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    }
+  ],
+  "evolution_wall_ms": 86345.12009983882
+}

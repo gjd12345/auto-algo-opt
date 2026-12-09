@@ -1,0 +1,76 @@
+{
+  "solvers": [
+    {
+      "solver_id": "eoh_obp_af_s20261124",
+      "action_space": "anyfit",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -rem_norm - 1e6 * is_new_bin\n",
+      "hook_code_sha256": "16346559ad003fdc83cedc98eae5cce47159a370fa586d4ccee24a4159cf42d4"
+    },
+    {
+      "solver_id": "eoh_obp_af_s20261125",
+      "action_space": "anyfit",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -rem_norm - 1e6 * is_new_bin\n",
+      "hook_code_sha256": "16346559ad003fdc83cedc98eae5cce47159a370fa586d4ccee24a4159cf42d4"
+    },
+    {
+      "solver_id": "eoh_obp_af_s20261126",
+      "action_space": "anyfit",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return (after_norm * (surv_after - surv_before)) + (item_norm * (1.0 - rem_norm)) - (delta_deadzone * (rem_norm - after_norm)) + (std_seen * (fill_frac_mean - after_norm)) - (mean_seen * (after_norm - rem_norm))\n",
+      "hook_code_sha256": "8d631e6c03907e2a827c57373bab7d2b13641d06be5d0f707fbc1136c18a2d07"
+    },
+    {
+      "solver_id": "ours_math_obp_af_s20261124",
+      "action_space": "anyfit",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -rem_norm - 1e6 * is_new_bin + 0.42 * np.exp(-14.0 * after_norm) - 0.31 * np.tanh(3.1 * (surv_after - delta_deadzone)) * np.exp(-1.9 * std_seen) + 0.07 * np.exp(-34.0 * after_norm) * (1.0 - np.tanh(4.2 * (fill_frac_mean - 0.5))) - 0.11 * np.tanh(3.4 * (surv_after - delta_deadzone)) * np.exp(-2.3 * std_seen) * (1.0 - np.exp(-9.0 * after_norm))\n",
+      "hook_code_sha256": "c5a13ce6bfb2bdc7687c11b7664d356872b2d19a4c78552c186726dffb7268c3"
+    },
+    {
+      "solver_id": "ours_math_obp_af_s20261125",
+      "action_space": "anyfit",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -rem_norm - 1e6 * is_new_bin + 0.35 * np.exp(-8.0 * after_norm) - 0.20 * np.exp(-2.5 * np.maximum(surv_after / (delta_deadzone + 1e-12) - 1.0, 0.0)) * (1.0 - np.exp(-3.0 * std_seen)) + 0.08 * np.exp(-12.0 * np.abs(after_norm - 0.02)) * (1.0 - np.exp(-4.0 * fill_frac_mean)) - 0.05 * np.maximum(mean_seen - rem_norm, 0.0) * np.exp(-6.0 * after_norm)\n",
+      "hook_code_sha256": "5c5811bbec96f2b73272ee2b3898542bd593646543c26aaa465468c53ce992bf"
+    },
+    {
+      "solver_id": "ours_math_obp_af_s20261126",
+      "action_space": "anyfit",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -rem_norm - 1e6 * is_new_bin + 2.6 * np.exp(-18.0 * after_norm) - 0.85 * np.exp(-((surv_after / (delta_deadzone + 1e-9)) ** 2)) * (1.0 + std_seen) + 0.25 * np.exp(-((surv_before - delta_deadzone) / (std_seen + 1e-9)) ** 2) - 0.15 * np.exp(-((fill_frac_mean - 0.82) / (0.1 + std_seen)) ** 2)\n",
+      "hook_code_sha256": "db95c70680db913f56530e5236762e7bcbacf9442a2c94ef612ac0e543740821"
+    },
+    {
+      "solver_id": "ours_no_math_obp_af_s20261124",
+      "action_space": "anyfit",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -rem_norm - 1e6 * is_new_bin\n",
+      "hook_code_sha256": "16346559ad003fdc83cedc98eae5cce47159a370fa586d4ccee24a4159cf42d4"
+    },
+    {
+      "solver_id": "ours_no_math_obp_af_s20261125",
+      "action_space": "anyfit",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -rem_norm + 0.034 * after_norm - 0.7 * surv_after + 0.36 * abs(after_norm - fill_frac_mean) - 0.05 * surv_before + 0.011 * delta_deadzone - 1e6 * is_new_bin\n",
+      "hook_code_sha256": "db0f9d59fe700b3f2874d2e7453c73ef52dfc350c68ea4f9b15a36cb90798c9d"
+    },
+    {
+      "solver_id": "ours_no_math_obp_af_s20261126",
+      "action_space": "anyfit",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -rem_norm + 0.25 * after_norm - 0.5 * surv_after + 0.05 * surv_before - 0.1 * fill_frac_mean - 1e6 * is_new_bin\n",
+      "hook_code_sha256": "ab406b9f65b718118ec3ad14c0603286c54fdcd333d6021c54df05d0f82e83fa"
+    },
+    {
+      "solver_id": "reevo_obp_af_s20261124",
+      "action_space": "anyfit",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -rem_norm - 1e6 * is_new_bin\n",
+      "hook_code_sha256": "16346559ad003fdc83cedc98eae5cce47159a370fa586d4ccee24a4159cf42d4"
+    },
+    {
+      "solver_id": "reevo_obp_af_s20261125",
+      "action_space": "anyfit",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -after_norm - 1e6 * is_new_bin + 2e5 * (after_norm < delta_deadzone) - 0.25 * surv_after\n",
+      "hook_code_sha256": "7c1f3903631787fc80e798b3526c99fd2769aacb877c39800492c0b798c4401f"
+    },
+    {
+      "solver_id": "reevo_obp_af_s20261126",
+      "action_space": "anyfit",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -rem_norm - 1e6 * is_new_bin\n",
+      "hook_code_sha256": "16346559ad003fdc83cedc98eae5cce47159a370fa586d4ccee24a4159cf42d4"
+    }
+  ]
+}

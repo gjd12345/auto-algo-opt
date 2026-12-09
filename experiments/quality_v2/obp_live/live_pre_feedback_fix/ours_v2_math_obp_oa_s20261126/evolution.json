@@ -1,0 +1,1063 @@
+{
+  "schema_version": "obp-v2-evolution/v1",
+  "status": "complete",
+  "method": "ours_v2_math_obp_oa",
+  "seed": 20261126,
+  "mode": "live",
+  "layer": "ours_v2",
+  "action_space": "open_aware",
+  "template": [
+    "obp_open_aware_dimless",
+    "v2"
+  ],
+  "guard": {},
+  "model": "DeepSeek-V4.1-Flash",
+  "dev_suite": "obp_v2_dev_32",
+  "request_cap": 60,
+  "api_calls_used": 60,
+  "live_api_calls": 60,
+  "request_ledger": {
+    "run_id": "ours_v2_math_obp_oa_s20261126",
+    "ledger_path": "C:\\Users\\24294\\Projects\\auto-algo-opt\\experiments\\quality_v2\\obp_live\\live\\ours_v2_math_obp_oa_s20261126\\requests.sqlite3",
+    "max_requests": 60,
+    "attempted_requests": 60,
+    "remaining": 0,
+    "rejected_requests": 0,
+    "reconciled_unknown_count": 0,
+    "by_state": {
+      "response": 60
+    },
+    "by_purpose": {
+      "mutation": 59,
+      "directed_restart": 1
+    },
+    "input_tokens": 52842,
+    "output_tokens": 36989,
+    "total_tokens": 89831
+  },
+  "window_size": 15,
+  "windows": [
+    {
+      "api_calls": 15,
+      "best_bins": 10293,
+      "restart_next_call": false
+    },
+    {
+      "api_calls": 30,
+      "best_bins": 10293,
+      "restart_next_call": true
+    },
+    {
+      "api_calls": 45,
+      "best_bins": 10293,
+      "restart_next_call": false
+    },
+    {
+      "api_calls": 60,
+      "best_bins": 10293,
+      "restart_next_call": false
+    }
+  ],
+  "racing": null,
+  "starting_program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -rem_norm\n",
+  "incumbent": {
+    "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -rem_norm\n",
+    "request": 0,
+    "dev_total_bins": 10293,
+    "dev_bins_vector": [
+      220,
+      210,
+      213,
+      213,
+      438,
+      436,
+      449,
+      427,
+      177,
+      178,
+      177,
+      178,
+      353,
+      353,
+      353,
+      355,
+      266,
+      277,
+      270,
+      259,
+      526,
+      523,
+      513,
+      520,
+      193,
+      203,
+      201,
+      214,
+      378,
+      397,
+      433,
+      390
+    ]
+  },
+  "dev_elites": [
+    {
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -rem_norm\n",
+      "request": 0,
+      "dev_total_bins": 10293,
+      "dev_bins_vector": [
+        220,
+        210,
+        213,
+        213,
+        438,
+        436,
+        449,
+        427,
+        177,
+        178,
+        177,
+        178,
+        353,
+        353,
+        353,
+        355,
+        266,
+        277,
+        270,
+        259,
+        526,
+        523,
+        513,
+        520,
+        193,
+        203,
+        201,
+        214,
+        378,
+        397,
+        433,
+        390
+      ]
+    },
+    {
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    complement = 1.0 - surv_after\n    match_total = match_tight_after + match_wide_after\n    density_gap = complement - match_total\n    high_surv_dead = surv_after * delta_deadzone\n    tight_surv = match_tight_after * (1.0 - surv_after)\n    wide_surv = match_wide_after * (1.0 - surv_after)\n    near_full_pressure = np.exp(-6.0 * after_norm)\n    scarce_large = np.exp(-5.0 * frac_large_seen)\n    stable_std = np.exp(-4.0 * std_seen)\n    mean_center = np.exp(-9.0 * (mean_seen - 0.42) ** 2.0)\n    tight_center = np.exp(-18.0 * (match_tight_after - 0.075) ** 2.0)\n    wide_center = np.exp(-14.0 * (match_wide_after - 0.125) ** 2.0)\n    delta_center = np.exp(-16.0 * (delta_comp_pot - 0.022) ** 2.0)\n    newbin_gate = 0.42 + 0.58 * frac_large_seen + 0.34 * mean_seen - 0.48 * std_seen + 0.22 * stable_std + 0.18 * scarce_large + 0.16 * mean_center - 0.3 * complement - 0.24 * match_total + 0.14 * delta_deadzone - 0.12 * delta_comp_pot\n    newbin_pen = is_new_bin * newbin_gate\n    return -0.18 * rem_norm - 0.24 * after_norm + 0.66 * tight_surv + 0.38 * wide_surv + 0.31 * density_gap - 0.54 * high_surv_dead + 0.29 * delta_comp_pot * complement + 0.21 * match_tight_before * (1.0 - surv_before) + 0.12 * near_full_pressure + 0.1 * tight_center + 0.08 * wide_center + 0.07 * delta_center - newbin_pen\n",
+      "request": 31,
+      "dev_total_bins": 10295,
+      "dev_bins_vector": [
+        220,
+        210,
+        213,
+        214,
+        437,
+        436,
+        449,
+        427,
+        177,
+        178,
+        177,
+        178,
+        353,
+        353,
+        354,
+        355,
+        266,
+        277,
+        270,
+        258,
+        526,
+        523,
+        514,
+        520,
+        194,
+        203,
+        201,
+        214,
+        378,
+        397,
+        433,
+        390
+      ]
+    },
+    {
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -after_norm + 0.35 * match_tight_after + 0.15 * match_wide_after - 0.3 * surv_after - 0.2 * delta_deadzone - 0.25 * delta_comp_pot + 0.4 * (1.0 - surv_after) * match_tight_after + 0.2 * (1.0 - surv_after) * match_wide_after - 0.15 * surv_after * after_norm - is_new_bin * (0.55 + 0.9 * frac_large_seen + 0.55 * mean_seen - 0.45 * std_seen + 0.3 * np.exp(-5.0 * std_seen) + 0.4 * (1.0 - frac_large_seen) * mean_seen + 0.25 * (1.0 - surv_after) + 0.25 * np.exp(-3.0 * (1.0 - std_seen)))\n",
+      "request": 38,
+      "dev_total_bins": 10298,
+      "dev_bins_vector": [
+        218,
+        209,
+        212,
+        212,
+        435,
+        433,
+        447,
+        425,
+        176,
+        177,
+        177,
+        178,
+        353,
+        352,
+        352,
+        353,
+        268,
+        278,
+        271,
+        261,
+        527,
+        526,
+        514,
+        520,
+        202,
+        204,
+        200,
+        215,
+        379,
+        396,
+        436,
+        392
+      ]
+    },
+    {
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    complement = 1.0 - surv_after\n    tight_match = match_tight_after\n    wide_match = match_wide_after\n    match_total = tight_match + wide_match\n    fit_quality = complement * match_total\n    dead_penalty = surv_after * delta_deadzone\n    comp_reward = complement * delta_comp_pot\n    tight_reward = tight_match * (1.0 + 0.5 * complement)\n    wide_reward = 0.5 * wide_match * (1.0 + 0.3 * complement)\n    residual_pen = 0.35 * after_norm + 0.15 * rem_norm\n    before_tight_bonus = 0.25 * match_tight_before * (1.0 - surv_before)\n    newbin_gate = 0.3 + 0.55 * frac_large_seen + 0.35 * mean_seen - 0.45 * std_seen + 0.25 * np.exp(-4.0 * std_seen) + 0.2 * frac_large_seen * mean_seen - 0.3 * (1.0 - frac_large_seen) * (1.0 - mean_seen) - 0.25 * complement - 0.2 * match_total + 0.15 * delta_deadzone - 0.1 * delta_comp_pot\n    newbin_pen = is_new_bin * newbin_gate\n    return -0.15 * rem_norm + 0.55 * tight_reward + 0.3 * wide_reward + 0.4 * fit_quality - 0.45 * dead_penalty + 0.35 * comp_reward - residual_pen + before_tight_bonus - newbin_pen\n",
+      "request": 30,
+      "dev_total_bins": 10304,
+      "dev_bins_vector": [
+        219,
+        210,
+        213,
+        213,
+        435,
+        435,
+        446,
+        424,
+        176,
+        177,
+        177,
+        176,
+        352,
+        350,
+        350,
+        351,
+        268,
+        278,
+        271,
+        261,
+        526,
+        528,
+        514,
+        521,
+        202,
+        205,
+        201,
+        214,
+        383,
+        398,
+        432,
+        398
+      ]
+    },
+    {
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -after_norm + 0.35 * match_tight_after + 0.15 * match_wide_after - 0.35 * surv_after - 0.2 * delta_deadzone - 0.25 * delta_comp_pot + 0.45 * (1.0 - surv_after) * match_tight_after + 0.22 * (1.0 - surv_after) * match_wide_after - 0.18 * surv_after * after_norm + 0.12 * np.exp(-4.0 * (1.0 - match_tight_after)) * (1.0 - surv_after) - is_new_bin * (0.6 + 0.95 * frac_large_seen + 0.6 * mean_seen - 0.5 * std_seen + 0.35 * np.exp(-5.0 * std_seen) + 0.45 * (1.0 - frac_large_seen) * mean_seen + 0.3 * (1.0 - surv_after) + 0.3 * np.exp(-3.0 * (1.0 - std_seen)))\n",
+      "request": 53,
+      "dev_total_bins": 10305,
+      "dev_bins_vector": [
+        219,
+        209,
+        212,
+        212,
+        434,
+        434,
+        447,
+        424,
+        176,
+        177,
+        178,
+        179,
+        354,
+        350,
+        351,
+        353,
+        269,
+        278,
+        271,
+        261,
+        527,
+        526,
+        515,
+        520,
+        203,
+        204,
+        201,
+        215,
+        380,
+        397,
+        435,
+        394
+      ]
+    }
+  ],
+  "events": [
+    {
+      "api_call": 1,
+      "provider_seed": 20443476135,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10394
+    },
+    {
+      "api_call": 2,
+      "provider_seed": 20443476136,
+      "operator": "mutation",
+      "parents": [
+        0,
+        1
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10423
+    },
+    {
+      "api_call": 3,
+      "provider_seed": 20443476137,
+      "operator": "mutation",
+      "parents": [
+        0,
+        2
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10458
+    },
+    {
+      "api_call": 4,
+      "provider_seed": 20443476138,
+      "operator": "mutation",
+      "parents": [
+        0,
+        1
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10400
+    },
+    {
+      "api_call": 5,
+      "provider_seed": 20443476139,
+      "operator": "mutation",
+      "parents": [
+        0,
+        1
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10479
+    },
+    {
+      "api_call": 6,
+      "provider_seed": 20443476140,
+      "operator": "mutation",
+      "parents": [
+        0,
+        1
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10365
+    },
+    {
+      "api_call": 7,
+      "provider_seed": 20443476141,
+      "operator": "mutation",
+      "parents": [
+        0,
+        4
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10613
+    },
+    {
+      "api_call": 8,
+      "provider_seed": 20443476142,
+      "operator": "mutation",
+      "parents": [
+        0,
+        5
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10477
+    },
+    {
+      "api_call": 9,
+      "provider_seed": 20443476143,
+      "operator": "mutation",
+      "parents": [
+        0,
+        8
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10506
+    },
+    {
+      "api_call": 10,
+      "provider_seed": 20443476144,
+      "operator": "mutation",
+      "parents": [
+        0,
+        8
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 11,
+      "provider_seed": 20443476145,
+      "operator": "mutation",
+      "parents": [
+        0,
+        6
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 12,
+      "provider_seed": 20443476146,
+      "operator": "mutation",
+      "parents": [
+        0,
+        9
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10541
+    },
+    {
+      "api_call": 13,
+      "provider_seed": 20443476147,
+      "operator": "mutation",
+      "parents": [
+        0,
+        9
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10538
+    },
+    {
+      "api_call": 14,
+      "provider_seed": 20443476148,
+      "operator": "mutation",
+      "parents": [
+        0,
+        1
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10400
+    },
+    {
+      "api_call": 15,
+      "provider_seed": 20443476149,
+      "operator": "mutation",
+      "parents": [
+        0,
+        4
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10545
+    },
+    {
+      "api_call": 16,
+      "provider_seed": 20443476150,
+      "operator": "mutation",
+      "parents": [
+        0,
+        4
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10385
+    },
+    {
+      "api_call": 17,
+      "provider_seed": 20443476151,
+      "operator": "mutation",
+      "parents": [
+        0,
+        14
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 18,
+      "provider_seed": 20443476152,
+      "operator": "mutation",
+      "parents": [
+        0,
+        6
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10357
+    },
+    {
+      "api_call": 19,
+      "provider_seed": 20443476153,
+      "operator": "mutation",
+      "parents": [
+        0,
+        18
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10358
+    },
+    {
+      "api_call": 20,
+      "provider_seed": 20443476154,
+      "operator": "mutation",
+      "parents": [
+        0,
+        14
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10465
+    },
+    {
+      "api_call": 21,
+      "provider_seed": 20443476155,
+      "operator": "mutation",
+      "parents": [
+        0,
+        18
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10419
+    },
+    {
+      "api_call": 22,
+      "provider_seed": 20443476156,
+      "operator": "mutation",
+      "parents": [
+        0,
+        1
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10400
+    },
+    {
+      "api_call": 23,
+      "provider_seed": 20443476157,
+      "operator": "mutation",
+      "parents": [
+        0,
+        14
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10789
+    },
+    {
+      "api_call": 24,
+      "provider_seed": 20443476158,
+      "operator": "mutation",
+      "parents": [
+        0,
+        18
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10384
+    },
+    {
+      "api_call": 25,
+      "provider_seed": 20443476159,
+      "operator": "mutation",
+      "parents": [
+        0,
+        19
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 26,
+      "provider_seed": 20443476160,
+      "operator": "mutation",
+      "parents": [
+        0,
+        14
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10525
+    },
+    {
+      "api_call": 27,
+      "provider_seed": 20443476161,
+      "operator": "mutation",
+      "parents": [
+        0,
+        19
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10324
+    },
+    {
+      "api_call": 28,
+      "provider_seed": 20443476162,
+      "operator": "mutation",
+      "parents": [
+        0,
+        19
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10570
+    },
+    {
+      "api_call": 29,
+      "provider_seed": 20443476163,
+      "operator": "mutation",
+      "parents": [
+        0,
+        19
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10373
+    },
+    {
+      "api_call": 30,
+      "provider_seed": 20443476164,
+      "operator": "mutation",
+      "parents": [
+        0,
+        27
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10304
+    },
+    {
+      "api_call": 31,
+      "provider_seed": 20443476165,
+      "operator": "directed_restart",
+      "parents": [
+        0,
+        13,
+        30
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10295
+    },
+    {
+      "api_call": 32,
+      "provider_seed": 20443476166,
+      "operator": "mutation",
+      "parents": [
+        0,
+        3
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10549
+    },
+    {
+      "api_call": 33,
+      "provider_seed": 20443476167,
+      "operator": "mutation",
+      "parents": [
+        0,
+        31
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "duplicate",
+      "dev_total_bins": 10295
+    },
+    {
+      "api_call": 34,
+      "provider_seed": 20443476168,
+      "operator": "mutation",
+      "parents": [
+        0,
+        26
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 35,
+      "provider_seed": 20443476169,
+      "operator": "mutation",
+      "parents": [
+        0,
+        19
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10423
+    },
+    {
+      "api_call": 36,
+      "provider_seed": 20443476170,
+      "operator": "mutation",
+      "parents": [
+        0,
+        31
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 37,
+      "provider_seed": 20443476171,
+      "operator": "mutation",
+      "parents": [
+        0,
+        35
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10437
+    },
+    {
+      "api_call": 38,
+      "provider_seed": 20443476172,
+      "operator": "mutation",
+      "parents": [
+        0,
+        37
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10298
+    },
+    {
+      "api_call": 39,
+      "provider_seed": 20443476173,
+      "operator": "mutation",
+      "parents": [
+        0,
+        30
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 40,
+      "provider_seed": 20443476174,
+      "operator": "mutation",
+      "parents": [
+        0,
+        3
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10480
+    },
+    {
+      "api_call": 41,
+      "provider_seed": 20443476175,
+      "operator": "mutation",
+      "parents": [
+        0,
+        37
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 42,
+      "provider_seed": 20443476176,
+      "operator": "mutation",
+      "parents": [
+        0,
+        38
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 43,
+      "provider_seed": 20443476177,
+      "operator": "mutation",
+      "parents": [
+        0,
+        38
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 44,
+      "provider_seed": 20443476178,
+      "operator": "mutation",
+      "parents": [
+        0,
+        40
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 45,
+      "provider_seed": 20443476179,
+      "operator": "mutation",
+      "parents": [
+        0,
+        16
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10418
+    },
+    {
+      "api_call": 46,
+      "provider_seed": 20443476180,
+      "operator": "mutation",
+      "parents": [
+        0,
+        16
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10476
+    },
+    {
+      "api_call": 47,
+      "provider_seed": 20443476181,
+      "operator": "mutation",
+      "parents": [
+        0,
+        16
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 48,
+      "provider_seed": 20443476182,
+      "operator": "mutation",
+      "parents": [
+        0,
+        45
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10429
+    },
+    {
+      "api_call": 49,
+      "provider_seed": 20443476183,
+      "operator": "mutation",
+      "parents": [
+        0,
+        35
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10431
+    },
+    {
+      "api_call": 50,
+      "provider_seed": 20443476184,
+      "operator": "mutation",
+      "parents": [
+        0,
+        49
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10492
+    },
+    {
+      "api_call": 51,
+      "provider_seed": 20443476185,
+      "operator": "mutation",
+      "parents": [
+        0,
+        38
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 52,
+      "provider_seed": 20443476186,
+      "operator": "mutation",
+      "parents": [
+        0,
+        48
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 53,
+      "provider_seed": 20443476187,
+      "operator": "mutation",
+      "parents": [
+        0,
+        38
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10305
+    },
+    {
+      "api_call": 54,
+      "provider_seed": 20443476188,
+      "operator": "mutation",
+      "parents": [
+        0,
+        38
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 55,
+      "provider_seed": 20443476189,
+      "operator": "mutation",
+      "parents": [
+        0,
+        45
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 56,
+      "provider_seed": 20443476190,
+      "operator": "mutation",
+      "parents": [
+        0,
+        31
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "duplicate",
+      "dev_total_bins": 10295
+    },
+    {
+      "api_call": 57,
+      "provider_seed": 20443476191,
+      "operator": "mutation",
+      "parents": [
+        0,
+        38
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10363
+    },
+    {
+      "api_call": 58,
+      "provider_seed": 20443476192,
+      "operator": "mutation",
+      "parents": [
+        0,
+        30
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 59,
+      "provider_seed": 20443476193,
+      "operator": "mutation",
+      "parents": [
+        0,
+        38
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "accepted",
+      "dev_total_bins": 10315
+    },
+    {
+      "api_call": 60,
+      "provider_seed": 20443476194,
+      "operator": "mutation",
+      "parents": [
+        0,
+        16
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Use C2(a) complement density to preserve likely matches while penalizing high-survival dead zones. Gate new-bin scores using mean_seen, std_seen and frac_large_seen to avoid unnecessary opens.",
+      "status": "duplicate"
+    }
+  ]
+}

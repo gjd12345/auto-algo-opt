@@ -1,0 +1,787 @@
+{
+  "schema_version": "obp-v2-evolution/v1",
+  "status": "complete",
+  "method": "native_reevo_obp",
+  "seed": 20261125,
+  "mode": "live",
+  "layer": "native",
+  "action_space": "obp_native_raw",
+  "template": [
+    "obp_native_raw",
+    "v1"
+  ],
+  "guard": {},
+  "model": "DeepSeek-V4.1-Flash",
+  "dev_suite": "obp_v2_dev_32",
+  "request_cap": 60,
+  "api_calls_used": 60,
+  "live_api_calls": 60,
+  "request_ledger": {
+    "run_id": "native_reevo_obp_s20261125",
+    "ledger_path": "C:\\Users\\24294\\Projects\\auto-algo-opt\\experiments\\quality_v2\\obp_live\\live\\native_reevo_obp_s20261125\\requests.sqlite3",
+    "max_requests": 60,
+    "attempted_requests": 60,
+    "remaining": 0,
+    "rejected_requests": 0,
+    "reconciled_unknown_count": 0,
+    "by_state": {
+      "response": 60
+    },
+    "by_purpose": {
+      "reflect_short": 15,
+      "crossover": 15,
+      "reflect_long": 15,
+      "mutation": 15
+    },
+    "input_tokens": 20280,
+    "output_tokens": 3747,
+    "total_tokens": 24027
+  },
+  "window_size": 15,
+  "windows": [],
+  "racing": null,
+  "starting_program": "def score_bins(item_raw, rem_raw, cap_raw):\n    return -rem_raw\n",
+  "incumbent": {
+    "program": "def score_bins(item_raw, rem_raw, cap_raw):\n    return -rem_raw\n",
+    "request": 0,
+    "dev_total_bins": 10293,
+    "dev_bins_vector": [
+      220,
+      210,
+      213,
+      213,
+      438,
+      436,
+      449,
+      427,
+      177,
+      178,
+      177,
+      178,
+      353,
+      353,
+      353,
+      355,
+      266,
+      277,
+      270,
+      259,
+      526,
+      523,
+      513,
+      520,
+      193,
+      203,
+      201,
+      214,
+      378,
+      397,
+      433,
+      390
+    ]
+  },
+  "dev_elites": [
+    {
+      "program": "def score_bins(item_raw, rem_raw, cap_raw):\n    return -rem_raw\n",
+      "request": 0,
+      "dev_total_bins": 10293,
+      "dev_bins_vector": [
+        220,
+        210,
+        213,
+        213,
+        438,
+        436,
+        449,
+        427,
+        177,
+        178,
+        177,
+        178,
+        353,
+        353,
+        353,
+        355,
+        266,
+        277,
+        270,
+        259,
+        526,
+        523,
+        513,
+        520,
+        193,
+        203,
+        201,
+        214,
+        378,
+        397,
+        433,
+        390
+      ]
+    },
+    {
+      "program": "def score_bins(item_raw, rem_raw, cap_raw):\n    return np.exp(-(rem_raw - item_raw)) - np.exp(-rem_raw / cap_raw)\n",
+      "request": 56,
+      "dev_total_bins": 10445,
+      "dev_bins_vector": [
+        217,
+        211,
+        216,
+        219,
+        435,
+        432,
+        447,
+        430,
+        176,
+        178,
+        180,
+        180,
+        351,
+        349,
+        352,
+        356,
+        267,
+        286,
+        286,
+        282,
+        534,
+        537,
+        544,
+        556,
+        192,
+        203,
+        205,
+        217,
+        376,
+        396,
+        435,
+        400
+      ]
+    }
+  ],
+  "events": [
+    {
+      "api_call": 1,
+      "provider_seed": 20443475126,
+      "operator": "reflect_short",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected"
+    },
+    {
+      "api_call": 2,
+      "provider_seed": 20443475127,
+      "operator": "crossover",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "dev_total_bins": 10293
+    },
+    {
+      "api_call": 3,
+      "provider_seed": 20443475128,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected"
+    },
+    {
+      "api_call": 4,
+      "provider_seed": 20443475129,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "dev_total_bins": 10293
+    },
+    {
+      "api_call": 5,
+      "provider_seed": 20443475130,
+      "operator": "reflect_short",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected"
+    },
+    {
+      "api_call": 6,
+      "provider_seed": 20443475131,
+      "operator": "crossover",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "dev_total_bins": 10293
+    },
+    {
+      "api_call": 7,
+      "provider_seed": 20443475132,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected"
+    },
+    {
+      "api_call": 8,
+      "provider_seed": 20443475133,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "dev_total_bins": 10293
+    },
+    {
+      "api_call": 9,
+      "provider_seed": 20443475134,
+      "operator": "reflect_short",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected"
+    },
+    {
+      "api_call": 10,
+      "provider_seed": 20443475135,
+      "operator": "crossover",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "dev_total_bins": 10293
+    },
+    {
+      "api_call": 11,
+      "provider_seed": 20443475136,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected"
+    },
+    {
+      "api_call": 12,
+      "provider_seed": 20443475137,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 13,
+      "provider_seed": 20443475138,
+      "operator": "reflect_short",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected"
+    },
+    {
+      "api_call": 14,
+      "provider_seed": 20443475139,
+      "operator": "crossover",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "dev_total_bins": 10293
+    },
+    {
+      "api_call": 15,
+      "provider_seed": 20443475140,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected"
+    },
+    {
+      "api_call": 16,
+      "provider_seed": 20443475141,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "dev_total_bins": 10293
+    },
+    {
+      "api_call": 17,
+      "provider_seed": 20443475142,
+      "operator": "reflect_short",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected"
+    },
+    {
+      "api_call": 18,
+      "provider_seed": 20443475143,
+      "operator": "crossover",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 19,
+      "provider_seed": 20443475144,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected"
+    },
+    {
+      "api_call": 20,
+      "provider_seed": 20443475145,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 21,
+      "provider_seed": 20443475146,
+      "operator": "reflect_short",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected"
+    },
+    {
+      "api_call": 22,
+      "provider_seed": 20443475147,
+      "operator": "crossover",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "dev_total_bins": 10293
+    },
+    {
+      "api_call": 23,
+      "provider_seed": 20443475148,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected"
+    },
+    {
+      "api_call": 24,
+      "provider_seed": 20443475149,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "dev_total_bins": 10293
+    },
+    {
+      "api_call": 25,
+      "provider_seed": 20443475150,
+      "operator": "reflect_short",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected"
+    },
+    {
+      "api_call": 26,
+      "provider_seed": 20443475151,
+      "operator": "crossover",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 27,
+      "provider_seed": 20443475152,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected"
+    },
+    {
+      "api_call": 28,
+      "provider_seed": 20443475153,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 29,
+      "provider_seed": 20443475154,
+      "operator": "reflect_short",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected"
+    },
+    {
+      "api_call": 30,
+      "provider_seed": 20443475155,
+      "operator": "crossover",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "dev_total_bins": 10293
+    },
+    {
+      "api_call": 31,
+      "provider_seed": 20443475156,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected"
+    },
+    {
+      "api_call": 32,
+      "provider_seed": 20443475157,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "dev_total_bins": 10293
+    },
+    {
+      "api_call": 33,
+      "provider_seed": 20443475158,
+      "operator": "reflect_short",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected"
+    },
+    {
+      "api_call": 34,
+      "provider_seed": 20443475159,
+      "operator": "crossover",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "dev_total_bins": 10293
+    },
+    {
+      "api_call": 35,
+      "provider_seed": 20443475160,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected"
+    },
+    {
+      "api_call": 36,
+      "provider_seed": 20443475161,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 37,
+      "provider_seed": 20443475162,
+      "operator": "reflect_short",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected"
+    },
+    {
+      "api_call": 38,
+      "provider_seed": 20443475163,
+      "operator": "crossover",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "dev_total_bins": 10293
+    },
+    {
+      "api_call": 39,
+      "provider_seed": 20443475164,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected"
+    },
+    {
+      "api_call": 40,
+      "provider_seed": 20443475165,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "dev_total_bins": 10293
+    },
+    {
+      "api_call": 41,
+      "provider_seed": 20443475166,
+      "operator": "reflect_short",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected"
+    },
+    {
+      "api_call": 42,
+      "provider_seed": 20443475167,
+      "operator": "crossover",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "dev_total_bins": 10293
+    },
+    {
+      "api_call": 43,
+      "provider_seed": 20443475168,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected"
+    },
+    {
+      "api_call": 44,
+      "provider_seed": 20443475169,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "dev_total_bins": 10293
+    },
+    {
+      "api_call": 45,
+      "provider_seed": 20443475170,
+      "operator": "reflect_short",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected"
+    },
+    {
+      "api_call": 46,
+      "provider_seed": 20443475171,
+      "operator": "crossover",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "dev_total_bins": 10293
+    },
+    {
+      "api_call": 47,
+      "provider_seed": 20443475172,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected"
+    },
+    {
+      "api_call": 48,
+      "provider_seed": 20443475173,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 49,
+      "provider_seed": 20443475174,
+      "operator": "reflect_short",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected"
+    },
+    {
+      "api_call": 50,
+      "provider_seed": 20443475175,
+      "operator": "crossover",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 51,
+      "provider_seed": 20443475176,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected"
+    },
+    {
+      "api_call": 52,
+      "provider_seed": 20443475177,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 53,
+      "provider_seed": 20443475178,
+      "operator": "reflect_short",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected"
+    },
+    {
+      "api_call": 54,
+      "provider_seed": 20443475179,
+      "operator": "crossover",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 55,
+      "provider_seed": 20443475180,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected"
+    },
+    {
+      "api_call": 56,
+      "provider_seed": 20443475181,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "accepted",
+      "dev_total_bins": 10445
+    },
+    {
+      "api_call": 57,
+      "provider_seed": 20443475182,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        56
+      ],
+      "directed_restart": false,
+      "status": "reflected"
+    },
+    {
+      "api_call": 58,
+      "provider_seed": 20443475183,
+      "operator": "crossover",
+      "parents": [
+        0,
+        56
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "dev_total_bins": 10445
+    },
+    {
+      "api_call": 59,
+      "provider_seed": 20443475184,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        56
+      ],
+      "directed_restart": false,
+      "status": "reflected"
+    },
+    {
+      "api_call": 60,
+      "provider_seed": 20443475185,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    }
+  ]
+}

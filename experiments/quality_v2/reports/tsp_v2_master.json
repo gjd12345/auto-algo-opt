@@ -1,0 +1,3570 @@
+{
+  "schema_version": "quality-v2-tsp-master/v1",
+  "max_iterations": 200,
+  "sources_sha256": {
+    "tsp_v2_final_eval.json": "522810cad9b4a3a68f5c545300df501e649649e8c0a794cc25017175d6a8b29c"
+  },
+  "evolution_telemetry": {
+    "native_eoh_tsp": {
+      "seeds": 3,
+      "api_calls_per_seed": [
+        60,
+        60,
+        60
+      ],
+      "mean_accepted": 13.333333333333334,
+      "mean_reflected": 0.0,
+      "mean_invalid": 0.6666666666666666,
+      "mean_duplicate": 46.0,
+      "mean_directed_restarts": 0.0,
+      "racing_selected": []
+    },
+    "native_eohs_tsp": {
+      "seeds": 3,
+      "api_calls_per_seed": [
+        60,
+        60,
+        60
+      ],
+      "mean_accepted": 27.0,
+      "mean_reflected": 0.0,
+      "mean_invalid": 1.3333333333333333,
+      "mean_duplicate": 31.666666666666668,
+      "mean_directed_restarts": 0.0,
+      "racing_selected": []
+    },
+    "native_reevo_tsp": {
+      "seeds": 3,
+      "api_calls_per_seed": [
+        60,
+        60,
+        60
+      ],
+      "mean_accepted": 1.0,
+      "mean_reflected": 30.0,
+      "mean_invalid": 0.0,
+      "mean_duplicate": 29.0,
+      "mean_directed_restarts": 0.0,
+      "racing_selected": []
+    },
+    "ours_v2_no_math_tsp": {
+      "seeds": 3,
+      "api_calls_per_seed": [
+        60,
+        60,
+        60
+      ],
+      "mean_accepted": 14.333333333333334,
+      "mean_reflected": 0.0,
+      "mean_invalid": 0.0,
+      "mean_duplicate": 45.666666666666664,
+      "mean_directed_restarts": 0.0,
+      "racing_selected": []
+    },
+    "ours_v2_math_tsp": {
+      "seeds": 3,
+      "api_calls_per_seed": [
+        60,
+        60,
+        45
+      ],
+      "mean_accepted": 19.666666666666668,
+      "mean_reflected": 0.0,
+      "mean_invalid": 0.0,
+      "mean_duplicate": 35.333333333333336,
+      "mean_directed_restarts": 0.6666666666666666,
+      "racing_selected": []
+    },
+    "ours_v2_bilevel_racing_tsp": {
+      "seeds": 3,
+      "api_calls_per_seed": [
+        60,
+        60,
+        45
+      ],
+      "mean_accepted": 29.333333333333332,
+      "mean_reflected": 0.0,
+      "mean_invalid": 0.3333333333333333,
+      "mean_duplicate": 25.333333333333332,
+      "mean_directed_restarts": 1.0,
+      "racing_selected": [
+        "tsp_v2_alpha_gls",
+        "tsp_v2_alpha_gls",
+        "tsp_v2_alpha_gls"
+      ]
+    }
+  },
+  "suites": {
+    "tsp_ext_tsplib_euc2d": {
+      "instance_count": 18,
+      "distance_convention": "euc_2d_nint",
+      "singles": {
+        "tsp_nn_2opt": {
+          "total_tour_length": 986953.0,
+          "reduction_vs_nn_2opt_pct": 0.0,
+          "reference_equal_gap_pct": 7.563983341393687,
+          "solve_ms_p50": 11.210900032892823,
+          "solve_ms_p95": 2306.310894968911
+        },
+        "tsp_repo_best_knn": {
+          "total_tour_length": 948866.0,
+          "reduction_vs_nn_2opt_pct": 3.8590490124656394,
+          "reference_equal_gap_pct": 6.12863674639844,
+          "solve_ms_p50": 142.35430001281202,
+          "solve_ms_p95": 879.7802200424471
+        },
+        "native_raw_gls": {
+          "total_tour_length": 972365.0,
+          "reduction_vs_nn_2opt_pct": 1.4780845693766573,
+          "reference_equal_gap_pct": 4.273765777147047,
+          "solve_ms_p50": 144.27825005259365,
+          "solve_ms_p95": 268.61969501478563
+        },
+        "classic_tsp_v2": {
+          "total_tour_length": 930050.0,
+          "reduction_vs_nn_2opt_pct": 5.765522775653957,
+          "reference_equal_gap_pct": 0.6369868258731943,
+          "solve_ms_p50": 789.9729500059038,
+          "solve_ms_p95": 12450.192460045218
+        },
+        "theorem_b2_tsp_v2": {
+          "total_tour_length": 928815.0,
+          "reduction_vs_nn_2opt_pct": 5.89065538075268,
+          "reference_equal_gap_pct": 0.6615608425753521,
+          "solve_ms_p50": 907.9195999074727,
+          "solve_ms_p95": 9581.886744999789
+        }
+      },
+      "evolved": {
+        "native_eoh_tsp": {
+          "mean_total_tour_length": 969756.3333333334,
+          "seed_totals": [
+            972365.0,
+            972365.0,
+            964539.0
+          ],
+          "mean_reduction_vs_nn_2opt_pct": 1.7423997562869424,
+          "reference_equal_gap_pct": 4.0372588838435455,
+          "solve_ms_p50_mean": 145.35130001604557,
+          "solve_ms_p95_mean": 243.02243999360726
+        },
+        "native_eohs_tsp": {
+          "mean_total_tour_length": 974536.6666666666,
+          "seed_totals": [
+            974692.0,
+            974334.0,
+            974584.0
+          ],
+          "mean_reduction_vs_nn_2opt_pct": 1.2580470735013047,
+          "reference_equal_gap_pct": 5.026825793576602,
+          "solve_ms_p50_mean": 151.79545001592487,
+          "solve_ms_p95_mean": 288.2405100739555
+        },
+        "native_reevo_tsp": {
+          "mean_total_tour_length": 972365.0,
+          "seed_totals": [
+            972365.0,
+            972365.0,
+            972365.0
+          ],
+          "mean_reduction_vs_nn_2opt_pct": 1.4780845693766576,
+          "reference_equal_gap_pct": 4.273765777147047,
+          "solve_ms_p50_mean": 141.42961668161055,
+          "solve_ms_p95_mean": 396.61568325245685
+        },
+        "ours_v2_no_math_tsp": {
+          "mean_total_tour_length": 929591.3333333334,
+          "seed_totals": [
+            929706.0,
+            929755.0,
+            929313.0
+          ],
+          "mean_reduction_vs_nn_2opt_pct": 5.811995775550272,
+          "reference_equal_gap_pct": 0.7452778269504465,
+          "solve_ms_p50_mean": 757.2895667205254,
+          "solve_ms_p95_mean": 6212.791820041205
+        },
+        "ours_v2_math_tsp": {
+          "mean_total_tour_length": 929617.6666666666,
+          "seed_totals": [
+            929495.0,
+            929442.0,
+            929916.0
+          ],
+          "mean_reduction_vs_nn_2opt_pct": 5.809327630934131,
+          "reference_equal_gap_pct": 0.7608070467096617,
+          "solve_ms_p50_mean": 717.5130333052948,
+          "solve_ms_p95_mean": 7099.566038403033
+        },
+        "ours_v2_bilevel_racing_tsp": {
+          "mean_total_tour_length": 929597.3333333334,
+          "seed_totals": [
+            929504.0,
+            929490.0,
+            929798.0
+          ],
+          "mean_reduction_vs_nn_2opt_pct": 5.811387843865581,
+          "reference_equal_gap_pct": 0.7457924298501303,
+          "solve_ms_p50_mean": 790.3580333416661,
+          "solve_ms_p95_mean": 7761.489585038112
+        }
+      },
+      "contrasts": {
+        "ours_v2_bilevel_racing_tsp_vs_nn_2opt": {
+          "mean_rel_gain_pct": 5.8114,
+          "min_rel_gain_pct": 5.7911,
+          "max_rel_gain_pct": 5.8223,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 5.8208,
+              "ci95_pct": [
+                5.185,
+                7.309
+              ],
+              "wtl": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.00021409202584601856,
+              "p_holm_within_3seeds": 0.00064228
+            },
+            "20261125": {
+              "rel_gain_pct": 5.8223,
+              "ci95_pct": [
+                5.1817,
+                7.2576
+              ],
+              "wtl": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.00021409202584601856,
+              "p_holm_within_3seeds": 0.00064228
+            },
+            "20261126": {
+              "rel_gain_pct": 5.7911,
+              "ci95_pct": [
+                5.0379,
+                7.2226
+              ],
+              "wtl": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.00021409202584601856,
+              "p_holm_within_3seeds": 0.00064228
+            }
+          }
+        },
+        "ours_v2_bilevel_racing_tsp_vs_repo_best_knn": {
+          "mean_rel_gain_pct": 2.0307,
+          "min_rel_gain_pct": 2.0096,
+          "max_rel_gain_pct": 2.042,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 2.0405,
+              "ci95_pct": [
+                -1.3762,
+                6.1697
+              ],
+              "wtl": {
+                "wins": 17,
+                "ties": 0,
+                "losses": 1
+              },
+              "p_wilcoxon": 0.0030621987589558083,
+              "p_holm_within_3seeds": 0.0091866
+            },
+            "20261125": {
+              "rel_gain_pct": 2.042,
+              "ci95_pct": [
+                -1.3838,
+                6.1286
+              ],
+              "wtl": {
+                "wins": 17,
+                "ties": 0,
+                "losses": 1
+              },
+              "p_wilcoxon": 0.0030621987589558083,
+              "p_holm_within_3seeds": 0.0091866
+            },
+            "20261126": {
+              "rel_gain_pct": 2.0096,
+              "ci95_pct": [
+                -1.5374,
+                6.1197
+              ],
+              "wtl": {
+                "wins": 17,
+                "ties": 0,
+                "losses": 1
+              },
+              "p_wilcoxon": 0.0030621987589558083,
+              "p_holm_within_3seeds": 0.0091866
+            }
+          }
+        },
+        "ours_v2_bilevel_racing_tsp_vs_classic_tsp_v2": {
+          "mean_rel_gain_pct": 0.04866666666666667,
+          "min_rel_gain_pct": 0.0271,
+          "max_rel_gain_pct": 0.0602,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 0,
+          "seeds_holm_lt_005": 0,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 0.0587,
+              "ci95_pct": [
+                -0.1473,
+                0.1583
+              ],
+              "wtl": {
+                "wins": 3,
+                "ties": 10,
+                "losses": 5
+              },
+              "p_wilcoxon": 0.48330324160257043,
+              "p_holm_within_3seeds": 1.0
+            },
+            "20261125": {
+              "rel_gain_pct": 0.0602,
+              "ci95_pct": [
+                -0.1357,
+                0.1594
+              ],
+              "wtl": {
+                "wins": 4,
+                "ties": 9,
+                "losses": 5
+              },
+              "p_wilcoxon": 0.4771966199887702,
+              "p_holm_within_3seeds": 1.0
+            },
+            "20261126": {
+              "rel_gain_pct": 0.0271,
+              "ci95_pct": [
+                -0.2018,
+                0.1176
+              ],
+              "wtl": {
+                "wins": 4,
+                "ties": 9,
+                "losses": 5
+              },
+              "p_wilcoxon": 0.8127036861284362,
+              "p_holm_within_3seeds": 1.0
+            }
+          }
+        },
+        "ours_v2_bilevel_racing_tsp_vs_native_eoh_tsp": {
+          "mean_rel_gain_pct": 4.1397,
+          "min_rel_gain_pct": 3.6018,
+          "max_rel_gain_pct": 4.4094,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 4.4079,
+              "ci95_pct": [
+                2.4487,
+                5.5284
+              ],
+              "wtl": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.00021409202584601856,
+              "p_holm_within_3seeds": 0.00064228
+            },
+            "20261125": {
+              "rel_gain_pct": 4.4094,
+              "ci95_pct": [
+                2.4259,
+                5.5097
+              ],
+              "wtl": {
+                "wins": 17,
+                "ties": 1,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.0003210484006884445,
+              "p_holm_within_3seeds": 0.00064228
+            },
+            "20261126": {
+              "rel_gain_pct": 3.6018,
+              "ci95_pct": [
+                1.7919,
+                4.1171
+              ],
+              "wtl": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.00021409202584601856,
+              "p_holm_within_3seeds": 0.00064228
+            }
+          }
+        },
+        "ours_v2_bilevel_racing_tsp_vs_native_eohs_tsp": {
+          "mean_rel_gain_pct": 4.6113333333333335,
+          "min_rel_gain_pct": 4.5954,
+          "max_rel_gain_pct": 4.6361,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 4.6361,
+              "ci95_pct": [
+                2.7229,
+                5.6844
+              ],
+              "wtl": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.00021409202584601856,
+              "p_holm_within_3seeds": 0.00064228
+            },
+            "20261125": {
+              "rel_gain_pct": 4.6025,
+              "ci95_pct": [
+                2.6795,
+                5.7726
+              ],
+              "wtl": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.00021409202584601856,
+              "p_holm_within_3seeds": 0.00064228
+            },
+            "20261126": {
+              "rel_gain_pct": 4.5954,
+              "ci95_pct": [
+                2.8148,
+                5.963
+              ],
+              "wtl": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.00021409202584601856,
+              "p_holm_within_3seeds": 0.00064228
+            }
+          }
+        },
+        "ours_v2_bilevel_racing_tsp_vs_native_reevo_tsp": {
+          "mean_rel_gain_pct": 4.398333333333333,
+          "min_rel_gain_pct": 4.3777,
+          "max_rel_gain_pct": 4.4094,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 4.4079,
+              "ci95_pct": [
+                2.4487,
+                5.5284
+              ],
+              "wtl": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.00021409202584601856,
+              "p_holm_within_3seeds": 0.00064117
+            },
+            "20261125": {
+              "rel_gain_pct": 4.4094,
+              "ci95_pct": [
+                2.4259,
+                5.5097
+              ],
+              "wtl": {
+                "wins": 17,
+                "ties": 1,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.0003210484006884445,
+              "p_holm_within_3seeds": 0.00064117
+            },
+            "20261126": {
+              "rel_gain_pct": 4.3777,
+              "ci95_pct": [
+                2.5055,
+                5.6096
+              ],
+              "wtl": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.00021372191522501475,
+              "p_holm_within_3seeds": 0.00064117
+            }
+          }
+        },
+        "ours_v2_math_tsp_vs_nn_2opt": {
+          "mean_rel_gain_pct": 5.809333333333332,
+          "min_rel_gain_pct": 5.7791,
+          "max_rel_gain_pct": 5.8271,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 5.8218,
+              "ci95_pct": [
+                5.0196,
+                7.3272
+              ],
+              "wtl": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.00021409202584601856,
+              "p_holm_within_3seeds": 0.00064228
+            },
+            "20261125": {
+              "rel_gain_pct": 5.8271,
+              "ci95_pct": [
+                5.0935,
+                7.2737
+              ],
+              "wtl": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.00021409202584601856,
+              "p_holm_within_3seeds": 0.00064228
+            },
+            "20261126": {
+              "rel_gain_pct": 5.7791,
+              "ci95_pct": [
+                5.0063,
+                7.2355
+              ],
+              "wtl": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.00021409202584601856,
+              "p_holm_within_3seeds": 0.00064228
+            }
+          }
+        },
+        "ours_v2_math_tsp_vs_repo_best_knn": {
+          "mean_rel_gain_pct": 2.0285666666666664,
+          "min_rel_gain_pct": 1.9971,
+          "max_rel_gain_pct": 2.0471,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 2.0415,
+              "ci95_pct": [
+                -1.5618,
+                6.3292
+              ],
+              "wtl": {
+                "wins": 17,
+                "ties": 0,
+                "losses": 1
+              },
+              "p_wilcoxon": 0.003058709228014631,
+              "p_holm_within_3seeds": 0.00917613
+            },
+            "20261125": {
+              "rel_gain_pct": 2.0471,
+              "ci95_pct": [
+                -1.4909,
+                6.2208
+              ],
+              "wtl": {
+                "wins": 17,
+                "ties": 0,
+                "losses": 1
+              },
+              "p_wilcoxon": 0.0030621987589558083,
+              "p_holm_within_3seeds": 0.00917613
+            },
+            "20261126": {
+              "rel_gain_pct": 1.9971,
+              "ci95_pct": [
+                -1.5821,
+                6.1709
+              ],
+              "wtl": {
+                "wins": 17,
+                "ties": 0,
+                "losses": 1
+              },
+              "p_wilcoxon": 0.0030621987589558083,
+              "p_holm_within_3seeds": 0.00917613
+            }
+          }
+        },
+        "ours_v2_math_tsp_vs_classic_tsp_v2": {
+          "mean_rel_gain_pct": 0.04649999999999999,
+          "min_rel_gain_pct": 0.0144,
+          "max_rel_gain_pct": 0.0654,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 0,
+          "seeds_holm_lt_005": 0,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 0.0597,
+              "ci95_pct": [
+                -0.097,
+                0.2171
+              ],
+              "wtl": {
+                "wins": 3,
+                "ties": 9,
+                "losses": 6
+              },
+              "p_wilcoxon": 0.28589755995995686,
+              "p_holm_within_3seeds": 0.74183569
+            },
+            "20261125": {
+              "rel_gain_pct": 0.0654,
+              "ci95_pct": [
+                -0.099,
+                0.1258
+              ],
+              "wtl": {
+                "wins": 4,
+                "ties": 9,
+                "losses": 5
+              },
+              "p_wilcoxon": 0.9056954420343094,
+              "p_holm_within_3seeds": 0.90569544
+            },
+            "20261126": {
+              "rel_gain_pct": 0.0144,
+              "ci95_pct": [
+                -0.1479,
+                0.1175
+              ],
+              "wtl": {
+                "wins": 4,
+                "ties": 7,
+                "losses": 7
+              },
+              "p_wilcoxon": 0.2472785645235774,
+              "p_holm_within_3seeds": 0.74183569
+            }
+          }
+        },
+        "ours_v2_math_tsp_vs_native_eoh_tsp": {
+          "mean_rel_gain_pct": 4.137566666666667,
+          "min_rel_gain_pct": 3.5896,
+          "max_rel_gain_pct": 4.4143,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 4.4088,
+              "ci95_pct": [
+                2.4543,
+                5.7562
+              ],
+              "wtl": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.00021372191522501475,
+              "p_holm_within_3seeds": 0.00064117
+            },
+            "20261125": {
+              "rel_gain_pct": 4.4143,
+              "ci95_pct": [
+                2.4348,
+                5.6474
+              ],
+              "wtl": {
+                "wins": 17,
+                "ties": 0,
+                "losses": 1
+              },
+              "p_wilcoxon": 0.0002535338782141632,
+              "p_holm_within_3seeds": 0.00064117
+            },
+            "20261126": {
+              "rel_gain_pct": 3.5896,
+              "ci95_pct": [
+                1.8114,
+                4.0989
+              ],
+              "wtl": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.00021409202584601856,
+              "p_holm_within_3seeds": 0.00064117
+            }
+          }
+        },
+        "ours_v2_math_tsp_vs_native_eohs_tsp": {
+          "mean_rel_gain_pct": 4.6093,
+          "min_rel_gain_pct": 4.5833,
+          "max_rel_gain_pct": 4.6371,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 4.6371,
+              "ci95_pct": [
+                2.7342,
+                5.9123
+              ],
+              "wtl": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.00021409202584601856,
+              "p_holm_within_3seeds": 0.00064228
+            },
+            "20261125": {
+              "rel_gain_pct": 4.6075,
+              "ci95_pct": [
+                2.699,
+                5.9121
+              ],
+              "wtl": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.00021409202584601856,
+              "p_holm_within_3seeds": 0.00064228
+            },
+            "20261126": {
+              "rel_gain_pct": 4.5833,
+              "ci95_pct": [
+                2.8291,
+                5.9754
+              ],
+              "wtl": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.00021409202584601856,
+              "p_holm_within_3seeds": 0.00064228
+            }
+          }
+        },
+        "ours_v2_math_tsp_vs_native_reevo_tsp": {
+          "mean_rel_gain_pct": 4.3962,
+          "min_rel_gain_pct": 4.3655,
+          "max_rel_gain_pct": 4.4143,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 4.4088,
+              "ci95_pct": [
+                2.4543,
+                5.7562
+              ],
+              "wtl": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.00021372191522501475,
+              "p_holm_within_3seeds": 0.00064117
+            },
+            "20261125": {
+              "rel_gain_pct": 4.4143,
+              "ci95_pct": [
+                2.4348,
+                5.6474
+              ],
+              "wtl": {
+                "wins": 17,
+                "ties": 0,
+                "losses": 1
+              },
+              "p_wilcoxon": 0.0002535338782141632,
+              "p_holm_within_3seeds": 0.00064117
+            },
+            "20261126": {
+              "rel_gain_pct": 4.3655,
+              "ci95_pct": [
+                2.5127,
+                5.6224
+              ],
+              "wtl": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.00021409202584601856,
+              "p_holm_within_3seeds": 0.00064117
+            }
+          }
+        },
+        "ours_v2_no_math_tsp_vs_nn_2opt": {
+          "mean_rel_gain_pct": 5.812,
+          "min_rel_gain_pct": 5.7954,
+          "max_rel_gain_pct": 5.8402,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 5.8004,
+              "ci95_pct": [
+                5.1201,
+                7.3518
+              ],
+              "wtl": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.00021409202584601856,
+              "p_holm_within_3seeds": 0.00064228
+            },
+            "20261125": {
+              "rel_gain_pct": 5.7954,
+              "ci95_pct": [
+                5.0482,
+                7.2464
+              ],
+              "wtl": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.00021409202584601856,
+              "p_holm_within_3seeds": 0.00064228
+            },
+            "20261126": {
+              "rel_gain_pct": 5.8402,
+              "ci95_pct": [
+                5.197,
+                7.2913
+              ],
+              "wtl": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.00021409202584601856,
+              "p_holm_within_3seeds": 0.00064228
+            }
+          }
+        },
+        "ours_v2_no_math_tsp_vs_repo_best_knn": {
+          "mean_rel_gain_pct": 2.031366666666667,
+          "min_rel_gain_pct": 2.0141,
+          "max_rel_gain_pct": 2.0607,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 2.0193,
+              "ci95_pct": [
+                -1.4527,
+                6.2671
+              ],
+              "wtl": {
+                "wins": 17,
+                "ties": 0,
+                "losses": 1
+              },
+              "p_wilcoxon": 0.0030621987589558083,
+              "p_holm_within_3seeds": 0.0091866
+            },
+            "20261125": {
+              "rel_gain_pct": 2.0141,
+              "ci95_pct": [
+                -1.5388,
+                6.1541
+              ],
+              "wtl": {
+                "wins": 17,
+                "ties": 0,
+                "losses": 1
+              },
+              "p_wilcoxon": 0.0030621987589558083,
+              "p_holm_within_3seeds": 0.0091866
+            },
+            "20261126": {
+              "rel_gain_pct": 2.0607,
+              "ci95_pct": [
+                -1.377,
+                6.2101
+              ],
+              "wtl": {
+                "wins": 17,
+                "ties": 0,
+                "losses": 1
+              },
+              "p_wilcoxon": 0.0030621987589558083,
+              "p_holm_within_3seeds": 0.0091866
+            }
+          }
+        },
+        "ours_v2_no_math_tsp_vs_classic_tsp_v2": {
+          "mean_rel_gain_pct": 0.049300000000000004,
+          "min_rel_gain_pct": 0.0317,
+          "max_rel_gain_pct": 0.0792,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 0,
+          "seeds_holm_lt_005": 0,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 0.037,
+              "ci95_pct": [
+                -0.0447,
+                0.0824
+              ],
+              "wtl": {
+                "wins": 2,
+                "ties": 13,
+                "losses": 3
+              },
+              "p_wilcoxon": 0.7874064906662693,
+              "p_holm_within_3seeds": 1.0
+            },
+            "20261125": {
+              "rel_gain_pct": 0.0317,
+              "ci95_pct": [
+                -0.166,
+                0.1147
+              ],
+              "wtl": {
+                "wins": 4,
+                "ties": 8,
+                "losses": 6
+              },
+              "p_wilcoxon": 0.6102986559765544,
+              "p_holm_within_3seeds": 1.0
+            },
+            "20261126": {
+              "rel_gain_pct": 0.0792,
+              "ci95_pct": [
+                -0.0471,
+                0.1675
+              ],
+              "wtl": {
+                "wins": 3,
+                "ties": 11,
+                "losses": 4
+              },
+              "p_wilcoxon": 0.6726038174415166,
+              "p_holm_within_3seeds": 1.0
+            }
+          }
+        },
+        "ours_v2_no_math_tsp_vs_native_eoh_tsp": {
+          "mean_rel_gain_pct": 4.140433333333334,
+          "min_rel_gain_pct": 3.6521,
+          "max_rel_gain_pct": 4.3871,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 4.3871,
+              "ci95_pct": [
+                2.4844,
+                5.5616
+              ],
+              "wtl": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.00021372191522501475,
+              "p_holm_within_3seeds": 0.00064117
+            },
+            "20261125": {
+              "rel_gain_pct": 4.3821,
+              "ci95_pct": [
+                2.4089,
+                5.6111
+              ],
+              "wtl": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.00021372191522501475,
+              "p_holm_within_3seeds": 0.00064117
+            },
+            "20261126": {
+              "rel_gain_pct": 3.6521,
+              "ci95_pct": [
+                1.8528,
+                4.2186
+              ],
+              "wtl": {
+                "wins": 17,
+                "ties": 1,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.0003210484006884445,
+              "p_holm_within_3seeds": 0.00064117
+            }
+          }
+        },
+        "ours_v2_no_math_tsp_vs_native_eohs_tsp": {
+          "mean_rel_gain_pct": 4.6119666666666665,
+          "min_rel_gain_pct": 4.5753,
+          "max_rel_gain_pct": 4.6452,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 4.6154,
+              "ci95_pct": [
+                2.7604,
+                5.7076
+              ],
+              "wtl": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.00021409202584601856,
+              "p_holm_within_3seeds": 0.00064228
+            },
+            "20261125": {
+              "rel_gain_pct": 4.5753,
+              "ci95_pct": [
+                2.6663,
+                5.8808
+              ],
+              "wtl": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.00021409202584601856,
+              "p_holm_within_3seeds": 0.00064228
+            },
+            "20261126": {
+              "rel_gain_pct": 4.6452,
+              "ci95_pct": [
+                2.8696,
+                5.8906
+              ],
+              "wtl": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.00021409202584601856,
+              "p_holm_within_3seeds": 0.00064228
+            }
+          }
+        },
+        "ours_v2_no_math_tsp_vs_native_reevo_tsp": {
+          "mean_rel_gain_pct": 4.398933333333334,
+          "min_rel_gain_pct": 4.3821,
+          "max_rel_gain_pct": 4.4276,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 4.3871,
+              "ci95_pct": [
+                2.4844,
+                5.5616
+              ],
+              "wtl": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.00021372191522501475,
+              "p_holm_within_3seeds": 0.00064117
+            },
+            "20261125": {
+              "rel_gain_pct": 4.3821,
+              "ci95_pct": [
+                2.4089,
+                5.6111
+              ],
+              "wtl": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.00021372191522501475,
+              "p_holm_within_3seeds": 0.00064117
+            },
+            "20261126": {
+              "rel_gain_pct": 4.4276,
+              "ci95_pct": [
+                2.5616,
+                5.5277
+              ],
+              "wtl": {
+                "wins": 17,
+                "ties": 1,
+                "losses": 0
+              },
+              "p_wilcoxon": 0.00032042705037626476,
+              "p_holm_within_3seeds": 0.00064117
+            }
+          }
+        },
+        "ours_v2_math_vs_no_math": {
+          "mean_rel_gain_pct": -0.0028333333333333314,
+          "min_rel_gain_pct": -0.0649,
+          "max_rel_gain_pct": 0.0337,
+          "seeds_positive": 2,
+          "seeds_wilcoxon_lt_005": 0,
+          "seeds_holm_lt_005": 0,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 0.0227,
+              "ci95_pct": [
+                -0.119,
+                0.2273
+              ],
+              "wtl": {
+                "wins": 3,
+                "ties": 10,
+                "losses": 5
+              },
+              "p_wilcoxon": 0.726286148878805,
+              "p_holm_within_3seeds": 1.0
+            },
+            "20261125": {
+              "rel_gain_pct": 0.0337,
+              "ci95_pct": [
+                -0.0002,
+                0.0847
+              ],
+              "wtl": {
+                "wins": 3,
+                "ties": 14,
+                "losses": 1
+              },
+              "p_wilcoxon": 0.20124262095772405,
+              "p_holm_within_3seeds": 0.60372786
+            },
+            "20261126": {
+              "rel_gain_pct": -0.0649,
+              "ci95_pct": [
+                -0.2114,
+                0.1277
+              ],
+              "wtl": {
+                "wins": 6,
+                "ties": 7,
+                "losses": 5
+              },
+              "p_wilcoxon": 0.8240126197498248,
+              "p_holm_within_3seeds": 1.0
+            }
+          }
+        },
+        "ours_v2_bilevel_vs_no_math": {
+          "mean_rel_gain_pct": -0.0006666666666666673,
+          "min_rel_gain_pct": -0.0522,
+          "max_rel_gain_pct": 0.0285,
+          "seeds_positive": 2,
+          "seeds_wilcoxon_lt_005": 0,
+          "seeds_holm_lt_005": 0,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 0.0217,
+              "ci95_pct": [
+                -0.1196,
+                0.0789
+              ],
+              "wtl": {
+                "wins": 3,
+                "ties": 11,
+                "losses": 4
+              },
+              "p_wilcoxon": 1.0,
+              "p_holm_within_3seeds": 1.0
+            },
+            "20261125": {
+              "rel_gain_pct": 0.0285,
+              "ci95_pct": [
+                -0.1321,
+                0.151
+              ],
+              "wtl": {
+                "wins": 5,
+                "ties": 11,
+                "losses": 2
+              },
+              "p_wilcoxon": 0.309628902730633,
+              "p_holm_within_3seeds": 0.92888671
+            },
+            "20261126": {
+              "rel_gain_pct": -0.0522,
+              "ci95_pct": [
+                -0.2009,
+                0.1249
+              ],
+              "wtl": {
+                "wins": 5,
+                "ties": 9,
+                "losses": 4
+              },
+              "p_wilcoxon": 0.8127036861284362,
+              "p_holm_within_3seeds": 1.0
+            }
+          }
+        }
+      }
+    },
+    "tsp_ext_eohs_128": {
+      "instance_count": 128,
+      "distance_convention": "euc_2d_float",
+      "singles": {
+        "tsp_nn_2opt": {
+          "total_tour_length": 479.08753144018874,
+          "reduction_vs_nn_2opt_pct": 0.0,
+          "reference_equal_gap_pct": 5.998669983547636,
+          "solve_ms_p50": 12.868050020188093,
+          "solve_ms_p95": 47.943480056710534
+        },
+        "tsp_repo_best_knn": {
+          "total_tour_length": 471.37365922057734,
+          "reduction_vs_nn_2opt_pct": 1.610117507425558,
+          "reference_equal_gap_pct": 4.320242460414319,
+          "solve_ms_p50": 74.50224994681776,
+          "solve_ms_p95": 310.0759350461884
+        },
+        "native_raw_gls": {
+          "total_tour_length": 468.1064845174126,
+          "reduction_vs_nn_2opt_pct": 2.292075289408169,
+          "reference_equal_gap_pct": 3.705402738109838,
+          "solve_ms_p50": 101.21489991433918,
+          "solve_ms_p95": 177.29288497939703
+        },
+        "classic_tsp_v2": {
+          "total_tour_length": 450.6774678670419,
+          "reduction_vs_nn_2opt_pct": 5.930036101700062,
+          "reference_equal_gap_pct": 0.24890479062286427,
+          "solve_ms_p50": 909.6138499444351,
+          "solve_ms_p95": 1431.807510042563
+        },
+        "theorem_b2_tsp_v2": {
+          "total_tour_length": 450.61944087851214,
+          "reduction_vs_nn_2opt_pct": 5.942148082230079,
+          "reference_equal_gap_pct": 0.23803281389339573,
+          "solve_ms_p50": 915.7550500240177,
+          "solve_ms_p95": 1504.0345449466251
+        }
+      },
+      "evolved": {
+        "native_eoh_tsp": {
+          "mean_total_tour_length": 467.3871814778202,
+          "seed_totals": [
+            468.1064845174126,
+            468.1064845174126,
+            465.9485753986354
+          ],
+          "mean_reduction_vs_nn_2opt_pct": 2.442215502289538,
+          "reference_equal_gap_pct": 3.5476893207881477,
+          "solve_ms_p50_mean": 102.41605003830045,
+          "solve_ms_p95_mean": 184.52914999797937
+        },
+        "native_eohs_tsp": {
+          "mean_total_tour_length": 470.65143765529865,
+          "seed_totals": [
+            470.2126228507067,
+            470.680476794608,
+            471.0612133205814
+          ],
+          "mean_reduction_vs_nn_2opt_pct": 1.760866904536264,
+          "reference_equal_gap_pct": 4.2339529439631045,
+          "solve_ms_p50_mean": 103.76426670700312,
+          "solve_ms_p95_mean": 178.14669337822124
+        },
+        "native_reevo_tsp": {
+          "mean_total_tour_length": 468.1064845174126,
+          "seed_totals": [
+            468.1064845174126,
+            468.1064845174126,
+            468.1064845174126
+          ],
+          "mean_reduction_vs_nn_2opt_pct": 2.292075289408169,
+          "reference_equal_gap_pct": 3.705402738109838,
+          "solve_ms_p50_mean": 100.20286671351641,
+          "solve_ms_p95_mean": 180.4060983549182
+        },
+        "ours_v2_no_math_tsp": {
+          "mean_total_tour_length": 450.5855707243361,
+          "seed_totals": [
+            450.55672055911157,
+            450.5728719037792,
+            450.62711971011754
+          ],
+          "mean_reduction_vs_nn_2opt_pct": 5.949217803722147,
+          "reference_equal_gap_pct": 0.22877114248375227,
+          "solve_ms_p50_mean": 859.4877666716153,
+          "solve_ms_p95_mean": 1431.0462599542614
+        },
+        "ours_v2_math_tsp": {
+          "mean_total_tour_length": 450.50994171640286,
+          "seed_totals": [
+            450.61691206230216,
+            450.49625932161325,
+            450.4166537652931
+          ],
+          "mean_reduction_vs_nn_2opt_pct": 5.96500385595062,
+          "reference_equal_gap_pct": 0.2140195510052546,
+          "solve_ms_p50_mean": 897.9522333247587,
+          "solve_ms_p95_mean": 1450.966205005534
+        },
+        "ours_v2_bilevel_racing_tsp": {
+          "mean_total_tour_length": 450.5825020280843,
+          "seed_totals": [
+            450.7735532805699,
+            450.52585362615366,
+            450.44809917752934
+          ],
+          "mean_reduction_vs_nn_2opt_pct": 5.949858333072299,
+          "reference_equal_gap_pct": 0.22932789313400026,
+          "solve_ms_p50_mean": 870.682533364743,
+          "solve_ms_p95_mean": 1430.3405649727208
+        }
+      },
+      "contrasts": {
+        "ours_v2_bilevel_racing_tsp_vs_nn_2opt": {
+          "mean_rel_gain_pct": 5.949866666666668,
+          "min_rel_gain_pct": 5.91,
+          "max_rel_gain_pct": 5.9779,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 5.91,
+              "ci95_pct": [
+                5.4672,
+                6.3363
+              ],
+              "wtl": {
+                "wins": 121,
+                "ties": 7,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.36676811006783e-21,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261125": {
+              "rel_gain_pct": 5.9617,
+              "ci95_pct": [
+                5.5267,
+                6.3857
+              ],
+              "wtl": {
+                "wins": 121,
+                "ties": 7,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.36676811006783e-21,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261126": {
+              "rel_gain_pct": 5.9779,
+              "ci95_pct": [
+                5.54,
+                6.4151
+              ],
+              "wtl": {
+                "wins": 121,
+                "ties": 7,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.36676811006783e-21,
+              "p_holm_within_3seeds": 0.0
+            }
+          }
+        },
+        "ours_v2_bilevel_racing_tsp_vs_repo_best_knn": {
+          "mean_rel_gain_pct": 4.4107666666666665,
+          "min_rel_gain_pct": 4.3702,
+          "max_rel_gain_pct": 4.4393,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 4.3702,
+              "ci95_pct": [
+                3.9227,
+                4.8043
+              ],
+              "wtl": {
+                "wins": 117,
+                "ties": 10,
+                "losses": 1
+              },
+              "p_wilcoxon": 6.253226289620054e-21,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261125": {
+              "rel_gain_pct": 4.4228,
+              "ci95_pct": [
+                3.9803,
+                4.8499
+              ],
+              "wtl": {
+                "wins": 118,
+                "ties": 10,
+                "losses": 0
+              },
+              "p_wilcoxon": 4.263221931729905e-21,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261126": {
+              "rel_gain_pct": 4.4393,
+              "ci95_pct": [
+                3.9928,
+                4.8761
+              ],
+              "wtl": {
+                "wins": 118,
+                "ties": 10,
+                "losses": 0
+              },
+              "p_wilcoxon": 4.263221931729905e-21,
+              "p_holm_within_3seeds": 0.0
+            }
+          }
+        },
+        "ours_v2_bilevel_racing_tsp_vs_classic_tsp_v2": {
+          "mean_rel_gain_pct": 0.021066666666666668,
+          "min_rel_gain_pct": -0.0213,
+          "max_rel_gain_pct": 0.0509,
+          "seeds_positive": 2,
+          "seeds_wilcoxon_lt_005": 0,
+          "seeds_holm_lt_005": 0,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": -0.0213,
+              "ci95_pct": [
+                -0.0921,
+                0.0372
+              ],
+              "wtl": {
+                "wins": 20,
+                "ties": 88,
+                "losses": 20
+              },
+              "p_wilcoxon": 0.43168244404875444,
+              "p_holm_within_3seeds": 0.43168244
+            },
+            "20261125": {
+              "rel_gain_pct": 0.0336,
+              "ci95_pct": [
+                -0.0367,
+                0.101
+              ],
+              "wtl": {
+                "wins": 27,
+                "ties": 82,
+                "losses": 19
+              },
+              "p_wilcoxon": 0.10826733233794275,
+              "p_holm_within_3seeds": 0.21653466
+            },
+            "20261126": {
+              "rel_gain_pct": 0.0509,
+              "ci95_pct": [
+                -0.0045,
+                0.1152
+              ],
+              "wtl": {
+                "wins": 23,
+                "ties": 89,
+                "losses": 16
+              },
+              "p_wilcoxon": 0.07073542931400847,
+              "p_holm_within_3seeds": 0.21220629
+            }
+          }
+        },
+        "ours_v2_bilevel_racing_tsp_vs_native_eoh_tsp": {
+          "mean_rel_gain_pct": 3.5950333333333333,
+          "min_rel_gain_pct": 3.3266,
+          "max_rel_gain_pct": 3.7557,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 3.7028,
+              "ci95_pct": [
+                3.3046,
+                4.1083
+              ],
+              "wtl": {
+                "wins": 113,
+                "ties": 15,
+                "losses": 0
+              },
+              "p_wilcoxon": 2.840929686710849e-20,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261125": {
+              "rel_gain_pct": 3.7557,
+              "ci95_pct": [
+                3.349,
+                4.1619
+              ],
+              "wtl": {
+                "wins": 113,
+                "ties": 15,
+                "losses": 0
+              },
+              "p_wilcoxon": 2.840929686710849e-20,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261126": {
+              "rel_gain_pct": 3.3266,
+              "ci95_pct": [
+                2.9484,
+                3.6857
+              ],
+              "wtl": {
+                "wins": 112,
+                "ties": 16,
+                "losses": 0
+              },
+              "p_wilcoxon": 4.151978855940751e-20,
+              "p_holm_within_3seeds": 0.0
+            }
+          }
+        },
+        "ours_v2_bilevel_racing_tsp_vs_native_eohs_tsp": {
+          "mean_rel_gain_pct": 4.264,
+          "min_rel_gain_pct": 4.1341,
+          "max_rel_gain_pct": 4.3759,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 4.1341,
+              "ci95_pct": [
+                3.7263,
+                4.5309
+              ],
+              "wtl": {
+                "wins": 114,
+                "ties": 14,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.9439403872854685e-20,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261125": {
+              "rel_gain_pct": 4.282,
+              "ci95_pct": [
+                3.865,
+                4.6942
+              ],
+              "wtl": {
+                "wins": 113,
+                "ties": 15,
+                "losses": 0
+              },
+              "p_wilcoxon": 2.840929686710849e-20,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261126": {
+              "rel_gain_pct": 4.3759,
+              "ci95_pct": [
+                3.9463,
+                4.802
+              ],
+              "wtl": {
+                "wins": 112,
+                "ties": 16,
+                "losses": 0
+              },
+              "p_wilcoxon": 4.151978855940751e-20,
+              "p_holm_within_3seeds": 0.0
+            }
+          }
+        },
+        "ours_v2_bilevel_racing_tsp_vs_native_reevo_tsp": {
+          "mean_rel_gain_pct": 3.7436000000000003,
+          "min_rel_gain_pct": 3.7028,
+          "max_rel_gain_pct": 3.7723,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 3.7028,
+              "ci95_pct": [
+                3.3046,
+                4.1083
+              ],
+              "wtl": {
+                "wins": 113,
+                "ties": 15,
+                "losses": 0
+              },
+              "p_wilcoxon": 2.840929686710849e-20,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261125": {
+              "rel_gain_pct": 3.7557,
+              "ci95_pct": [
+                3.349,
+                4.1619
+              ],
+              "wtl": {
+                "wins": 113,
+                "ties": 15,
+                "losses": 0
+              },
+              "p_wilcoxon": 2.840929686710849e-20,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261126": {
+              "rel_gain_pct": 3.7723,
+              "ci95_pct": [
+                3.3633,
+                4.1743
+              ],
+              "wtl": {
+                "wins": 113,
+                "ties": 15,
+                "losses": 0
+              },
+              "p_wilcoxon": 2.840929686710849e-20,
+              "p_holm_within_3seeds": 0.0
+            }
+          }
+        },
+        "ours_v2_math_tsp_vs_nn_2opt": {
+          "mean_rel_gain_pct": 5.965033333333333,
+          "min_rel_gain_pct": 5.9427,
+          "max_rel_gain_pct": 5.9845,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 5.9427,
+              "ci95_pct": [
+                5.4913,
+                6.3773
+              ],
+              "wtl": {
+                "wins": 121,
+                "ties": 7,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.36676811006783e-21,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261125": {
+              "rel_gain_pct": 5.9679,
+              "ci95_pct": [
+                5.5308,
+                6.3932
+              ],
+              "wtl": {
+                "wins": 121,
+                "ties": 7,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.36676811006783e-21,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261126": {
+              "rel_gain_pct": 5.9845,
+              "ci95_pct": [
+                5.5499,
+                6.4178
+              ],
+              "wtl": {
+                "wins": 121,
+                "ties": 7,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.36676811006783e-21,
+              "p_holm_within_3seeds": 0.0
+            }
+          }
+        },
+        "ours_v2_math_tsp_vs_repo_best_knn": {
+          "mean_rel_gain_pct": 4.426166666666666,
+          "min_rel_gain_pct": 4.4035,
+          "max_rel_gain_pct": 4.4459,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 4.4035,
+              "ci95_pct": [
+                3.9613,
+                4.833
+              ],
+              "wtl": {
+                "wins": 117,
+                "ties": 10,
+                "losses": 1
+              },
+              "p_wilcoxon": 6.253226289620054e-21,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261125": {
+              "rel_gain_pct": 4.4291,
+              "ci95_pct": [
+                3.9836,
+                4.8554
+              ],
+              "wtl": {
+                "wins": 118,
+                "ties": 10,
+                "losses": 0
+              },
+              "p_wilcoxon": 4.263221931729905e-21,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261126": {
+              "rel_gain_pct": 4.4459,
+              "ci95_pct": [
+                3.9975,
+                4.8838
+              ],
+              "wtl": {
+                "wins": 118,
+                "ties": 10,
+                "losses": 0
+              },
+              "p_wilcoxon": 4.263221931729905e-21,
+              "p_holm_within_3seeds": 0.0
+            }
+          }
+        },
+        "ours_v2_math_tsp_vs_classic_tsp_v2": {
+          "mean_rel_gain_pct": 0.03716666666666667,
+          "min_rel_gain_pct": 0.0134,
+          "max_rel_gain_pct": 0.0579,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 1,
+          "seeds_holm_lt_005": 1,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 0.0134,
+              "ci95_pct": [
+                -0.0555,
+                0.0786
+              ],
+              "wtl": {
+                "wins": 23,
+                "ties": 85,
+                "losses": 20
+              },
+              "p_wilcoxon": 0.234289060378498,
+              "p_holm_within_3seeds": 0.23428906
+            },
+            "20261125": {
+              "rel_gain_pct": 0.0402,
+              "ci95_pct": [
+                -0.0013,
+                0.0828
+              ],
+              "wtl": {
+                "wins": 25,
+                "ties": 86,
+                "losses": 17
+              },
+              "p_wilcoxon": 0.05110803544852543,
+              "p_holm_within_3seeds": 0.10221607
+            },
+            "20261126": {
+              "rel_gain_pct": 0.0579,
+              "ci95_pct": [
+                -0.0102,
+                0.1285
+              ],
+              "wtl": {
+                "wins": 26,
+                "ties": 86,
+                "losses": 16
+              },
+              "p_wilcoxon": 0.013769472457382423,
+              "p_holm_within_3seeds": 0.04130842
+            }
+          }
+        },
+        "ours_v2_math_tsp_vs_native_eoh_tsp": {
+          "mean_rel_gain_pct": 3.610533333333334,
+          "min_rel_gain_pct": 3.3334,
+          "max_rel_gain_pct": 3.762,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 3.7362,
+              "ci95_pct": [
+                3.3341,
+                4.1461
+              ],
+              "wtl": {
+                "wins": 113,
+                "ties": 15,
+                "losses": 0
+              },
+              "p_wilcoxon": 2.840929686710849e-20,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261125": {
+              "rel_gain_pct": 3.762,
+              "ci95_pct": [
+                3.3582,
+                4.1707
+              ],
+              "wtl": {
+                "wins": 113,
+                "ties": 15,
+                "losses": 0
+              },
+              "p_wilcoxon": 2.840929686710849e-20,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261126": {
+              "rel_gain_pct": 3.3334,
+              "ci95_pct": [
+                2.9556,
+                3.6973
+              ],
+              "wtl": {
+                "wins": 112,
+                "ties": 16,
+                "losses": 0
+              },
+              "p_wilcoxon": 4.151978855940751e-20,
+              "p_holm_within_3seeds": 0.0
+            }
+          }
+        },
+        "ours_v2_math_tsp_vs_native_eohs_tsp": {
+          "mean_rel_gain_pct": 4.279433333333333,
+          "min_rel_gain_pct": 4.1674,
+          "max_rel_gain_pct": 4.3826,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 4.1674,
+              "ci95_pct": [
+                3.7538,
+                4.5699
+              ],
+              "wtl": {
+                "wins": 114,
+                "ties": 14,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.9439403872854685e-20,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261125": {
+              "rel_gain_pct": 4.2883,
+              "ci95_pct": [
+                3.8735,
+                4.7008
+              ],
+              "wtl": {
+                "wins": 113,
+                "ties": 15,
+                "losses": 0
+              },
+              "p_wilcoxon": 2.840929686710849e-20,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261126": {
+              "rel_gain_pct": 4.3826,
+              "ci95_pct": [
+                3.9538,
+                4.811
+              ],
+              "wtl": {
+                "wins": 112,
+                "ties": 16,
+                "losses": 0
+              },
+              "p_wilcoxon": 4.151978855940751e-20,
+              "p_holm_within_3seeds": 0.0
+            }
+          }
+        },
+        "ours_v2_math_tsp_vs_native_reevo_tsp": {
+          "mean_rel_gain_pct": 3.759066666666667,
+          "min_rel_gain_pct": 3.7362,
+          "max_rel_gain_pct": 3.779,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 3.7362,
+              "ci95_pct": [
+                3.3341,
+                4.1461
+              ],
+              "wtl": {
+                "wins": 113,
+                "ties": 15,
+                "losses": 0
+              },
+              "p_wilcoxon": 2.840929686710849e-20,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261125": {
+              "rel_gain_pct": 3.762,
+              "ci95_pct": [
+                3.3582,
+                4.1707
+              ],
+              "wtl": {
+                "wins": 113,
+                "ties": 15,
+                "losses": 0
+              },
+              "p_wilcoxon": 2.840929686710849e-20,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261126": {
+              "rel_gain_pct": 3.779,
+              "ci95_pct": [
+                3.3693,
+                4.1779
+              ],
+              "wtl": {
+                "wins": 113,
+                "ties": 15,
+                "losses": 0
+              },
+              "p_wilcoxon": 2.840929686710849e-20,
+              "p_holm_within_3seeds": 0.0
+            }
+          }
+        },
+        "ours_v2_no_math_tsp_vs_nn_2opt": {
+          "mean_rel_gain_pct": 5.9492,
+          "min_rel_gain_pct": 5.9405,
+          "max_rel_gain_pct": 5.9552,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 5.9552,
+              "ci95_pct": [
+                5.5025,
+                6.389
+              ],
+              "wtl": {
+                "wins": 121,
+                "ties": 7,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.36676811006783e-21,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261125": {
+              "rel_gain_pct": 5.9519,
+              "ci95_pct": [
+                5.5084,
+                6.3871
+              ],
+              "wtl": {
+                "wins": 121,
+                "ties": 7,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.36676811006783e-21,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261126": {
+              "rel_gain_pct": 5.9405,
+              "ci95_pct": [
+                5.5016,
+                6.3782
+              ],
+              "wtl": {
+                "wins": 121,
+                "ties": 7,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.36676811006783e-21,
+              "p_holm_within_3seeds": 0.0
+            }
+          }
+        },
+        "ours_v2_no_math_tsp_vs_repo_best_knn": {
+          "mean_rel_gain_pct": 4.4101,
+          "min_rel_gain_pct": 4.4013,
+          "max_rel_gain_pct": 4.4162,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 4.4162,
+              "ci95_pct": [
+                3.9693,
+                4.8546
+              ],
+              "wtl": {
+                "wins": 118,
+                "ties": 10,
+                "losses": 0
+              },
+              "p_wilcoxon": 4.263221931729905e-21,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261125": {
+              "rel_gain_pct": 4.4128,
+              "ci95_pct": [
+                3.9562,
+                4.8529
+              ],
+              "wtl": {
+                "wins": 118,
+                "ties": 10,
+                "losses": 0
+              },
+              "p_wilcoxon": 4.263221931729905e-21,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261126": {
+              "rel_gain_pct": 4.4013,
+              "ci95_pct": [
+                3.9462,
+                4.8462
+              ],
+              "wtl": {
+                "wins": 118,
+                "ties": 10,
+                "losses": 0
+              },
+              "p_wilcoxon": 4.263221931729905e-21,
+              "p_holm_within_3seeds": 0.0
+            }
+          }
+        },
+        "ours_v2_no_math_tsp_vs_classic_tsp_v2": {
+          "mean_rel_gain_pct": 0.0204,
+          "min_rel_gain_pct": 0.0112,
+          "max_rel_gain_pct": 0.0268,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 0,
+          "seeds_holm_lt_005": 0,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 0.0268,
+              "ci95_pct": [
+                -0.0001,
+                0.0559
+              ],
+              "wtl": {
+                "wins": 11,
+                "ties": 109,
+                "losses": 8
+              },
+              "p_wilcoxon": 0.11193262493779427,
+              "p_holm_within_3seeds": 0.22386525
+            },
+            "20261125": {
+              "rel_gain_pct": 0.0232,
+              "ci95_pct": [
+                -0.0096,
+                0.0546
+              ],
+              "wtl": {
+                "wins": 18,
+                "ties": 99,
+                "losses": 11
+              },
+              "p_wilcoxon": 0.06931686880573328,
+              "p_holm_within_3seeds": 0.20795061
+            },
+            "20261126": {
+              "rel_gain_pct": 0.0112,
+              "ci95_pct": [
+                -0.0254,
+                0.0453
+              ],
+              "wtl": {
+                "wins": 9,
+                "ties": 112,
+                "losses": 7
+              },
+              "p_wilcoxon": 0.2891310585063259,
+              "p_holm_within_3seeds": 0.28913106
+            }
+          }
+        },
+        "ours_v2_no_math_tsp_vs_native_eoh_tsp": {
+          "mean_rel_gain_pct": 3.5943,
+          "min_rel_gain_pct": 3.2882,
+          "max_rel_gain_pct": 3.7491,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 3.7491,
+              "ci95_pct": [
+                3.3549,
+                4.1489
+              ],
+              "wtl": {
+                "wins": 113,
+                "ties": 15,
+                "losses": 0
+              },
+              "p_wilcoxon": 2.840929686710849e-20,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261125": {
+              "rel_gain_pct": 3.7456,
+              "ci95_pct": [
+                3.34,
+                4.1503
+              ],
+              "wtl": {
+                "wins": 113,
+                "ties": 15,
+                "losses": 0
+              },
+              "p_wilcoxon": 2.840929686710849e-20,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261126": {
+              "rel_gain_pct": 3.2882,
+              "ci95_pct": [
+                2.9134,
+                3.6539
+              ],
+              "wtl": {
+                "wins": 111,
+                "ties": 16,
+                "losses": 1
+              },
+              "p_wilcoxon": 5.150481077729523e-20,
+              "p_holm_within_3seeds": 0.0
+            }
+          }
+        },
+        "ours_v2_no_math_tsp_vs_native_eohs_tsp": {
+          "mean_rel_gain_pct": 4.263366666666667,
+          "min_rel_gain_pct": 4.1802,
+          "max_rel_gain_pct": 4.3379,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 4.1802,
+              "ci95_pct": [
+                3.7727,
+                4.5776
+              ],
+              "wtl": {
+                "wins": 114,
+                "ties": 14,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.9439403872854685e-20,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261125": {
+              "rel_gain_pct": 4.272,
+              "ci95_pct": [
+                3.8599,
+                4.6794
+              ],
+              "wtl": {
+                "wins": 113,
+                "ties": 15,
+                "losses": 0
+              },
+              "p_wilcoxon": 2.840929686710849e-20,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261126": {
+              "rel_gain_pct": 4.3379,
+              "ci95_pct": [
+                3.9116,
+                4.7705
+              ],
+              "wtl": {
+                "wins": 112,
+                "ties": 16,
+                "losses": 0
+              },
+              "p_wilcoxon": 4.151978855940751e-20,
+              "p_holm_within_3seeds": 0.0
+            }
+          }
+        },
+        "ours_v2_no_math_tsp_vs_native_reevo_tsp": {
+          "mean_rel_gain_pct": 3.7429333333333332,
+          "min_rel_gain_pct": 3.7341,
+          "max_rel_gain_pct": 3.7491,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 3.7491,
+              "ci95_pct": [
+                3.3549,
+                4.1489
+              ],
+              "wtl": {
+                "wins": 113,
+                "ties": 15,
+                "losses": 0
+              },
+              "p_wilcoxon": 2.840929686710849e-20,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261125": {
+              "rel_gain_pct": 3.7456,
+              "ci95_pct": [
+                3.34,
+                4.1503
+              ],
+              "wtl": {
+                "wins": 113,
+                "ties": 15,
+                "losses": 0
+              },
+              "p_wilcoxon": 2.840929686710849e-20,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261126": {
+              "rel_gain_pct": 3.7341,
+              "ci95_pct": [
+                3.3294,
+                4.1351
+              ],
+              "wtl": {
+                "wins": 112,
+                "ties": 15,
+                "losses": 1
+              },
+              "p_wilcoxon": 3.246853063430509e-20,
+              "p_holm_within_3seeds": 0.0
+            }
+          }
+        },
+        "ours_v2_math_vs_no_math": {
+          "mean_rel_gain_pct": 0.016766666666666666,
+          "min_rel_gain_pct": -0.0134,
+          "max_rel_gain_pct": 0.0467,
+          "seeds_positive": 2,
+          "seeds_wilcoxon_lt_005": 0,
+          "seeds_holm_lt_005": 0,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": -0.0134,
+              "ci95_pct": [
+                -0.079,
+                0.0469
+              ],
+              "wtl": {
+                "wins": 19,
+                "ties": 89,
+                "losses": 20
+              },
+              "p_wilcoxon": 0.9610448182778063,
+              "p_holm_within_3seeds": 1.0
+            },
+            "20261125": {
+              "rel_gain_pct": 0.017,
+              "ci95_pct": [
+                -0.0274,
+                0.0633
+              ],
+              "wtl": {
+                "wins": 18,
+                "ties": 95,
+                "losses": 15
+              },
+              "p_wilcoxon": 0.900464330116055,
+              "p_holm_within_3seeds": 1.0
+            },
+            "20261126": {
+              "rel_gain_pct": 0.0467,
+              "ci95_pct": [
+                -0.0218,
+                0.1167
+              ],
+              "wtl": {
+                "wins": 27,
+                "ties": 85,
+                "losses": 16
+              },
+              "p_wilcoxon": 0.05261957903125762,
+              "p_holm_within_3seeds": 0.15785874
+            }
+          }
+        },
+        "ours_v2_bilevel_vs_no_math": {
+          "mean_rel_gain_pct": 0.0006666666666666673,
+          "min_rel_gain_pct": -0.0481,
+          "max_rel_gain_pct": 0.0397,
+          "seeds_positive": 2,
+          "seeds_wilcoxon_lt_005": 0,
+          "seeds_holm_lt_005": 0,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": -0.0481,
+              "ci95_pct": [
+                -0.1196,
+                0.0109
+              ],
+              "wtl": {
+                "wins": 16,
+                "ties": 93,
+                "losses": 19
+              },
+              "p_wilcoxon": 0.71247754549449,
+              "p_holm_within_3seeds": 1.0
+            },
+            "20261125": {
+              "rel_gain_pct": 0.0104,
+              "ci95_pct": [
+                -0.061,
+                0.0792
+              ],
+              "wtl": {
+                "wins": 21,
+                "ties": 90,
+                "losses": 17
+              },
+              "p_wilcoxon": 0.5047052702788752,
+              "p_holm_within_3seeds": 1.0
+            },
+            "20261126": {
+              "rel_gain_pct": 0.0397,
+              "ci95_pct": [
+                -0.015,
+                0.1021
+              ],
+              "wtl": {
+                "wins": 23,
+                "ties": 86,
+                "losses": 19
+              },
+              "p_wilcoxon": 0.2021770031622172,
+              "p_holm_within_3seeds": 0.60653101
+            }
+          }
+        }
+      }
+    },
+    "tsp_quality_independent_72": {
+      "instance_count": 72,
+      "distance_convention": "euc_2d_float",
+      "singles": {
+        "tsp_nn_2opt": {
+          "total_tour_length": 749.1529725704236,
+          "reduction_vs_nn_2opt_pct": 0.0,
+          "reference_equal_gap_pct": null,
+          "solve_ms_p50": 39.939749985933304,
+          "solve_ms_p95": 199.6397050097585
+        },
+        "tsp_repo_best_knn": {
+          "total_tour_length": 749.2363199836007,
+          "reduction_vs_nn_2opt_pct": -0.01112555328868363,
+          "reference_equal_gap_pct": null,
+          "solve_ms_p50": 113.49859996698797,
+          "solve_ms_p95": 292.50964494422107
+        },
+        "native_raw_gls": {
+          "total_tour_length": 733.6037214126652,
+          "reduction_vs_nn_2opt_pct": 2.075577582560639,
+          "reference_equal_gap_pct": null,
+          "solve_ms_p50": 89.26650008652359,
+          "solve_ms_p95": 193.27628003666177
+        },
+        "classic_tsp_v2": {
+          "total_tour_length": 710.180372389741,
+          "reduction_vs_nn_2opt_pct": 5.2022219236430995,
+          "reference_equal_gap_pct": null,
+          "solve_ms_p50": 1248.6227499321103,
+          "solve_ms_p95": 2938.190755166579
+        },
+        "theorem_b2_tsp_v2": {
+          "total_tour_length": 710.3075014002686,
+          "reduction_vs_nn_2opt_pct": 5.185252223837811,
+          "reference_equal_gap_pct": null,
+          "solve_ms_p50": 1244.9519000947475,
+          "solve_ms_p95": 2931.5190650289883
+        }
+      },
+      "evolved": {
+        "native_eoh_tsp": {
+          "mean_total_tour_length": 732.9694183995563,
+          "seed_totals": [
+            733.6037214126652,
+            733.6037214126652,
+            731.7008123733384
+          ],
+          "mean_reduction_vs_nn_2opt_pct": 2.1602469406668443,
+          "reference_equal_gap_pct": null,
+          "solve_ms_p50_mean": 102.73351663878809,
+          "solve_ms_p95_mean": 189.02919000247493
+        },
+        "native_eohs_tsp": {
+          "mean_total_tour_length": 737.3504688757339,
+          "seed_totals": [
+            737.4953423141455,
+            737.3158671415815,
+            737.2401971714748
+          ],
+          "mean_reduction_vs_nn_2opt_pct": 1.5754464210685775,
+          "reference_equal_gap_pct": null,
+          "solve_ms_p50_mean": 115.96490000374615,
+          "solve_ms_p95_mean": 189.523124974221
+        },
+        "native_reevo_tsp": {
+          "mean_total_tour_length": 733.6037214126651,
+          "seed_totals": [
+            733.6037214126652,
+            733.6037214126652,
+            733.6037214126652
+          ],
+          "mean_reduction_vs_nn_2opt_pct": 2.075577582560639,
+          "reference_equal_gap_pct": null,
+          "solve_ms_p50_mean": 103.027500018167,
+          "solve_ms_p95_mean": 188.69547339854762
+        },
+        "ours_v2_no_math_tsp": {
+          "mean_total_tour_length": 710.0144935932967,
+          "seed_totals": [
+            709.924846068326,
+            709.6729645368969,
+            710.4456701746672
+          ],
+          "mean_reduction_vs_nn_2opt_pct": 5.224364103213607,
+          "reference_equal_gap_pct": null,
+          "solve_ms_p50_mean": 1177.0283499887835,
+          "solve_ms_p95_mean": 3245.0106399677074
+        },
+        "ours_v2_math_tsp": {
+          "mean_total_tour_length": 709.3907094945292,
+          "seed_totals": [
+            709.2554192160336,
+            709.3020551866937,
+            709.6146540808605
+          ],
+          "mean_reduction_vs_nn_2opt_pct": 5.307629353650664,
+          "reference_equal_gap_pct": null,
+          "solve_ms_p50_mean": 1136.7039665735017,
+          "solve_ms_p95_mean": 3271.1185450199996
+        },
+        "ours_v2_bilevel_racing_tsp": {
+          "mean_total_tour_length": 709.6264895380036,
+          "seed_totals": [
+            709.6464455823769,
+            709.6220878854958,
+            709.6109351461384
+          ],
+          "mean_reduction_vs_nn_2opt_pct": 5.276156469993072,
+          "reference_equal_gap_pct": null,
+          "solve_ms_p50_mean": 1175.1490000169724,
+          "solve_ms_p95_mean": 2912.6789784020125
+        }
+      },
+      "contrasts": {
+        "ours_v2_bilevel_racing_tsp_vs_nn_2opt": {
+          "mean_rel_gain_pct": 5.276133333333333,
+          "min_rel_gain_pct": 5.2735,
+          "max_rel_gain_pct": 5.2782,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 5.2735,
+              "ci95_pct": [
+                4.8807,
+                5.6927
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261125": {
+              "rel_gain_pct": 5.2767,
+              "ci95_pct": [
+                4.8621,
+                5.7099
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261126": {
+              "rel_gain_pct": 5.2782,
+              "ci95_pct": [
+                4.8958,
+                5.6902
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            }
+          }
+        },
+        "ours_v2_bilevel_racing_tsp_vs_repo_best_knn": {
+          "mean_rel_gain_pct": 5.286700000000001,
+          "min_rel_gain_pct": 5.284,
+          "max_rel_gain_pct": 5.2888,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 5.284,
+              "ci95_pct": [
+                4.9289,
+                5.6218
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261125": {
+              "rel_gain_pct": 5.2873,
+              "ci95_pct": [
+                4.9303,
+                5.6208
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261126": {
+              "rel_gain_pct": 5.2888,
+              "ci95_pct": [
+                4.9553,
+                5.612
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            }
+          }
+        },
+        "ours_v2_bilevel_racing_tsp_vs_classic_tsp_v2": {
+          "mean_rel_gain_pct": 0.078,
+          "min_rel_gain_pct": 0.0752,
+          "max_rel_gain_pct": 0.0802,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 0,
+          "seeds_holm_lt_005": 0,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 0.0752,
+              "ci95_pct": [
+                -0.0113,
+                0.1615
+              ],
+              "wtl": {
+                "wins": 25,
+                "ties": 27,
+                "losses": 20
+              },
+              "p_wilcoxon": 0.10897167490624905,
+              "p_holm_within_3seeds": 0.29699364
+            },
+            "20261125": {
+              "rel_gain_pct": 0.0786,
+              "ci95_pct": [
+                -0.0086,
+                0.1674
+              ],
+              "wtl": {
+                "wins": 27,
+                "ties": 26,
+                "losses": 19
+              },
+              "p_wilcoxon": 0.09899787836676478,
+              "p_holm_within_3seeds": 0.29699364
+            },
+            "20261126": {
+              "rel_gain_pct": 0.0802,
+              "ci95_pct": [
+                -0.0049,
+                0.172
+              ],
+              "wtl": {
+                "wins": 20,
+                "ties": 30,
+                "losses": 22
+              },
+              "p_wilcoxon": 0.36797988727059544,
+              "p_holm_within_3seeds": 0.36797989
+            }
+          }
+        },
+        "ours_v2_bilevel_racing_tsp_vs_native_eoh_tsp": {
+          "mean_rel_gain_pct": 3.1845666666666665,
+          "min_rel_gain_pct": 3.019,
+          "max_rel_gain_pct": 3.269,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 3.2657,
+              "ci95_pct": [
+                2.8482,
+                3.7055
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261125": {
+              "rel_gain_pct": 3.269,
+              "ci95_pct": [
+                2.8564,
+                3.7304
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261126": {
+              "rel_gain_pct": 3.019,
+              "ci95_pct": [
+                2.6008,
+                3.4665
+              ],
+              "wtl": {
+                "wins": 70,
+                "ties": 0,
+                "losses": 2
+              },
+              "p_wilcoxon": 1.9218281907454486e-13,
+              "p_holm_within_3seeds": 0.0
+            }
+          }
+        },
+        "ours_v2_bilevel_racing_tsp_vs_native_eohs_tsp": {
+          "mean_rel_gain_pct": 3.759933333333333,
+          "min_rel_gain_pct": 3.7477,
+          "max_rel_gain_pct": 3.7761,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 3.7761,
+              "ci95_pct": [
+                3.2969,
+                4.2744
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261125": {
+              "rel_gain_pct": 3.756,
+              "ci95_pct": [
+                3.2819,
+                4.2843
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261126": {
+              "rel_gain_pct": 3.7477,
+              "ci95_pct": [
+                3.2782,
+                4.2429
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            }
+          }
+        },
+        "ours_v2_bilevel_racing_tsp_vs_native_reevo_tsp": {
+          "mean_rel_gain_pct": 3.2683999999999997,
+          "min_rel_gain_pct": 3.2657,
+          "max_rel_gain_pct": 3.2705,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 3.2657,
+              "ci95_pct": [
+                2.8482,
+                3.7055
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261125": {
+              "rel_gain_pct": 3.269,
+              "ci95_pct": [
+                2.8564,
+                3.7304
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261126": {
+              "rel_gain_pct": 3.2705,
+              "ci95_pct": [
+                2.8476,
+                3.7142
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            }
+          }
+        },
+        "ours_v2_math_tsp_vs_nn_2opt": {
+          "mean_rel_gain_pct": 5.3076333333333325,
+          "min_rel_gain_pct": 5.2777,
+          "max_rel_gain_pct": 5.3257,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 5.3257,
+              "ci95_pct": [
+                4.9364,
+                5.7434
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261125": {
+              "rel_gain_pct": 5.3195,
+              "ci95_pct": [
+                4.9063,
+                5.7561
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261126": {
+              "rel_gain_pct": 5.2777,
+              "ci95_pct": [
+                4.8932,
+                5.6907
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            }
+          }
+        },
+        "ours_v2_math_tsp_vs_repo_best_knn": {
+          "mean_rel_gain_pct": 5.3181666666666665,
+          "min_rel_gain_pct": 5.2883,
+          "max_rel_gain_pct": 5.3362,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 5.3362,
+              "ci95_pct": [
+                4.971,
+                5.6753
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261125": {
+              "rel_gain_pct": 5.33,
+              "ci95_pct": [
+                4.967,
+                5.6649
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261126": {
+              "rel_gain_pct": 5.2883,
+              "ci95_pct": [
+                4.9397,
+                5.6289
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            }
+          }
+        },
+        "ours_v2_math_tsp_vs_classic_tsp_v2": {
+          "mean_rel_gain_pct": 0.11120000000000001,
+          "min_rel_gain_pct": 0.0797,
+          "max_rel_gain_pct": 0.1302,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 2,
+          "seeds_holm_lt_005": 0,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 0.1302,
+              "ci95_pct": [
+                0.0231,
+                0.2355
+              ],
+              "wtl": {
+                "wins": 27,
+                "ties": 25,
+                "losses": 20
+              },
+              "p_wilcoxon": 0.04964728489681395,
+              "p_holm_within_3seeds": 0.13821474
+            },
+            "20261125": {
+              "rel_gain_pct": 0.1237,
+              "ci95_pct": [
+                0.0148,
+                0.2339
+              ],
+              "wtl": {
+                "wins": 30,
+                "ties": 25,
+                "losses": 17
+              },
+              "p_wilcoxon": 0.0460715808668003,
+              "p_holm_within_3seeds": 0.13821474
+            },
+            "20261126": {
+              "rel_gain_pct": 0.0797,
+              "ci95_pct": [
+                -0.0264,
+                0.1885
+              ],
+              "wtl": {
+                "wins": 26,
+                "ties": 27,
+                "losses": 19
+              },
+              "p_wilcoxon": 0.1549590534753793,
+              "p_holm_within_3seeds": 0.15495905
+            }
+          }
+        },
+        "ours_v2_math_tsp_vs_native_eoh_tsp": {
+          "mean_rel_gain_pct": 3.2167,
+          "min_rel_gain_pct": 3.0185,
+          "max_rel_gain_pct": 3.319,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 3.319,
+              "ci95_pct": [
+                2.9027,
+                3.7647
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261125": {
+              "rel_gain_pct": 3.3126,
+              "ci95_pct": [
+                2.893,
+                3.7744
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261126": {
+              "rel_gain_pct": 3.0185,
+              "ci95_pct": [
+                2.5963,
+                3.462
+              ],
+              "wtl": {
+                "wins": 71,
+                "ties": 0,
+                "losses": 1
+              },
+              "p_wilcoxon": 1.7668574122767993e-13,
+              "p_holm_within_3seeds": 0.0
+            }
+          }
+        },
+        "ours_v2_math_tsp_vs_native_eohs_tsp": {
+          "mean_rel_gain_pct": 3.791933333333333,
+          "min_rel_gain_pct": 3.7472,
+          "max_rel_gain_pct": 3.8292,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 3.8292,
+              "ci95_pct": [
+                3.3453,
+                4.3225
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261125": {
+              "rel_gain_pct": 3.7994,
+              "ci95_pct": [
+                3.3188,
+                4.3305
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261126": {
+              "rel_gain_pct": 3.7472,
+              "ci95_pct": [
+                3.2783,
+                4.2374
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            }
+          }
+        },
+        "ours_v2_math_tsp_vs_native_reevo_tsp": {
+          "mean_rel_gain_pct": 3.3005333333333335,
+          "min_rel_gain_pct": 3.27,
+          "max_rel_gain_pct": 3.319,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 3.319,
+              "ci95_pct": [
+                2.9027,
+                3.7647
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261125": {
+              "rel_gain_pct": 3.3126,
+              "ci95_pct": [
+                2.893,
+                3.7744
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261126": {
+              "rel_gain_pct": 3.27,
+              "ci95_pct": [
+                2.856,
+                3.7121
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            }
+          }
+        },
+        "ours_v2_no_math_tsp_vs_nn_2opt": {
+          "mean_rel_gain_pct": 5.224366666666667,
+          "min_rel_gain_pct": 5.1668,
+          "max_rel_gain_pct": 5.27,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 5.2363,
+              "ci95_pct": [
+                4.8453,
+                5.6576
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261125": {
+              "rel_gain_pct": 5.27,
+              "ci95_pct": [
+                4.8799,
+                5.6842
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261126": {
+              "rel_gain_pct": 5.1668,
+              "ci95_pct": [
+                4.7716,
+                5.5869
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            }
+          }
+        },
+        "ours_v2_no_math_tsp_vs_repo_best_knn": {
+          "mean_rel_gain_pct": 5.234933333333333,
+          "min_rel_gain_pct": 5.1774,
+          "max_rel_gain_pct": 5.2805,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 5.2469,
+              "ci95_pct": [
+                4.8939,
+                5.5773
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261125": {
+              "rel_gain_pct": 5.2805,
+              "ci95_pct": [
+                4.9344,
+                5.5972
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261126": {
+              "rel_gain_pct": 5.1774,
+              "ci95_pct": [
+                4.8312,
+                5.5123
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            }
+          }
+        },
+        "ours_v2_no_math_tsp_vs_classic_tsp_v2": {
+          "mean_rel_gain_pct": 0.02333333333333333,
+          "min_rel_gain_pct": -0.0374,
+          "max_rel_gain_pct": 0.0714,
+          "seeds_positive": 2,
+          "seeds_wilcoxon_lt_005": 0,
+          "seeds_holm_lt_005": 0,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 0.036,
+              "ci95_pct": [
+                -0.0545,
+                0.1286
+              ],
+              "wtl": {
+                "wins": 15,
+                "ties": 45,
+                "losses": 12
+              },
+              "p_wilcoxon": 0.44917720161029,
+              "p_holm_within_3seeds": 0.58358096
+            },
+            "20261125": {
+              "rel_gain_pct": 0.0714,
+              "ci95_pct": [
+                -0.0212,
+                0.1643
+              ],
+              "wtl": {
+                "wins": 22,
+                "ties": 32,
+                "losses": 18
+              },
+              "p_wilcoxon": 0.13747407569642028,
+              "p_holm_within_3seeds": 0.41242223
+            },
+            "20261126": {
+              "rel_gain_pct": -0.0374,
+              "ci95_pct": [
+                -0.1168,
+                0.0448
+              ],
+              "wtl": {
+                "wins": 13,
+                "ties": 39,
+                "losses": 20
+              },
+              "p_wilcoxon": 0.29179048138255365,
+              "p_holm_within_3seeds": 0.58358096
+            }
+          }
+        },
+        "ours_v2_no_math_tsp_vs_native_eoh_tsp": {
+          "mean_rel_gain_pct": 3.1315666666666666,
+          "min_rel_gain_pct": 2.9049,
+          "max_rel_gain_pct": 3.2621,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 3.2277,
+              "ci95_pct": [
+                2.8033,
+                3.6667
+              ],
+              "wtl": {
+                "wins": 71,
+                "ties": 0,
+                "losses": 1
+              },
+              "p_wilcoxon": 1.7668574122767993e-13,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261125": {
+              "rel_gain_pct": 3.2621,
+              "ci95_pct": [
+                2.8629,
+                3.7094
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261126": {
+              "rel_gain_pct": 2.9049,
+              "ci95_pct": [
+                2.4808,
+                3.364
+              ],
+              "wtl": {
+                "wins": 71,
+                "ties": 0,
+                "losses": 1
+              },
+              "p_wilcoxon": 1.9218281907454486e-13,
+              "p_holm_within_3seeds": 0.0
+            }
+          }
+        },
+        "ours_v2_no_math_tsp_vs_native_eohs_tsp": {
+          "mean_rel_gain_pct": 3.7073,
+          "min_rel_gain_pct": 3.6344,
+          "max_rel_gain_pct": 3.7491,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 3.7384,
+              "ci95_pct": [
+                3.2614,
+                4.2274
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261125": {
+              "rel_gain_pct": 3.7491,
+              "ci95_pct": [
+                3.2936,
+                4.262
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261126": {
+              "rel_gain_pct": 3.6344,
+              "ci95_pct": [
+                3.1525,
+                4.1376
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            }
+          }
+        },
+        "ours_v2_no_math_tsp_vs_native_reevo_tsp": {
+          "mean_rel_gain_pct": 3.2155333333333336,
+          "min_rel_gain_pct": 3.1568,
+          "max_rel_gain_pct": 3.2621,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 3,
+          "seeds_holm_lt_005": 3,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 3.2277,
+              "ci95_pct": [
+                2.8033,
+                3.6667
+              ],
+              "wtl": {
+                "wins": 71,
+                "ties": 0,
+                "losses": 1
+              },
+              "p_wilcoxon": 1.7668574122767993e-13,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261125": {
+              "rel_gain_pct": 3.2621,
+              "ci95_pct": [
+                2.8629,
+                3.7094
+              ],
+              "wtl": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "p_wilcoxon": 1.6940444502440237e-13,
+              "p_holm_within_3seeds": 0.0
+            },
+            "20261126": {
+              "rel_gain_pct": 3.1568,
+              "ci95_pct": [
+                2.733,
+                3.6094
+              ],
+              "wtl": {
+                "wins": 71,
+                "ties": 0,
+                "losses": 1
+              },
+              "p_wilcoxon": 1.8427429372562439e-13,
+              "p_holm_within_3seeds": 0.0
+            }
+          }
+        },
+        "ours_v2_math_vs_no_math": {
+          "mean_rel_gain_pct": 0.08786666666666666,
+          "min_rel_gain_pct": 0.0523,
+          "max_rel_gain_pct": 0.117,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 1,
+          "seeds_holm_lt_005": 0,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 0.0943,
+              "ci95_pct": [
+                -0.0031,
+                0.1909
+              ],
+              "wtl": {
+                "wins": 25,
+                "ties": 25,
+                "losses": 22
+              },
+              "p_wilcoxon": 0.11364209966822582,
+              "p_holm_within_3seeds": 0.2272842
+            },
+            "20261125": {
+              "rel_gain_pct": 0.0523,
+              "ci95_pct": [
+                -0.0458,
+                0.1581
+              ],
+              "wtl": {
+                "wins": 26,
+                "ties": 30,
+                "losses": 16
+              },
+              "p_wilcoxon": 0.40923432340805654,
+              "p_holm_within_3seeds": 0.40923432
+            },
+            "20261126": {
+              "rel_gain_pct": 0.117,
+              "ci95_pct": [
+                0.0018,
+                0.227
+              ],
+              "wtl": {
+                "wins": 30,
+                "ties": 25,
+                "losses": 17
+              },
+              "p_wilcoxon": 0.017019935853477202,
+              "p_holm_within_3seeds": 0.05105981
+            }
+          }
+        },
+        "ours_v2_bilevel_vs_no_math": {
+          "mean_rel_gain_pct": 0.05463333333333333,
+          "min_rel_gain_pct": 0.0072,
+          "max_rel_gain_pct": 0.1175,
+          "seeds_positive": 3,
+          "seeds_wilcoxon_lt_005": 0,
+          "seeds_holm_lt_005": 0,
+          "per_seed": {
+            "20261124": {
+              "rel_gain_pct": 0.0392,
+              "ci95_pct": [
+                -0.0597,
+                0.1314
+              ],
+              "wtl": {
+                "wins": 21,
+                "ties": 30,
+                "losses": 21
+              },
+              "p_wilcoxon": 0.3483601649555735,
+              "p_holm_within_3seeds": 0.69672033
+            },
+            "20261125": {
+              "rel_gain_pct": 0.0072,
+              "ci95_pct": [
+                -0.0813,
+                0.0961
+              ],
+              "wtl": {
+                "wins": 27,
+                "ties": 28,
+                "losses": 17
+              },
+              "p_wilcoxon": 0.579350185020154,
+              "p_holm_within_3seeds": 0.69672033
+            },
+            "20261126": {
+              "rel_gain_pct": 0.1175,
+              "ci95_pct": [
+                0.0252,
+                0.212
+              ],
+              "wtl": {
+                "wins": 23,
+                "ties": 28,
+                "losses": 21
+              },
+              "p_wilcoxon": 0.05946547590344427,
+              "p_holm_within_3seeds": 0.17839643
+            }
+          }
+        }
+      }
+    }
+  }
+}

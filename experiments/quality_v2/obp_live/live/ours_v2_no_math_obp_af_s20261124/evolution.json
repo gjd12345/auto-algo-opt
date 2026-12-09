@@ -1,0 +1,966 @@
+{
+  "schema_version": "obp-v2-evolution/v1",
+  "status": "complete",
+  "method": "ours_v2_no_math_obp_af",
+  "seed": 20261124,
+  "mode": "live",
+  "layer": "ours_v2",
+  "action_space": "anyfit",
+  "template": [
+    "obp_anyfit_dimless",
+    "v2"
+  ],
+  "guard": {},
+  "model": "DeepSeek-V4.1-Flash",
+  "dev_suite": "obp_v2_dev_32",
+  "request_cap": 60,
+  "api_calls_used": 60,
+  "live_api_calls": 60,
+  "request_ledger": {
+    "run_id": "ours_v2_no_math_obp_af_s20261124",
+    "ledger_path": "C:\\Users\\24294\\Projects\\auto-algo-opt\\experiments\\quality_v2\\obp_live\\live\\ours_v2_no_math_obp_af_s20261124\\requests.sqlite3",
+    "max_requests": 60,
+    "attempted_requests": 60,
+    "remaining": 0,
+    "rejected_requests": 0,
+    "reconciled_unknown_count": 0,
+    "by_state": {
+      "response": 60
+    },
+    "by_purpose": {
+      "mutation": 60
+    },
+    "input_tokens": 33159,
+    "output_tokens": 13673,
+    "total_tokens": 46832
+  },
+  "window_size": 15,
+  "windows": [],
+  "racing": null,
+  "starting_program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -rem_norm\n",
+  "incumbent": {
+    "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -1.1 * rem_norm + 0.35 * after_norm - 0.55 * surv_after + 0.2 * surv_before + 0.18 * match_tight_after - 0.12 * match_tight_before + 0.09 * match_wide_after - 0.28 * delta_deadzone + 0.17 * delta_comp_pot + 0.05 * np.exp(-((item_norm - mean_seen) / (std_seen + 1e-09)) ** 2.0) - 0.1 * frac_large_seen - 0.1 * is_new_bin\n",
+    "request": 56,
+    "dev_total_bins": 10289,
+    "dev_bins_vector": [
+      219,
+      210,
+      213,
+      213,
+      436,
+      435,
+      447,
+      425,
+      177,
+      178,
+      178,
+      178,
+      352,
+      353,
+      352,
+      354,
+      267,
+      278,
+      270,
+      260,
+      526,
+      523,
+      513,
+      520,
+      195,
+      204,
+      201,
+      214,
+      379,
+      397,
+      433,
+      389
+    ]
+  },
+  "dev_elites": [
+    {
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -1.1 * rem_norm + 0.35 * after_norm - 0.55 * surv_after + 0.2 * surv_before + 0.18 * match_tight_after - 0.12 * match_tight_before + 0.09 * match_wide_after - 0.28 * delta_deadzone + 0.17 * delta_comp_pot + 0.05 * np.exp(-((item_norm - mean_seen) / (std_seen + 1e-09)) ** 2.0) - 0.1 * frac_large_seen - 0.1 * is_new_bin\n",
+      "request": 56,
+      "dev_total_bins": 10289,
+      "dev_bins_vector": [
+        219,
+        210,
+        213,
+        213,
+        436,
+        435,
+        447,
+        425,
+        177,
+        178,
+        178,
+        178,
+        352,
+        353,
+        352,
+        354,
+        267,
+        278,
+        270,
+        260,
+        526,
+        523,
+        513,
+        520,
+        195,
+        204,
+        201,
+        214,
+        379,
+        397,
+        433,
+        389
+      ]
+    },
+    {
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -rem_norm\n",
+      "request": 0,
+      "dev_total_bins": 10293,
+      "dev_bins_vector": [
+        220,
+        210,
+        213,
+        213,
+        438,
+        436,
+        449,
+        427,
+        177,
+        178,
+        177,
+        178,
+        353,
+        353,
+        353,
+        355,
+        266,
+        277,
+        270,
+        259,
+        526,
+        523,
+        513,
+        520,
+        193,
+        203,
+        201,
+        214,
+        378,
+        397,
+        433,
+        390
+      ]
+    },
+    {
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -1.08 * rem_norm + 0.33 * after_norm - 0.57 * surv_after + 0.21 * surv_before + 0.19 * match_tight_after - 0.11 * match_tight_before + 0.085 * match_wide_after - 0.27 * delta_deadzone + 0.16 * delta_comp_pot + 0.05 * np.exp(-((item_norm - mean_seen) / (std_seen + 1e-09)) ** 2.0) - 0.1 * frac_large_seen - 0.09 * is_new_bin\n",
+      "request": 57,
+      "dev_total_bins": 10294,
+      "dev_bins_vector": [
+        219,
+        210,
+        213,
+        213,
+        436,
+        435,
+        447,
+        425,
+        177,
+        178,
+        178,
+        178,
+        352,
+        353,
+        352,
+        354,
+        267,
+        278,
+        270,
+        261,
+        526,
+        523,
+        513,
+        520,
+        197,
+        205,
+        201,
+        214,
+        379,
+        397,
+        433,
+        390
+      ]
+    },
+    {
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -rem_norm + 0.35 * after_norm - 0.55 * surv_after + 0.2 * surv_before + 0.18 * match_tight_after - 0.12 * match_tight_before + 0.08 * match_wide_after - 0.25 * delta_deadzone + 0.15 * delta_comp_pot + 0.05 * np.exp(-((item_norm - mean_seen) / (std_seen + 1e-09)) ** 2.0) - 0.1 * frac_large_seen - 0.08 * is_new_bin\n",
+      "request": 3,
+      "dev_total_bins": 10307,
+      "dev_bins_vector": [
+        219,
+        210,
+        214,
+        213,
+        436,
+        434,
+        448,
+        426,
+        178,
+        178,
+        178,
+        178,
+        353,
+        353,
+        353,
+        354,
+        268,
+        278,
+        271,
+        262,
+        527,
+        523,
+        514,
+        520,
+        200,
+        204,
+        201,
+        214,
+        379,
+        397,
+        433,
+        391
+      ]
+    },
+    {
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -1.14 * rem_norm + 0.41 * after_norm - 0.63 * surv_after + 0.235 * surv_before + 0.21 * match_tight_after - 0.14 * match_tight_before + 0.11 * match_wide_after - 0.315 * delta_deadzone + 0.195 * delta_comp_pot + 0.06 * np.exp(-((item_norm - mean_seen) / (std_seen + 1e-09)) ** 2.0) - 0.12 * frac_large_seen - 0.115 * is_new_bin\n",
+      "request": 59,
+      "dev_total_bins": 10309,
+      "dev_bins_vector": [
+        219,
+        210,
+        214,
+        214,
+        436,
+        434,
+        448,
+        426,
+        178,
+        178,
+        178,
+        178,
+        352,
+        353,
+        353,
+        354,
+        268,
+        278,
+        271,
+        263,
+        527,
+        523,
+        514,
+        520,
+        201,
+        204,
+        201,
+        214,
+        379,
+        397,
+        433,
+        391
+      ]
+    }
+  ],
+  "events": [
+    {
+      "api_call": 1,
+      "provider_seed": 20443474117,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "dev_total_bins": 10293
+    },
+    {
+      "api_call": 2,
+      "provider_seed": 20443474118,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "dev_total_bins": 10293
+    },
+    {
+      "api_call": 3,
+      "provider_seed": 20443474119,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "accepted",
+      "dev_total_bins": 10307
+    },
+    {
+      "api_call": 4,
+      "provider_seed": 20443474120,
+      "operator": "mutation",
+      "parents": [
+        0,
+        3
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 5,
+      "provider_seed": 20443474121,
+      "operator": "mutation",
+      "parents": [
+        0,
+        3
+      ],
+      "directed_restart": false,
+      "status": "accepted",
+      "dev_total_bins": 10338
+    },
+    {
+      "api_call": 6,
+      "provider_seed": 20443474122,
+      "operator": "mutation",
+      "parents": [
+        0,
+        5
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 7,
+      "provider_seed": 20443474123,
+      "operator": "mutation",
+      "parents": [
+        0,
+        5
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 8,
+      "provider_seed": 20443474124,
+      "operator": "mutation",
+      "parents": [
+        0,
+        5
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 9,
+      "provider_seed": 20443474125,
+      "operator": "mutation",
+      "parents": [
+        0,
+        3
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 10,
+      "provider_seed": 20443474126,
+      "operator": "mutation",
+      "parents": [
+        0,
+        3
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 11,
+      "provider_seed": 20443474127,
+      "operator": "mutation",
+      "parents": [
+        0,
+        3
+      ],
+      "directed_restart": false,
+      "status": "accepted",
+      "dev_total_bins": 10318
+    },
+    {
+      "api_call": 12,
+      "provider_seed": 20443474128,
+      "operator": "mutation",
+      "parents": [
+        0,
+        11
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 13,
+      "provider_seed": 20443474129,
+      "operator": "mutation",
+      "parents": [
+        0,
+        5
+      ],
+      "directed_restart": false,
+      "status": "accepted",
+      "dev_total_bins": 10347
+    },
+    {
+      "api_call": 14,
+      "provider_seed": 20443474130,
+      "operator": "mutation",
+      "parents": [
+        0,
+        11
+      ],
+      "directed_restart": false,
+      "status": "accepted",
+      "dev_total_bins": 10326
+    },
+    {
+      "api_call": 15,
+      "provider_seed": 20443474131,
+      "operator": "mutation",
+      "parents": [
+        0,
+        14
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 16,
+      "provider_seed": 20443474132,
+      "operator": "mutation",
+      "parents": [
+        0,
+        13
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 17,
+      "provider_seed": 20443474133,
+      "operator": "mutation",
+      "parents": [
+        0,
+        13
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 18,
+      "provider_seed": 20443474134,
+      "operator": "mutation",
+      "parents": [
+        0,
+        11
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 19,
+      "provider_seed": 20443474135,
+      "operator": "mutation",
+      "parents": [
+        0,
+        13
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 20,
+      "provider_seed": 20443474136,
+      "operator": "mutation",
+      "parents": [
+        0,
+        13
+      ],
+      "directed_restart": false,
+      "status": "accepted",
+      "dev_total_bins": 10393
+    },
+    {
+      "api_call": 21,
+      "provider_seed": 20443474137,
+      "operator": "mutation",
+      "parents": [
+        0,
+        11
+      ],
+      "directed_restart": false,
+      "status": "accepted",
+      "dev_total_bins": 10425
+    },
+    {
+      "api_call": 22,
+      "provider_seed": 20443474138,
+      "operator": "mutation",
+      "parents": [
+        0,
+        20
+      ],
+      "directed_restart": false,
+      "status": "accepted",
+      "dev_total_bins": 10351
+    },
+    {
+      "api_call": 23,
+      "provider_seed": 20443474139,
+      "operator": "mutation",
+      "parents": [
+        0,
+        14
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 24,
+      "provider_seed": 20443474140,
+      "operator": "mutation",
+      "parents": [
+        0,
+        14
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 25,
+      "provider_seed": 20443474141,
+      "operator": "mutation",
+      "parents": [
+        0,
+        5
+      ],
+      "directed_restart": false,
+      "status": "accepted",
+      "dev_total_bins": 10814
+    },
+    {
+      "api_call": 26,
+      "provider_seed": 20443474142,
+      "operator": "mutation",
+      "parents": [
+        0,
+        5
+      ],
+      "directed_restart": false,
+      "status": "accepted",
+      "dev_total_bins": 10500
+    },
+    {
+      "api_call": 27,
+      "provider_seed": 20443474143,
+      "operator": "mutation",
+      "parents": [
+        0,
+        22
+      ],
+      "directed_restart": false,
+      "status": "accepted",
+      "dev_total_bins": 10387
+    },
+    {
+      "api_call": 28,
+      "provider_seed": 20443474144,
+      "operator": "mutation",
+      "parents": [
+        0,
+        13
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 29,
+      "provider_seed": 20443474145,
+      "operator": "mutation",
+      "parents": [
+        0,
+        13
+      ],
+      "directed_restart": false,
+      "status": "accepted",
+      "dev_total_bins": 10400
+    },
+    {
+      "api_call": 30,
+      "provider_seed": 20443474146,
+      "operator": "mutation",
+      "parents": [
+        0,
+        29
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 31,
+      "provider_seed": 20443474147,
+      "operator": "mutation",
+      "parents": [
+        0,
+        13
+      ],
+      "directed_restart": false,
+      "status": "accepted",
+      "dev_total_bins": 10359
+    },
+    {
+      "api_call": 32,
+      "provider_seed": 20443474148,
+      "operator": "mutation",
+      "parents": [
+        0,
+        27
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 33,
+      "provider_seed": 20443474149,
+      "operator": "mutation",
+      "parents": [
+        0,
+        5
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 34,
+      "provider_seed": 20443474150,
+      "operator": "mutation",
+      "parents": [
+        0,
+        3
+      ],
+      "directed_restart": false,
+      "status": "accepted",
+      "dev_total_bins": 10406
+    },
+    {
+      "api_call": 35,
+      "provider_seed": 20443474151,
+      "operator": "mutation",
+      "parents": [
+        0,
+        5
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 36,
+      "provider_seed": 20443474152,
+      "operator": "mutation",
+      "parents": [
+        0,
+        3
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 37,
+      "provider_seed": 20443474153,
+      "operator": "mutation",
+      "parents": [
+        0,
+        27
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 38,
+      "provider_seed": 20443474154,
+      "operator": "mutation",
+      "parents": [
+        0,
+        3
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 39,
+      "provider_seed": 20443474155,
+      "operator": "mutation",
+      "parents": [
+        0,
+        3
+      ],
+      "directed_restart": false,
+      "status": "accepted",
+      "dev_total_bins": 10327
+    },
+    {
+      "api_call": 40,
+      "provider_seed": 20443474156,
+      "operator": "mutation",
+      "parents": [
+        0,
+        22
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 41,
+      "provider_seed": 20443474157,
+      "operator": "mutation",
+      "parents": [
+        0,
+        27
+      ],
+      "directed_restart": false,
+      "status": "accepted",
+      "dev_total_bins": 10426
+    },
+    {
+      "api_call": 42,
+      "provider_seed": 20443474158,
+      "operator": "mutation",
+      "parents": [
+        0,
+        3
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 43,
+      "provider_seed": 20443474159,
+      "operator": "mutation",
+      "parents": [
+        0,
+        39
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 44,
+      "provider_seed": 20443474160,
+      "operator": "mutation",
+      "parents": [
+        0,
+        13
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 45,
+      "provider_seed": 20443474161,
+      "operator": "mutation",
+      "parents": [
+        0,
+        13
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 46,
+      "provider_seed": 20443474162,
+      "operator": "mutation",
+      "parents": [
+        0,
+        11
+      ],
+      "directed_restart": false,
+      "status": "accepted",
+      "dev_total_bins": 10369
+    },
+    {
+      "api_call": 47,
+      "provider_seed": 20443474163,
+      "operator": "mutation",
+      "parents": [
+        0,
+        22
+      ],
+      "directed_restart": false,
+      "status": "accepted",
+      "dev_total_bins": 10380
+    },
+    {
+      "api_call": 48,
+      "provider_seed": 20443474164,
+      "operator": "mutation",
+      "parents": [
+        0,
+        31
+      ],
+      "directed_restart": false,
+      "status": "accepted",
+      "dev_total_bins": 10389
+    },
+    {
+      "api_call": 49,
+      "provider_seed": 20443474165,
+      "operator": "mutation",
+      "parents": [
+        0,
+        11
+      ],
+      "directed_restart": false,
+      "status": "accepted",
+      "dev_total_bins": 10352
+    },
+    {
+      "api_call": 50,
+      "provider_seed": 20443474166,
+      "operator": "mutation",
+      "parents": [
+        0,
+        31
+      ],
+      "directed_restart": false,
+      "status": "accepted",
+      "dev_total_bins": 10380
+    },
+    {
+      "api_call": 51,
+      "provider_seed": 20443474167,
+      "operator": "mutation",
+      "parents": [
+        0,
+        22
+      ],
+      "directed_restart": false,
+      "status": "accepted",
+      "dev_total_bins": 10386
+    },
+    {
+      "api_call": 52,
+      "provider_seed": 20443474168,
+      "operator": "mutation",
+      "parents": [
+        0,
+        49
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 53,
+      "provider_seed": 20443474169,
+      "operator": "mutation",
+      "parents": [
+        0,
+        11
+      ],
+      "directed_restart": false,
+      "status": "accepted",
+      "dev_total_bins": 10326
+    },
+    {
+      "api_call": 54,
+      "provider_seed": 20443474170,
+      "operator": "mutation",
+      "parents": [
+        0,
+        11
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 55,
+      "provider_seed": 20443474171,
+      "operator": "mutation",
+      "parents": [
+        0,
+        14
+      ],
+      "directed_restart": false,
+      "status": "duplicate"
+    },
+    {
+      "api_call": 56,
+      "provider_seed": 20443474172,
+      "operator": "mutation",
+      "parents": [
+        0,
+        11
+      ],
+      "directed_restart": false,
+      "status": "accepted",
+      "dev_total_bins": 10289
+    },
+    {
+      "api_call": 57,
+      "provider_seed": 20443474173,
+      "operator": "mutation",
+      "parents": [
+        56,
+        3
+      ],
+      "directed_restart": false,
+      "status": "accepted",
+      "dev_total_bins": 10294
+    },
+    {
+      "api_call": 58,
+      "provider_seed": 20443474174,
+      "operator": "mutation",
+      "parents": [
+        56,
+        57
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "dev_total_bins": 10289
+    },
+    {
+      "api_call": 59,
+      "provider_seed": 20443474175,
+      "operator": "mutation",
+      "parents": [
+        56,
+        14
+      ],
+      "directed_restart": false,
+      "status": "accepted",
+      "dev_total_bins": 10309
+    },
+    {
+      "api_call": 60,
+      "provider_seed": 20443474176,
+      "operator": "mutation",
+      "parents": [
+        56,
+        57
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "dev_total_bins": 10289
+    }
+  ]
+}

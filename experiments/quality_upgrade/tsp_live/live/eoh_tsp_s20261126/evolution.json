@@ -1,0 +1,1006 @@
+{
+  "schema_version": "tsp-quality-evolution/v1",
+  "status": "complete",
+  "method": "eoh_tsp",
+  "seed": 20261126,
+  "mode": "live",
+  "template": [
+    "tsp_gls_ils_dual",
+    "v1"
+  ],
+  "model": "DeepSeek-V4.1-Flash",
+  "dev_suite": "tsp_m31_dev_36",
+  "dev_iterations": 60,
+  "request_cap": 60,
+  "api_calls_used": 60,
+  "live_api_calls": 60,
+  "request_ledger": {
+    "run_id": "eoh_tsp_s20261126",
+    "ledger_path": "C:\\Users\\24294\\Projects\\auto-algo-opt\\experiments\\quality_upgrade\\tsp_live\\live\\eoh_tsp_s20261126\\requests.sqlite3",
+    "max_requests": 60,
+    "attempted_requests": 60,
+    "remaining": 0,
+    "rejected_requests": 0,
+    "reconciled_unknown_count": 0,
+    "by_state": {
+      "response": 60
+    },
+    "by_purpose": {
+      "I1": 10,
+      "E1": 10,
+      "E2": 10,
+      "M1": 10,
+      "M2": 10,
+      "M3": 10
+    },
+    "input_tokens": 28052,
+    "output_tokens": 8042,
+    "total_tokens": 36094
+  },
+  "early_stopped": false,
+  "windows": [
+    {
+      "window_index": 1,
+      "api_calls": 15,
+      "dev_best_total_tour": 2945073.2540498814,
+      "improvement_vs_prev_window_pct": 0.4131445904021473,
+      "valid_new_candidates": 4,
+      "duplicate_ratio": 0.7333333333333333,
+      "action": "continue"
+    },
+    {
+      "window_index": 2,
+      "api_calls": 30,
+      "dev_best_total_tour": 2945073.2540498814,
+      "improvement_vs_prev_window_pct": 0.0,
+      "valid_new_candidates": 4,
+      "duplicate_ratio": 0.7333333333333333,
+      "action": "continue"
+    },
+    {
+      "window_index": 3,
+      "api_calls": 45,
+      "dev_best_total_tour": 2944918.202433155,
+      "improvement_vs_prev_window_pct": 0.005264779628595854,
+      "valid_new_candidates": 6,
+      "duplicate_ratio": 0.6,
+      "action": "continue"
+    },
+    {
+      "window_index": 4,
+      "api_calls": 60,
+      "dev_best_total_tour": 2944918.202433155,
+      "improvement_vs_prev_window_pct": 0.0,
+      "valid_new_candidates": 4,
+      "duplicate_ratio": 0.7333333333333333,
+      "action": "continue"
+    }
+  ],
+  "window_size": 15,
+  "racing": null,
+  "starting_program": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return edge_len_norm / (1.0 + penalty_norm)\n",
+  "incumbent": {
+    "program": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return (edge_len_norm * (1.0 + delta_norm * (1.0 + rank_u_norm + rank_v_norm + rank_u_norm * rank_v_norm)) * (1.0 + rank_u_norm * rank_v_norm) * (1.0 + stag_ratio * (1.0 + iter_frac))) / (1.0 + penalty_norm * (1.0 + iter_frac + stag_ratio) + iter_frac * stag_ratio * (1.0 + rank_u_norm + rank_v_norm + rank_u_norm * rank_v_norm))\n",
+    "request": 31,
+    "dev_total_tour": 2944918.202433155,
+    "dev_tour_vector": [
+      64879.25898383089,
+      60085.54484682261,
+      62662.354326547276,
+      64701.49250600722,
+      56350.65103045864,
+      54678.28984908625,
+      57983.278056341245,
+      59452.94202842786,
+      64447.25949962905,
+      63776.100367589665,
+      63823.48340017634,
+      62981.29139514194,
+      83426.20868312806,
+      84082.85248331477,
+      87197.0136228037,
+      84933.10379661644,
+      70220.04048986989,
+      62638.8309036278,
+      69482.8561975151,
+      67834.04665231635,
+      85885.71589377173,
+      84708.17970542646,
+      83603.17563357503,
+      84117.56428404164,
+      121965.97687179619,
+      113108.3142598392,
+      116836.82481527857,
+      107217.57833332758,
+      84115.8240474966,
+      89667.57610459294,
+      81699.43579152356,
+      84095.87317094521,
+      117584.32574215185,
+      114415.17405097731,
+      113254.46618277016,
+      117005.29842638971
+    ]
+  },
+  "dev_elites": [
+    {
+      "program": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return (edge_len_norm * (1.0 + delta_norm * (1.0 + rank_u_norm + rank_v_norm + rank_u_norm * rank_v_norm)) * (1.0 + rank_u_norm * rank_v_norm) * (1.0 + stag_ratio * (1.0 + iter_frac))) / (1.0 + penalty_norm * (1.0 + iter_frac + stag_ratio) + iter_frac * stag_ratio * (1.0 + rank_u_norm + rank_v_norm + rank_u_norm * rank_v_norm))\n",
+      "request": 31,
+      "dev_total_tour": 2944918.202433155,
+      "dev_tour_vector": [
+        64879.25898383089,
+        60085.54484682261,
+        62662.354326547276,
+        64701.49250600722,
+        56350.65103045864,
+        54678.28984908625,
+        57983.278056341245,
+        59452.94202842786,
+        64447.25949962905,
+        63776.100367589665,
+        63823.48340017634,
+        62981.29139514194,
+        83426.20868312806,
+        84082.85248331477,
+        87197.0136228037,
+        84933.10379661644,
+        70220.04048986989,
+        62638.8309036278,
+        69482.8561975151,
+        67834.04665231635,
+        85885.71589377173,
+        84708.17970542646,
+        83603.17563357503,
+        84117.56428404164,
+        121965.97687179619,
+        113108.3142598392,
+        116836.82481527857,
+        107217.57833332758,
+        84115.8240474966,
+        89667.57610459294,
+        81699.43579152356,
+        84095.87317094521,
+        117584.32574215185,
+        114415.17405097731,
+        113254.46618277016,
+        117005.29842638971
+      ]
+    },
+    {
+      "program": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return (edge_len_norm * (1.0 + delta_norm) * (1.0 + rank_u_norm + rank_v_norm)) / (1.0 + penalty_norm + iter_frac + stag_ratio)\n",
+      "request": 1,
+      "dev_total_tour": 2945073.2540498814,
+      "dev_tour_vector": [
+        65034.28620920303,
+        60085.54484682261,
+        62128.43610725041,
+        64921.44087840407,
+        55797.81728471911,
+        54678.28984908625,
+        57983.278056341245,
+        59452.94202842786,
+        64447.25949962905,
+        64254.56661054289,
+        63823.48340017634,
+        62981.29139514194,
+        85286.96245018943,
+        84364.33319620756,
+        86106.36538298502,
+        82900.32287412386,
+        69207.85670908049,
+        62638.8309036278,
+        69814.41295408983,
+        67494.24959430555,
+        86153.09891719976,
+        84708.17970542646,
+        81541.63713577147,
+        85032.15223772432,
+        122350.10856122017,
+        113108.3142598392,
+        116208.02512132848,
+        110119.85495374017,
+        85322.82410287306,
+        88735.77531894582,
+        81699.43579152356,
+        84095.87317094521,
+        117830.9696194988,
+        114415.17405097731,
+        113423.633237541,
+        116926.22763497221
+      ]
+    },
+    {
+      "program": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return (edge_len_norm * (1.0 + delta_norm) * (1.0 + rank_u_norm * rank_v_norm) * (1.0 + iter_frac)) / (1.0 + penalty_norm * (1.0 + stag_ratio) + (1.0 - iter_frac))\n",
+      "request": 38,
+      "dev_total_tour": 2945946.2077108533,
+      "dev_tour_vector": [
+        64879.25898383089,
+        60085.54484682261,
+        62662.354326547276,
+        64701.49250600722,
+        55572.368433121796,
+        54678.28984908625,
+        57983.278056341245,
+        59452.94202842786,
+        64447.25949962905,
+        63776.100367589665,
+        63823.48340017634,
+        62981.29139514194,
+        83426.20868312806,
+        84082.85248331477,
+        86106.36538298502,
+        84933.10379661644,
+        70399.04985908269,
+        62638.8309036278,
+        69814.41295408983,
+        67834.04665231635,
+        85885.71589377173,
+        84708.17970542646,
+        83603.17563357503,
+        85032.15223772432,
+        123221.10172434142,
+        113108.3142598392,
+        114398.72891200865,
+        110322.99570247489,
+        84627.75978890057,
+        88735.77531894582,
+        81699.43579152356,
+        84095.87317094521,
+        117049.58454645937,
+        114415.17405097731,
+        113735.21071319684,
+        117028.4958528598
+      ]
+    },
+    {
+      "program": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return (edge_len_norm * (1.0 + delta_norm) * (1.0 + rank_u_norm * rank_v_norm)) / (1.0 + penalty_norm * (1.0 + iter_frac) + stag_ratio)\n",
+      "request": 12,
+      "dev_total_tour": 2946197.5656797565,
+      "dev_tour_vector": [
+        65682.77229358732,
+        60085.54484682261,
+        62662.354326547276,
+        64921.44087840407,
+        56048.60352748753,
+        54678.28984908625,
+        57983.278056341245,
+        59452.94202842786,
+        63386.17663127341,
+        63776.100367589665,
+        63823.48340017634,
+        62981.29139514194,
+        83426.20868312806,
+        84141.86936254844,
+        86204.63937270986,
+        82900.32287412386,
+        70399.04985908269,
+        62638.8309036278,
+        69814.41295408983,
+        67494.24959430555,
+        85885.71589377173,
+        84708.17970542646,
+        83603.17563357503,
+        85032.15223772432,
+        123221.10172434142,
+        113108.3142598392,
+        115809.03807647807,
+        109456.82496453798,
+        83893.2216848875,
+        88735.77531894582,
+        81699.43579152356,
+        84095.87317094521,
+        117584.32574215185,
+        114415.17405097731,
+        116710.58126294664,
+        115736.81495718291
+      ]
+    },
+    {
+      "program": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return (edge_len_norm * (1.0 + delta_norm * (1.0 + rank_u_norm + rank_v_norm)) * (1.0 + rank_u_norm * rank_v_norm) * (1.0 + stag_ratio * (1.0 + iter_frac))) / (1.0 + penalty_norm * (1.0 + iter_frac + stag_ratio) + iter_frac * stag_ratio * (1.0 + rank_u_norm + rank_v_norm + rank_u_norm * rank_v_norm))\n",
+      "request": 51,
+      "dev_total_tour": 2948728.791878077,
+      "dev_tour_vector": [
+        65682.77229358732,
+        60085.54484682261,
+        62662.354326547276,
+        64701.49250600722,
+        56350.65103045864,
+        54678.28984908625,
+        57983.278056341245,
+        59452.94202842786,
+        64447.25949962905,
+        63776.100367589665,
+        63823.48340017634,
+        62981.29139514194,
+        83426.20868312806,
+        84082.85248331477,
+        87197.0136228037,
+        84933.10379661644,
+        68947.46748059212,
+        62638.8309036278,
+        69482.8561975151,
+        67834.04665231635,
+        85885.71589377173,
+        84708.17970542646,
+        83603.17563357503,
+        84117.56428404164,
+        121965.97687179619,
+        113108.3142598392,
+        115949.90993975983,
+        111074.09140436049,
+        85322.82410287306,
+        88735.77531894582,
+        81699.43579152356,
+        84095.87317094521,
+        117584.32574215185,
+        114415.17405097731,
+        113254.46618277016,
+        118040.15010559015
+      ]
+    }
+  ],
+  "portfolio_members": [],
+  "events": [
+    {
+      "api_call": 1,
+      "operator": "I1",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 2945073.2540498814,
+      "status": "accepted"
+    },
+    {
+      "api_call": 2,
+      "operator": "I1",
+      "parents": [
+        1
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 3,
+      "operator": "I1",
+      "parents": [
+        1
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 4,
+      "operator": "I1",
+      "parents": [
+        1
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 5,
+      "operator": "I1",
+      "parents": [
+        1
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 6,
+      "operator": "I1",
+      "parents": [
+        1
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 7,
+      "operator": "I1",
+      "parents": [
+        1
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 8,
+      "operator": "I1",
+      "parents": [
+        1
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 9,
+      "operator": "I1",
+      "parents": [
+        1
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 10,
+      "operator": "I1",
+      "parents": [
+        1
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 2945073.2540498814,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 11,
+      "operator": "E1",
+      "parents": [
+        1,
+        0
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 2952281.7077034498,
+      "status": "accepted"
+    },
+    {
+      "api_call": 12,
+      "operator": "E2",
+      "parents": [
+        11,
+        1,
+        0
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 2946197.5656797565,
+      "status": "accepted"
+    },
+    {
+      "api_call": 13,
+      "operator": "M1",
+      "parents": [
+        12
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 14,
+      "operator": "M2",
+      "parents": [
+        11
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 2959204.2040612674,
+      "status": "accepted"
+    },
+    {
+      "api_call": 15,
+      "operator": "M3",
+      "parents": [
+        1
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 16,
+      "operator": "E1",
+      "parents": [
+        0,
+        1,
+        11,
+        14
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 2950697.098132597,
+      "status": "accepted"
+    },
+    {
+      "api_call": 17,
+      "operator": "E2",
+      "parents": [
+        12,
+        0,
+        16,
+        11
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 18,
+      "operator": "M1",
+      "parents": [
+        1
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 19,
+      "operator": "M2",
+      "parents": [
+        1
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 20,
+      "operator": "M3",
+      "parents": [
+        11
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 21,
+      "operator": "E1",
+      "parents": [
+        1,
+        12,
+        16,
+        11
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 2952407.6937067374,
+      "status": "accepted"
+    },
+    {
+      "api_call": 22,
+      "operator": "E2",
+      "parents": [
+        11,
+        21,
+        12,
+        16
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 2950073.1896825586,
+      "status": "accepted"
+    },
+    {
+      "api_call": 23,
+      "operator": "M1",
+      "parents": [
+        22
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 24,
+      "operator": "M2",
+      "parents": [
+        11
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 25,
+      "operator": "M3",
+      "parents": [
+        1
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 26,
+      "operator": "E1",
+      "parents": [
+        16,
+        22,
+        12,
+        1
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 2949009.6426295107,
+      "status": "accepted"
+    },
+    {
+      "api_call": 27,
+      "operator": "E2",
+      "parents": [
+        1,
+        26,
+        22,
+        12
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 2949009.6426295107,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 28,
+      "operator": "M1",
+      "parents": [
+        1
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 29,
+      "operator": "M2",
+      "parents": [
+        1
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 30,
+      "operator": "M3",
+      "parents": [
+        11
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 31,
+      "operator": "E1",
+      "parents": [
+        1,
+        14,
+        21,
+        26
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 2944918.202433155,
+      "status": "accepted"
+    },
+    {
+      "api_call": 32,
+      "operator": "E2",
+      "parents": [
+        12,
+        14,
+        11,
+        26
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 2957020.8156502466,
+      "status": "accepted"
+    },
+    {
+      "api_call": 33,
+      "operator": "M1",
+      "parents": [
+        32
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 34,
+      "operator": "M2",
+      "parents": [
+        11
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 35,
+      "operator": "M3",
+      "parents": [
+        16
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 36,
+      "operator": "E1",
+      "parents": [
+        31,
+        1,
+        26,
+        12
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 2952034.1669710143,
+      "status": "accepted"
+    },
+    {
+      "api_call": 37,
+      "operator": "E2",
+      "parents": [
+        12,
+        16,
+        21,
+        31
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 2951571.077540694,
+      "status": "accepted"
+    },
+    {
+      "api_call": 38,
+      "operator": "M1",
+      "parents": [
+        12
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 2945946.2077108533,
+      "status": "accepted"
+    },
+    {
+      "api_call": 39,
+      "operator": "M2",
+      "parents": [
+        36
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 40,
+      "operator": "M3",
+      "parents": [
+        26
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 41,
+      "operator": "E1",
+      "parents": [
+        12,
+        11,
+        31,
+        26
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 42,
+      "operator": "E2",
+      "parents": [
+        37,
+        12,
+        38,
+        1
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 2959526.839593559,
+      "status": "accepted"
+    },
+    {
+      "api_call": 43,
+      "operator": "M1",
+      "parents": [
+        37
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 44,
+      "operator": "M2",
+      "parents": [
+        36
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 45,
+      "operator": "M3",
+      "parents": [
+        38
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 46,
+      "operator": "E1",
+      "parents": [
+        22,
+        1,
+        16,
+        38
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 2951097.7402558886,
+      "status": "accepted"
+    },
+    {
+      "api_call": 47,
+      "operator": "E2",
+      "parents": [
+        37,
+        38,
+        12,
+        1
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 2949681.2789594177,
+      "status": "accepted"
+    },
+    {
+      "api_call": 48,
+      "operator": "M1",
+      "parents": [
+        38
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 49,
+      "operator": "M2",
+      "parents": [
+        22
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 50,
+      "operator": "M3",
+      "parents": [
+        26
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 51,
+      "operator": "E1",
+      "parents": [
+        31,
+        47,
+        12,
+        46
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 2948728.791878077,
+      "status": "accepted"
+    },
+    {
+      "api_call": 52,
+      "operator": "E2",
+      "parents": [
+        26,
+        12,
+        38,
+        47
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 2949325.1145384423,
+      "status": "accepted"
+    },
+    {
+      "api_call": 53,
+      "operator": "M1",
+      "parents": [
+        31
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 54,
+      "operator": "M2",
+      "parents": [
+        52
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 55,
+      "operator": "M3",
+      "parents": [
+        12
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 56,
+      "operator": "E1",
+      "parents": [
+        31,
+        38,
+        51,
+        12
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 57,
+      "operator": "E2",
+      "parents": [
+        31,
+        1,
+        26,
+        38
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 2949009.6426295107,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 58,
+      "operator": "M1",
+      "parents": [
+        47
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 59,
+      "operator": "M2",
+      "parents": [
+        31
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 60,
+      "operator": "M3",
+      "parents": [
+        51
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    }
+  ],
+  "evolution_wall_ms": 125741.18219991215
+}

@@ -1,0 +1,824 @@
+{
+  "schema_version": "obp-quality-evolution/v1",
+  "status": "complete",
+  "method": "ours_math_obp_oa",
+  "seed": 20261126,
+  "mode": "live",
+  "action_space": "open_aware",
+  "template": [
+    "obp_open_aware_dimless",
+    "v1"
+  ],
+  "model": "DeepSeek-V4.1-Flash",
+  "dev_suite": "obp_stream_dev_24",
+  "request_cap": 60,
+  "api_calls_used": 45,
+  "live_api_calls": 45,
+  "request_ledger": {
+    "run_id": "ours_math_obp_oa_s20261126",
+    "ledger_path": "C:\\Users\\24294\\Projects\\auto-algo-opt\\experiments\\quality_upgrade\\obp_live\\live\\ours_math_obp_oa_s20261126\\requests.sqlite3",
+    "max_requests": 60,
+    "attempted_requests": 45,
+    "remaining": 15,
+    "rejected_requests": 0,
+    "reconciled_unknown_count": 0,
+    "by_state": {
+      "response": 45
+    },
+    "by_purpose": {
+      "mutation": 45
+    },
+    "input_tokens": 39127,
+    "output_tokens": 26037,
+    "total_tokens": 65164
+  },
+  "early_stopped": true,
+  "windows": [
+    {
+      "window_index": 1,
+      "api_calls": 15,
+      "dev_best_total_tour": 7640.0,
+      "improvement_vs_prev_window_pct": 0.02617115938236064,
+      "valid_new_candidates": 7,
+      "duplicate_ratio": 0.5333333333333333,
+      "action": "continue"
+    },
+    {
+      "window_index": 2,
+      "api_calls": 30,
+      "dev_best_total_tour": 7640.0,
+      "improvement_vs_prev_window_pct": 0.0,
+      "valid_new_candidates": 5,
+      "duplicate_ratio": 0.6666666666666666,
+      "action": "directed_restart"
+    },
+    {
+      "window_index": 3,
+      "api_calls": 45,
+      "dev_best_total_tour": 7639.0,
+      "improvement_vs_prev_window_pct": 0.013089005235602094,
+      "valid_new_candidates": 9,
+      "duplicate_ratio": 0.4,
+      "action": "early_stop"
+    }
+  ],
+  "window_size": 15,
+  "racing": null,
+  "starting_program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -rem_norm - 1e6 * is_new_bin\n",
+  "incumbent": {
+    "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -rem_norm - (1.0 + 5.0 * std_seen) * 1e6 * is_new_bin + 0.46 * (after_norm - delta_deadzone) * (1.0 - is_new_bin) * (1.0 - std_seen) - 0.34 * surv_after + 0.24 * surv_before + 0.18 * fill_frac_mean * (1.0 - is_new_bin) - 0.12 * item_norm * is_new_bin - 0.09 * mean_seen * is_new_bin + 0.25 * (after_norm - delta_deadzone) * (after_norm - delta_deadzone) * (1.0 - is_new_bin) * std_seen - 0.18 * (surv_after - surv_before) * (1.0 - is_new_bin) * (1.0 - fill_frac_mean) + 0.14 * (1.0 - is_new_bin) * (1.0 - surv_after) * (1.0 - std_seen) - 0.11 * is_new_bin * (1.0 - std_seen) * (1.0 - fill_frac_mean) + 0.35 * (1.0 - is_new_bin) * (after_norm - delta_deadzone) * (1.0 - std_seen) * (1.0 - fill_frac_mean)\n",
+    "request": 44,
+    "dev_total_bins": 7639,
+    "dev_bins_vector": [
+      202,
+      196,
+      199,
+      407,
+      403,
+      403,
+      225,
+      215,
+      224,
+      422,
+      435,
+      436,
+      178,
+      176,
+      177,
+      354,
+      352,
+      355,
+      249,
+      253,
+      248,
+      495,
+      522,
+      513
+    ]
+  },
+  "dev_elites": [
+    {
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -rem_norm - (1.0 + 5.0 * std_seen) * 1e6 * is_new_bin + 0.46 * (after_norm - delta_deadzone) * (1.0 - is_new_bin) * (1.0 - std_seen) - 0.34 * surv_after + 0.24 * surv_before + 0.18 * fill_frac_mean * (1.0 - is_new_bin) - 0.12 * item_norm * is_new_bin - 0.09 * mean_seen * is_new_bin + 0.25 * (after_norm - delta_deadzone) * (after_norm - delta_deadzone) * (1.0 - is_new_bin) * std_seen - 0.18 * (surv_after - surv_before) * (1.0 - is_new_bin) * (1.0 - fill_frac_mean) + 0.14 * (1.0 - is_new_bin) * (1.0 - surv_after) * (1.0 - std_seen) - 0.11 * is_new_bin * (1.0 - std_seen) * (1.0 - fill_frac_mean) + 0.35 * (1.0 - is_new_bin) * (after_norm - delta_deadzone) * (1.0 - std_seen) * (1.0 - fill_frac_mean)\n",
+      "request": 44,
+      "dev_total_bins": 7639,
+      "dev_bins_vector": [
+        202,
+        196,
+        199,
+        407,
+        403,
+        403,
+        225,
+        215,
+        224,
+        422,
+        435,
+        436,
+        178,
+        176,
+        177,
+        354,
+        352,
+        355,
+        249,
+        253,
+        248,
+        495,
+        522,
+        513
+      ]
+    },
+    {
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -rem_norm - (1.0 + 3.0 * std_seen) * 1e6 * is_new_bin + 0.45 * (after_norm - delta_deadzone) * (1.0 - is_new_bin) * (1.0 - std_seen) - 0.30 * surv_after + 0.20 * surv_before + 0.15 * fill_frac_mean * (1.0 - is_new_bin) - 0.10 * item_norm * is_new_bin\n",
+      "request": 4,
+      "dev_total_bins": 7640,
+      "dev_bins_vector": [
+        202,
+        196,
+        198,
+        407,
+        403,
+        403,
+        225,
+        215,
+        224,
+        422,
+        435,
+        436,
+        178,
+        177,
+        177,
+        355,
+        354,
+        354,
+        249,
+        253,
+        247,
+        495,
+        522,
+        513
+      ]
+    },
+    {
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -rem_norm - (1.0 + 3.0 * std_seen) * 1e6 * is_new_bin + 0.45 * (after_norm - delta_deadzone) * (1.0 - is_new_bin) * (1.0 - std_seen) - 0.30 * surv_after + 0.20 * surv_before + 0.15 * fill_frac_mean * (1.0 - is_new_bin) - 0.10 * item_norm * is_new_bin + 0.35 * (after_norm - delta_deadzone) * (after_norm - delta_deadzone) * (1.0 - is_new_bin) * std_seen - 0.25 * (surv_after - surv_before) * (1.0 - is_new_bin) * (1.0 - fill_frac_mean) + 0.12 * mean_seen * (1.0 - is_new_bin) * (1.0 - std_seen)\n",
+      "request": 36,
+      "dev_total_bins": 7640,
+      "dev_bins_vector": [
+        202,
+        196,
+        198,
+        407,
+        403,
+        403,
+        225,
+        215,
+        225,
+        422,
+        434,
+        436,
+        178,
+        177,
+        177,
+        355,
+        354,
+        354,
+        249,
+        253,
+        247,
+        495,
+        522,
+        513
+      ]
+    },
+    {
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -rem_norm - (1.0 + 4.0 * std_seen) * 1e6 * is_new_bin + 0.50 * (after_norm - delta_deadzone) * (1.0 - is_new_bin) * (1.0 - std_seen) - 0.30 * surv_after + 0.20 * surv_before + 0.15 * fill_frac_mean * (1.0 - is_new_bin) - 0.10 * item_norm * is_new_bin - 0.05 * mean_seen * is_new_bin\n",
+      "request": 8,
+      "dev_total_bins": 7641,
+      "dev_bins_vector": [
+        202,
+        196,
+        198,
+        407,
+        403,
+        403,
+        225,
+        215,
+        225,
+        422,
+        434,
+        437,
+        178,
+        177,
+        177,
+        355,
+        354,
+        354,
+        249,
+        253,
+        247,
+        495,
+        522,
+        513
+      ]
+    },
+    {
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -rem_norm - (1.0 + 8.0 * std_seen) * 1e6 * is_new_bin + 0.5 * (1.0 - is_new_bin) * (1.0 - std_seen) * (after_norm - delta_deadzone) - 0.35 * surv_after + 0.25 * surv_before + 0.2 * fill_frac_mean * (1.0 - is_new_bin) - 0.15 * item_norm * is_new_bin\n",
+      "request": 27,
+      "dev_total_bins": 7641,
+      "dev_bins_vector": [
+        202,
+        196,
+        198,
+        407,
+        403,
+        403,
+        225,
+        215,
+        225,
+        422,
+        434,
+        436,
+        178,
+        177,
+        177,
+        355,
+        354,
+        356,
+        249,
+        253,
+        247,
+        495,
+        522,
+        512
+      ]
+    }
+  ],
+  "events": [
+    {
+      "api_call": 1,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7642 (+4.58% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.3%(dz=0.97), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: item_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean.",
+      "dev_total_bins": 7837,
+      "status": "accepted"
+    },
+    {
+      "api_call": 2,
+      "operator": "mutation",
+      "parents": [
+        0,
+        1
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7642 (+4.58% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.3%(dz=0.97), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: item_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean.",
+      "dev_total_bins": 7642,
+      "status": "accepted"
+    },
+    {
+      "api_call": 3,
+      "operator": "mutation",
+      "parents": [
+        0,
+        1
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7642 (+4.58% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.3%(dz=0.97), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: item_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean.",
+      "dev_total_bins": 7642,
+      "status": "accepted"
+    },
+    {
+      "api_call": 4,
+      "operator": "mutation",
+      "parents": [
+        0,
+        2
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7642 (+4.58% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.3%(dz=0.97), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: item_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean.",
+      "dev_total_bins": 7640,
+      "status": "accepted"
+    },
+    {
+      "api_call": 5,
+      "operator": "mutation",
+      "parents": [
+        4,
+        0
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "dev_total_bins": 7640,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 6,
+      "operator": "mutation",
+      "parents": [
+        4,
+        0
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "dev_total_bins": 7642,
+      "status": "accepted"
+    },
+    {
+      "api_call": 7,
+      "operator": "mutation",
+      "parents": [
+        4,
+        3
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 8,
+      "operator": "mutation",
+      "parents": [
+        4,
+        6
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "dev_total_bins": 7641,
+      "status": "accepted"
+    },
+    {
+      "api_call": 9,
+      "operator": "mutation",
+      "parents": [
+        4,
+        2
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 10,
+      "operator": "mutation",
+      "parents": [
+        4,
+        1
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "dev_total_bins": 7645,
+      "status": "accepted"
+    },
+    {
+      "api_call": 11,
+      "operator": "mutation",
+      "parents": [
+        4,
+        8
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "dev_total_bins": 7640,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 12,
+      "operator": "mutation",
+      "parents": [
+        4,
+        3
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 13,
+      "operator": "mutation",
+      "parents": [
+        4,
+        3
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "dev_total_bins": 7642,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 14,
+      "operator": "mutation",
+      "parents": [
+        4,
+        1
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 15,
+      "operator": "mutation",
+      "parents": [
+        4,
+        0
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "dev_total_bins": 7640,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 16,
+      "operator": "mutation",
+      "parents": [
+        4,
+        10
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 17,
+      "operator": "mutation",
+      "parents": [
+        4,
+        2
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "dev_total_bins": 7642,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 18,
+      "operator": "mutation",
+      "parents": [
+        4,
+        8
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "dev_total_bins": 7641,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 19,
+      "operator": "mutation",
+      "parents": [
+        4,
+        8
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "dev_total_bins": 7644,
+      "status": "accepted"
+    },
+    {
+      "api_call": 20,
+      "operator": "mutation",
+      "parents": [
+        4,
+        10
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "dev_total_bins": 7645,
+      "status": "accepted"
+    },
+    {
+      "api_call": 21,
+      "operator": "mutation",
+      "parents": [
+        4,
+        8
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 22,
+      "operator": "mutation",
+      "parents": [
+        4,
+        6
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "dev_total_bins": 7643,
+      "status": "accepted"
+    },
+    {
+      "api_call": 23,
+      "operator": "mutation",
+      "parents": [
+        4,
+        19
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "dev_total_bins": 7645,
+      "status": "accepted"
+    },
+    {
+      "api_call": 24,
+      "operator": "mutation",
+      "parents": [
+        4,
+        8
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "dev_total_bins": 7642,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 25,
+      "operator": "mutation",
+      "parents": [
+        4,
+        0
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 26,
+      "operator": "mutation",
+      "parents": [
+        4,
+        10
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "dev_total_bins": 7642,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 27,
+      "operator": "mutation",
+      "parents": [
+        4,
+        0
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "dev_total_bins": 7641,
+      "status": "accepted"
+    },
+    {
+      "api_call": 28,
+      "operator": "mutation",
+      "parents": [
+        4,
+        0
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 29,
+      "operator": "mutation",
+      "parents": [
+        4,
+        0
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 30,
+      "operator": "mutation",
+      "parents": [
+        4,
+        8
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 31,
+      "operator": "mutation",
+      "parents": [
+        4,
+        0,
+        10
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 32,
+      "operator": "mutation",
+      "parents": [
+        4,
+        3,
+        10
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "dev_total_bins": 7640,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 33,
+      "operator": "mutation",
+      "parents": [
+        4,
+        8,
+        22
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "dev_total_bins": 7642,
+      "status": "accepted"
+    },
+    {
+      "api_call": 34,
+      "operator": "mutation",
+      "parents": [
+        4,
+        33,
+        27
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "dev_total_bins": 7641,
+      "status": "accepted"
+    },
+    {
+      "api_call": 35,
+      "operator": "mutation",
+      "parents": [
+        4,
+        27,
+        19
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 36,
+      "operator": "mutation",
+      "parents": [
+        4,
+        3,
+        33
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "dev_total_bins": 7640,
+      "status": "accepted"
+    },
+    {
+      "api_call": 37,
+      "operator": "mutation",
+      "parents": [
+        4,
+        2,
+        27
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "dev_total_bins": 7640,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 38,
+      "operator": "mutation",
+      "parents": [
+        4,
+        8,
+        33
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "dev_total_bins": 7643,
+      "status": "accepted"
+    },
+    {
+      "api_call": 39,
+      "operator": "mutation",
+      "parents": [
+        4,
+        19,
+        38
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "dev_total_bins": 7642,
+      "status": "accepted"
+    },
+    {
+      "api_call": 40,
+      "operator": "mutation",
+      "parents": [
+        4,
+        8,
+        19
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 41,
+      "operator": "mutation",
+      "parents": [
+        4,
+        33,
+        27
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "dev_total_bins": 7642,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 42,
+      "operator": "mutation",
+      "parents": [
+        4,
+        38,
+        8
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "dev_total_bins": 7647,
+      "status": "accepted"
+    },
+    {
+      "api_call": 43,
+      "operator": "mutation",
+      "parents": [
+        4,
+        3,
+        33
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "dev_total_bins": 7642,
+      "status": "accepted"
+    },
+    {
+      "api_call": 44,
+      "operator": "mutation",
+      "parents": [
+        4,
+        43,
+        34
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7640 (+4.56% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.96), triplet:+6.1%(dz=0.99), uniform:+3.4%(dz=0.81), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: mean_seen.",
+      "dev_total_bins": 7639,
+      "status": "accepted"
+    },
+    {
+      "api_call": 45,
+      "operator": "mutation",
+      "parents": [
+        44,
+        38,
+        4
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem C Online Diagnostics (open_aware, dev_24): bins=7639 (+4.54% over L2_online=7307); regimes: bimodal:+4.3%(dz=0.97), triplet:+5.9%(dz=0.98), uniform:+3.5%(dz=0.80), weibull:+4.9%(dz=0.95). Open-Aware: last candidate has is_new_bin=1, rem_norm=1; proactively open a fresh bin ONLY on narrow/skewed streams (small std_seen) when all open fits leave high-survival dead-zones, avoiding over-opening on uniform streams (large std_seen). Unused args: none.",
+      "dev_total_bins": 7643,
+      "status": "accepted"
+    }
+  ],
+  "evolution_wall_ms": 257295.28399999253
+}

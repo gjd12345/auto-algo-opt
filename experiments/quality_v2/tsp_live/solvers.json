@@ -1,0 +1,244 @@
+{
+  "solvers": [
+    {
+      "solver_id": "native_eoh_tsp_s20261124",
+      "template_id": "tsp_native_raw_gls",
+      "template_version": "v1",
+      "problem_family": "tsp",
+      "template_source_sha256": "9c6ff69018aa6f620101a0821237dcee869d12bb2e9741f73129ac17ca827aa4",
+      "hook_name": "score_penalize_edges",
+      "hook_code": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return edge_len_norm / (1.0 + penalty_norm)\n",
+      "hook_code_sha256": "8773fdea33895d18857601ac9032210fd91c63e461d4bb5bb57755a91c6a483f"
+    },
+    {
+      "solver_id": "native_eoh_tsp_s20261125",
+      "template_id": "tsp_native_raw_gls",
+      "template_version": "v1",
+      "problem_family": "tsp",
+      "template_source_sha256": "9c6ff69018aa6f620101a0821237dcee869d12bb2e9741f73129ac17ca827aa4",
+      "hook_name": "score_penalize_edges",
+      "hook_code": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return edge_len_norm / (1.0 + penalty_norm)\n",
+      "hook_code_sha256": "8773fdea33895d18857601ac9032210fd91c63e461d4bb5bb57755a91c6a483f"
+    },
+    {
+      "solver_id": "native_eoh_tsp_s20261126",
+      "template_id": "tsp_native_raw_gls",
+      "template_version": "v1",
+      "problem_family": "tsp",
+      "template_source_sha256": "9c6ff69018aa6f620101a0821237dcee869d12bb2e9741f73129ac17ca827aa4",
+      "hook_name": "score_penalize_edges",
+      "hook_code": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return (edge_len_norm + penalty_norm * edge_len_norm) / (1.0 + penalty_norm * penalty_norm + edge_len_norm * penalty_norm)\n",
+      "hook_code_sha256": "f7d13750069be68eb511156b73073f9610414bce279dff2ef7f087e28de9387f"
+    },
+    {
+      "solver_id": "native_eohs_tsp_s20261124_m1",
+      "template_id": "tsp_native_raw_gls",
+      "template_version": "v1",
+      "problem_family": "tsp",
+      "template_source_sha256": "9c6ff69018aa6f620101a0821237dcee869d12bb2e9741f73129ac17ca827aa4",
+      "hook_name": "score_penalize_edges",
+      "hook_code": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return edge_len_norm * penalty_norm\n",
+      "hook_code_sha256": "3e3cf414dd13a37a8994b87c7640fd41ef0692e356d166b02293a62449f360ce"
+    },
+    {
+      "solver_id": "native_eohs_tsp_s20261124_m2",
+      "template_id": "tsp_native_raw_gls",
+      "template_version": "v1",
+      "problem_family": "tsp",
+      "template_source_sha256": "9c6ff69018aa6f620101a0821237dcee869d12bb2e9741f73129ac17ca827aa4",
+      "hook_name": "score_penalize_edges",
+      "hook_code": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return edge_len_norm * (2.0 + penalty_norm) / (1.0 + edge_len_norm * penalty_norm) + penalty_norm / (1.0 + edge_len_norm) + edge_len_norm * penalty_norm / (1.0 + edge_len_norm + penalty_norm)\n",
+      "hook_code_sha256": "e0daa6dda470ee0038812816dcb4abf3bb6ea6c51160b2bc3252895264855acd"
+    },
+    {
+      "solver_id": "native_eohs_tsp_s20261124_m3",
+      "template_id": "tsp_native_raw_gls",
+      "template_version": "v1",
+      "problem_family": "tsp",
+      "template_source_sha256": "9c6ff69018aa6f620101a0821237dcee869d12bb2e9741f73129ac17ca827aa4",
+      "hook_name": "score_penalize_edges",
+      "hook_code": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return penalty_norm + edge_len_norm * (1.0 + penalty_norm) / (1.0 + edge_len_norm + penalty_norm) + (edge_len_norm + penalty_norm) / (1.0 + edge_len_norm * penalty_norm) + penalty_norm / (1.0 + edge_len_norm)\n",
+      "hook_code_sha256": "d000017a7f00ff10f893e535153ff21448189971391468996e6186c420eecd3e"
+    },
+    {
+      "solver_id": "native_eohs_tsp_s20261125_m1",
+      "template_id": "tsp_native_raw_gls",
+      "template_version": "v1",
+      "problem_family": "tsp",
+      "template_source_sha256": "9c6ff69018aa6f620101a0821237dcee869d12bb2e9741f73129ac17ca827aa4",
+      "hook_name": "score_penalize_edges",
+      "hook_code": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return edge_len_norm * (1.0 + penalty_norm) / (1.0 + penalty_norm + edge_len_norm)\n",
+      "hook_code_sha256": "86d73d0678f2c39689931794251c92389ae0332699f62c6bd712cc1699354443"
+    },
+    {
+      "solver_id": "native_eohs_tsp_s20261125_m2",
+      "template_id": "tsp_native_raw_gls",
+      "template_version": "v1",
+      "problem_family": "tsp",
+      "template_source_sha256": "9c6ff69018aa6f620101a0821237dcee869d12bb2e9741f73129ac17ca827aa4",
+      "hook_name": "score_penalize_edges",
+      "hook_code": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return np.where(edge_len_norm > 0.5, edge_len_norm * penalty_norm, edge_len_norm / (1.0 + penalty_norm))\n",
+      "hook_code_sha256": "25c92832eaeb5c238cd3ef1d3bed3a9dcbc477fe1fdb593568d907e26cfd5e34"
+    },
+    {
+      "solver_id": "native_eohs_tsp_s20261125_m3",
+      "template_id": "tsp_native_raw_gls",
+      "template_version": "v1",
+      "problem_family": "tsp",
+      "template_source_sha256": "9c6ff69018aa6f620101a0821237dcee869d12bb2e9741f73129ac17ca827aa4",
+      "hook_name": "score_penalize_edges",
+      "hook_code": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return (edge_len_norm ** 2.0 + penalty_norm ** 2.0) / (1.0 + edge_len_norm * penalty_norm)\n",
+      "hook_code_sha256": "485dab7035c4abf3264ce08a945f087ab18bcde81c4cf2a9a38d5338fb1a3245"
+    },
+    {
+      "solver_id": "native_eohs_tsp_s20261126_m1",
+      "template_id": "tsp_native_raw_gls",
+      "template_version": "v1",
+      "problem_family": "tsp",
+      "template_source_sha256": "9c6ff69018aa6f620101a0821237dcee869d12bb2e9741f73129ac17ca827aa4",
+      "hook_name": "score_penalize_edges",
+      "hook_code": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return edge_len_norm / (1.0 + penalty_norm) + edge_len_norm * penalty_norm - penalty_norm\n",
+      "hook_code_sha256": "e46dfc842638ebc37ec1a7fb03aded3f3e6ee4aff73f47a6ea08abcb1d051d37"
+    },
+    {
+      "solver_id": "native_eohs_tsp_s20261126_m2",
+      "template_id": "tsp_native_raw_gls",
+      "template_version": "v1",
+      "problem_family": "tsp",
+      "template_source_sha256": "9c6ff69018aa6f620101a0821237dcee869d12bb2e9741f73129ac17ca827aa4",
+      "hook_name": "score_penalize_edges",
+      "hook_code": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return (edge_len_norm / (1.0 + penalty_norm) + edge_len_norm * penalty_norm + edge_len_norm * edge_len_norm / (1.0 + penalty_norm * penalty_norm)) / 3.0\n",
+      "hook_code_sha256": "a164d8ef1e72334766aebf51a37dd4f9e15b271ff8545cf4ad686747d5e3c2b7"
+    },
+    {
+      "solver_id": "native_eohs_tsp_s20261126_m3",
+      "template_id": "tsp_native_raw_gls",
+      "template_version": "v1",
+      "problem_family": "tsp",
+      "template_source_sha256": "9c6ff69018aa6f620101a0821237dcee869d12bb2e9741f73129ac17ca827aa4",
+      "hook_name": "score_penalize_edges",
+      "hook_code": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return edge_len_norm / (1.0 + penalty_norm)\n",
+      "hook_code_sha256": "8773fdea33895d18857601ac9032210fd91c63e461d4bb5bb57755a91c6a483f"
+    },
+    {
+      "solver_id": "native_reevo_tsp_s20261124",
+      "template_id": "tsp_native_raw_gls",
+      "template_version": "v1",
+      "problem_family": "tsp",
+      "template_source_sha256": "9c6ff69018aa6f620101a0821237dcee869d12bb2e9741f73129ac17ca827aa4",
+      "hook_name": "score_penalize_edges",
+      "hook_code": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return edge_len_norm / (1.0 + penalty_norm)\n",
+      "hook_code_sha256": "8773fdea33895d18857601ac9032210fd91c63e461d4bb5bb57755a91c6a483f"
+    },
+    {
+      "solver_id": "native_reevo_tsp_s20261125",
+      "template_id": "tsp_native_raw_gls",
+      "template_version": "v1",
+      "problem_family": "tsp",
+      "template_source_sha256": "9c6ff69018aa6f620101a0821237dcee869d12bb2e9741f73129ac17ca827aa4",
+      "hook_name": "score_penalize_edges",
+      "hook_code": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return edge_len_norm / (1.0 + penalty_norm)\n",
+      "hook_code_sha256": "8773fdea33895d18857601ac9032210fd91c63e461d4bb5bb57755a91c6a483f"
+    },
+    {
+      "solver_id": "native_reevo_tsp_s20261126",
+      "template_id": "tsp_native_raw_gls",
+      "template_version": "v1",
+      "problem_family": "tsp",
+      "template_source_sha256": "9c6ff69018aa6f620101a0821237dcee869d12bb2e9741f73129ac17ca827aa4",
+      "hook_name": "score_penalize_edges",
+      "hook_code": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return edge_len_norm / (1.0 + penalty_norm)\n",
+      "hook_code_sha256": "8773fdea33895d18857601ac9032210fd91c63e461d4bb5bb57755a91c6a483f"
+    },
+    {
+      "solver_id": "ours_v2_bilevel_racing_tsp_s20261124",
+      "template_id": "tsp_v2_alpha_gls",
+      "template_version": "v1",
+      "problem_family": "tsp",
+      "template_source_sha256": "c1fea160a37c5d7479716464bd57162d797015c9f0d4a39797a4258a7b7cd9d4",
+      "hook_name": "score_penalize_edges",
+      "hook_code": "def score_penalize_edges(edge_len_norm, alpha_norm, alpha_rank_u, alpha_rank_v, dual_gap_norm, penalty_norm, iter_frac, stag_ratio):\n    return edge_len_norm * (1.0 + alpha_norm * (1.0 + dual_gap_norm + alpha_rank_u + alpha_rank_v)) / (1.0 + penalty_norm * (1.0 + stag_ratio) + iter_frac * alpha_norm)\n",
+      "hook_code_sha256": "c8db4d29aaeda35a8bcec8be707498e6ab4d1a288384cb37f7789f00ac1804d1"
+    },
+    {
+      "solver_id": "ours_v2_bilevel_racing_tsp_s20261125",
+      "template_id": "tsp_v2_alpha_gls",
+      "template_version": "v1",
+      "problem_family": "tsp",
+      "template_source_sha256": "c1fea160a37c5d7479716464bd57162d797015c9f0d4a39797a4258a7b7cd9d4",
+      "hook_name": "score_penalize_edges",
+      "hook_code": "def score_penalize_edges(edge_len_norm, alpha_norm, alpha_rank_u, alpha_rank_v, dual_gap_norm, penalty_norm, iter_frac, stag_ratio):\n    return edge_len_norm * (1.0 + alpha_norm * dual_gap_norm * (1.0 + stag_ratio)) / (1.0 + penalty_norm) + alpha_norm * (alpha_rank_u + alpha_rank_v) * (1.0 + dual_gap_norm) * (1.0 + stag_ratio) / (1.0 + iter_frac + penalty_norm) + alpha_norm * dual_gap_norm * (1.0 - iter_frac) * (1.0 + penalty_norm) / (1.0 + stag_ratio + alpha_rank_u + alpha_rank_v) + alpha_norm * alpha_norm * (1.0 + dual_gap_norm) * (1.0 + stag_ratio) / (1.0 + penalty_norm + iter_frac) + (alpha_rank_u + alpha_rank_v) * penalty_norm * stag_ratio * dual_gap_norm / (1.0 + iter_frac + alpha_norm)\n",
+      "hook_code_sha256": "360050ebc340365f149de4868b32de3dc0a7ec91e1586220b88318610f857e01"
+    },
+    {
+      "solver_id": "ours_v2_bilevel_racing_tsp_s20261126",
+      "template_id": "tsp_v2_alpha_gls",
+      "template_version": "v1",
+      "problem_family": "tsp",
+      "template_source_sha256": "c1fea160a37c5d7479716464bd57162d797015c9f0d4a39797a4258a7b7cd9d4",
+      "hook_name": "score_penalize_edges",
+      "hook_code": "def score_penalize_edges(edge_len_norm, alpha_norm, alpha_rank_u, alpha_rank_v, dual_gap_norm, penalty_norm, iter_frac, stag_ratio):\n    return edge_len_norm * (1.0 + alpha_norm + alpha_rank_u + alpha_rank_v) / (1.0 + penalty_norm + dual_gap_norm + iter_frac + stag_ratio)\n",
+      "hook_code_sha256": "04e9bb22f24d5e2b75f6026d5f32028dea7eca54defe61dc62f435ebcab6e497"
+    },
+    {
+      "solver_id": "ours_v2_math_tsp_s20261124",
+      "template_id": "tsp_v2_alpha_gls",
+      "template_version": "v1",
+      "problem_family": "tsp",
+      "template_source_sha256": "c1fea160a37c5d7479716464bd57162d797015c9f0d4a39797a4258a7b7cd9d4",
+      "hook_name": "score_penalize_edges",
+      "hook_code": "def score_penalize_edges(edge_len_norm, alpha_norm, alpha_rank_u, alpha_rank_v, dual_gap_norm, penalty_norm, iter_frac, stag_ratio):\n    return edge_len_norm / (1.0 + penalty_norm) + alpha_norm * (1.0 + dual_gap_norm) * (1.0 + stag_ratio) * (1.0 - iter_frac) + 0.5 * (alpha_rank_u + alpha_rank_v) * (1.0 + penalty_norm) * (1.0 - iter_frac) + 0.25 * alpha_norm * (alpha_rank_u + alpha_rank_v) * dual_gap_norm / (1.0 + penalty_norm)\n",
+      "hook_code_sha256": "7d327061ad54c6f9ea89dfe4f8cef6cd1e629f372c05bf35cc10394da5782e71"
+    },
+    {
+      "solver_id": "ours_v2_math_tsp_s20261125",
+      "template_id": "tsp_v2_alpha_gls",
+      "template_version": "v1",
+      "problem_family": "tsp",
+      "template_source_sha256": "c1fea160a37c5d7479716464bd57162d797015c9f0d4a39797a4258a7b7cd9d4",
+      "hook_name": "score_penalize_edges",
+      "hook_code": "def score_penalize_edges(edge_len_norm, alpha_norm, alpha_rank_u, alpha_rank_v, dual_gap_norm, penalty_norm, iter_frac, stag_ratio):\n    return edge_len_norm / (1.0 + penalty_norm) + alpha_norm * dual_gap_norm * (1.0 + alpha_rank_u + alpha_rank_v) / (1.0 + iter_frac + stag_ratio) + alpha_norm * (1.0 - iter_frac) / (1.0 + stag_ratio + penalty_norm) + (alpha_rank_u + alpha_rank_v) * penalty_norm * dual_gap_norm / (1.0 + iter_frac) + alpha_norm * dual_gap_norm * (1.0 - penalty_norm) / (1.0 + stag_ratio) + alpha_norm * (alpha_rank_u + alpha_rank_v) * (1.0 - dual_gap_norm) / (1.0 + penalty_norm + stag_ratio)\n",
+      "hook_code_sha256": "3a6077b238e7aa5532db3ed826a95143b2553a738e6d71b4d39809d7338e5346"
+    },
+    {
+      "solver_id": "ours_v2_math_tsp_s20261126",
+      "template_id": "tsp_v2_alpha_gls",
+      "template_version": "v1",
+      "problem_family": "tsp",
+      "template_source_sha256": "c1fea160a37c5d7479716464bd57162d797015c9f0d4a39797a4258a7b7cd9d4",
+      "hook_name": "score_penalize_edges",
+      "hook_code": "def score_penalize_edges(edge_len_norm, alpha_norm, alpha_rank_u, alpha_rank_v, dual_gap_norm, penalty_norm, iter_frac, stag_ratio):\n    return edge_len_norm * (1.0 + alpha_norm * (1.0 + dual_gap_norm) * (1.0 + alpha_rank_u + alpha_rank_v)) * (1.0 + penalty_norm * (1.0 + stag_ratio)) / (1.0 + iter_frac * (1.0 + alpha_norm) * (1.0 + dual_gap_norm + penalty_norm))\n",
+      "hook_code_sha256": "03c3af98c8e2b2190781ac776ea26fa7a26da275cc37d136450545cc95e9da2a"
+    },
+    {
+      "solver_id": "ours_v2_no_math_tsp_s20261124",
+      "template_id": "tsp_v2_alpha_gls",
+      "template_version": "v1",
+      "problem_family": "tsp",
+      "template_source_sha256": "c1fea160a37c5d7479716464bd57162d797015c9f0d4a39797a4258a7b7cd9d4",
+      "hook_name": "score_penalize_edges",
+      "hook_code": "def score_penalize_edges(edge_len_norm, alpha_norm, alpha_rank_u, alpha_rank_v, dual_gap_norm, penalty_norm, iter_frac, stag_ratio):\n    return edge_len_norm / (1.0 + penalty_norm) * (1.0 + 0.25 * alpha_norm + 0.15 * alpha_rank_u + 0.15 * alpha_rank_v + 0.1 * dual_gap_norm)\n",
+      "hook_code_sha256": "a30763f76711836439be4548d089a830e06591a35c02eacf1bba164fd83d769c"
+    },
+    {
+      "solver_id": "ours_v2_no_math_tsp_s20261125",
+      "template_id": "tsp_v2_alpha_gls",
+      "template_version": "v1",
+      "problem_family": "tsp",
+      "template_source_sha256": "c1fea160a37c5d7479716464bd57162d797015c9f0d4a39797a4258a7b7cd9d4",
+      "hook_name": "score_penalize_edges",
+      "hook_code": "def score_penalize_edges(edge_len_norm, alpha_norm, alpha_rank_u, alpha_rank_v, dual_gap_norm, penalty_norm, iter_frac, stag_ratio):\n    return (edge_len_norm * (1.0 + 0.75 * alpha_norm) + 0.5 * (alpha_rank_u + alpha_rank_v)) / (1.0 + penalty_norm + 0.75 * dual_gap_norm * (1.0 - iter_frac) + 0.5 * stag_ratio)\n",
+      "hook_code_sha256": "f85417faf9208ea9aba540bbc447d7167b8618a5f338734825d60b005236b12a"
+    },
+    {
+      "solver_id": "ours_v2_no_math_tsp_s20261126",
+      "template_id": "tsp_v2_alpha_gls",
+      "template_version": "v1",
+      "problem_family": "tsp",
+      "template_source_sha256": "c1fea160a37c5d7479716464bd57162d797015c9f0d4a39797a4258a7b7cd9d4",
+      "hook_name": "score_penalize_edges",
+      "hook_code": "def score_penalize_edges(edge_len_norm, alpha_norm, alpha_rank_u, alpha_rank_v, dual_gap_norm, penalty_norm, iter_frac, stag_ratio):\n    return edge_len_norm * (1.0 + alpha_norm + dual_gap_norm + iter_frac + stag_ratio) / (1.0 + penalty_norm + alpha_rank_u + alpha_rank_v)\n",
+      "hook_code_sha256": "f9184206936c715329d8c9428b934652d33412483dea6fe27f50f60e5442a2b9"
+    }
+  ]
+}

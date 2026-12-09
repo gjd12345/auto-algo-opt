@@ -1,0 +1,960 @@
+{
+  "schema_version": "tsp-v2-evolution/v1",
+  "status": "complete",
+  "method": "native_reevo_tsp",
+  "seed": 20261125,
+  "mode": "live",
+  "template": [
+    "tsp_native_raw_gls",
+    "v1"
+  ],
+  "model": "DeepSeek-V4.1-Flash",
+  "dev_suite": "tsp_m31_dev_36",
+  "dev_iterations": 60,
+  "request_cap": 60,
+  "api_calls_used": 60,
+  "live_api_calls": 60,
+  "request_ledger": {
+    "run_id": "native_reevo_tsp_s20261125",
+    "ledger_path": "C:\\Users\\24294\\Projects\\auto-algo-opt\\experiments\\quality_v2\\tsp_live\\live\\native_reevo_tsp_s20261125\\requests.sqlite3",
+    "max_requests": 60,
+    "attempted_requests": 60,
+    "remaining": 0,
+    "rejected_requests": 0,
+    "reconciled_unknown_count": 0,
+    "by_state": {
+      "response": 60
+    },
+    "by_purpose": {
+      "reflect_short": 15,
+      "crossover": 15,
+      "reflect_long": 15,
+      "mutation": 15
+    },
+    "input_tokens": 25788,
+    "output_tokens": 4128,
+    "total_tokens": 29916
+  },
+  "early_stopped": false,
+  "windows": [],
+  "window_size": 15,
+  "racing": null,
+  "starting_program": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return edge_len_norm / (1.0 + penalty_norm)\n",
+  "incumbent": {
+    "program": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return edge_len_norm / (1.0 + penalty_norm)\n",
+    "request": 0,
+    "iterations": 60,
+    "dev_total_tour": 3015282.8936781595,
+    "dev_tour_vector": [
+      65315.178911398536,
+      61210.957858363814,
+      63590.33700411503,
+      66288.91362507988,
+      56604.17310286111,
+      54755.621168664744,
+      57827.398736168616,
+      59446.977122910605,
+      64447.25949962905,
+      64045.72531844188,
+      65093.64458380382,
+      63716.70477144951,
+      88945.03387395112,
+      85185.06991282328,
+      88914.60820454868,
+      85910.24670011217,
+      69794.70527629071,
+      65250.66231422311,
+      77377.26019265168,
+      69890.16832297135,
+      85800.6793068724,
+      87291.73541402217,
+      83427.53388772246,
+      89575.33807602029,
+      126126.96787871738,
+      117109.18673434091,
+      121927.05614170243,
+      110632.15758463732,
+      87504.65850152087,
+      88846.59257446656,
+      87447.56535603774,
+      84980.65554636614,
+      118072.10154811633,
+      117300.99537833015,
+      118334.99290599057,
+      117294.03034283698
+    ]
+  },
+  "dev_elites": [
+    {
+      "program": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return edge_len_norm / (1.0 + penalty_norm)\n",
+      "request": 0,
+      "iterations": 60,
+      "dev_total_tour": 3015282.8936781595,
+      "dev_tour_vector": [
+        65315.178911398536,
+        61210.957858363814,
+        63590.33700411503,
+        66288.91362507988,
+        56604.17310286111,
+        54755.621168664744,
+        57827.398736168616,
+        59446.977122910605,
+        64447.25949962905,
+        64045.72531844188,
+        65093.64458380382,
+        63716.70477144951,
+        88945.03387395112,
+        85185.06991282328,
+        88914.60820454868,
+        85910.24670011217,
+        69794.70527629071,
+        65250.66231422311,
+        77377.26019265168,
+        69890.16832297135,
+        85800.6793068724,
+        87291.73541402217,
+        83427.53388772246,
+        89575.33807602029,
+        126126.96787871738,
+        117109.18673434091,
+        121927.05614170243,
+        110632.15758463732,
+        87504.65850152087,
+        88846.59257446656,
+        87447.56535603774,
+        84980.65554636614,
+        118072.10154811633,
+        117300.99537833015,
+        118334.99290599057,
+        117294.03034283698
+      ]
+    },
+    {
+      "program": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return edge_len_norm / (1.0 + 2.0 * penalty_norm)\n",
+      "request": 8,
+      "iterations": 60,
+      "dev_total_tour": 3017123.3779642913,
+      "dev_tour_vector": [
+        65140.5349176997,
+        61050.180343752894,
+        62867.879268628654,
+        66288.91362507988,
+        56604.17310286111,
+        54755.621168664744,
+        57899.83766925779,
+        59446.97712291059,
+        66341.18052277279,
+        64142.062381109776,
+        65965.6261153218,
+        63716.70477144951,
+        88919.79195216499,
+        85607.04999085954,
+        88153.18498783268,
+        85910.24670011217,
+        69794.70527629071,
+        64544.80648837036,
+        77377.26019265168,
+        69890.16832297134,
+        85800.67930687236,
+        87305.68728934342,
+        83427.53388772249,
+        89575.33807602029,
+        126608.52549598274,
+        116069.90661197825,
+        122049.86508826904,
+        110327.26987930291,
+        87504.65850152087,
+        88846.59257446656,
+        87447.56535603775,
+        84980.65554636614,
+        119246.7317342896,
+        117300.99537833015,
+        118195.95727789555,
+        118018.51103913068
+      ]
+    },
+    {
+      "program": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return edge_len_norm / (1.0 + 1.5 * penalty_norm)\n",
+      "request": 12,
+      "iterations": 60,
+      "dev_total_tour": 3017840.4848917304,
+      "dev_tour_vector": [
+        66698.18632360038,
+        61210.95785836383,
+        64117.50807853242,
+        66288.91362507988,
+        56604.17310286111,
+        54755.621168664744,
+        57827.398736168616,
+        59446.9771229106,
+        66341.18052277279,
+        64142.06238110977,
+        65815.73056201979,
+        63716.70477144951,
+        88945.03387395108,
+        85185.06991282331,
+        88914.60820454868,
+        85910.24670011217,
+        69794.70527629071,
+        64544.80648837036,
+        77377.26019265168,
+        69890.16832297134,
+        85800.67930687238,
+        87291.7354140222,
+        83427.53388772246,
+        88107.86715621527,
+        126608.52549598274,
+        116117.64397110516,
+        121927.05614170236,
+        111252.4133190936,
+        87504.65850152087,
+        88846.59257446656,
+        87447.56535603775,
+        84980.65554636614,
+        118529.04926479676,
+        117300.99537833015,
+        118195.95727789558,
+        116974.24307434753
+      ]
+    },
+    {
+      "program": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return edge_len_norm / (1.0 + 1.75 * penalty_norm)\n",
+      "request": 42,
+      "iterations": 60,
+      "dev_total_tour": 3018124.58770801,
+      "dev_tour_vector": [
+        65132.92737548088,
+        61210.95785836383,
+        64117.50807853242,
+        66288.91362507988,
+        56604.17310286111,
+        54755.621168664744,
+        57827.398736168616,
+        59446.9771229106,
+        66341.18052277279,
+        64142.06238110977,
+        65965.6261153218,
+        63716.70477144951,
+        88919.79195216502,
+        85734.67964315756,
+        88536.89664610586,
+        85910.24670011217,
+        69794.70527629071,
+        64544.80648837036,
+        77377.26019265168,
+        69890.16832297134,
+        85800.67930687241,
+        87305.68728934342,
+        83427.53388772249,
+        89575.33807602029,
+        126608.52549598274,
+        116069.90661197825,
+        121927.05614170239,
+        110327.26987930291,
+        87504.65850152087,
+        88846.59257446656,
+        87447.56535603777,
+        84980.65554636614,
+        118529.04926479676,
+        117300.99537833015,
+        118195.95727789556,
+        118018.51103913067
+      ]
+    }
+  ],
+  "portfolio_members": [],
+  "events": [
+    {
+      "api_call": 1,
+      "request_seed": 20443475126,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "The better rule is `edge_len_norm / (1.0 + penalty_norm)`: it keeps the penalty term in the denominator, so higher penalty values reduce the score and make the edge less likely to be penalized first. The worse rule is the neutral duplicate that adds no adaptation, so it cannot distinguish penalized edges from merely long ones. Actionable insight: preserve the denominator form and tune only the additive constant, since replacing it with a direct penalty subtraction would invert the intended ranking."
+    },
+    {
+      "api_call": 2,
+      "request_seed": 20443475127,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 3,
+      "request_seed": 20443475128,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the denominator form `edge_len_norm / (1.0 + penalty_norm)` as the durable core: it preserves monotonicity in both features, so longer edges score higher and more-penalized edges score lower, matching the goal of penalizing long edges first while respecting penalty. Tune only the additive constant in the denominator (e.g., `1.0 + c * penalty_norm`) if adjustment is needed; avoid direct subtraction or multiplication of penalty, which risks inverting or flattening the ranking. No conditionals or branching are needed since the ratio already encodes the trade-off continuously."
+    },
+    {
+      "api_call": 4,
+      "request_seed": 20443475129,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 5,
+      "request_seed": 20443475130,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "The better rule is `edge_len_norm / (1.0 + penalty_norm)`, which keeps the penalty in the denominator so higher penalties lower the score and protect already-penalized edges from being selected first. The worse rule is the neutral duplicate, which offers no adaptation and treats all edges by length alone. Actionable insight: preserve the denominator ratio form and tune only the additive constant (e.g., `1.0 + c * penalty_norm`); avoid subtraction or direct multiplication of penalty, which would invert or flatten the intended ranking."
+    },
+    {
+      "api_call": 6,
+      "request_seed": 20443475131,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 7,
+      "request_seed": 20443475132,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the denominator ratio `edge_len_norm / (1.0 + penalty_norm)` as the durable core: it is monotone increasing in edge length and monotone decreasing in penalty, so long edges rank first while penalized edges are suppressed. Only the additive constant is tunable (e.g., `1.0 + c * penalty_norm`); avoid subtraction or direct multiplication of penalty, which would invert or flatten the ranking. No branching is needed\u2014the continuous ratio already encodes the trade-off."
+    },
+    {
+      "api_call": 8,
+      "request_seed": 20443475133,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 3017123.3779642913,
+      "status": "accepted"
+    },
+    {
+      "api_call": 9,
+      "request_seed": 20443475134,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        8
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "The better rule is `edge_len_norm / (1.0 + penalty_norm)`, which preserves the intended ranking: score rises with edge length but falls with penalty, so long unpenalized edges are selected first. The worse rule is the neutral duplicate, which ignores penalty entirely and thus cannot adapt to prior penalization. Actionable insight: keep the denominator ratio form and tune only the penalty coefficient `c` in `1.0 + c * penalty_norm`; avoid subtraction or direct multiplication of penalty, which would invert or flatten the desired ordering."
+    },
+    {
+      "api_call": 10,
+      "request_seed": 20443475135,
+      "operator": "crossover",
+      "parents": [
+        0,
+        8
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 11,
+      "request_seed": 20443475136,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the ratio form `edge_len_norm / (1.0 + penalty_norm)` as the durable core: score is monotone increasing in edge length and monotone decreasing in penalty, so long unpenalized edges rank first. Tune only the penalty coefficient `c` in `1.0 + c * penalty_norm`; avoid subtraction or direct multiplication of penalty, which would invert or flatten the desired ordering. No branching is needed\u2014the continuous ratio already encodes the trade-off."
+    },
+    {
+      "api_call": 12,
+      "request_seed": 20443475137,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 3017840.4848917304,
+      "status": "accepted"
+    },
+    {
+      "api_call": 13,
+      "request_seed": 20443475138,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        12
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the ratio form `edge_len_norm / (1.0 + c * penalty_norm)`: it preserves the desired ordering by increasing with edge length and decreasing with penalty, so long unpenalized edges are penalized last. The worse rule ignores or distorts penalty, flattening or inverting that ordering. Actionable insight: tune only the scalar `c` rather than changing the functional form, since the ratio already encodes the correct monotone trade-off."
+    },
+    {
+      "api_call": 14,
+      "request_seed": 20443475139,
+      "operator": "crossover",
+      "parents": [
+        0,
+        12
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 15,
+      "request_seed": 20443475140,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the ratio form `edge_len_norm / (1.0 + c * penalty_norm)` as the durable core: it is monotone increasing in edge length and monotone decreasing in penalty, so long unpenalized edges are penalized first. Tune only the scalar penalty coefficient `c`; avoid subtraction, direct multiplication, or penalty-ignoring forms, which invert or flatten the ordering. No branching is needed\u2014the continuous ratio already encodes the trade-off."
+    },
+    {
+      "api_call": 16,
+      "request_seed": 20443475141,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 17,
+      "request_seed": 20443475142,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        12
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the ratio form `edge_len_norm / (1.0 + c * penalty_norm)`; it preserves the correct monotone trade-off (increasing in length, decreasing in penalty), so long unpenalized edges are penalized first. The worse rule distorts or ignores penalty, flattening or inverting that ordering. Actionable insight: tune only the scalar `c` rather than changing the functional form."
+    },
+    {
+      "api_call": 18,
+      "request_seed": 20443475143,
+      "operator": "crossover",
+      "parents": [
+        0,
+        12
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 19,
+      "request_seed": 20443475144,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the ratio form `edge_len_norm / (1.0 + c * penalty_norm)` as the durable core; it is monotone increasing in length and decreasing in penalty, so long unpenalized edges are penalized first. Tune only the scalar coefficient `c`, avoiding subtraction, direct multiplication, or penalty-ignoring forms that flatten or invert the ordering. No branching is needed, since the continuous ratio already encodes the trade-off."
+    },
+    {
+      "api_call": 20,
+      "request_seed": 20443475145,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 3015282.8936781595,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 21,
+      "request_seed": 20443475146,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        12
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the ratio form `edge_len_norm / (1.0 + c * penalty_norm)` and tune only the scalar `c`; it preserves the correct monotone trade-off\u2014higher for longer edges, lower for more-penalized ones\u2014so long unpenalized edges are penalized first, whereas worse rules that subtract, multiply directly, or ignore penalty flatten or invert that ordering."
+    },
+    {
+      "api_call": 22,
+      "request_seed": 20443475147,
+      "operator": "crossover",
+      "parents": [
+        0,
+        12
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 23,
+      "request_seed": 20443475148,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the ratio form `edge_len_norm / (1.0 + c * penalty_norm)` as the durable core; it is monotone increasing in length and decreasing in penalty, so long unpenalized edges are penalized first. Tune only the scalar coefficient `c`, avoiding subtraction, direct multiplication, or penalty-ignoring forms that flatten or invert the ordering. No branching is needed, since the continuous ratio already encodes the trade-off."
+    },
+    {
+      "api_call": 24,
+      "request_seed": 20443475149,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 25,
+      "request_seed": 20443475150,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        12
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the ratio form `edge_len_norm / (1.0 + c * penalty_norm)` and tune only the scalar `c`; it is monotone increasing in length and decreasing in penalty, so long unpenalized edges are penalized first, while subtraction, direct multiplication, or penalty-ignoring forms flatten or invert that ordering."
+    },
+    {
+      "api_call": 26,
+      "request_seed": 20443475151,
+      "operator": "crossover",
+      "parents": [
+        0,
+        12
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 27,
+      "request_seed": 20443475152,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the ratio form `edge_len_norm / (1.0 + c * penalty_norm)` as the durable core; it is monotone increasing in length and decreasing in penalty, so long unpenalized edges are penalized first. Tune only the scalar coefficient `c`, avoiding subtraction, direct multiplication, or penalty-ignoring forms that flatten or invert the ordering. No branching is needed, since the continuous ratio already encodes the trade-off."
+    },
+    {
+      "api_call": 28,
+      "request_seed": 20443475153,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 29,
+      "request_seed": 20443475154,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        12
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the ratio form `edge_len_norm / (1.0 + c * penalty_norm)` as the durable core; it is monotone increasing in length and decreasing in penalty, so long unpenalized edges are penalized first. Tune only the scalar coefficient `c`, avoiding subtraction, direct multiplication, or penalty-ignoring forms that flatten or invert the ordering. No branching is needed, since the continuous ratio already encodes the trade-off."
+    },
+    {
+      "api_call": 30,
+      "request_seed": 20443475155,
+      "operator": "crossover",
+      "parents": [
+        0,
+        12
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 31,
+      "request_seed": 20443475156,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the ratio form `edge_len_norm / (1.0 + c * penalty_norm)` as the durable core; it is monotone increasing in length and decreasing in penalty, so long unpenalized edges are penalized first. Tune only the scalar coefficient `c`, avoiding subtraction, direct multiplication, or penalty-ignoring forms that flatten or invert the ordering. No branching is needed, since the continuous ratio already encodes the trade-off."
+    },
+    {
+      "api_call": 32,
+      "request_seed": 20443475157,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 33,
+      "request_seed": 20443475158,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        12
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the ratio form edge_len_norm / (1.0 + c * penalty_norm) as the durable core; it stays monotone increasing in length and decreasing in penalty, so long unpenalized edges are penalized first. Tune only the scalar coefficient c\u20141.5 slightly outperformed 1.0 here\u2014and avoid subtraction, direct multiplication, or penalty-ignoring forms that flatten or invert the ordering. No branching is needed, since the continuous ratio already encodes the trade-off."
+    },
+    {
+      "api_call": 34,
+      "request_seed": 20443475159,
+      "operator": "crossover",
+      "parents": [
+        0,
+        12
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 35,
+      "request_seed": 20443475160,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the ratio form edge_len_norm / (1.0 + c * penalty_norm) as the durable core; it remains monotone increasing in length and decreasing in penalty, so long unpenalized edges are penalized first. Tune only the scalar coefficient c, since 1.5 slightly outperformed 1.0, and avoid subtraction, direct multiplication, or penalty-ignoring forms that flatten or invert the ordering. No branching is needed because the continuous ratio already encodes the trade-off."
+    },
+    {
+      "api_call": 36,
+      "request_seed": 20443475161,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 37,
+      "request_seed": 20443475162,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        12
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the ratio form edge_len_norm / (1.0 + c * penalty_norm); tune only scalar c (1.5 beat 1.0), and avoid subtraction, direct multiplication, or penalty-ignoring forms that flatten or invert the ordering."
+    },
+    {
+      "api_call": 38,
+      "request_seed": 20443475163,
+      "operator": "crossover",
+      "parents": [
+        0,
+        12
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 39,
+      "request_seed": 20443475164,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the ratio form edge_len_norm / (1.0 + c * penalty_norm) as the durable core; it stays monotone increasing in length and decreasing in penalty, so long unpenalized edges are penalized first. Tune only the scalar c, with c around 1.5 slightly better than 1.0; avoid subtraction, direct multiplication, or penalty-ignoring forms that flatten or invert the ordering. No branching is needed because the continuous ratio already encodes the trade-off."
+    },
+    {
+      "api_call": 40,
+      "request_seed": 20443475165,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 41,
+      "request_seed": 20443475166,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        12
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the ratio form edge_len_norm / (1.0 + c * penalty_norm) and tune only the scalar c; c\u22481.5 beat c=1.0, while subtraction, direct multiplication, or penalty-ignoring forms flatten or invert the intended ordering. Actionable insight: increase the penalty weight modestly (try c between 1.5 and 2.0) rather than changing the functional form."
+    },
+    {
+      "api_call": 42,
+      "request_seed": 20443475167,
+      "operator": "crossover",
+      "parents": [
+        0,
+        12
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 3018124.58770801,
+      "status": "accepted"
+    },
+    {
+      "api_call": 43,
+      "request_seed": 20443475168,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the ratio form edge_len_norm / (1.0 + c * penalty_norm) as the durable core: it remains monotone increasing in length and decreasing in penalty, so long unpenalized edges are penalized first. Tune only the scalar c, with c\u22481.5 modestly better than 1.0; avoid subtraction, direct multiplication, or penalty-ignoring forms that flatten or invert the ordering. No branching is needed because the continuous ratio already encodes the trade-off."
+    },
+    {
+      "api_call": 44,
+      "request_seed": 20443475169,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 45,
+      "request_seed": 20443475170,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        42
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the ratio form edge_len_norm / (1.0 + c * penalty_norm) and tune only the scalar c; c\u22481.5 beat c=1.0, while subtraction, direct multiplication, or penalty-ignoring forms flatten or invert the intended ordering. Actionable insight: increase the penalty weight modestly (try c between 1.5 and 2.0) rather than changing the functional form."
+    },
+    {
+      "api_call": 46,
+      "request_seed": 20443475171,
+      "operator": "crossover",
+      "parents": [
+        0,
+        42
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 47,
+      "request_seed": 20443475172,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the ratio form edge_len_norm / (1.0 + c * penalty_norm) as the durable core: monotone increasing in length and decreasing in penalty, so long unpenalized edges are penalized first. Tune only the scalar c, with c\u22481.5 modestly beating 1.0; avoid subtraction, direct multiplication, or penalty-ignoring forms that flatten or invert the ordering. No branching is needed since the continuous ratio already encodes the trade-off."
+    },
+    {
+      "api_call": 48,
+      "request_seed": 20443475173,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 49,
+      "request_seed": 20443475174,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        42
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the ratio form edge_len_norm / (1.0 + c * penalty_norm) and tune only c; modestly raising the penalty weight to c\u22481.5\u20132.0 improves ordering versus c=1.0, while subtraction, direct multiplication, or ignoring penalty flattens or inverts the intended ranking. Actionable insight: nudge c upward within that range rather than changing the functional form."
+    },
+    {
+      "api_call": 50,
+      "request_seed": 20443475175,
+      "operator": "crossover",
+      "parents": [
+        0,
+        42
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 51,
+      "request_seed": 20443475176,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the ratio form edge_len_norm / (1.0 + c * penalty_norm) as the durable core, since it stays monotone increasing in length and decreasing in penalty. Tune only the scalar c, with c\u22481.5 modestly outperforming 1.0; avoid subtraction, direct multiplication, or penalty-ignoring variants that flatten or invert the ranking. No branching is needed because the continuous ratio already encodes the trade-off."
+    },
+    {
+      "api_call": 52,
+      "request_seed": 20443475177,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 53,
+      "request_seed": 20443475178,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        42
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the ratio form edge_len_norm / (1.0 + c * penalty_norm) and tune only the scalar c. Raising c from 1.0 to about 1.5\u20132.0 modestly improves edge ordering, while subtraction, direct multiplication, or ignoring penalty flattens or inverts the intended ranking. Actionable insight: nudge c upward into the 1.5\u20132.0 range rather than changing the functional form."
+    },
+    {
+      "api_call": 54,
+      "request_seed": 20443475179,
+      "operator": "crossover",
+      "parents": [
+        0,
+        42
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 55,
+      "request_seed": 20443475180,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the ratio form edge_len_norm / (1.0 + c * penalty_norm) as the durable core, since it preserves monotone increasing length and decreasing penalty. Tune only the scalar c, with c\u22481.5 modestly outperforming 1.0; avoid subtraction, direct multiplication, or penalty-ignoring variants that flatten or invert the ranking. No branching is needed because the continuous ratio already encodes the trade-off."
+    },
+    {
+      "api_call": 56,
+      "request_seed": 20443475181,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 57,
+      "request_seed": 20443475182,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        42
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the ratio form edge_len_norm / (1.0 + c * penalty_norm) and tune only the scalar c; c\u22481.5\u20132.0 modestly beats 1.0, while subtraction, direct multiplication, or dropping penalty flattens or inverts the ranking. Actionable insight: nudge c upward into the 1.5\u20132.0 range instead of changing the functional form."
+    },
+    {
+      "api_call": 58,
+      "request_seed": 20443475183,
+      "operator": "crossover",
+      "parents": [
+        0,
+        42
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 59,
+      "request_seed": 20443475184,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the ratio form edge_len_norm / (1.0 + c * penalty_norm) as the durable core, since it preserves monotone increasing length and decreasing penalty. Tune only the scalar c, with c\u22481.5\u20132.0 modestly outperforming 1.0; avoid subtraction, direct multiplication, or penalty-ignoring variants that flatten or invert the ranking. No branching is needed because the continuous ratio already encodes the trade-off."
+    },
+    {
+      "api_call": 60,
+      "request_seed": 20443475185,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    }
+  ],
+  "evolution_wall_ms": 91112.52319999039
+}

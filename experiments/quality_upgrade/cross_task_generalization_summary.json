@@ -1,0 +1,61 @@
+{
+  "schema_version": "cross-task-generalization-summary/v1",
+  "shared_mechanisms": {
+    "mechanism_B_zero_api_outer_racing": {
+      "description": "Zero-API short-pilot outer mechanism racing selecting solving skeleton / action space before inner scoring-rule evolution",
+      "api_calls_across_all_9_runs": 0,
+      "format_fallbacks_across_all_9_runs": 0,
+      "cvrp": {
+        "selected": "cvrp_sisr_dual",
+        "structure_gain_abp74_pct": 5.234699245922721,
+        "structure_gain_setx100_pct": 3.159811927800524,
+        "structure_gain_blind120_pct": 3.175196751175341
+      },
+      "tsp": {
+        "selected": "tsp_gls_ils_dual",
+        "structure_gain_tsplib18_pct": 2.047311270141537,
+        "structure_gain_eohs128_pct": 3.5446870962211,
+        "structure_gain_ind72_pct": 2.187525138050247
+      },
+      "obp": {
+        "selected": "obp_open_aware_dimless",
+        "bilevel_racing_ind60_gain_vs_bf_pct": 0.0669008195350393,
+        "bilevel_racing_bimodal_gain_pct": 0.1395977838851848,
+        "bilevel_racing_triplet_gain_pct": 0.1397624039133522
+      }
+    },
+    "mechanism_A_math_excess_and_feedback": {
+      "description": "Dimensionless mathematical excess decomposition + reference-free diagnostic feedback + stagnation-triggered directed restart",
+      "cvrp": {
+        "ours_math_vs_no_math_abp74_pct": 0.4630200624897258,
+        "ours_math_vs_classic_sisr_abp74_pct": 0.4353905149636612,
+        "ours_math_vs_no_math_eohs256_pct": 0.36220311791965787,
+        "ours_math_vs_classic_sisr_eohs256_pct": 0.30027862854131127,
+        "ours_bilevel_vs_no_math_setx100_pct": 0.03385085729494038,
+        "ours_bilevel_vs_no_math_blind120_pct": 0.09895705115969883
+      },
+      "tsp": {
+        "analytical_theorem_b_vs_classic_gls_tsplib18_pct": 0.45368643502384803,
+        "analytical_theorem_b_vs_classic_gls_eohs128_pct": 0.15039163039071746,
+        "analytical_theorem_b_vs_classic_gls_ind72_pct": 0.14928864796982366,
+        "ours_math_vs_classic_gls_eohs128_pct": 0.5713438476345061,
+        "ours_math_vs_no_math_eohs128_pct": 0.2377783986484408,
+        "ours_math_vs_classic_gls_ind72_pct": 0.5095893922682706
+      },
+      "obp": {
+        "open_aware_bilevel_vs_no_math_ind60_pct": 0.0669008195350393,
+        "open_aware_math_vs_no_math_ind60_pct": 0.03902547806211032,
+        "anyfit_no_math_feature_gain_ind60_pct": 0.069130846852878,
+        "bpplib_8x_scale_invariance_ours": "210/210",
+        "bpplib_8x_scale_invariance_upstream_eohs": "0/70"
+      }
+    },
+    "portfolio_budget_split_contrast": {
+      "description": "Why equal-budget 3-rule portfolio (EoH-S) helps fast-saturating TSP GLS+ILS but hurts deep-chain CVRP SISR",
+      "cvrp_eohs_vs_ours_bilevel_setx100_pct": -0.23272734160908934,
+      "cvrp_eohs_vs_ours_math_abp74_pct": -0.3195811885942079,
+      "tsp_eohs_vs_classic_gls_ind72_pct": 0.8637873683021523,
+      "tsp_eohs_vs_classic_gls_eohs128_pct": 0.7158502371097993
+    }
+  }
+}

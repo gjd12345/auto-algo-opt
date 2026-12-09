@@ -1,0 +1,1214 @@
+{
+  "schema_version": "cvrp-v2-evolution/v1",
+  "status": "complete",
+  "method": "native_reevo_cvrp",
+  "seed": 20261124,
+  "mode": "live",
+  "template": "cvrp_parallel_merge_static_v1",
+  "model": "DeepSeek-V4.1-Flash",
+  "dev_suite": "cvrp_v2_dev_30",
+  "dev_manifest_hash": "d4af030edab49d8ed3aaacd9833519b5011029443d5ddaffac580e98b9713b13",
+  "dev_iterations": 120,
+  "request_cap": 100,
+  "eval_workers": 4,
+  "api_calls_used": 100,
+  "live_api_calls": 100,
+  "request_ledger": {
+    "run_id": "native_reevo_cvrp_s20261124",
+    "ledger_path": "C:\\Users\\24294\\Projects\\auto-algo-opt\\experiments\\quality_v2\\cvrp_live\\live\\native_reevo_cvrp_s20261124\\requests.sqlite3",
+    "max_requests": 100,
+    "attempted_requests": 100,
+    "remaining": 0,
+    "rejected_requests": 0,
+    "reconciled_unknown_count": 0,
+    "by_state": {
+      "invalid": 1,
+      "response": 99
+    },
+    "by_purpose": {
+      "I1": 2,
+      "reflect_short": 25,
+      "crossover": 25,
+      "reflect_long": 24,
+      "mutation": 24
+    },
+    "input_tokens": 56357,
+    "output_tokens": 10302,
+    "total_tokens": 66659
+  },
+  "starting_program": "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n",
+  "racing": null,
+  "window_size": null,
+  "windows": [],
+  "events": [
+    {
+      "api_call": 1,
+      "operator": "I1",
+      "parents": [
+        0
+      ],
+      "status": "invalid",
+      "error": "unsafe_call"
+    },
+    {
+      "api_call": 2,
+      "operator": "I1",
+      "parents": [
+        0
+      ],
+      "status": "accepted",
+      "dev_total_tour": 49293.267717992545
+    },
+    {
+      "api_call": 3,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "Compared merge rules: the neutral rule rewards pairs by depot savings, while the demand-product variant adds a small capacity-aware bonus for pairing larger-demand endpoints. The variant is slightly worse overall here, suggesting that raw depot savings dominates and the extra demand term can promote merges that are locally attractive but less compatible with static parallel-merge feasibility.\n\nActionable insight: prioritize endpoint pairs by depot savings first, and only use demand/capacity information as a tie-breaker or penalty when it helps avoid infeasible or poorly balanced merges."
+    },
+    {
+      "api_call": 4,
+      "operator": "crossover",
+      "parents": [
+        0,
+        2
+      ],
+      "status": "accepted",
+      "dev_total_tour": 49247.792080104184
+    },
+    {
+      "api_call": 5,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "Prioritize depot-savings as the primary merge signal, since the neutral rule remains strongest; treat demand/capacity terms only as light tie-breakers or feasibility-aware penalties, not as additive bonuses that can override savings."
+    },
+    {
+      "api_call": 6,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 7,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "Prioritize endpoint pairs by depot savings, since the neutral savings rule outperformed the demand-product variant; use demand/capacity only as a light feasibility-aware tie-breaker or penalty, never as an additive bonus that can override savings."
+    },
+    {
+      "api_call": 8,
+      "operator": "crossover",
+      "parents": [
+        0,
+        2
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 49195.49213299111
+    },
+    {
+      "api_call": 9,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "Use depot savings (d[0,i] + d[0,j] \u2212 d[i,j]) as the dominant merge score, matching the strongest neutral behavior. Add only a small demand/capacity feasibility-aware correction or tie-breaker, not an additive demand-product bonus, so endpoint pairs with better routing savings remain prioritized."
+    },
+    {
+      "api_call": 10,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 11,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "The better rule is the neutral depot-savings score, while the worse rule adds an unconditional demand-product bonus that can override routing savings and misprioritize endpoint pairs. Actionable insight: keep depot savings dominant and use demand/capacity only as a small feasibility-aware tie-breaker or penalty, never as an additive bonus."
+    },
+    {
+      "api_call": 12,
+      "operator": "crossover",
+      "parents": [
+        0,
+        2
+      ],
+      "status": "accepted",
+      "dev_total_tour": 49199.80621928781
+    },
+    {
+      "api_call": 13,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "The neutral depot-savings rule is the strongest and should remain the core score: `distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]`. The demand-product additive bonus in the worse variant is harmful because it can dominate routing savings and misrank feasible endpoint pairs. For this static parallel-merge construction, prioritize feasible pair selection by keeping depot savings dominant and, if any demand/capacity term is used, make it only a very small feasibility-aware tie-breaker or penalty rather than a bonus that can override the routing gain."
+    },
+    {
+      "api_call": 14,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 15,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "The better rule is the neutral depot-savings score, `d[0,i] + d[0,j] - d[i,j]`, which directly measures the routing benefit of merging endpoints i and j through the depot. The worse rule adds an unconditional bonus `demands[i]*demands[j]/capacity`, which is not feasibility-aware (it ignores whether combined demand fits capacity) and can override genuine routing savings, misprioritizing endpoint pairs. Actionable insight: for static parallel-merge CVRP construction, keep depot savings as the dominant term and, if incorporating demand/capacity at all, use it only as a small feasibility-aware tie-breaker or penalty\u2014never as an additive bonus that can dominate the routing gain."
+    },
+    {
+      "api_call": 16,
+      "operator": "crossover",
+      "parents": [
+        0,
+        2
+      ],
+      "status": "accepted",
+      "dev_total_tour": 49194.38360806536
+    },
+    {
+      "api_call": 17,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "The evidence consistently favors the neutral depot-savings score, `d[0,i] + d[0,j] - d[i,j]`, as the core merge priority because it directly captures the routing benefit of joining endpoints through the depot. The demand-product additive bonus is harmful: it is not feasibility-aware and can dominate genuine savings, misranking pairs. For this static parallel-merge CVRP construction, keep depot savings dominant; if demand/capacity is used at all, restrict it to a very small feasibility-aware tie-breaker or penalty, never an additive bonus that can override routing gain."
+    },
+    {
+      "api_call": 18,
+      "operator": "mutation",
+      "parents": [
+        16
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 19,
+      "operator": "reflect_short",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "The better merge rule is the neutral depot-savings score, `d[0,i] + d[0,j] - d[i,j]`, which directly quantifies the routing benefit of merging endpoints i and j through the depot. The worse rule adds an unconditional bonus `demands[i] * demands[j] / capacity`; this term is not feasibility-aware\u2014it ignores whether the combined demand fits capacity\u2014and can override genuine routing savings, misprioritizing pairs. Actionable insight: in static parallel-merge CVRP construction, keep depot savings as the dominant term and, if demand/capacity is used at all, apply it only as a small feasibility-aware tie-breaker or penalty, never as an additive bonus that can dominate the routing gain."
+    },
+    {
+      "api_call": 20,
+      "operator": "crossover",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 21,
+      "operator": "reflect_long",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "The neutral depot-savings score `d[0,i] + d[0,j] - d[i,j]` is the correct dominant term for prioritizing feasible endpoint pairs in static parallel-merge CVRP construction, since it directly measures the routing benefit of merging through the depot. The demand-product additive bonus `demands[i] * demands[j] / capacity` is harmful: it is not feasibility-aware, ignores whether combined demand fits capacity, and can override genuine routing savings, misranking pairs. If demand/capacity is used at all, it should appear only as a very small feasibility-aware tie-breaker or penalty (e.g., a tiny bonus scaled by remaining capacity `capacity - demands[i] - demands[j]`), never as an additive term large enough to dominate depot savings."
+    },
+    {
+      "api_call": 22,
+      "operator": "mutation",
+      "parents": [
+        16
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 49195.49213299111
+    },
+    {
+      "api_call": 23,
+      "operator": "reflect_short",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "The neutral depot-savings rule is better; the demand-product bonus is worse. The neutral score `d[0,i] + d[0,j] - d[i,j]` directly measures the routing benefit of merging endpoints through the depot, so it ranks pairs by actual savings. The demand-product term `demands[i] * demands[j] / capacity` is not feasibility-aware: it ignores whether the combined demand fits capacity, and because it can be large relative to depot savings, it can override genuine routing gains and misprioritize endpoint pairs. Actionable insight: in static parallel-merge CVRP construction, keep depot savings as the dominant term and use demand/capacity only as a small feasibility-aware tie-breaker or penalty (e.g., scaled by remaining capacity `capacity - demands[i] - demands[j]`), never as an additive bonus that can dominate the routing benefit."
+    },
+    {
+      "api_call": 24,
+      "operator": "crossover",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 49194.38360806536
+    },
+    {
+      "api_call": 25,
+      "operator": "reflect_long",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "Keep depot savings `d[0,i] + d[0,j] - d[i,j]` as the dominant ranking signal for static parallel-merge CVRP, since it directly captures the routing benefit of merging endpoints through the depot. Do not add a demand-product bonus like `demands[i] * demands[j] / capacity`, because it is not feasibility-aware and can override genuine savings. If demand or capacity is used, use it only as a very small feasibility-aware tie-breaker or penalty, such as a tiny term scaled by remaining capacity `capacity - demands[i] - demands[j]`, never large enough to dominate depot savings."
+    },
+    {
+      "api_call": 26,
+      "operator": "mutation",
+      "parents": [
+        16
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 49195.49213299111
+    },
+    {
+      "api_call": 27,
+      "operator": "reflect_short",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "The better rule is the neutral depot-savings score, `d[0,i] + d[0,j] - d[i,j]`; the worse rule adds a demand-product bonus, `demands[i] * demands[j] / capacity`. Depot savings directly ranks endpoint pairs by the routing benefit of merging them through the depot, so it is the right dominant signal for static parallel-merge CVRP. The demand-product bonus is not feasibility-aware: it ignores whether the combined demand fits capacity and can grow large enough to override real savings, misprioritizing pairs. Actionable insight: keep depot savings dominant and, if demand/capacity is used at all, include it only as a tiny feasibility-aware tie-breaker or penalty, e.g. scaled by remaining capacity `capacity - demands[i] - demands[j]`, never as an additive bonus that can dominate routing benefit."
+    },
+    {
+      "api_call": 28,
+      "operator": "crossover",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 49194.38360806536
+    },
+    {
+      "api_call": 29,
+      "operator": "reflect_long",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "Keep depot savings `d[0,i] + d[0,j] - d[i,j]` as the dominant signal for static parallel-merge CVRP, since it directly ranks endpoint pairs by routing benefit. Do not add a demand-product bonus such as `demands[i] * demands[j] / capacity`, because it is not feasibility-aware and can override genuine savings. If demand/capacity is used, include it only as a very small feasibility-aware tie-breaker or penalty, e.g. scaled by remaining capacity `capacity - demands[i] - demands[j]`, never large enough to dominate depot savings."
+    },
+    {
+      "api_call": 30,
+      "operator": "mutation",
+      "parents": [
+        16
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 31,
+      "operator": "reflect_short",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "The better rule is the neutral depot-savings score, `d[0,i] + d[0,j] - d[i,j]`, which directly ranks endpoint pairs by the routing benefit of merging them through the depot. The worse rule adds a demand-product bonus `demands[i] * demands[j] / capacity`, which is not feasibility-aware: it ignores whether the combined demand fits capacity and can grow large enough to override genuine savings, misprioritizing pairs. Actionable insight: keep depot savings dominant and, if demand/capacity is used at all, include it only as a tiny feasibility-aware tie-breaker or penalty, e.g. scaled by remaining capacity `capacity - demands[i] - demands[j]`, never as an additive bonus that can dominate routing benefit."
+    },
+    {
+      "api_call": 32,
+      "operator": "crossover",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 33,
+      "operator": "reflect_long",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "Keep depot savings `d[0,i] + d[0,j] - d[i,j]` as the dominant ranking signal for static parallel-merge CVRP, since it directly measures the routing benefit of merging endpoint pairs. Avoid the demand-product bonus `demands[i] * demands[j] / capacity`, as it is not feasibility-aware and can override genuine savings. If demand/capacity is used, include it only as a very small feasibility-aware tie-breaker or penalty, such as scaled by remaining capacity `capacity - demands[i] - demands[j]`, and never large enough to dominate depot savings."
+    },
+    {
+      "api_call": 34,
+      "operator": "mutation",
+      "parents": [
+        16
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 35,
+      "operator": "reflect_short",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "The better rule is the neutral depot-savings score `d[0,i] + d[0,j] - d[i,j]`, which directly ranks merges by their routing benefit and stays feasibility-agnostic only in a harmless way. The worse rule adds `demands[i] * demands[j] / capacity`, an additive demand-product bonus that is not feasibility-aware: it can grow large enough to override genuine savings and misprioritize pairs whose combined demand may not even fit capacity. Actionable insight: keep depot savings dominant and, if demand/capacity is used, include it only as a tiny feasibility-aware term scaled by remaining capacity `capacity - demands[i] - demands[j]`, never as a bonus that can dominate routing benefit."
+    },
+    {
+      "api_call": 36,
+      "operator": "crossover",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 37,
+      "operator": "reflect_long",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "Keep depot savings `d[0,i] + d[0,j] - d[i,j]` as the dominant term, since it directly ranks feasible endpoint pairs by routing benefit. Avoid the demand-product bonus `demands[i] * demands[j] / capacity`, which is not feasibility-aware and can override true savings. If using demand/capacity, add only a tiny feasibility-aware term scaled by remaining capacity `capacity - demands[i] - demands[j]`, never enough to dominate depot savings."
+    },
+    {
+      "api_call": 38,
+      "operator": "mutation",
+      "parents": [
+        16
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 39,
+      "operator": "reflect_short",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "The better rule is the neutral depot-savings score `d[0,i] + d[0,j] - d[i,j]`, which ranks merges purely by routing benefit. The worse rule adds `demands[i] * demands[j] / capacity`, a demand-product bonus that is not feasibility-aware and can grow large enough to override true savings, misprioritizing pairs whose combined demand may not fit capacity. Actionable insight: keep depot savings dominant and, if demand/capacity is used, include it only as a tiny feasibility-aware term scaled by remaining capacity `capacity - demands[i] - demands[j]`, never as a bonus that can dominate routing benefit."
+    },
+    {
+      "api_call": 40,
+      "operator": "crossover",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 41,
+      "operator": "reflect_long",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "Keep depot savings `d[0,i] + d[0,j] - d[i,j]` as the dominant score for feasible endpoint pairs, and add only a tiny feasibility-aware tie-breaker based on remaining capacity `capacity - demands[i] - demands[j]`. Avoid demand-product bonuses such as `demands[i] * demands[j] / capacity`, since they are not feasibility-aware and can override true routing savings."
+    },
+    {
+      "api_call": 42,
+      "operator": "mutation",
+      "parents": [
+        16
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 43,
+      "operator": "reflect_short",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "The better merge rule is the neutral depot-savings score, `d[0,i] + d[0,j] - d[i,j]`, which prioritizes feasible endpoint pairs purely by routing benefit. The worse rule adds `demands[i] * demands[j] / capacity`, a demand-product bonus that is not feasibility-aware and can grow large enough to override true savings, misprioritizing pairs whose combined demand may not fit capacity. Actionable insight: keep depot savings dominant and, if demand/capacity is used, include it only as a tiny feasibility-aware term scaled by remaining capacity `capacity - demands[i] - demands[j]`, never as a bonus that can dominate routing benefit."
+    },
+    {
+      "api_call": 44,
+      "operator": "crossover",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 45,
+      "operator": "reflect_long",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "Use the neutral depot-savings score as the core: `d[0,i] + d[0,j] - d[i,j]` is the right static parallel-merge priority because it ranks endpoint pairs by actual routing benefit and remains feasibility-oriented when candidate pairs are already valid. The failed demand-product bonus `demands[i] * demands[j] / capacity` is not feasibility-aware and can dominate savings, so it should be excluded. If any demand/capacity signal is needed, keep it strictly subordinate and feasibility-aware, using only a tiny term proportional to remaining capacity `capacity - demands[i] - demands[j]`; otherwise return depot savings unchanged."
+    },
+    {
+      "api_call": 46,
+      "operator": "mutation",
+      "parents": [
+        16
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 47,
+      "operator": "reflect_short",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "The better merge rule is the neutral depot-savings score, `d[0,i] + d[0,j] - d[i,j]`, because it ranks candidate endpoint pairs by actual routing benefit and stays aligned with feasibility when pairs are already valid. The worse rule adds `demands[i] * demands[j] / capacity`, a demand-product bonus that is not feasibility-aware and can dominate true savings, misprioritizing pairs whose combined demand may exceed capacity. Actionable insight: keep depot savings dominant, and if demand/capacity is used at all, add only a tiny feasibility-aware term scaled by remaining capacity `capacity - demands[i] - demands[j]`, never a bonus large enough to override routing benefit."
+    },
+    {
+      "api_call": 48,
+      "operator": "crossover",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 49,
+      "operator": "reflect_long",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "Keep depot savings `d[0,i] + d[0,j] - d[i,j]` as the dominant merge score, since it directly ranks feasible endpoint pairs by routing benefit. Exclude the demand-product bonus `demands[i] * demands[j] / capacity`, as it is not feasibility-aware and can override true savings. If incorporating demand/capacity at all, add only a very small subordinate term based on remaining capacity `capacity - demands[i] - demands[j]`; otherwise return depot savings unchanged."
+    },
+    {
+      "api_call": 50,
+      "operator": "mutation",
+      "parents": [
+        16
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 51,
+      "operator": "reflect_short",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "The better rule is the neutral depot-savings score, `d[0,i] + d[0,j] - d[i,j]`, because it directly ranks endpoint pairs by routing benefit and remains feasible-aligned for valid pairs. The worse rule adds a demand-product bonus, `demands[i] * demands[j] / capacity`, which is not feasibility-aware and can override true savings, misprioritizing pairs even when combined demand may exceed capacity. Actionable insight: keep depot savings dominant; if demand/capacity is used, add only a tiny subordinate term based on remaining capacity `capacity - demands[i] - demands[j]`, never a bonus large enough to override routing benefit."
+    },
+    {
+      "api_call": 52,
+      "operator": "crossover",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 53,
+      "operator": "reflect_long",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "Use depot savings `d[0,i] + d[0,j] - d[i,j]` as the dominant score for feasible endpoint pairs, since it directly captures routing benefit and is well aligned with static parallel-merge construction. Do not use a demand-product bonus like `demands[i] * demands[j] / capacity`, because it is not feasibility-aware and can override true savings. If demand/capacity is included, keep it strictly subordinate with a tiny remaining-capacity term `capacity - demands[i] - demands[j]`; otherwise return depot savings unchanged."
+    },
+    {
+      "api_call": 54,
+      "operator": "mutation",
+      "parents": [
+        16
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 55,
+      "operator": "reflect_short",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "The better rule is the neutral depot-savings score, `d[0,i] + d[0,j] - d[i,j]`, since it ranks endpoint pairs directly by routing benefit and stays feasibility-aligned for valid pairs. The worse rule adds a demand-product bonus, `demands[i] * demands[j] / capacity`, which is not feasibility-aware and can override true savings, misprioritizing pairs even when combined demand risks exceeding capacity. Actionable insight: keep depot savings dominant; if demand/capacity is used, add only a tiny subordinate remaining-capacity term `capacity - demands[i] - demands[j]`, never a bonus large enough to override routing benefit."
+    },
+    {
+      "api_call": 56,
+      "operator": "crossover",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 49194.38360806536
+    },
+    {
+      "api_call": 57,
+      "operator": "reflect_long",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "Keep depot savings `d[0,i] + d[0,j] - d[i,j]` as the dominant term for feasible endpoint pairs, since it directly measures routing benefit and best supports static parallel-merge construction. Do not use a demand-product bonus such as `demands[i] * demands[j] / capacity`, because it is not feasibility-aware and can override true savings. If capacity information is included, add only a tiny subordinate remaining-capacity term `capacity - demands[i] - demands[j]`, never enough to overturn depot savings; otherwise return depot savings unchanged."
+    },
+    {
+      "api_call": 58,
+      "operator": "mutation",
+      "parents": [
+        16
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 59,
+      "operator": "reflect_short",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "The better merge rule is the neutral depot-savings score, `d[0,i] + d[0,j] - d[i,j]`, because it ranks endpoint pairs by actual routing benefit while remaining feasibility-aligned for valid pairs. The worse rule adds a demand-product bonus, `demands[i] * demands[j] / capacity`, which is not feasibility-aware: it can override genuine savings and misprioritize pairs whose combined demand risks exceeding capacity. Actionable insight: keep depot savings dominant, and if capacity is used at all, add only a tiny subordinate remaining-capacity term `capacity - demands[i] - demands[j]`, never large enough to overturn routing benefit."
+    },
+    {
+      "api_call": 60,
+      "operator": "crossover",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 61,
+      "operator": "reflect_long",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "Keep depot savings `d[0,i] + d[0,j] - d[i,j]` as the dominant ranking signal for feasible endpoint pairs, since it directly measures routing benefit in static parallel-merge construction. Do not add a demand-product bonus like `demands[i] * demands[j] / capacity`, because it is not feasibility-aware and can overturn genuine savings. If capacity is used, include only a tiny subordinate remaining-capacity term `capacity - demands[i] - demands[j]`, never strong enough to override depot savings; otherwise return depot savings alone."
+    },
+    {
+      "api_call": 62,
+      "operator": "mutation",
+      "parents": [
+        16
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 49194.38360806536
+    },
+    {
+      "api_call": 63,
+      "operator": "reflect_short",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "The neutral depot-savings rule is better: it ranks merges by actual routing benefit, while the demand-product bonus can overturn genuine savings and ignore combined-demand feasibility. Actionable insight: keep `d[0,i] + d[0,j] - d[i,j]` dominant, and add only a tiny subordinate remaining-capacity term `capacity - demands[i] - demands[j]` if capacity must be used."
+    },
+    {
+      "api_call": 64,
+      "operator": "crossover",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 65,
+      "operator": "reflect_long",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "Keep depot savings `d[0,i] + d[0,j] - d[i,j]` as the dominant signal for ranking feasible endpoint pairs in static parallel-merge construction. Avoid the demand-product bonus `demands[i] * demands[j] / capacity`, since it can overturn genuine routing savings and is not feasibility-aware. If capacity must be reflected, add only a tiny subordinate remaining-capacity term `capacity - demands[i] - demands[j]`, small enough never to override depot savings; otherwise return depot savings alone."
+    },
+    {
+      "api_call": 66,
+      "operator": "mutation",
+      "parents": [
+        16
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 49195.49213299111
+    },
+    {
+      "api_call": 67,
+      "operator": "reflect_short",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "Keep depot savings `d[0,i] + d[0,j] - d[i,j]` dominant for ranking feasible endpoint pairs in static parallel-merge construction. The demand-product bonus `demands[i] * demands[j] / capacity` is worse because it can overturn genuine routing savings and is not feasibility-aware. Actionable insight: if capacity must be reflected, add only a tiny subordinate remaining-capacity term `capacity - demands[i] - demands[j]`, small enough never to override depot savings; otherwise return depot savings alone."
+    },
+    {
+      "api_call": 68,
+      "operator": "crossover",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 69,
+      "operator": "reflect_long",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "The two parents agree on the core signal: depot savings `d[0,i] + d[0,j] - d[i,j]` must dominate ranking of feasible endpoint pairs. Parent 16\u2019s small remaining-capacity bonus (`0.001 * (capacity - demands[i] - demands[j])`) is acceptable only as a tie-breaker, since it is feasibility-aware and cannot plausibly override depot savings. Parent 2\u2019s demand-product bonus `demands[i] * demands[j] / capacity` should be rejected: it is not feasibility-aware and can invert genuine routing savings. Consolidation: use depot savings as the primary score, optionally plus a tiny subordinate remaining-capacity term; avoid the demand-product bonus entirely."
+    },
+    {
+      "api_call": 70,
+      "operator": "mutation",
+      "parents": [
+        16
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 71,
+      "operator": "reflect_short",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "Depot savings `distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]` should remain the dominant ranking signal for feasible endpoint pairs in static parallel-merge construction. The better merge rule is depot savings alone, or depot savings plus a tiny feasibility-aware tie-breaker such as `0.001 * (capacity - demands[i_idx] - demands[j_idx])`; the worse rule is adding a demand-product bonus like `demands[i_idx] * demands[j_idx] / capacity`, because it is not feasibility-aware and can overturn genuine routing savings. Actionable insight: use depot savings as the primary score and include only a very small remaining-capacity term if a feasibility tie-breaker is desired."
+    },
+    {
+      "api_call": 72,
+      "operator": "crossover",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 73,
+      "operator": "reflect_long",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "Use depot savings `distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]` as the dominant score for feasible endpoint pairs. Optionally add only a tiny feasibility tie-breaker `0.001 * (capacity - demands[i_idx] - demands[j_idx])`; reject the demand-product bonus because it can override genuine routing savings and is not feasibility-aware."
+    },
+    {
+      "api_call": 74,
+      "operator": "mutation",
+      "parents": [
+        16
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 75,
+      "operator": "reflect_short",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "Depot savings should stay the primary ranking signal for feasible endpoint pairs. The better merge rule is depot savings plus a tiny feasibility tie-breaker, e.g. `+ 0.001 * (capacity - demands[i_idx] - demands[j_idx])`; the worse rule is adding `demands[i_idx] * demands[j_idx] / capacity`, since that demand-product bonus can override genuine routing savings and is not feasibility-aware. Actionable insight: rank by depot savings first, and only use a very small remaining-capacity term to break ties among feasible pairs."
+    },
+    {
+      "api_call": 76,
+      "operator": "crossover",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 77,
+      "operator": "reflect_long",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "The feasible-pair construction should rank candidates primarily by depot savings, since that is the genuine routing benefit of merging endpoints i and j. The strongest static rule is therefore depot savings plus only a very small feasibility tie-breaker based on remaining capacity, e.g. `distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx] + 0.001 * (capacity - demands[i_idx] - demands[j_idx])`. This preserves savings as the dominant signal while gently favoring pairs that leave more residual capacity among otherwise similar merges. The demand-product bonus `demands[i_idx] * demands[j_idx] / capacity` should be rejected: it is not feasibility-aware and can promote high-demand pairs even when their routing savings are inferior, distorting the merge order. Thus the consolidated guidance is to keep depot savings dominant and use only a tiny remaining-capacity term as a tie-breaker for feasible endpoint pairs."
+    },
+    {
+      "api_call": 78,
+      "operator": "mutation",
+      "parents": [
+        16
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 79,
+      "operator": "reflect_short",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "Depot savings should remain the dominant merge signal; adding a tiny remaining-capacity tie-breaker improves feasible endpoint ranking, while a demand-product bonus can distort it by rewarding high-demand pairs even when routing savings are worse. Actionable insight: rank by depot savings first, then use only `0.001 * (capacity - demands[i_idx] - demands[j_idx])` to break near-ties among feasible pairs."
+    },
+    {
+      "api_call": 80,
+      "operator": "crossover",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 81,
+      "operator": "reflect_long",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "The evidence supports keeping depot savings as the dominant merge signal and using only a very small feasibility-aware tie-breaker. Parent 16\u2019s rule\u2014depot savings plus `0.001 * (capacity - demands[i_idx] - demands[j_idx])`\u2014is the right consolidated form: it preserves the genuine routing benefit of merging endpoints while gently favoring pairs that leave more residual capacity among otherwise similar feasible merges. Parent 2\u2019s demand-product term is rejected because it is not feasibility-aware and can reward high-demand pairs even when their savings are inferior, distorting the static parallel-merge ordering."
+    },
+    {
+      "api_call": 82,
+      "operator": "mutation",
+      "parents": [
+        16
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 83,
+      "operator": "reflect_short",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "The better rule is Parent 16: it keeps depot savings dominant and adds only a tiny feasibility-aware tie-breaker, `0.001 * (capacity - demands[i_idx] - demands[j_idx])`, so near-equal savings favor merges that leave more residual capacity. The worse rule is Parent 2: its demand-product term `demands[i_idx] * demands[j_idx] / capacity` is not feasibility-aware and can reward high-demand pairs even when their routing savings are inferior, distorting static parallel-merge ordering. Actionable insight: rank candidate endpoint pairs primarily by depot savings, then break near-ties using only the small remaining-capacity margin among feasible pairs."
+    },
+    {
+      "api_call": 84,
+      "operator": "crossover",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 85,
+      "operator": "reflect_long",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "The consolidated reflection is that depot savings should remain the dominant merge signal, with feasibility used only as a very small tie-breaker among feasible endpoint pairs. Parent 16 is the better rule: it preserves the routing benefit of merging while gently favoring pairs that leave more residual capacity via `0.001 * (capacity - demands[i_idx] - demands[j_idx])`. Parent 2\u2019s demand-product term is rejected because it is not feasibility-aware and can reward high-demand pairs even when their savings are inferior, distorting static parallel-merge ordering. For `reflect_long`, keep the feasible-pair focus: rank primarily by depot savings, then break near-ties using only the small remaining-capacity margin."
+    },
+    {
+      "api_call": 86,
+      "operator": "mutation",
+      "parents": [
+        16
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 87,
+      "operator": "reflect_short",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "Rank candidate endpoint pairs primarily by depot savings, then break near-ties with a very small feasibility margin; Parent 16 is better because its `0.001 * (capacity - demands[i_idx] - demands[j_idx])` tie-breaker favors feasible pairs with more residual capacity, whereas Parent 2\u2019s demand-product term is not feasibility-aware and can distort static parallel-merge ordering by rewarding high-demand pairs despite inferior savings."
+    },
+    {
+      "api_call": 88,
+      "operator": "crossover",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 89,
+      "operator": "reflect_long",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "Rank candidate endpoint pairs primarily by depot savings, then break near-ties with a very small feasibility margin. Parent 16 is better because its `0.001 * (capacity - demands[i_idx] - demands[j_idx])` tie-breaker favors feasible pairs with more residual capacity, whereas Parent 2\u2019s demand-product term is not feasibility-aware and can distort static parallel-merge ordering by rewarding high-demand pairs despite inferior savings. For `reflect_long`, keep the feasible-pair focus: rank primarily by depot savings, then break near-ties using only the small remaining-capacity margin."
+    },
+    {
+      "api_call": 90,
+      "operator": "mutation",
+      "parents": [
+        16
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 91,
+      "operator": "reflect_short",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "Rank feasible endpoint pairs primarily by depot savings, then break near-ties with a very small remaining-capacity margin. Parent 16 is better: its `0.001 * (capacity - demands[i_idx] - demands[j_idx])` tie-breaker is feasibility-aware and preserves static parallel-merge ordering, while Parent 2\u2019s demand-product term can reward high-demand pairs despite inferior savings. Actionable insight: keep the depot-savings score dominant and use only the tiny residual-capacity term as a feasibility-preserving tie-breaker."
+    },
+    {
+      "api_call": 92,
+      "operator": "crossover",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 93,
+      "operator": "reflect_long",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "Rank feasible endpoint pairs primarily by depot savings, then break near-ties with a very small remaining-capacity margin. Parent 16 is better because its `0.001 * (capacity - demands[i_idx] - demands[j_idx])` tie-breaker is feasibility-aware and preserves static parallel-merge ordering, while Parent 2\u2019s demand-product term can reward high-demand pairs despite inferior savings. Keep the depot-savings score dominant and use only the tiny residual-capacity term as a feasibility-preserving tie-breaker."
+    },
+    {
+      "api_call": 94,
+      "operator": "mutation",
+      "parents": [
+        16
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 49194.38360806536
+    },
+    {
+      "api_call": 95,
+      "operator": "reflect_short",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "Parent 16 is better: it keeps the classic Clarke-Wright depot-savings term dominant and adds only a tiny feasibility-aware tie-breaker, `0.001 * (capacity - demands[i_idx] - demands[j_idx])`, which nudges the static parallel-merge construction toward pairs that leave more residual capacity without overriding savings. Parent 2 is worse because its `demands[i_idx] * demands[j_idx] / capacity` term can materially reward high-demand pairs even when their depot savings are inferior, distorting merge priority. Actionable insight: preserve the depot-savings score as the primary signal and use only a very small residual-capacity margin as a feasibility-preserving tie-breaker."
+    },
+    {
+      "api_call": 96,
+      "operator": "crossover",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 97,
+      "operator": "reflect_long",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "Prioritize Clarke-Wright depot savings as the dominant merge score, then add only a very small feasibility-aware tie-breaker based on remaining capacity after combining the two endpoint demands. This preserves static parallel-merge ordering while gently favoring feasible pairs that leave more residual capacity, avoiding the distortion caused by demand-product rewards."
+    },
+    {
+      "api_call": 98,
+      "operator": "mutation",
+      "parents": [
+        16
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 99,
+      "operator": "reflect_short",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "reflected",
+      "reflection": "Parent 16 is better: it keeps Clarke-Wright depot savings as the dominant signal and adds only a tiny residual-capacity tie-breaker, `0.001 * (capacity - demands[i_idx] - demands[j_idx])`, which gently favors pairs leaving more room without overriding savings. Parent 2 is worse because `demands[i_idx] * demands[j_idx] / capacity` can materially reward high-demand pairs even when their depot savings are inferior, distorting merge priority. Actionable insight: preserve depot savings as the primary score and use only a very small feasibility margin as a tie-breaker."
+    },
+    {
+      "api_call": 100,
+      "operator": "crossover",
+      "parents": [
+        16,
+        2
+      ],
+      "status": "duplicate"
+    }
+  ],
+  "incumbent": {
+    "program": "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    depot_savings = distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n    combined_demand = demands[i_idx] + demands[j_idx]\n    feasibility_margin = capacity - combined_demand\n    return depot_savings + 0.001 * feasibility_margin\n",
+    "request": 16,
+    "dev_total_tour": 49194.38360806536,
+    "dev_tour_vector": [
+      624.4818373156618,
+      364.3800146683376,
+      1340.885467696621,
+      421.3140539863238,
+      803.6723176069875,
+      458.6915192164699,
+      1583.579367049868,
+      609.6212115021272,
+      1091.7813669103823,
+      811.7207796930385,
+      1552.342731163219,
+      858.3393185938623,
+      1424.7885985243945,
+      686.7836996729086,
+      2315.767938287948,
+      1589.3467331882703,
+      2199.9832752628577,
+      761.0939060028929,
+      4207.596431273761,
+      925.3668910991861,
+      1799.8890618075216,
+      966.3639062506548,
+      4434.920575054438,
+      1728.9302211563295,
+      1983.6238402689776,
+      855.3062113051134,
+      5801.096436339661,
+      2204.1464921465913,
+      3055.065155358057,
+      1733.504249662892
+    ]
+  },
+  "dev_elites": [
+    {
+      "program": "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    depot_savings = distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n    combined_demand = demands[i_idx] + demands[j_idx]\n    feasibility_margin = capacity - combined_demand\n    return depot_savings + 0.001 * feasibility_margin\n",
+      "request": 16,
+      "dev_total_tour": 49194.38360806536,
+      "dev_tour_vector": [
+        624.4818373156618,
+        364.3800146683376,
+        1340.885467696621,
+        421.3140539863238,
+        803.6723176069875,
+        458.6915192164699,
+        1583.579367049868,
+        609.6212115021272,
+        1091.7813669103823,
+        811.7207796930385,
+        1552.342731163219,
+        858.3393185938623,
+        1424.7885985243945,
+        686.7836996729086,
+        2315.767938287948,
+        1589.3467331882703,
+        2199.9832752628577,
+        761.0939060028929,
+        4207.596431273761,
+        925.3668910991861,
+        1799.8890618075216,
+        966.3639062506548,
+        4434.920575054438,
+        1728.9302211563295,
+        1983.6238402689776,
+        855.3062113051134,
+        5801.096436339661,
+        2204.1464921465913,
+        3055.065155358057,
+        1733.504249662892
+      ]
+    },
+    {
+      "program": "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n",
+      "request": 0,
+      "dev_total_tour": 49195.49213299111,
+      "dev_tour_vector": [
+        624.4818373156618,
+        364.3800146683376,
+        1340.885467696621,
+        421.3140539863238,
+        803.6723176069875,
+        458.6915192164699,
+        1583.579367049868,
+        609.6212115021272,
+        1091.7813669103823,
+        811.7207796930385,
+        1552.342731163219,
+        858.3393185938623,
+        1424.7885985243945,
+        686.7836996729086,
+        2315.767938287948,
+        1589.3467331882703,
+        2199.9832752628577,
+        762.1756875370312,
+        4207.596431273761,
+        925.3668910991861,
+        1800.3500769422064,
+        970.421741739244,
+        4434.920575054438,
+        1728.866410472632,
+        1983.6238402689776,
+        855.3062113051134,
+        5801.042729985146,
+        2204.159617393023,
+        3055.065155358057,
+        1729.1165342230188
+      ]
+    },
+    {
+      "program": "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    depot_savings = distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n    load_ratio = (demands[i_idx] + demands[j_idx]) / capacity\n    feasibility_penalty = load_ratio * load_ratio\n    return depot_savings - feasibility_penalty\n",
+      "request": 12,
+      "dev_total_tour": 49199.80621928781,
+      "dev_tour_vector": [
+        624.4818373156618,
+        364.3800146683376,
+        1340.885467696621,
+        421.3140539863238,
+        803.6723176069875,
+        458.6915192164699,
+        1583.579367049868,
+        609.6212115021272,
+        1091.7813669103823,
+        811.7207796930385,
+        1552.342731163219,
+        858.3393185938623,
+        1424.7885985243945,
+        686.7836996729086,
+        2315.767938287948,
+        1589.3467331882703,
+        2201.2687642155533,
+        762.7047305420062,
+        4207.596431273761,
+        925.3668910991861,
+        1799.8890618075216,
+        966.3639062506548,
+        4434.920575054438,
+        1730.2884901852858,
+        1983.6238402689776,
+        855.3062113051134,
+        5802.02941471145,
+        2204.1464921465913,
+        3055.065155358057,
+        1733.739299992798
+      ]
+    },
+    {
+      "program": "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx] - (demands[i_idx] + demands[j_idx]) / capacity\n",
+      "request": 4,
+      "dev_total_tour": 49247.792080104184,
+      "dev_tour_vector": [
+        624.4818373156618,
+        364.3800146683376,
+        1340.885467696621,
+        421.3140539863238,
+        801.8942730607587,
+        458.6915192164699,
+        1583.579367049868,
+        609.1778432750252,
+        1091.7813669103823,
+        812.2878995197584,
+        1555.4914917570134,
+        911.5358607679021,
+        1424.3401792014715,
+        686.102731934938,
+        2315.815030084662,
+        1590.2186327622676,
+        2206.574814564123,
+        761.5481217117934,
+        4197.273408772965,
+        924.9844950178377,
+        1790.73274828926,
+        966.6739941336567,
+        4447.592896141098,
+        1723.3404493431506,
+        1984.1266317993657,
+        855.4523230852789,
+        5802.02941471145,
+        2202.983827987906,
+        3055.065155358057,
+        1737.4362299807792
+      ]
+    },
+    {
+      "program": "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx] + demands[i_idx] * demands[j_idx] / capacity\n",
+      "request": 2,
+      "dev_total_tour": 49293.267717992545,
+      "dev_tour_vector": [
+        624.4818373156618,
+        364.79110136642123,
+        1381.9489476743524,
+        429.5141446532976,
+        803.6723176069875,
+        454.79483378568654,
+        1576.5479788134528,
+        613.9318916273007,
+        1089.635739223849,
+        802.6734508847154,
+        1552.7802887491134,
+        861.4318909668772,
+        1424.7885985243945,
+        681.6411936466535,
+        2311.8299381542174,
+        1599.1491713936546,
+        2225.969260916544,
+        765.7452619772172,
+        4175.773897462586,
+        939.5674128894103,
+        1791.6732687834692,
+        967.4868091464717,
+        4455.078455922203,
+        1758.370154903042,
+        1983.626584718282,
+        847.4743142020715,
+        5801.342526009434,
+        2235.051459395121,
+        3046.6796651054146,
+        1725.815322174641
+      ]
+    }
+  ],
+  "portfolio_members": [],
+  "frozen_portfolio": null,
+  "frozen_solver": {
+    "kind": "parallel_merge_static",
+    "programs": [
+      "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    depot_savings = distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n    combined_demand = demands[i_idx] + demands[j_idx]\n    feasibility_margin = capacity - combined_demand\n    return depot_savings + 0.001 * feasibility_margin\n"
+    ]
+  }
+}

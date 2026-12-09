@@ -1,0 +1,1354 @@
+{
+  "schema_version": "cvrp-v2-evolution/v1",
+  "status": "complete",
+  "method": "ours_v2_bilevel_racing_cvrp",
+  "seed": 20261126,
+  "mode": "live",
+  "template": "cvrp_sisr_v2",
+  "model": "DeepSeek-V4.1-Flash",
+  "dev_suite": "cvrp_v2_dev_30",
+  "dev_manifest_hash": "d4af030edab49d8ed3aaacd9833519b5011029443d5ddaffac580e98b9713b13",
+  "dev_iterations": 120,
+  "request_cap": 100,
+  "eval_workers": 4,
+  "api_calls_used": 100,
+  "live_api_calls": 100,
+  "request_ledger": {
+    "run_id": "ours_v2_bilevel_racing_cvrp_s20261126",
+    "ledger_path": "C:\\Users\\24294\\Projects\\auto-algo-opt\\experiments\\quality_v2\\cvrp_live\\live\\ours_v2_bilevel_racing_cvrp_s20261126\\requests.sqlite3",
+    "max_requests": 100,
+    "attempted_requests": 100,
+    "remaining": 0,
+    "rejected_requests": 0,
+    "reconciled_unknown_count": 0,
+    "by_state": {
+      "response": 98,
+      "invalid": 2
+    },
+    "by_purpose": {
+      "mutation": 100
+    },
+    "input_tokens": 99808,
+    "output_tokens": 34802,
+    "total_tokens": 134610
+  },
+  "starting_program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return radial_norm * 0.0\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.7 * regret2_norm - delta_len_norm\n",
+  "racing": {
+    "suite": "cvrp_v2_dev_30",
+    "pilot_iterations": 12,
+    "scorecard": {
+      "cvrp_parallel_merge_static_v1": {
+        "total_tour": 49195.49213299111,
+        "work_per_instance": 1,
+        "work_unit": "construction",
+        "wall_ms": 4793.028700165451,
+        "api_calls": 0
+      },
+      "cvrp_sisr_dual": {
+        "total_tour": 47392.10430726869,
+        "work_per_instance": 12,
+        "work_unit": "search_iteration",
+        "wall_ms": 571.7308998573571,
+        "api_calls": 0
+      },
+      "cvrp_sisr_v2": {
+        "total_tour": 47835.77452254331,
+        "work_per_instance": 12,
+        "work_unit": "search_iteration",
+        "wall_ms": 538.5286998935044,
+        "api_calls": 0
+      }
+    },
+    "winner_by_pilot_tour": "cvrp_sisr_dual",
+    "selected_mechanism": "cvrp_sisr_v2",
+    "selection_rule": "lowest_total_tour_with_a2_capability_preferred_within_1_percent",
+    "practical_tie_fraction": 0.01,
+    "api_calls": 0
+  },
+  "window_size": 25,
+  "windows": [
+    {
+      "api_calls": 25,
+      "improvement_fraction": 0.0033090789118076828,
+      "action": "continue"
+    },
+    {
+      "api_calls": 50,
+      "improvement_fraction": 0.0006591489642759953,
+      "action": "continue"
+    },
+    {
+      "api_calls": 75,
+      "improvement_fraction": 0.0,
+      "action": "continue"
+    },
+    {
+      "api_calls": 100,
+      "improvement_fraction": 0.0,
+      "action": "continue"
+    }
+  ],
+  "events": [
+    {
+      "api_call": 1,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=249.1272; angular detour=194.6085; shell excess s=180.643; route slack=0.06073037; scale m=n/K=19.06589; fleet utilization rho_Q=0.9392696",
+      "status": "accepted",
+      "dev_total_tour": 46689.2891618929
+    },
+    {
+      "api_call": 2,
+      "operator": "mutation",
+      "parents": [
+        1,
+        0
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 3,
+      "operator": "mutation",
+      "parents": [
+        1,
+        0
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 4,
+      "operator": "mutation",
+      "parents": [
+        1,
+        0
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 5,
+      "operator": "mutation",
+      "parents": [
+        1,
+        0
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 6,
+      "operator": "mutation",
+      "parents": [
+        1,
+        0
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 7,
+      "operator": "mutation",
+      "parents": [
+        1,
+        0
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "accepted",
+      "dev_total_tour": 46749.66050374889
+    },
+    {
+      "api_call": 8,
+      "operator": "mutation",
+      "parents": [
+        1,
+        0
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 9,
+      "operator": "mutation",
+      "parents": [
+        1,
+        7
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "accepted",
+      "dev_total_tour": 46746.36718223205
+    },
+    {
+      "api_call": 10,
+      "operator": "mutation",
+      "parents": [
+        1,
+        7
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "accepted",
+      "dev_total_tour": 46730.56479357273
+    },
+    {
+      "api_call": 11,
+      "operator": "mutation",
+      "parents": [
+        1,
+        10
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "accepted",
+      "dev_total_tour": 46702.91424856535
+    },
+    {
+      "api_call": 12,
+      "operator": "mutation",
+      "parents": [
+        1,
+        11
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 13,
+      "operator": "mutation",
+      "parents": [
+        1,
+        11
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "accepted",
+      "dev_total_tour": 46764.549281579944
+    },
+    {
+      "api_call": 14,
+      "operator": "mutation",
+      "parents": [
+        1,
+        10
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "accepted",
+      "dev_total_tour": 46746.51014539485
+    },
+    {
+      "api_call": 15,
+      "operator": "mutation",
+      "parents": [
+        1,
+        9
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "accepted",
+      "dev_total_tour": 46701.97194889985
+    },
+    {
+      "api_call": 16,
+      "operator": "mutation",
+      "parents": [
+        1,
+        14
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 17,
+      "operator": "mutation",
+      "parents": [
+        1,
+        0
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 18,
+      "operator": "mutation",
+      "parents": [
+        1,
+        0
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 19,
+      "operator": "mutation",
+      "parents": [
+        1,
+        11
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 20,
+      "operator": "mutation",
+      "parents": [
+        1,
+        11
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 21,
+      "operator": "mutation",
+      "parents": [
+        1,
+        15
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "accepted",
+      "dev_total_tour": 46744.861612587694
+    },
+    {
+      "api_call": 22,
+      "operator": "mutation",
+      "parents": [
+        1,
+        15
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "accepted",
+      "dev_total_tour": 46783.06096301705
+    },
+    {
+      "api_call": 23,
+      "operator": "mutation",
+      "parents": [
+        1,
+        22
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "accepted",
+      "dev_total_tour": 46721.28666510955
+    },
+    {
+      "api_call": 24,
+      "operator": "mutation",
+      "parents": [
+        1,
+        11
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 25,
+      "operator": "mutation",
+      "parents": [
+        1,
+        15
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 26,
+      "operator": "mutation",
+      "parents": [
+        1,
+        14
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "accepted",
+      "dev_total_tour": 46748.81985375686
+    },
+    {
+      "api_call": 27,
+      "operator": "mutation",
+      "parents": [
+        1,
+        23
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 28,
+      "operator": "mutation",
+      "parents": [
+        1,
+        9
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 29,
+      "operator": "mutation",
+      "parents": [
+        1,
+        14
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 30,
+      "operator": "mutation",
+      "parents": [
+        1,
+        21
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 31,
+      "operator": "mutation",
+      "parents": [
+        1,
+        11
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 32,
+      "operator": "mutation",
+      "parents": [
+        1,
+        15
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 33,
+      "operator": "mutation",
+      "parents": [
+        1,
+        14
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "accepted",
+      "dev_total_tour": 46781.25241364667
+    },
+    {
+      "api_call": 34,
+      "operator": "mutation",
+      "parents": [
+        1,
+        23
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 35,
+      "operator": "mutation",
+      "parents": [
+        1,
+        14
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "invalid",
+      "error": "unsafe_call"
+    },
+    {
+      "api_call": 36,
+      "operator": "mutation",
+      "parents": [
+        1,
+        15
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 37,
+      "operator": "mutation",
+      "parents": [
+        1,
+        14
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "accepted",
+      "dev_total_tour": 46772.84254547505
+    },
+    {
+      "api_call": 38,
+      "operator": "mutation",
+      "parents": [
+        1,
+        15
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "accepted",
+      "dev_total_tour": 46841.75163833502
+    },
+    {
+      "api_call": 39,
+      "operator": "mutation",
+      "parents": [
+        1,
+        11
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "accepted",
+      "dev_total_tour": 46780.14325796429
+    },
+    {
+      "api_call": 40,
+      "operator": "mutation",
+      "parents": [
+        1,
+        9
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 41,
+      "operator": "mutation",
+      "parents": [
+        1,
+        14
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 42,
+      "operator": "mutation",
+      "parents": [
+        1,
+        21
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 43,
+      "operator": "mutation",
+      "parents": [
+        1,
+        10
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "accepted",
+      "dev_total_tour": 46697.70594676199
+    },
+    {
+      "api_call": 44,
+      "operator": "mutation",
+      "parents": [
+        1,
+        23
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=243.1218; angular detour=193.8633; shell excess s=181.4814; route slack=0.06894241; scale m=n/K=18.92069; fleet utilization rho_Q=0.9310576",
+      "status": "accepted",
+      "dev_total_tour": 46658.513965299055
+    },
+    {
+      "api_call": 45,
+      "operator": "mutation",
+      "parents": [
+        44,
+        1
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 46,
+      "operator": "mutation",
+      "parents": [
+        44,
+        11
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "accepted",
+      "dev_total_tour": 46728.363866215695
+    },
+    {
+      "api_call": 47,
+      "operator": "mutation",
+      "parents": [
+        44,
+        23
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "accepted",
+      "dev_total_tour": 46715.455959839695
+    },
+    {
+      "api_call": 48,
+      "operator": "mutation",
+      "parents": [
+        44,
+        11
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 49,
+      "operator": "mutation",
+      "parents": [
+        44,
+        43
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "accepted",
+      "dev_total_tour": 46731.78805647133
+    },
+    {
+      "api_call": 50,
+      "operator": "mutation",
+      "parents": [
+        44,
+        11
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "accepted",
+      "dev_total_tour": 46749.20454564324
+    },
+    {
+      "api_call": 51,
+      "operator": "mutation",
+      "parents": [
+        44,
+        11
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 52,
+      "operator": "mutation",
+      "parents": [
+        44,
+        15
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "accepted",
+      "dev_total_tour": 46774.637211067
+    },
+    {
+      "api_call": 53,
+      "operator": "mutation",
+      "parents": [
+        44,
+        11
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 54,
+      "operator": "mutation",
+      "parents": [
+        44,
+        43
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 55,
+      "operator": "mutation",
+      "parents": [
+        44,
+        1
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 56,
+      "operator": "mutation",
+      "parents": [
+        44,
+        46
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 57,
+      "operator": "mutation",
+      "parents": [
+        44,
+        11
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 58,
+      "operator": "mutation",
+      "parents": [
+        44,
+        11
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 59,
+      "operator": "mutation",
+      "parents": [
+        44,
+        43
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 60,
+      "operator": "mutation",
+      "parents": [
+        44,
+        11
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "accepted",
+      "dev_total_tour": 46659.945048560396
+    },
+    {
+      "api_call": 61,
+      "operator": "mutation",
+      "parents": [
+        44,
+        23
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "accepted",
+      "dev_total_tour": 46710.59840136093
+    },
+    {
+      "api_call": 62,
+      "operator": "mutation",
+      "parents": [
+        44,
+        1
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 63,
+      "operator": "mutation",
+      "parents": [
+        44,
+        60
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "accepted",
+      "dev_total_tour": 46776.40769398671
+    },
+    {
+      "api_call": 64,
+      "operator": "mutation",
+      "parents": [
+        44,
+        61
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "accepted",
+      "dev_total_tour": 46747.13675490168
+    },
+    {
+      "api_call": 65,
+      "operator": "mutation",
+      "parents": [
+        44,
+        1
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 66,
+      "operator": "mutation",
+      "parents": [
+        44,
+        61
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 67,
+      "operator": "mutation",
+      "parents": [
+        44,
+        23
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 68,
+      "operator": "mutation",
+      "parents": [
+        44,
+        60
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 69,
+      "operator": "mutation",
+      "parents": [
+        44,
+        61
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 70,
+      "operator": "mutation",
+      "parents": [
+        44,
+        60
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 71,
+      "operator": "mutation",
+      "parents": [
+        44,
+        60
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 72,
+      "operator": "mutation",
+      "parents": [
+        44,
+        1
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 73,
+      "operator": "mutation",
+      "parents": [
+        44,
+        46
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "invalid",
+      "error": "unsafe_call"
+    },
+    {
+      "api_call": 74,
+      "operator": "mutation",
+      "parents": [
+        44,
+        15
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 75,
+      "operator": "mutation",
+      "parents": [
+        44,
+        61
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 76,
+      "operator": "mutation",
+      "parents": [
+        44,
+        43
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 77,
+      "operator": "mutation",
+      "parents": [
+        44,
+        46
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "accepted",
+      "dev_total_tour": 46751.83293456226
+    },
+    {
+      "api_call": 78,
+      "operator": "mutation",
+      "parents": [
+        44,
+        61
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 79,
+      "operator": "mutation",
+      "parents": [
+        44,
+        47
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "accepted",
+      "dev_total_tour": 46711.94784681816
+    },
+    {
+      "api_call": 80,
+      "operator": "mutation",
+      "parents": [
+        44,
+        23
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 81,
+      "operator": "mutation",
+      "parents": [
+        44,
+        79
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 82,
+      "operator": "mutation",
+      "parents": [
+        44,
+        60
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 83,
+      "operator": "mutation",
+      "parents": [
+        44,
+        61
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 84,
+      "operator": "mutation",
+      "parents": [
+        44,
+        61
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 85,
+      "operator": "mutation",
+      "parents": [
+        44,
+        1
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 86,
+      "operator": "mutation",
+      "parents": [
+        44,
+        23
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 87,
+      "operator": "mutation",
+      "parents": [
+        44,
+        11
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 88,
+      "operator": "mutation",
+      "parents": [
+        44,
+        47
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 89,
+      "operator": "mutation",
+      "parents": [
+        44,
+        61
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 90,
+      "operator": "mutation",
+      "parents": [
+        44,
+        79
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 91,
+      "operator": "mutation",
+      "parents": [
+        44,
+        11
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 92,
+      "operator": "mutation",
+      "parents": [
+        44,
+        61
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 93,
+      "operator": "mutation",
+      "parents": [
+        44,
+        79
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 94,
+      "operator": "mutation",
+      "parents": [
+        44,
+        61
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 95,
+      "operator": "mutation",
+      "parents": [
+        44,
+        61
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 96,
+      "operator": "mutation",
+      "parents": [
+        44,
+        47
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 97,
+      "operator": "mutation",
+      "parents": [
+        44,
+        60
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 98,
+      "operator": "mutation",
+      "parents": [
+        44,
+        1
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 99,
+      "operator": "mutation",
+      "parents": [
+        44,
+        23
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 100,
+      "operator": "mutation",
+      "parents": [
+        44,
+        47
+      ],
+      "theorem_feedback": "Theorem A2 reference-free dev means: detour d=237.3663; angular detour=186.995; shell excess s=186.211; route slack=0.06817674; scale m=n/K=18.96679; fleet utilization rho_Q=0.9318233",
+      "status": "accepted",
+      "dev_total_tour": 46693.77336629967
+    }
+  ],
+  "incumbent": {
+    "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return 0.183125 * radial_norm + 0.221875 * removal_saving_norm + 0.140625 * route_detour_norm + 0.1203125 * route_angular_detour_norm + 0.0996875 * route_shell_excess + 0.0796875 * route_slack_norm + 0.0596875 * scale_m_norm + 0.04 * fleet_rho_q + 0.0289375 * iter_frac - 0.0310625 * stag_ratio\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.343125 * regret2_norm - 0.30125 * delta_len_norm - 0.120625 * marginal_detour_norm - 0.0803125 * radius_increase_norm + 0.0603125 * radial_norm - 0.0503125 * after_load_frac - 0.100625 * overload_frac + 0.0703125 * is_new_route + 0.0403125 * fleet_slack_frac\n",
+    "request": 44,
+    "dev_total_tour": 46658.513965299055,
+    "dev_tour_vector": [
+      609.6674410343082,
+      351.26352913208837,
+      1283.751265604859,
+      387.9534602976778,
+      723.0313550595117,
+      438.546663992736,
+      1473.121958084017,
+      587.3530864243334,
+      996.1474557179652,
+      775.4945583734058,
+      1451.0544170919206,
+      833.0335434722668,
+      1311.9889784729953,
+      650.4086204858369,
+      2195.3204438067155,
+      1525.416557103385,
+      2099.750424449953,
+      733.6665130579678,
+      3992.7589694001085,
+      855.4619878381375,
+      1650.2237296038452,
+      875.998446714792,
+      4305.798885553629,
+      1671.1007693556244,
+      1793.9212208895801,
+      787.4029841838304,
+      5674.773922792633,
+      2107.9447396200394,
+      2882.0731971802625,
+      1634.0848405046322
+    ]
+  },
+  "dev_elites": [
+    {
+      "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return 0.183125 * radial_norm + 0.221875 * removal_saving_norm + 0.140625 * route_detour_norm + 0.1203125 * route_angular_detour_norm + 0.0996875 * route_shell_excess + 0.0796875 * route_slack_norm + 0.0596875 * scale_m_norm + 0.04 * fleet_rho_q + 0.0289375 * iter_frac - 0.0310625 * stag_ratio\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.343125 * regret2_norm - 0.30125 * delta_len_norm - 0.120625 * marginal_detour_norm - 0.0803125 * radius_increase_norm + 0.0603125 * radial_norm - 0.0503125 * after_load_frac - 0.100625 * overload_frac + 0.0703125 * is_new_route + 0.0403125 * fleet_slack_frac\n",
+      "request": 44,
+      "dev_total_tour": 46658.513965299055,
+      "dev_tour_vector": [
+        609.6674410343082,
+        351.26352913208837,
+        1283.751265604859,
+        387.9534602976778,
+        723.0313550595117,
+        438.546663992736,
+        1473.121958084017,
+        587.3530864243334,
+        996.1474557179652,
+        775.4945583734058,
+        1451.0544170919206,
+        833.0335434722668,
+        1311.9889784729953,
+        650.4086204858369,
+        2195.3204438067155,
+        1525.416557103385,
+        2099.750424449953,
+        733.6665130579678,
+        3992.7589694001085,
+        855.4619878381375,
+        1650.2237296038452,
+        875.998446714792,
+        4305.798885553629,
+        1671.1007693556244,
+        1793.9212208895801,
+        787.4029841838304,
+        5674.773922792633,
+        2107.9447396200394,
+        2882.0731971802625,
+        1634.0848405046322
+      ]
+    },
+    {
+      "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return 0.2115625 * radial_norm + 0.2390625 * removal_saving_norm + 0.1463125 * route_detour_norm + 0.12265625 * route_angular_detour_norm + 0.09884375 * route_shell_excess + 0.07884375 * route_slack_norm + 0.05884375 * scale_m_norm + 0.04 * fleet_rho_q + 0.02846875 * iter_frac - 0.03203125 * stag_ratio\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.3540625 * regret2_norm - 0.308125 * delta_len_norm - 0.1233125 * marginal_detour_norm - 0.08165625 * radius_increase_norm + 0.06165625 * radial_norm - 0.05165625 * after_load_frac - 0.1038125 * overload_frac + 0.07165625 * is_new_route + 0.04165625 * fleet_slack_frac\n",
+      "request": 60,
+      "dev_total_tour": 46659.945048560396,
+      "dev_tour_vector": [
+        609.6674410343082,
+        351.64417199845775,
+        1280.1233510677216,
+        388.1571527429614,
+        723.0313550595118,
+        438.5451923967865,
+        1473.1219580840168,
+        587.3015706298911,
+        987.0959112205983,
+        774.8003924816576,
+        1461.245988671214,
+        832.3842900375347,
+        1305.2545864519302,
+        651.9920363301065,
+        2172.3352413258062,
+        1544.371969691355,
+        2084.3110543873695,
+        730.7929252969752,
+        4008.465610641857,
+        848.0565438957127,
+        1642.8213514317601,
+        885.4260110123812,
+        4315.0612755914235,
+        1674.6024794021955,
+        1806.8506519316707,
+        794.1991028438651,
+        5672.610974864732,
+        2103.203324962712,
+        2882.3763824702896,
+        1630.0947506035955
+      ]
+    },
+    {
+      "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return 0.18 * radial_norm + 0.22 * removal_saving_norm + 0.14 * route_detour_norm + 0.12 * route_angular_detour_norm + 0.1 * route_shell_excess + 0.08 * route_slack_norm + 0.06 * scale_m_norm + 0.04 * fleet_rho_q + 0.03 * iter_frac - 0.03 * stag_ratio\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.34 * regret2_norm - 0.3 * delta_len_norm - 0.12 * marginal_detour_norm - 0.08 * radius_increase_norm + 0.06 * radial_norm - 0.05 * after_load_frac - 0.1 * overload_frac + 0.07 * is_new_route + 0.04 * fleet_slack_frac\n",
+      "request": 1,
+      "dev_total_tour": 46689.2891618929,
+      "dev_tour_vector": [
+        609.6674410343082,
+        351.26352913208837,
+        1283.751265604859,
+        387.9534602976778,
+        723.0313550595117,
+        441.26320086286034,
+        1483.4852142328716,
+        587.3195377302469,
+        980.906071575278,
+        775.2267030758095,
+        1488.551074477254,
+        829.0772016806931,
+        1305.083861179423,
+        651.8808746789032,
+        2201.783918676521,
+        1503.8300116929154,
+        2091.229438335403,
+        733.6665130579678,
+        4021.442863889171,
+        854.941491107816,
+        1638.5502168220403,
+        879.8300224852733,
+        4292.211511727069,
+        1673.2630872799834,
+        1778.0726750993435,
+        796.733301688416,
+        5712.672699049247,
+        2098.883499838631,
+        2878.64360553014,
+        1635.0735149911798
+      ]
+    },
+    {
+      "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return 0.184140625 * radial_norm + 0.223046875 * removal_saving_norm + 0.141328125 * route_detour_norm + 0.1208984375 * route_angular_detour_norm + 0.0995703125 * route_shell_excess + 0.0795703125 * route_slack_norm + 0.0595703125 * scale_m_norm + 0.04005859375 * fleet_rho_q + 0.0289140625 * iter_frac - 0.0310859375 * stag_ratio\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.345703125 * regret2_norm - 0.3023046875 * delta_len_norm - 0.12109375 * marginal_detour_norm - 0.080546875 * radius_increase_norm + 0.060546875 * radial_norm - 0.050546875 * after_load_frac - 0.10109375 * overload_frac + 0.070546875 * is_new_route + 0.040546875 * fleet_slack_frac\n",
+      "request": 100,
+      "dev_total_tour": 46693.77336629967,
+      "dev_tour_vector": [
+        609.6674410343082,
+        354.2132550609629,
+        1283.751265604859,
+        387.9534602976778,
+        723.0313550595117,
+        438.5451923967865,
+        1473.121958084017,
+        587.3530864243334,
+        993.8501891067149,
+        775.1821681767133,
+        1448.8606492936115,
+        833.7239673523042,
+        1311.147275441932,
+        650.4086204858369,
+        2187.138902762337,
+        1526.2336880453224,
+        2113.1817792315023,
+        733.1926162382339,
+        4006.8135641956196,
+        865.1032219693952,
+        1640.9413557477874,
+        886.1476276397951,
+        4316.286374904558,
+        1675.3998510677268,
+        1795.6566314722768,
+        783.9105047969394,
+        5661.778954888372,
+        2104.3610472306173,
+        2891.655130110797,
+        1635.1622321788177
+      ]
+    },
+    {
+      "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return 0.0 * radial_norm + 0.23 * removal_saving_norm + 0.145 * route_detour_norm + 0.1225 * route_angular_detour_norm + 0.0975 * route_shell_excess + 0.0775 * route_slack_norm + 0.0575 * scale_m_norm + 0.04 * fleet_rho_q + 0.0275 * iter_frac - 0.0325 * stag_ratio\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.36 * regret2_norm - 0.31 * delta_len_norm - 0.125 * marginal_detour_norm - 0.0825 * radius_increase_norm + 0.0625 * radial_norm - 0.0525 * after_load_frac - 0.105 * overload_frac + 0.0725 * is_new_route + 0.0425 * fleet_slack_frac\n",
+      "request": 43,
+      "dev_total_tour": 46697.70594676199,
+      "dev_tour_vector": [
+        609.6674410343082,
+        351.26352913208837,
+        1289.669342057617,
+        388.1571527429614,
+        725.8436070142773,
+        438.54666399273594,
+        1476.6236104062407,
+        587.9734186464234,
+        976.4263613872795,
+        775.8506022626642,
+        1474.1193031345986,
+        834.919773930071,
+        1308.656383103818,
+        650.408620485837,
+        2174.907904410979,
+        1520.9489210532329,
+        2091.1143741586748,
+        738.3941288651117,
+        4022.3756087979978,
+        848.4641186144213,
+        1645.842738028206,
+        873.4244112358756,
+        4276.0824045114905,
+        1678.481805620949,
+        1807.93723947322,
+        806.3332202099909,
+        5692.714711215985,
+        2118.035772934401,
+        2883.399702001634,
+        1631.1230762989048
+      ]
+    }
+  ],
+  "portfolio_members": [],
+  "frozen_portfolio": null,
+  "frozen_solver": {
+    "kind": "single",
+    "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return 0.183125 * radial_norm + 0.221875 * removal_saving_norm + 0.140625 * route_detour_norm + 0.1203125 * route_angular_detour_norm + 0.0996875 * route_shell_excess + 0.0796875 * route_slack_norm + 0.0596875 * scale_m_norm + 0.04 * fleet_rho_q + 0.0289375 * iter_frac - 0.0310625 * stag_ratio\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.343125 * regret2_norm - 0.30125 * delta_len_norm - 0.120625 * marginal_detour_norm - 0.0803125 * radius_increase_norm + 0.0603125 * radial_norm - 0.0503125 * after_load_frac - 0.100625 * overload_frac + 0.0703125 * is_new_route + 0.0403125 * fleet_slack_frac\n"
+  }
+}

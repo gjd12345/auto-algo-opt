@@ -1,0 +1,1179 @@
+{
+  "schema_version": "cvrp-v2-evolution/v1",
+  "status": "complete",
+  "method": "native_reevo_cvrp",
+  "seed": 20261125,
+  "mode": "live",
+  "template": "cvrp_parallel_merge_static_v1",
+  "model": "DeepSeek-V4.1-Flash",
+  "dev_suite": "cvrp_v2_dev_30",
+  "dev_manifest_hash": "d4af030edab49d8ed3aaacd9833519b5011029443d5ddaffac580e98b9713b13",
+  "dev_iterations": 120,
+  "request_cap": 100,
+  "eval_workers": 4,
+  "api_calls_used": 100,
+  "live_api_calls": 100,
+  "request_ledger": {
+    "run_id": "native_reevo_cvrp_s20261125",
+    "ledger_path": "C:\\Users\\24294\\Projects\\auto-algo-opt\\experiments\\quality_v2\\cvrp_live\\live\\native_reevo_cvrp_s20261125\\requests.sqlite3",
+    "max_requests": 100,
+    "attempted_requests": 100,
+    "remaining": 0,
+    "rejected_requests": 0,
+    "reconciled_unknown_count": 0,
+    "by_state": {
+      "response": 100
+    },
+    "by_purpose": {
+      "I1": 2,
+      "reflect_short": 25,
+      "crossover": 25,
+      "reflect_long": 24,
+      "mutation": 24
+    },
+    "input_tokens": 51879,
+    "output_tokens": 9671,
+    "total_tokens": 61550
+  },
+  "starting_program": "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n",
+  "racing": null,
+  "window_size": null,
+  "windows": [],
+  "events": [
+    {
+      "api_call": 1,
+      "operator": "I1",
+      "parents": [
+        0
+      ],
+      "status": "accepted",
+      "dev_total_tour": 52835.67961407332
+    },
+    {
+      "api_call": 2,
+      "operator": "I1",
+      "parents": [
+        0
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 49195.49213299111
+    },
+    {
+      "api_call": 3,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        1
+      ],
+      "status": "reflected",
+      "reflection": "Short-term: the demand-aware parent improves over the neutral rule by penalizing merges whose combined demand is far from capacity, but it still ignores route geometry beyond depot savings. Long-term: better static parallel-merge scoring should balance depot saving against capacity fit and endpoint compatibility, not just raw savings or a single penalty.\n\nActionable insight: prioritize feasible endpoint pairs by scoring depot savings divided by a small capacity-slack penalty, so pairs that nearly fill capacity are favored while still preserving the distance-based merge incentive."
+    },
+    {
+      "api_call": 4,
+      "operator": "crossover",
+      "parents": [
+        0,
+        1
+      ],
+      "status": "accepted",
+      "dev_total_tour": 56181.559458184885
+    },
+    {
+      "api_call": 5,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        1
+      ],
+      "status": "reflected",
+      "reflection": "The neutral rule captures only depot savings, while the demand-aware variant adds a capacity-fit penalty but still treats all endpoint pairs alike once demands are known. The actionable insight is to scale the distance-based merge incentive by a small capacity-slack term, so pairs whose combined demand nearly fills capacity are prioritized without discarding depot-saving geometry. This keeps the score finite, uses only supplied inputs, and preserves the signature and local-assignment/return style."
+    },
+    {
+      "api_call": 6,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 52835.67961407332
+    },
+    {
+      "api_call": 7,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        4
+      ],
+      "status": "reflected",
+      "reflection": "The demand-aware rule improves on the neutral depot-saving score by penalizing pairs whose combined demand deviates from capacity, but it still overlooks endpoint geometry beyond the depot-saving term. A better static parallel-merge rule should multiply or divide the depot-saving incentive by a small capacity-slack factor, favoring feasible pairs that nearly fill capacity while retaining distance-based merge value. Actionable insight: score merges as depot savings divided by a small capacity-slack penalty, so near-capacity feasible pairs are prioritized without discarding geometry."
+    },
+    {
+      "api_call": 8,
+      "operator": "crossover",
+      "parents": [
+        0,
+        4
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 56181.559458184885
+    },
+    {
+      "api_call": 9,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        4
+      ],
+      "status": "reflected",
+      "reflection": "Reflect on the merge-scoring rule by combining the neutral depot-saving geometry with the short-term capacity-fit lesson and the long-term preference for near-capacity feasible pairs. The score should keep the depot-saving incentive as the main geometric signal, then scale it by a small capacity-slack factor that rewards combined demand close to capacity while remaining finite and using only the supplied distances, demands, capacity, and candidate indices. Preserve the signature and immutable inputs, and express the result as a single positional return with local assignments only."
+    },
+    {
+      "api_call": 10,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "accepted",
+      "dev_total_tour": 57153.716793071064
+    },
+    {
+      "api_call": 11,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The demand-aware rule improves on the neutral depot-saving score by penalizing pairs whose combined demand deviates from capacity, but it still overlooks endpoint geometry beyond the depot-saving term. A better static parallel-merge rule should multiply or divide the depot-saving incentive by a small capacity-slack factor, favoring feasible pairs that nearly fill capacity while retaining distance-based merge value. Actionable insight: score merges as depot savings divided by a small capacity-slack penalty, so near-capacity feasible pairs are prioritized without discarding geometry."
+    },
+    {
+      "api_call": 12,
+      "operator": "crossover",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 13,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The merge score should keep the neutral depot-saving term as the primary geometric signal, then scale it by a small capacity-slack factor so feasible pairs whose combined demand is close to capacity are favored. Use a finite denominator such as one plus the squared slack, preserving the signature, immutable inputs, local assignments only, and a single positional return."
+    },
+    {
+      "api_call": 14,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 57153.716793071064
+    },
+    {
+      "api_call": 15,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The demand-aware rule improves on the neutral depot-saving score by penalizing pairs whose combined demand deviates from capacity, but it still overlooks endpoint geometry beyond the depot-saving term. A better static parallel-merge rule should multiply or divide the depot-saving incentive by a small capacity-slack factor, favoring feasible pairs that nearly fill capacity while retaining distance-based merge value. Actionable insight: score merges as depot savings divided by a small capacity-slack penalty, so near-capacity feasible pairs are prioritized without discarding geometry."
+    },
+    {
+      "api_call": 16,
+      "operator": "crossover",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 17,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The short-term guidance correctly identifies the demand-aware denominator as the key improvement over the neutral depot-saving rule, and the long-term guidance confirms that the depot-saving term should remain the primary geometric signal. Consolidating both: keep the neutral term \\(d_{0i} + d_{0j} - d_{ij}\\) as the numerator, and divide by a finite slack penalty \\(1 + (\\text{capacity} - d_i - d_j)^2\\). This preserves the signature, uses only local assignments and one positional return, and prioritizes feasible endpoint pairs that nearly fill capacity while retaining distance-based merge value."
+    },
+    {
+      "api_call": 18,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 57153.716793071064
+    },
+    {
+      "api_call": 19,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The better rule replaces the neutral depot-saving score with a capacity-aware version: keep \\(d_{0i}+d_{0j}-d_{ij}\\) as the numerator, then divide by \\(1+(\\text{capacity}-d_i-d_j)^2\\). This preserves the geometric merge incentive while strongly favoring feasible pairs whose combined demand nearly fills capacity; the worse rule uses only depot savings and ignores demand, so it can prioritize geometrically attractive but operationally poor merges. Actionable insight: for static parallel-merge construction, rank candidate endpoint pairs by depot savings divided by a small capacity-slack penalty, since this keeps distance value central while making feasibility and near-capacity utilization explicit."
+    },
+    {
+      "api_call": 20,
+      "operator": "crossover",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 57153.716793071064
+    },
+    {
+      "api_call": 21,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware depot-saving rule is the stronger merge score: keep the neutral geometric term \\(d_{0i}+d_{0j}-d_{ij}\\) as the numerator, then divide by \\(1+(\\text{capacity}-d_i-d_j)^2\\). This preserves the original distance-based merge incentive while explicitly penalizing large capacity slack, so feasible endpoint pairs that nearly fill capacity are prioritized. The neutral rule ignores demand entirely and can favor geometrically attractive but operationally poor merges. Consolidated guidance: use depot savings divided by a small capacity-slack penalty, expressed through local assignments and one positional return without changing signatures or inputs."
+    },
+    {
+      "api_call": 22,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 57153.716793071064
+    },
+    {
+      "api_call": 23,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The better rule augments the neutral depot-saving score with a capacity-slack penalty: it keeps \\(d_{0i}+d_{0j}-d_{ij}\\) as the numerator and divides by \\(1+(\\text{capacity}-d_i-d_j)^2\\). This preserves the geometric merge incentive while explicitly favoring feasible pairs whose combined demand nearly fills capacity; the worse rule uses depot savings alone and ignores demands, so it can rank geometrically attractive but operationally poor merges too highly. Actionable insight: for static parallel-merge construction, score candidate endpoint pairs by depot savings divided by a small capacity-slack penalty, keeping distance value central while making feasibility and near-capacity utilization explicit."
+    },
+    {
+      "api_call": 24,
+      "operator": "crossover",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 25,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "Keep the capacity-aware depot-saving score: compute depot_saving = distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx], combined_demand = demands[i_idx] + demands[j_idx], slack = capacity - combined_demand, then return depot_saving / (1.0 + slack * slack). This preserves the neutral geometric merge incentive while prioritizing feasible endpoint pairs with little remaining capacity, using only local assignments and one positional return."
+    },
+    {
+      "api_call": 26,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 27,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The better merge rule keeps the neutral depot-saving term \\(d_{0i}+d_{0j}-d_{ij}\\) but divides it by \\(1+(\\text{capacity}-d_i-d_j)^2\\), so it rewards feasible pairs that nearly fill capacity while still favoring geometrically attractive merges. The worse rule uses only depot savings and ignores demands, so it can over-rank infeasible or poorly utilized pairs. Actionable insight: in static parallel-merge construction, score endpoint pairs by depot savings scaled down by a capacity-slack penalty, making feasibility and near-capacity utilization explicit without discarding the distance-based merge incentive."
+    },
+    {
+      "api_call": 28,
+      "operator": "crossover",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 29,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware depot-saving score is the stronger merge rule: it preserves the neutral geometric incentive \\(d_{0i}+d_{0j}-d_{ij}\\) while explicitly penalizing capacity slack via division by \\(1+(\\text{capacity}-d_i-d_j)^2\\). This prioritizes feasible endpoint pairs that nearly fill capacity, whereas the neutral rule ignores demands and can over-rank infeasible or poorly utilized merges. Consolidate both guidance levels into this single rule: compute depot_saving, combined_demand, and slack locally, then return depot_saving / (1.0 + slack * slack) using only positional calls and one final return."
+    },
+    {
+      "api_call": 30,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 31,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The better merge rule is capacity-aware: it keeps the neutral depot-saving term \\(d_{0i}+d_{0j}-d_{ij}\\) but divides it by \\(1+(\\text{capacity}-d_i-d_j)^2\\), so geometrically attractive merges are scaled down when their combined demand leaves large capacity slack. The worse rule uses only depot savings and ignores demands, so it can over-rank infeasible or poorly utilized endpoint pairs. Actionable insight: for static parallel-merge construction, score candidate endpoint pairs by depot savings penalized by capacity slack, making feasibility and near-capacity utilization explicit while preserving the distance-based merge incentive."
+    },
+    {
+      "api_call": 32,
+      "operator": "crossover",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 33,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware depot-saving rule should be kept as the single static parallel-merge scoring function: compute depot_saving = distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx], combined_demand = demands[i_idx] + demands[j_idx], slack = capacity - combined_demand, then return depot_saving / (1.0 + slack * slack). This preserves the neutral geometric merge incentive while explicitly favoring feasible endpoint pairs with little remaining capacity, and it avoids over-ranking infeasible or poorly utilized merges."
+    },
+    {
+      "api_call": 34,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 57153.716793071064
+    },
+    {
+      "api_call": 35,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The better rule is the capacity-aware variant: it retains the neutral depot-saving signal \\(d_{0i}+d_{0j}-d_{ij}\\) but divides it by \\(1+(\\text{capacity}-d_i-d_j)^2\\), so pairs that leave large residual capacity are demoted and near-feasible, well-utilized merges are promoted. The worse rule uses only depot savings, ignoring demands, so it can rank infeasible or wasteful endpoint pairs above feasible tight ones. Actionable insight: in static parallel-merge construction, score each candidate endpoint pair as depot savings penalized by capacity slack, making feasibility and utilization explicit without discarding the geometric merge incentive."
+    },
+    {
+      "api_call": 36,
+      "operator": "crossover",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 37,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware depot-saving rule remains the best static parallel-merge scoring function: compute depot_saving as the neutral geometric merge incentive \\(d_{0i}+d_{0j}-d_{ij}\\), then penalize by capacity slack via division by \\(1+(\\text{capacity}-d_i-d_j)^2\\). This preserves feasibility and utilization pressure without discarding the core merge signal, and avoids ranking infeasible or wasteful endpoint pairs above tight, well-utilized ones."
+    },
+    {
+      "api_call": 38,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 39,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware depot-saving rule is better: it keeps the geometric merge incentive \\(d_{0i}+d_{0j}-d_{ij}\\) but divides by \\(1+(\\text{capacity}-d_i-d_j)^2\\), so feasible, well-utilized pairs outrank wasteful or infeasible ones. The plain depot-saving rule is worse because it ignores demands and capacity, letting high-saving but infeasible or slack-heavy pairs dominate. Actionable insight: in static parallel-merge construction, score endpoint pairs as depot savings penalized by capacity slack, making feasibility and utilization explicit while preserving the core merge signal."
+    },
+    {
+      "api_call": 40,
+      "operator": "crossover",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 41,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware depot-saving rule is confirmed as the strongest static parallel-merge scoring function: start from the neutral geometric merge incentive \\(d_{0i}+d_{0j}-d_{ij}\\), then divide by \\(1+(\\text{capacity}-d_i-d_j)^2\\) so that feasible, tightly utilized endpoint pairs outrank infeasible or slack-heavy ones. This preserves the core merge signal while making demand and capacity constraints explicit, and it consistently beats the plain depot-saving rule, which ignores feasibility and utilization and lets high-saving but wasteful pairs dominate."
+    },
+    {
+      "api_call": 42,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 57153.716793071064
+    },
+    {
+      "api_call": 43,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware depot-saving rule is better: it preserves the geometric merge incentive while explicitly penalizing capacity slack, so feasible and well-utilized pairs rank above infeasible or wasteful ones. The plain depot-saving rule is worse because it ignores demands and capacity, allowing high-saving but infeasible pairs to dominate. Actionable insight: in static parallel-merge construction, score endpoint pairs by depot savings divided by \\(1+(\\text{capacity}-d_i-d_j)^2\\), making feasibility and utilization part of the merge priority."
+    },
+    {
+      "api_call": 44,
+      "operator": "crossover",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 45,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware depot-saving rule remains the dominant static parallel-merge scoring function: combine the neutral geometric merge incentive \\(d_{0i}+d_{0j}-d_{ij}\\) with an explicit feasibility/utilization penalty \\(1+(\\text{capacity}-d_i-d_j)^2\\), so feasible, tightly utilized endpoint pairs rank above infeasible or slack-heavy ones. Preserve the plain depot-saving baseline only as the geometric core, but do not let it dominate, since it ignores demands and capacity. For this operator, prioritize feasible endpoint pairs by keeping the capacity-aware denominator as the merge priority signal."
+    },
+    {
+      "api_call": 46,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 57153.716793071064
+    },
+    {
+      "api_call": 47,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware depot-saving rule is better: it keeps the geometric merge incentive \\(d_{0i}+d_{0j}-d_{ij}\\) while penalizing pairs by capacity slack through \\(1+(\\text{capacity}-d_i-d_j)^2\\), so feasible, well-utilized endpoint pairs outrank infeasible or wasteful ones. The plain depot-saving rule is worse because it ignores demands and capacity, letting high-saving but infeasible pairs dominate. Actionable insight: in static parallel-merge construction, score endpoint pairs by depot savings divided by \\(1+(\\text{capacity}-d_i-d_j)^2\\), embedding feasibility and utilization directly into merge priority."
+    },
+    {
+      "api_call": 48,
+      "operator": "crossover",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 49,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "Score endpoint pairs by the neutral depot-saving term divided by \\(1+(\\text{capacity}-d_i-d_j)^2\\), preserving the geometric merge incentive while directly penalizing capacity slack and infeasibility. This capacity-aware denominator remains the preferred static parallel-merge priority signal; keep plain depot saving only as the underlying geometric core, not as the final score."
+    },
+    {
+      "api_call": 50,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 51,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware rule is better: dividing depot saving by \\(1+(\\text{capacity}-d_i-d_j)^2\\) preserves the geometric merge incentive while penalizing infeasible or underutilized pairs, whereas plain depot saving ignores capacity and lets high-saving infeasible pairs dominate. Actionable insight: in static parallel-merge construction, rank endpoint pairs by depot saving divided by \\(1+(\\text{capacity}-d_i-d_j)^2\\) to embed feasibility and utilization directly into merge priority."
+    },
+    {
+      "api_call": 52,
+      "operator": "crossover",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 53,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "Score endpoint pairs for static parallel-merge construction by the depot-saving term divided by \\(1+(\\text{capacity}-d_i-d_j)^2\\), since this preserves the geometric merge incentive while directly penalizing capacity slack and infeasibility; keep plain depot saving only as the underlying core rather than the final priority."
+    },
+    {
+      "api_call": 54,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 55,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware rule is better: dividing depot saving by \\(1+(\\text{capacity}-d_i-d_j)^2\\) keeps the geometric merge incentive but sharply penalizes pairs whose combined demand leaves large slack or exceeds capacity, while plain depot saving ignores feasibility and lets high-saving infeasible pairs dominate. Actionable insight: for static parallel-merge CVRP construction, rank candidate endpoint pairs by depot saving divided by \\(1+(\\text{capacity}-d_i-d_j)^2\\) so feasibility and utilization are embedded directly in merge priority."
+    },
+    {
+      "api_call": 56,
+      "operator": "crossover",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 57153.716793071064
+    },
+    {
+      "api_call": 57,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "Score endpoint pairs for static parallel-merge CVRP construction by depot saving divided by \\(1+(\\text{capacity}-d_i-d_j)^2\\), preserving the geometric merge incentive while penalizing capacity slack and infeasibility, with plain depot saving retained only as the underlying core."
+    },
+    {
+      "api_call": 58,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 59,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware merge score is the better rule: it retains the depot-saving geometry but embeds feasibility and route utilization via the denominator \\(1+(\\text{capacity}-d_i-d_j)^2\\), so infeasible or poorly packed pairs no longer dominate merge priority. Plain depot saving is worse because it ignores capacity entirely. Actionable insight: in static parallel-merge CVRP construction, rank endpoint pairs by depot saving divided by \\(1+(\\text{capacity}-d_i-d_j)^2\\)."
+    },
+    {
+      "api_call": 60,
+      "operator": "crossover",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 61,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "Rank candidate endpoint pairs for one static parallel-merge CVRP construction by the capacity-aware depot-saving score:  \n\\[\n\\frac{d_{0i}+d_{0j}-d_{ij}}{1+(\\text{capacity}-d_i-d_j)^2}\n\\]\nThis preserves the geometric merge incentive from plain depot saving while penalizing pairs with excessive leftover capacity or infeasibility, so feasible, well-packed merges are prioritized."
+    },
+    {
+      "api_call": 62,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 63,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The better rule is the capacity-aware score, which divides depot saving by \\(1+(\\text{capacity}-d_i-d_j)^2\\); the worse rule is plain depot saving, which ignores demands and feasibility. Actionable insight: for static parallel-merge CVRP, prioritize pairs by capacity-aware depot saving so feasible, well-packed merges outrank infeasible or underutilized ones."
+    },
+    {
+      "api_call": 64,
+      "operator": "crossover",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 65,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware depot-saving score is the stronger rule: it keeps the geometric incentive of plain depot saving while penalizing pairs whose combined demand leaves too much unused capacity, so feasible and well-packed merges are prioritized. The plain depot-saving rule is weaker because it ignores demands and feasibility entirely. For this static parallel-merge CVRP operator, use the capacity-aware score consistently to rank candidate endpoint pairs."
+    },
+    {
+      "api_call": 66,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 67,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The better rule is the capacity-aware score: depot_saving / (1 + (capacity - d_i - d_j)^2), which preserves the geometric saving incentive while penalizing poorly packed pairs. The worse rule is plain depot saving, which ignores demands and feasibility entirely. Actionable insight: rank static parallel-merge endpoint pairs by capacity-aware depot saving so feasible, well-packed merges outrank infeasible or underutilized ones."
+    },
+    {
+      "api_call": 68,
+      "operator": "crossover",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 69,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware depot-saving score is the stronger rule: it preserves the geometric incentive of plain depot saving while penalizing pairs whose combined demand leaves too much unused capacity, so feasible and well-packed merges are prioritized. The plain depot-saving rule is weaker because it ignores demands and feasibility entirely. For this static parallel-merge CVRP operator, use the capacity-aware score consistently to rank candidate endpoint pairs."
+    },
+    {
+      "api_call": 70,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 71,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The better rule is the capacity-aware score `depot_saving / (1 + (capacity - d_i - d_j)^2)`, which keeps the geometric saving signal while penalizing poorly packed pairs that waste capacity slack. The worse rule is plain depot saving, which ignores demands and capacity entirely and can promote infeasible or badly utilized merges. Actionable insight: rank static parallel-merge endpoint pairs by capacity-aware depot saving so feasible, well-packed merges are prioritized."
+    },
+    {
+      "api_call": 72,
+      "operator": "crossover",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 73,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware score `depot_saving / (1 + slack^2)` is the stronger rule: it retains the geometric saving signal while penalizing pairs whose combined demand leaves excessive unused capacity, thereby favoring feasible, well-packed merges. Plain depot saving is weaker because it ignores demands and capacity, risking infeasible or poorly utilized pairings. Keep this capacity-aware scoring consistently for static parallel-merge endpoint ranking."
+    },
+    {
+      "api_call": 74,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 75,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The better merge rule is the capacity-aware score `depot_saving / (1 + (capacity - d_i - d_j)^2)`, since it preserves the geometric saving signal while penalizing pairs that leave large unused capacity. The worse rule is plain depot saving, which ignores demands and capacity and can favor infeasible or poorly packed merges. Actionable insight: rank static parallel-merge endpoint pairs by capacity-aware depot saving to prioritize feasible, well-utilized merges."
+    },
+    {
+      "api_call": 76,
+      "operator": "crossover",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 57153.716793071064
+    },
+    {
+      "api_call": 77,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware merge score `depot_saving / (1 + (capacity - d_i - d_j)^2)` is the stronger rule: it keeps the geometric saving signal while penalizing pairs that leave large unused capacity, favoring feasible and well-packed merges. Plain depot saving is weaker because it ignores demands and capacity, so it can rank infeasible or poorly utilized pairs highly. Consolidating short-term and long-term guidance: consistently rank static parallel-merge endpoint pairs by this capacity-aware depot saving to prioritize feasible, well-utilized merges."
+    },
+    {
+      "api_call": 78,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 79,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware merge rule `depot_saving / (1 + (capacity - d_i - d_j)^2)` is better than plain depot saving because it retains the geometric saving signal while penalizing pairs that waste capacity, thereby favoring feasible and well-packed merges. Plain depot saving is worse since it ignores demands and capacity, so it can highly rank infeasible or poorly utilized endpoint pairs. Actionable insight: for static parallel-merge CVRP construction, rank candidate endpoint pairs by this capacity-aware depot saving to prioritize feasible, well-utilized merges."
+    },
+    {
+      "api_call": 80,
+      "operator": "crossover",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 81,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware merge score `depot_saving / (1 + (capacity - demands[i_idx] - demands[j_idx])^2)` is the established best rule for this static parallel-merge CVRP construction. It preserves the geometric depot-saving signal from the neutral baseline while penalizing pairs whose combined demand leaves large unused capacity, so feasible and well-packed endpoint pairs rank higher. Plain depot saving is inferior because it ignores demands and capacity and can promote infeasible or poorly utilized merges. Consolidating short-term and long-term guidance: keep ranking candidate endpoint pairs by this capacity-aware depot saving, using only the supplied distances, demands, capacity, and candidate indices, and preserve the required signature and single-return implementation style."
+    },
+    {
+      "api_call": 82,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 83,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware rule is better: `depot_saving / (1 + (capacity - demands[i] - demands[j])^2)` keeps the geometric saving signal while strongly penalizing pairs that leave large residual capacity, so feasible and well-packed merges rank above infeasible or wasteful ones. Plain depot saving is worse because it ignores demands and capacity entirely, so it can promote pairs that exceed vehicle capacity or use capacity poorly. Actionable insight: in this static parallel-merge CVRP construction, rank candidate endpoint pairs by capacity-aware depot saving rather than raw depot saving."
+    },
+    {
+      "api_call": 84,
+      "operator": "crossover",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 85,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware merge score is the consolidated rule: rank candidate endpoint pairs by depot saving `distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]`, divided by `1 + (capacity - demands[i_idx] - demands[j_idx])^2`. This preserves the geometric saving signal while strongly penalizing pairs that exceed capacity or leave excessive residual capacity, favoring feasible, well-packed merges. Raw depot saving is inferior because it ignores demands and capacity. Keep the required signature, immutable inputs, local assignments only, and a single positional-call return."
+    },
+    {
+      "api_call": 86,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 57153.716793071064
+    },
+    {
+      "api_call": 87,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware rule is better: `depot_saving / (1 + (capacity - demands[i] - demands[j])^2)` keeps the geometric saving signal while strongly penalizing pairs that leave large residual capacity, so feasible and well-packed merges rank above infeasible or wasteful ones. Plain depot saving is worse because it ignores demands and capacity entirely, so it can promote pairs that exceed vehicle capacity or use capacity poorly. Actionable insight: in this static parallel-merge CVRP construction, rank candidate endpoint pairs by capacity-aware depot saving rather than raw depot saving."
+    },
+    {
+      "api_call": 88,
+      "operator": "crossover",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 89,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "Use the capacity-aware depot-saving score for static parallel-merge CVRP: compute the geometric saving as the sum of depot-to-endpoint distances minus the inter-endpoint distance, then divide by one plus the squared residual capacity after combining both endpoint demands. This keeps the routing-benefit signal while strongly preferring feasible pairs that pack capacity efficiently, and it avoids the raw-saving failure mode that ignores demands and capacity. Preserve the signature, inputs, local assignments, and single positional return."
+    },
+    {
+      "api_call": 90,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 57153.716793071064
+    },
+    {
+      "api_call": 91,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware rule is better: `depot_saving / (1 + (capacity - demands[i] - demands[j])^2)` keeps the geometric saving signal while strongly penalizing pairs that leave large residual capacity, so feasible and well-packed merges rank above infeasible or wasteful ones. Plain depot saving is worse because it ignores demands and capacity entirely, so it can promote pairs that exceed vehicle capacity or use capacity poorly. Actionable insight: in this static parallel-merge CVRP construction, rank candidate endpoint pairs by capacity-aware depot saving rather than raw depot saving."
+    },
+    {
+      "api_call": 92,
+      "operator": "crossover",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 93,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "Use capacity-aware depot saving as the merge score: geometric saving `d(0,i)+d(0,j)-d(i,j)` divided by `1 + (capacity - demands[i] - demands[j])^2`. This preserves the routing-benefit signal while penalizing poorly packed or infeasible pairs, and it consistently outperforms raw depot saving in static parallel-merge CVRP."
+    },
+    {
+      "api_call": 94,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 95,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware merge rule is better. It keeps the geometric depot-saving signal but divides by `1 + (capacity - demands[i] - demands[j])^2`, so pairs that fit with little wasted capacity rank higher, while infeasible or poorly packed pairs are strongly penalized. Raw depot saving is worse because it ignores demands and capacity, so it can promote merges that overload a vehicle or waste capacity. Actionable insight: for static parallel-merge CVRP, score candidate endpoint pairs with capacity-aware depot saving instead of raw depot saving."
+    },
+    {
+      "api_call": 96,
+      "operator": "crossover",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 97,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware merge score is the key improvement: it keeps the geometric depot-saving signal but divides by `1 + (capacity - demands[i] - demands[j])^2`, strongly favoring pairs that fit with little wasted capacity and penalizing overloaded or poorly packed pairs. Raw depot saving ignores demands and capacity, so it can promote infeasible or inefficient merges. For static parallel-merge CVRP, score candidate endpoint pairs with capacity-aware depot saving rather than raw depot saving."
+    },
+    {
+      "api_call": 98,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 99,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware merge rule is better: it preserves the geometric depot-saving signal but divides by 1 + (capacity - demands[i] - demands[j])\u00b2, so feasible pairs with little wasted capacity rank higher and overloaded or poorly packed pairs are penalized. Raw depot saving is worse because it ignores demands and capacity, potentially promoting infeasible or inefficient merges. Actionable insight: for static parallel-merge CVRP, score candidate endpoint pairs with capacity-aware depot saving rather than raw depot saving."
+    },
+    {
+      "api_call": 100,
+      "operator": "crossover",
+      "parents": [
+        0,
+        10
+      ],
+      "status": "duplicate"
+    }
+  ],
+  "incumbent": {
+    "program": "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n",
+    "request": 0,
+    "dev_total_tour": 49195.49213299111,
+    "dev_tour_vector": [
+      624.4818373156618,
+      364.3800146683376,
+      1340.885467696621,
+      421.3140539863238,
+      803.6723176069875,
+      458.6915192164699,
+      1583.579367049868,
+      609.6212115021272,
+      1091.7813669103823,
+      811.7207796930385,
+      1552.342731163219,
+      858.3393185938623,
+      1424.7885985243945,
+      686.7836996729086,
+      2315.767938287948,
+      1589.3467331882703,
+      2199.9832752628577,
+      762.1756875370312,
+      4207.596431273761,
+      925.3668910991861,
+      1800.3500769422064,
+      970.421741739244,
+      4434.920575054438,
+      1728.866410472632,
+      1983.6238402689776,
+      855.3062113051134,
+      5801.042729985146,
+      2204.159617393023,
+      3055.065155358057,
+      1729.1165342230188
+    ]
+  },
+  "dev_elites": [
+    {
+      "program": "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n",
+      "request": 0,
+      "dev_total_tour": 49195.49213299111,
+      "dev_tour_vector": [
+        624.4818373156618,
+        364.3800146683376,
+        1340.885467696621,
+        421.3140539863238,
+        803.6723176069875,
+        458.6915192164699,
+        1583.579367049868,
+        609.6212115021272,
+        1091.7813669103823,
+        811.7207796930385,
+        1552.342731163219,
+        858.3393185938623,
+        1424.7885985243945,
+        686.7836996729086,
+        2315.767938287948,
+        1589.3467331882703,
+        2199.9832752628577,
+        762.1756875370312,
+        4207.596431273761,
+        925.3668910991861,
+        1800.3500769422064,
+        970.421741739244,
+        4434.920575054438,
+        1728.866410472632,
+        1983.6238402689776,
+        855.3062113051134,
+        5801.042729985146,
+        2204.159617393023,
+        3055.065155358057,
+        1729.1165342230188
+      ]
+    },
+    {
+      "program": "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]) / (1.0 + np.abs(demands[i_idx] + demands[j_idx] - capacity))\n",
+      "request": 1,
+      "dev_total_tour": 52835.67961407332,
+      "dev_tour_vector": [
+        637.3463580745272,
+        377.78167796910446,
+        1496.6101860185515,
+        437.33546514046486,
+        800.3531196997678,
+        474.9494467493007,
+        1748.7712580565444,
+        674.0017427740768,
+        1088.629415135165,
+        858.9264004142613,
+        1686.7248129470343,
+        985.624543568891,
+        1460.3086871019,
+        720.0591770392612,
+        2503.231699739475,
+        1757.6351718536578,
+        2328.193571189048,
+        822.5248436725943,
+        4472.936077823342,
+        978.0870003119218,
+        1847.3608761117475,
+        991.7380754151447,
+        4811.421630226206,
+        1912.7717503384683,
+        2035.8221847321718,
+        902.3426623565855,
+        6465.140239984086,
+        2443.8708708402496,
+        3228.101770785692,
+        1887.078898004077
+      ]
+    },
+    {
+      "program": "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]) / (1.0 + np.abs(demands[i_idx] + demands[j_idx] - capacity)) * (1.0 + np.minimum(demands[i_idx] + demands[j_idx], capacity) / capacity)\n",
+      "request": 4,
+      "dev_total_tour": 56181.559458184885,
+      "dev_tour_vector": [
+        662.6765776425334,
+        394.57580711070364,
+        1622.478438023388,
+        435.54105978396285,
+        806.6041542839247,
+        507.25519570920704,
+        1809.2563277883683,
+        706.8079165882534,
+        1155.6986582436552,
+        926.4123639636042,
+        1773.018252610585,
+        1016.8946590771372,
+        1531.554549572279,
+        755.2591410457408,
+        2632.4147219702286,
+        1853.8443233316748,
+        2461.854291590682,
+        890.5236075997151,
+        4890.4422453356465,
+        1081.8286048928378,
+        2006.4067631811397,
+        1075.445785356373,
+        5259.953329377292,
+        2025.3425658098506,
+        2088.7027510353587,
+        957.5608253902566,
+        6978.012360411262,
+        2504.043055613958,
+        3393.2775650939643,
+        1977.8735607513038
+      ]
+    },
+    {
+      "program": "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    depot_saving = distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n    combined_demand = demands[i_idx] + demands[j_idx]\n    slack = capacity - combined_demand\n    return depot_saving / (1.0 + slack * slack)\n",
+      "request": 10,
+      "dev_total_tour": 57153.716793071064,
+      "dev_tour_vector": [
+        662.6765776425334,
+        394.2526629026031,
+        1577.9948502553184,
+        466.3961881433351,
+        806.6041542839247,
+        510.1194685838324,
+        1849.2583583938297,
+        703.456509605412,
+        1159.3388319059543,
+        915.894921464349,
+        1747.5867499527621,
+        1042.338404334262,
+        1580.4194937057352,
+        759.9058093881362,
+        2820.3285076971497,
+        1861.2475150953917,
+        2522.90045399049,
+        911.1609757333431,
+        5071.84450640496,
+        1072.5023357007,
+        2044.0180472803586,
+        1080.7545753109741,
+        5305.793793426563,
+        2034.156861368237,
+        2103.4052420894022,
+        957.9931261043863,
+        7022.678800866697,
+        2604.6209864287935,
+        3582.369984419317,
+        1981.6981005923142
+      ]
+    }
+  ],
+  "portfolio_members": [],
+  "frozen_portfolio": null,
+  "frozen_solver": {
+    "kind": "parallel_merge_static",
+    "programs": [
+      "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n"
+    ]
+  }
+}

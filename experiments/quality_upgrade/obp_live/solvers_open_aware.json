@@ -1,0 +1,94 @@
+{
+  "solvers": [
+    {
+      "solver_id": "eoh_obp_oa_s20261124",
+      "action_space": "open_aware",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -rem_norm - 1e6 * is_new_bin\n",
+      "hook_code_sha256": "16346559ad003fdc83cedc98eae5cce47159a370fa586d4ccee24a4159cf42d4"
+    },
+    {
+      "solver_id": "eoh_obp_oa_s20261125",
+      "action_space": "open_aware",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -rem_norm - 1e6 * is_new_bin\n",
+      "hook_code_sha256": "16346559ad003fdc83cedc98eae5cce47159a370fa586d4ccee24a4159cf42d4"
+    },
+    {
+      "solver_id": "eoh_obp_oa_s20261126",
+      "action_space": "open_aware",
+      "program": "import numpy as np\nimport math\n\ndef score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -1e6 * is_new_bin + 2.0 * (1.0 - after_norm) * (1.0 - surv_after) + 1.5 * item_norm * (1.0 - after_norm) + 1.2 * (rem_norm - after_norm) / (rem_norm + 0.05) - 0.8 * surv_before + 0.6 * surv_after + 0.5 * np.tanh(3.0 * (1.0 - after_norm) - 2.0 * rem_norm) - 0.3 * std_seen * (1.0 - fill_frac_mean) - 0.2 * delta_deadzone + 0.1 * mean_seen\n",
+      "hook_code_sha256": "d824ca62b082892c6296b7a2aee0b4261bc26eb3ec7dadded755356e29bd4199"
+    },
+    {
+      "solver_id": "ours_bilevel_racing_obp_s20261124",
+      "action_space": "open_aware",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -rem_norm - 1e6 * is_new_bin + 0.35 * after_norm - 0.25 * surv_after - 0.15 * surv_before + 0.1 * fill_frac_mean - 0.05 * mean_seen + 0.02 * std_seen - 0.01 * delta_deadzone - 0.08 * item_norm * (1 - std_seen) + 0.03 * surv_before * (1 - std_seen) + 0.06 * (1 - std_seen) * (1 - rem_norm) * (1 - is_new_bin) - 0.04 * std_seen * is_new_bin\n",
+      "hook_code_sha256": "f7cdb4c2f1aa7c99333d5b8c2d50024d782681c5d073da42c4dec3fb96058ad0"
+    },
+    {
+      "solver_id": "ours_bilevel_racing_obp_s20261125",
+      "action_space": "open_aware",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    narrow = 1.0 - std_seen\n    skew = 1.0 - mean_seen\n    tight = 1.0 - fill_frac_mean\n    dead_zone = (rem_norm < delta_deadzone) * surv_after\n    residual = after_norm - rem_norm\n    open_gate = is_new_bin * narrow * delta_deadzone\n    open_pressure = open_gate * (1.0 - item_norm) * (1.0 + skew)\n    open_guard = is_new_bin * fill_frac_mean * (1.0 - narrow) * delta_deadzone\n    consume_gain = (1.0 - is_new_bin) * (surv_before - surv_after) * (1.0 - rem_norm)\n    dead_cost = (1.0 - is_new_bin) * dead_zone * tight\n    residual_potential = (1.0 - is_new_bin) * residual * tight * (1.0 - surv_after) * (1.0 + skew)\n    nonmono_gain = (1.0 - is_new_bin) * residual * (surv_after - surv_before) * narrow\n    adaptive_restart = is_new_bin * narrow * skew * delta_deadzone * tight * (1.0 - item_norm)\n    restart_gate = is_new_bin * narrow * (1.0 - tight) * (1.0 - skew) * delta_deadzone\n    residual_adaptive = (1.0 - is_new_bin) * residual * (1.0 - surv_after) * (1.0 - narrow) * (1.0 + skew)\n    return -rem_norm - 1e6 * is_new_bin + 2.1 * open_pressure - 0.7 * open_guard + 0.6 * consume_gain - 0.45 * dead_cost + 0.4 * residual_potential + 0.35 * nonmono_gain + 0.3 * adaptive_restart + 0.2 * restart_gate + 0.25 * residual_adaptive\n",
+      "hook_code_sha256": "e81aa8afa28830f99f0ee348f105d5bf86d3cc7662b51088159c9e7dd46cf319"
+    },
+    {
+      "solver_id": "ours_bilevel_racing_obp_s20261126",
+      "action_space": "open_aware",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -rem_norm - 1e6 * is_new_bin + (1.0 - std_seen) * (surv_after * (1.0 - after_norm) * -0.5 + item_norm * 0.25 - delta_deadzone * (1.0 - after_norm) * 0.1 + mean_seen * (1.0 - after_norm) * std_seen * 0.15) + std_seen * (surv_before * (1.0 - after_norm) * delta_deadzone * 0.08 - (1.0 - surv_after) * delta_deadzone * 0.12) + (1.0 - abs(after_norm - fill_frac_mean)) * (1.0 - std_seen) * 0.08 + (1.0 - std_seen) * (1.0 - abs(after_norm - mean_seen)) * delta_deadzone * 0.05\n",
+      "hook_code_sha256": "842fc85287ef4b2f76cb7ae6d6f6e4d832e557c7a78482138a1ff0384f100c88"
+    },
+    {
+      "solver_id": "ours_math_obp_oa_s20261124",
+      "action_space": "open_aware",
+      "program": "import numpy as np\nimport math\n\ndef score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -rem_norm - 1e6 * is_new_bin + 0.70 * after_norm * (1.0 - std_seen) ** 3.5 - 0.12 * surv_before * (1.0 - std_seen) ** 2 - 0.30 * surv_after * (1.0 - is_new_bin) * (1.0 - std_seen) + 1.85 * is_new_bin * (1.0 - std_seen) ** 7.0 * delta_deadzone * (0.5 + 0.5 * fill_frac_mean) - 0.04 * is_new_bin * std_seen + 0.12 * mean_seen * is_new_bin * (1.0 - std_seen) ** 5.5\n",
+      "hook_code_sha256": "52c3146919f96b4670673ee93b482bb1bf2bdbe74043796a2a98227c68406067"
+    },
+    {
+      "solver_id": "ours_math_obp_oa_s20261125",
+      "action_space": "open_aware",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -rem_norm - 1e6 * is_new_bin + 0.5 * after_norm * (1.0 - std_seen) * (1.0 - fill_frac_mean) - 0.35 * surv_after * (1.0 - std_seen) + 0.25 * delta_deadzone * (1.0 - is_new_bin) * (1.0 - rem_norm) + 0.1 * (1.0 - after_norm) * delta_deadzone * (1.0 - is_new_bin) - 0.08 * surv_before * (1.0 - std_seen) * (1.0 - is_new_bin) + 0.05 * mean_seen * after_norm * (1.0 - is_new_bin) + 0.3 * item_norm * (1.0 - std_seen) * (1.0 - is_new_bin) * delta_deadzone - 0.15 * item_norm * std_seen * (1.0 - is_new_bin) * after_norm + 0.04 * (1.0 - std_seen) * surv_after * after_norm * (1.0 - is_new_bin) - 0.02 * std_seen * (1.0 - after_norm) * (1.0 - is_new_bin)\n",
+      "hook_code_sha256": "6f33369c374e85e2ee31c6f2a90385c8ef7094db3b2c988700176707795ab450"
+    },
+    {
+      "solver_id": "ours_math_obp_oa_s20261126",
+      "action_space": "open_aware",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -rem_norm - (1.0 + 5.0 * std_seen) * 1e6 * is_new_bin + 0.46 * (after_norm - delta_deadzone) * (1.0 - is_new_bin) * (1.0 - std_seen) - 0.34 * surv_after + 0.24 * surv_before + 0.18 * fill_frac_mean * (1.0 - is_new_bin) - 0.12 * item_norm * is_new_bin - 0.09 * mean_seen * is_new_bin + 0.25 * (after_norm - delta_deadzone) * (after_norm - delta_deadzone) * (1.0 - is_new_bin) * std_seen - 0.18 * (surv_after - surv_before) * (1.0 - is_new_bin) * (1.0 - fill_frac_mean) + 0.14 * (1.0 - is_new_bin) * (1.0 - surv_after) * (1.0 - std_seen) - 0.11 * is_new_bin * (1.0 - std_seen) * (1.0 - fill_frac_mean) + 0.35 * (1.0 - is_new_bin) * (after_norm - delta_deadzone) * (1.0 - std_seen) * (1.0 - fill_frac_mean)\n",
+      "hook_code_sha256": "46280df74aa74f52c75d8ce17db64cc4583e7fdce518839378d5f0aff746058f"
+    },
+    {
+      "solver_id": "ours_no_math_obp_oa_s20261124",
+      "action_space": "open_aware",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -rem_norm - 1e6 * is_new_bin\n",
+      "hook_code_sha256": "16346559ad003fdc83cedc98eae5cce47159a370fa586d4ccee24a4159cf42d4"
+    },
+    {
+      "solver_id": "ours_no_math_obp_oa_s20261125",
+      "action_space": "open_aware",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -rem_norm - 1e6 * is_new_bin\n",
+      "hook_code_sha256": "16346559ad003fdc83cedc98eae5cce47159a370fa586d4ccee24a4159cf42d4"
+    },
+    {
+      "solver_id": "ours_no_math_obp_oa_s20261126",
+      "action_space": "open_aware",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -rem_norm - 1e6 * is_new_bin\n",
+      "hook_code_sha256": "16346559ad003fdc83cedc98eae5cce47159a370fa586d4ccee24a4159cf42d4"
+    },
+    {
+      "solver_id": "reevo_obp_oa_s20261124",
+      "action_space": "open_aware",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -rem_norm - 1e6 * is_new_bin\n",
+      "hook_code_sha256": "16346559ad003fdc83cedc98eae5cce47159a370fa586d4ccee24a4159cf42d4"
+    },
+    {
+      "solver_id": "reevo_obp_oa_s20261125",
+      "action_space": "open_aware",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -rem_norm - 1e6 * is_new_bin\n",
+      "hook_code_sha256": "16346559ad003fdc83cedc98eae5cce47159a370fa586d4ccee24a4159cf42d4"
+    },
+    {
+      "solver_id": "reevo_obp_oa_s20261126",
+      "action_space": "open_aware",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -rem_norm - 1e6 * is_new_bin\n",
+      "hook_code_sha256": "16346559ad003fdc83cedc98eae5cce47159a370fa586d4ccee24a4159cf42d4"
+    }
+  ]
+}

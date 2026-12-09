@@ -1,0 +1,1119 @@
+{
+  "schema_version": "tsp-v2-evolution/v1",
+  "status": "complete",
+  "method": "native_eoh_tsp",
+  "seed": 20261126,
+  "mode": "live",
+  "template": [
+    "tsp_native_raw_gls",
+    "v1"
+  ],
+  "model": "DeepSeek-V4.1-Flash",
+  "dev_suite": "tsp_m31_dev_36",
+  "dev_iterations": 60,
+  "request_cap": 60,
+  "api_calls_used": 60,
+  "live_api_calls": 60,
+  "request_ledger": {
+    "run_id": "native_eoh_tsp_s20261126",
+    "ledger_path": "C:\\Users\\24294\\Projects\\auto-algo-opt\\experiments\\quality_v2\\tsp_live\\live\\native_eoh_tsp_s20261126\\requests.sqlite3",
+    "max_requests": 60,
+    "attempted_requests": 60,
+    "remaining": 0,
+    "rejected_requests": 0,
+    "reconciled_unknown_count": 0,
+    "by_state": {
+      "response": 60
+    },
+    "by_purpose": {
+      "I1": 10,
+      "E1": 10,
+      "E2": 10,
+      "M1": 10,
+      "M2": 10,
+      "M3": 10
+    },
+    "input_tokens": 21333,
+    "output_tokens": 5112,
+    "total_tokens": 26445
+  },
+  "early_stopped": false,
+  "windows": [],
+  "window_size": 15,
+  "racing": null,
+  "starting_program": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return edge_len_norm / (1.0 + penalty_norm)\n",
+  "incumbent": {
+    "program": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return edge_len_norm * (1.0 + 2.0 * penalty_norm) / (1.0 + 0.5 * penalty_norm * penalty_norm + edge_len_norm * penalty_norm)\n",
+    "request": 59,
+    "iterations": 60,
+    "dev_total_tour": 3015008.07944878,
+    "dev_tour_vector": [
+      67577.08669265392,
+      61210.95785836382,
+      64153.510774440336,
+      65444.97105898365,
+      56604.17310286111,
+      54755.62116866475,
+      57827.398736168616,
+      59446.9771229106,
+      66341.18052277279,
+      64914.02586214552,
+      66464.08893458304,
+      63716.70477144951,
+      89713.299848153,
+      85426.4102288573,
+      88296.71602330774,
+      85910.24670011217,
+      70403.8368039902,
+      64544.80648837036,
+      77152.70007583353,
+      69890.16832297134,
+      86130.7558730625,
+      87421.20337889771,
+      83427.53388772246,
+      89459.2517669756,
+      124491.1370408969,
+      117353.35418286265,
+      120086.59666181816,
+      110876.85541999353,
+      87504.65850152087,
+      87775.84804488334,
+      87474.04955385621,
+      84980.65554636614,
+      118072.10154811632,
+      117300.99537833015,
+      115521.60061665172,
+      117336.60094923229
+    ]
+  },
+  "dev_elites": [
+    {
+      "program": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return edge_len_norm * (1.0 + 2.0 * penalty_norm) / (1.0 + 0.5 * penalty_norm * penalty_norm + edge_len_norm * penalty_norm)\n",
+      "request": 59,
+      "iterations": 60,
+      "dev_total_tour": 3015008.07944878,
+      "dev_tour_vector": [
+        67577.08669265392,
+        61210.95785836382,
+        64153.510774440336,
+        65444.97105898365,
+        56604.17310286111,
+        54755.62116866475,
+        57827.398736168616,
+        59446.9771229106,
+        66341.18052277279,
+        64914.02586214552,
+        66464.08893458304,
+        63716.70477144951,
+        89713.299848153,
+        85426.4102288573,
+        88296.71602330774,
+        85910.24670011217,
+        70403.8368039902,
+        64544.80648837036,
+        77152.70007583353,
+        69890.16832297134,
+        86130.7558730625,
+        87421.20337889771,
+        83427.53388772246,
+        89459.2517669756,
+        124491.1370408969,
+        117353.35418286265,
+        120086.59666181816,
+        110876.85541999353,
+        87504.65850152087,
+        87775.84804488334,
+        87474.04955385621,
+        84980.65554636614,
+        118072.10154811632,
+        117300.99537833015,
+        115521.60061665172,
+        117336.60094923229
+      ]
+    },
+    {
+      "program": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return edge_len_norm / (1.0 + penalty_norm)\n",
+      "request": 0,
+      "iterations": 60,
+      "dev_total_tour": 3015282.8936781595,
+      "dev_tour_vector": [
+        65315.178911398536,
+        61210.957858363814,
+        63590.33700411503,
+        66288.91362507988,
+        56604.17310286111,
+        54755.621168664744,
+        57827.398736168616,
+        59446.977122910605,
+        64447.25949962905,
+        64045.72531844188,
+        65093.64458380382,
+        63716.70477144951,
+        88945.03387395112,
+        85185.06991282328,
+        88914.60820454868,
+        85910.24670011217,
+        69794.70527629071,
+        65250.66231422311,
+        77377.26019265168,
+        69890.16832297135,
+        85800.6793068724,
+        87291.73541402217,
+        83427.53388772246,
+        89575.33807602029,
+        126126.96787871738,
+        117109.18673434091,
+        121927.05614170243,
+        110632.15758463732,
+        87504.65850152087,
+        88846.59257446656,
+        87447.56535603774,
+        84980.65554636614,
+        118072.10154811633,
+        117300.99537833015,
+        118334.99290599057,
+        117294.03034283698
+      ]
+    },
+    {
+      "program": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return (edge_len_norm + penalty_norm * edge_len_norm) / (1.0 + penalty_norm * penalty_norm + edge_len_norm * penalty_norm)\n",
+      "request": 46,
+      "iterations": 60,
+      "dev_total_tour": 3015815.354906968,
+      "dev_tour_vector": [
+        66403.30827553725,
+        61031.85949925728,
+        62706.393260131226,
+        66288.91362507988,
+        56604.17310286111,
+        54834.04550652796,
+        57899.83766925779,
+        59538.91622966876,
+        66162.5660772811,
+        63908.916595429786,
+        65725.55377955252,
+        63716.70477144951,
+        88945.03387395114,
+        85607.04999085954,
+        88422.85613667285,
+        85910.24670011217,
+        70403.8368039902,
+        64544.80648837036,
+        77000.60440583123,
+        69737.43565019575,
+        85479.41921441446,
+        87291.73541402217,
+        83427.53388772249,
+        88107.86715621527,
+        126608.52549598274,
+        116069.90661197835,
+        122049.86508826904,
+        111252.4133190936,
+        87142.80251666535,
+        88846.59257446656,
+        88433.43914229119,
+        84980.65554636614,
+        118529.04926479678,
+        116764.5091702784,
+        117465.48964899173,
+        117972.49241339596
+      ]
+    },
+    {
+      "program": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return edge_len_norm * (1.0 + penalty_norm) / (1.0 + edge_len_norm * penalty_norm)\n",
+      "request": 31,
+      "iterations": 60,
+      "dev_total_tour": 3016770.8792101466,
+      "dev_tour_vector": [
+        67120.2953191718,
+        61031.85949925729,
+        64008.43188047274,
+        65560.56593868035,
+        56604.17310286112,
+        54834.04550652796,
+        57899.83766925779,
+        59538.91622966876,
+        64447.25949962906,
+        64142.83832295844,
+        65602.9241911022,
+        63716.70477144951,
+        88919.79195216497,
+        85297.23906169971,
+        88341.46278648236,
+        85910.24670011217,
+        70403.8368039902,
+        64544.80648837036,
+        77000.6044058312,
+        69890.16832297134,
+        85577.88244773216,
+        87291.73541402216,
+        83427.53388772249,
+        88107.86715621526,
+        126608.52549598274,
+        116947.45173734322,
+        121927.05614170244,
+        111252.4133190936,
+        87142.80251666535,
+        88846.59257446656,
+        88433.43914229119,
+        84980.65554636614,
+        118529.04926479678,
+        117300.99537833015,
+        118375.10324322656,
+        117205.76749153073
+      ]
+    },
+    {
+      "program": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return (edge_len_norm * 2.0 + 1.0) / (1.0 + penalty_norm)\n",
+      "request": 29,
+      "iterations": 60,
+      "dev_total_tour": 3017430.645533361,
+      "dev_tour_vector": [
+        66961.00573828693,
+        61210.95785836383,
+        64117.50807853242,
+        66288.91362507988,
+        56604.17310286111,
+        54755.621168664744,
+        57827.398736168616,
+        59446.977122910605,
+        65146.39541285475,
+        64142.06238110977,
+        65632.00107302918,
+        63716.70477144951,
+        88945.03387395108,
+        85185.06991282328,
+        88914.60820454868,
+        85910.24670011217,
+        69794.70527629071,
+        65250.66231422311,
+        77377.26019265168,
+        69890.16832297135,
+        85800.67930687238,
+        87291.73541402222,
+        83427.53388772246,
+        88107.86715621527,
+        126608.52549598274,
+        116117.64397110516,
+        121927.05614170239,
+        111252.4133190936,
+        87504.65850152087,
+        88846.59257446656,
+        87447.56535603775,
+        84980.65554636614,
+        118529.04926479672,
+        117300.99537833015,
+        118195.9572778955,
+        116974.2430743475
+      ]
+    }
+  ],
+  "portfolio_members": [],
+  "events": [
+    {
+      "api_call": 1,
+      "request_seed": 20443476135,
+      "operator": "I1",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 3018047.965122396,
+      "status": "accepted"
+    },
+    {
+      "api_call": 2,
+      "request_seed": 20443476136,
+      "operator": "I1",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 3026885.1940381806,
+      "status": "accepted"
+    },
+    {
+      "api_call": 3,
+      "request_seed": 20443476137,
+      "operator": "I1",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 4,
+      "request_seed": 20443476138,
+      "operator": "I1",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 5,
+      "request_seed": 20443476139,
+      "operator": "I1",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 6,
+      "request_seed": 20443476140,
+      "operator": "I1",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 7,
+      "request_seed": 20443476141,
+      "operator": "I1",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 8,
+      "request_seed": 20443476142,
+      "operator": "I1",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 9,
+      "request_seed": 20443476143,
+      "operator": "I1",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 3026885.1940381806,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 10,
+      "request_seed": 20443476144,
+      "operator": "I1",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 11,
+      "request_seed": 20443476145,
+      "operator": "E1",
+      "parents": [
+        0,
+        1,
+        2
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 3018915.813626899,
+      "status": "accepted"
+    },
+    {
+      "api_call": 12,
+      "request_seed": 20443476146,
+      "operator": "E2",
+      "parents": [
+        0,
+        1,
+        11,
+        2
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 3026885.1940381806,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 13,
+      "request_seed": 20443476147,
+      "operator": "M1",
+      "parents": [
+        2
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 14,
+      "request_seed": 20443476148,
+      "operator": "M2",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 15,
+      "request_seed": 20443476149,
+      "operator": "M3",
+      "parents": [
+        1
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 16,
+      "request_seed": 20443476150,
+      "operator": "E1",
+      "parents": [
+        0,
+        1,
+        11,
+        2
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 3020076.8708641017,
+      "status": "accepted"
+    },
+    {
+      "api_call": 17,
+      "request_seed": 20443476151,
+      "operator": "E2",
+      "parents": [
+        0,
+        1,
+        11,
+        16,
+        2
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 18,
+      "request_seed": 20443476152,
+      "operator": "M1",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 3021799.664206326,
+      "status": "accepted"
+    },
+    {
+      "api_call": 19,
+      "request_seed": 20443476153,
+      "operator": "M2",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 20,
+      "request_seed": 20443476154,
+      "operator": "M3",
+      "parents": [
+        2
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 21,
+      "request_seed": 20443476155,
+      "operator": "E1",
+      "parents": [
+        0,
+        1,
+        11,
+        16,
+        18,
+        2
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 3026885.1940381806,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 22,
+      "request_seed": 20443476156,
+      "operator": "E2",
+      "parents": [
+        0,
+        1,
+        11,
+        16,
+        18,
+        2
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 23,
+      "request_seed": 20443476157,
+      "operator": "M1",
+      "parents": [
+        16
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 24,
+      "request_seed": 20443476158,
+      "operator": "M2",
+      "parents": [
+        2
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 25,
+      "request_seed": 20443476159,
+      "operator": "M3",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 26,
+      "request_seed": 20443476160,
+      "operator": "E1",
+      "parents": [
+        0,
+        1,
+        11,
+        16,
+        18,
+        2
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 3026885.1940381806,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 27,
+      "request_seed": 20443476161,
+      "operator": "E2",
+      "parents": [
+        0,
+        1,
+        11,
+        16,
+        18,
+        2
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 28,
+      "request_seed": 20443476162,
+      "operator": "M1",
+      "parents": [
+        1
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 29,
+      "request_seed": 20443476163,
+      "operator": "M2",
+      "parents": [
+        1
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 3017430.645533361,
+      "status": "accepted"
+    },
+    {
+      "api_call": 30,
+      "request_seed": 20443476164,
+      "operator": "M3",
+      "parents": [
+        18
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 31,
+      "request_seed": 20443476165,
+      "operator": "E1",
+      "parents": [
+        0,
+        29,
+        1,
+        11,
+        16,
+        18,
+        2
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 3016770.8792101466,
+      "status": "accepted"
+    },
+    {
+      "api_call": 32,
+      "request_seed": 20443476166,
+      "operator": "E2",
+      "parents": [
+        0,
+        31,
+        29,
+        1,
+        11,
+        16,
+        18,
+        2
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 33,
+      "request_seed": 20443476167,
+      "operator": "M1",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 3041656.077821287,
+      "status": "accepted"
+    },
+    {
+      "api_call": 34,
+      "request_seed": 20443476168,
+      "operator": "M2",
+      "parents": [
+        16
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 35,
+      "request_seed": 20443476169,
+      "operator": "M3",
+      "parents": [
+        29
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 3020352.6681251265,
+      "status": "accepted"
+    },
+    {
+      "api_call": 36,
+      "request_seed": 20443476170,
+      "operator": "E1",
+      "parents": [
+        0,
+        31,
+        29,
+        1,
+        11,
+        16,
+        35,
+        18,
+        2,
+        33
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 3021799.664206326,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 37,
+      "request_seed": 20443476171,
+      "operator": "E2",
+      "parents": [
+        0,
+        31,
+        29,
+        1,
+        11,
+        16,
+        35,
+        18,
+        2,
+        33
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 38,
+      "request_seed": 20443476172,
+      "operator": "M1",
+      "parents": [
+        16
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 3018023.9333681315,
+      "status": "accepted"
+    },
+    {
+      "api_call": 39,
+      "request_seed": 20443476173,
+      "operator": "M2",
+      "parents": [
+        29
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 40,
+      "request_seed": 20443476174,
+      "operator": "M3",
+      "parents": [
+        35
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 3026885.1940381806,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 41,
+      "request_seed": 20443476175,
+      "operator": "E1",
+      "parents": [
+        0,
+        31,
+        29,
+        38,
+        1,
+        11,
+        16,
+        35,
+        18,
+        2
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 3024386.878675529,
+      "status": "accepted"
+    },
+    {
+      "api_call": 42,
+      "request_seed": 20443476176,
+      "operator": "E2",
+      "parents": [
+        0,
+        31,
+        29,
+        38,
+        1,
+        11,
+        16,
+        35,
+        18,
+        41
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 3019678.1142980806,
+      "status": "accepted"
+    },
+    {
+      "api_call": 43,
+      "request_seed": 20443476177,
+      "operator": "M1",
+      "parents": [
+        31
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 44,
+      "request_seed": 20443476178,
+      "operator": "M2",
+      "parents": [
+        35
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 45,
+      "request_seed": 20443476179,
+      "operator": "M3",
+      "parents": [
+        1
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 46,
+      "request_seed": 20443476180,
+      "operator": "E1",
+      "parents": [
+        0,
+        31,
+        29,
+        38,
+        1,
+        11,
+        42,
+        16,
+        35,
+        18
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 3015815.354906968,
+      "status": "accepted"
+    },
+    {
+      "api_call": 47,
+      "request_seed": 20443476181,
+      "operator": "E2",
+      "parents": [
+        0,
+        46,
+        31,
+        29,
+        38,
+        1,
+        11,
+        42,
+        16,
+        35
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 3020074.257301143,
+      "status": "accepted"
+    },
+    {
+      "api_call": 48,
+      "request_seed": 20443476182,
+      "operator": "M1",
+      "parents": [
+        1
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 49,
+      "request_seed": 20443476183,
+      "operator": "M2",
+      "parents": [
+        11
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 50,
+      "request_seed": 20443476184,
+      "operator": "M3",
+      "parents": [
+        47
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 3020074.257301143,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 51,
+      "request_seed": 20443476185,
+      "operator": "E1",
+      "parents": [
+        0,
+        46,
+        31,
+        29,
+        38,
+        1,
+        11,
+        42,
+        47,
+        16
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 3026885.1940381806,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 52,
+      "request_seed": 20443476186,
+      "operator": "E2",
+      "parents": [
+        0,
+        46,
+        31,
+        29,
+        38,
+        1,
+        11,
+        42,
+        47,
+        16
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 3021799.664206326,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 53,
+      "request_seed": 20443476187,
+      "operator": "M1",
+      "parents": [
+        46
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 54,
+      "request_seed": 20443476188,
+      "operator": "M2",
+      "parents": [
+        46
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 55,
+      "request_seed": 20443476189,
+      "operator": "M3",
+      "parents": [
+        11
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 3028794.822361194,
+      "status": "accepted"
+    },
+    {
+      "api_call": 56,
+      "request_seed": 20443476190,
+      "operator": "E1",
+      "parents": [
+        0,
+        46,
+        31,
+        29,
+        38,
+        1,
+        11,
+        42,
+        47,
+        16
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 3024135.3415061496,
+      "status": "accepted"
+    },
+    {
+      "api_call": 57,
+      "request_seed": 20443476191,
+      "operator": "E2",
+      "parents": [
+        0,
+        46,
+        31,
+        29,
+        38,
+        1,
+        11,
+        42,
+        47,
+        16
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 3021935.6821407895,
+      "status": "accepted"
+    },
+    {
+      "api_call": 58,
+      "request_seed": 20443476192,
+      "operator": "M1",
+      "parents": [
+        16
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 59,
+      "request_seed": 20443476193,
+      "operator": "M2",
+      "parents": [
+        46
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 3015008.07944878,
+      "status": "accepted"
+    },
+    {
+      "api_call": 60,
+      "request_seed": 20443476194,
+      "operator": "M3",
+      "parents": [
+        11
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 3028694.431117892,
+      "status": "accepted"
+    }
+  ],
+  "evolution_wall_ms": 114451.22579997405
+}

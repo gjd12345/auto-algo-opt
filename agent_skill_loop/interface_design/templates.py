@@ -2093,7 +2093,7 @@ def _load_interface_extensions(*, probes: bool = False) -> None:
     # and never accept an import path from a request or a generated candidate.
     names = (
         "tsp_adapter", "packing_adapters", "tsp_templates", "obp_templates", "bpp_templates", "cvrp_l3b",
-        "fleet_exact_k",
+        "fleet_exact_k", "cvrp_sisr",
     )
     if probes:
         names += ("tsp_probes", "packing_probes", "cvrp_l3b_probes", "fleet_exact_k_probes")

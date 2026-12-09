@@ -1,0 +1,1360 @@
+{
+  "schema_version": "cvrp-v2-evolution/v1",
+  "status": "complete",
+  "method": "native_eohs_cvrp",
+  "seed": 20261125,
+  "mode": "live",
+  "template": "cvrp_parallel_merge_static_v1",
+  "model": "DeepSeek-V4.1-Flash",
+  "dev_suite": "cvrp_v2_dev_30",
+  "dev_manifest_hash": "d4af030edab49d8ed3aaacd9833519b5011029443d5ddaffac580e98b9713b13",
+  "dev_iterations": 120,
+  "request_cap": 100,
+  "eval_workers": 4,
+  "api_calls_used": 100,
+  "live_api_calls": 100,
+  "request_ledger": {
+    "run_id": "native_eohs_cvrp_s20261125",
+    "ledger_path": "C:\\Users\\24294\\Projects\\auto-algo-opt\\experiments\\quality_v2\\cvrp_live\\live\\native_eohs_cvrp_s20261125\\requests.sqlite3",
+    "max_requests": 100,
+    "attempted_requests": 100,
+    "remaining": 0,
+    "rejected_requests": 0,
+    "reconciled_unknown_count": 0,
+    "by_state": {
+      "invalid": 7,
+      "response": 93
+    },
+    "by_purpose": {
+      "I1": 10,
+      "E1": 18,
+      "E2": 18,
+      "M1": 18,
+      "M2": 18,
+      "M3": 18
+    },
+    "input_tokens": 75046,
+    "output_tokens": 36253,
+    "total_tokens": 111299
+  },
+  "starting_program": "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n",
+  "racing": null,
+  "window_size": null,
+  "windows": [],
+  "events": [
+    {
+      "api_call": 1,
+      "operator": "I1",
+      "parents": [
+        0
+      ],
+      "status": "invalid",
+      "error": "expected_native_pair_gather"
+    },
+    {
+      "api_call": 2,
+      "operator": "I1",
+      "parents": [
+        0
+      ],
+      "status": "accepted",
+      "dev_total_tour": 50913.37503035018
+    },
+    {
+      "api_call": 3,
+      "operator": "I1",
+      "parents": [
+        2
+      ],
+      "status": "accepted",
+      "dev_total_tour": 50887.551954489274
+    },
+    {
+      "api_call": 4,
+      "operator": "I1",
+      "parents": [
+        2
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 50913.37503035018
+    },
+    {
+      "api_call": 5,
+      "operator": "I1",
+      "parents": [
+        2
+      ],
+      "status": "accepted",
+      "dev_total_tour": 50934.500599184204
+    },
+    {
+      "api_call": 6,
+      "operator": "I1",
+      "parents": [
+        3
+      ],
+      "status": "accepted",
+      "dev_total_tour": 51649.830350855256
+    },
+    {
+      "api_call": 7,
+      "operator": "I1",
+      "parents": [
+        3
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 8,
+      "operator": "I1",
+      "parents": [
+        0
+      ],
+      "status": "accepted",
+      "dev_total_tour": 53607.5281094291
+    },
+    {
+      "api_call": 9,
+      "operator": "I1",
+      "parents": [
+        3
+      ],
+      "status": "accepted",
+      "dev_total_tour": 50939.976630744844
+    },
+    {
+      "api_call": 10,
+      "operator": "I1",
+      "parents": [
+        6
+      ],
+      "status": "accepted",
+      "dev_total_tour": 52735.910001213124
+    },
+    {
+      "api_call": 11,
+      "operator": "E1",
+      "parents": [
+        0,
+        3,
+        6
+      ],
+      "status": "accepted",
+      "dev_total_tour": 50641.872574254834
+    },
+    {
+      "api_call": 12,
+      "operator": "E2",
+      "parents": [
+        0,
+        11,
+        3
+      ],
+      "status": "accepted",
+      "dev_total_tour": 50690.93577122762
+    },
+    {
+      "api_call": 13,
+      "operator": "M1",
+      "parents": [
+        0
+      ],
+      "status": "accepted",
+      "dev_total_tour": 53375.8085579321
+    },
+    {
+      "api_call": 14,
+      "operator": "M2",
+      "parents": [
+        3
+      ],
+      "status": "accepted",
+      "dev_total_tour": 51005.99460631479
+    },
+    {
+      "api_call": 15,
+      "operator": "M3",
+      "parents": [
+        0
+      ],
+      "status": "accepted",
+      "dev_total_tour": 51553.512223718375
+    },
+    {
+      "api_call": 16,
+      "operator": "E1",
+      "parents": [
+        0,
+        11,
+        3
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 50641.872574254834
+    },
+    {
+      "api_call": 17,
+      "operator": "E2",
+      "parents": [
+        0,
+        11,
+        3
+      ],
+      "status": "accepted",
+      "dev_total_tour": 50626.420550129355
+    },
+    {
+      "api_call": 18,
+      "operator": "M1",
+      "parents": [
+        0
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 49195.49213299111
+    },
+    {
+      "api_call": 19,
+      "operator": "M2",
+      "parents": [
+        11
+      ],
+      "status": "accepted",
+      "dev_total_tour": 50643.05787849725
+    },
+    {
+      "api_call": 20,
+      "operator": "M3",
+      "parents": [
+        0
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 49195.49213299111
+    },
+    {
+      "api_call": 21,
+      "operator": "E1",
+      "parents": [
+        0,
+        11,
+        3
+      ],
+      "status": "accepted",
+      "dev_total_tour": 106023.63355827107
+    },
+    {
+      "api_call": 22,
+      "operator": "E2",
+      "parents": [
+        0,
+        11,
+        3
+      ],
+      "status": "accepted",
+      "dev_total_tour": 50642.758061688124
+    },
+    {
+      "api_call": 23,
+      "operator": "M1",
+      "parents": [
+        3
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 24,
+      "operator": "M2",
+      "parents": [
+        11
+      ],
+      "status": "accepted",
+      "dev_total_tour": 51023.817007859165
+    },
+    {
+      "api_call": 25,
+      "operator": "M3",
+      "parents": [
+        3
+      ],
+      "status": "accepted",
+      "dev_total_tour": 51501.10427028418
+    },
+    {
+      "api_call": 26,
+      "operator": "E1",
+      "parents": [
+        0,
+        3,
+        24
+      ],
+      "status": "accepted",
+      "dev_total_tour": 105405.52152470015
+    },
+    {
+      "api_call": 27,
+      "operator": "E2",
+      "parents": [
+        0,
+        3,
+        24
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 51023.817007859165
+    },
+    {
+      "api_call": 28,
+      "operator": "M1",
+      "parents": [
+        0
+      ],
+      "status": "invalid",
+      "error": "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    },
+    {
+      "api_call": 29,
+      "operator": "M2",
+      "parents": [
+        0
+      ],
+      "status": "accepted",
+      "dev_total_tour": 56961.43232600895
+    },
+    {
+      "api_call": 30,
+      "operator": "M3",
+      "parents": [
+        3
+      ],
+      "status": "accepted",
+      "dev_total_tour": 51001.22292949895
+    },
+    {
+      "api_call": 31,
+      "operator": "E1",
+      "parents": [
+        0,
+        3,
+        24
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 32,
+      "operator": "E2",
+      "parents": [
+        0,
+        3,
+        24
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 33,
+      "operator": "M1",
+      "parents": [
+        0
+      ],
+      "status": "invalid",
+      "error": "expected_native_pair_gather"
+    },
+    {
+      "api_call": 34,
+      "operator": "M2",
+      "parents": [
+        3
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 50887.551954489274
+    },
+    {
+      "api_call": 35,
+      "operator": "M3",
+      "parents": [
+        3
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 36,
+      "operator": "E1",
+      "parents": [
+        0,
+        3,
+        24
+      ],
+      "status": "accepted",
+      "dev_total_tour": 50892.21016168105
+    },
+    {
+      "api_call": 37,
+      "operator": "E2",
+      "parents": [
+        0,
+        3,
+        24
+      ],
+      "status": "accepted",
+      "dev_total_tour": 51011.18100220127
+    },
+    {
+      "api_call": 38,
+      "operator": "M1",
+      "parents": [
+        0
+      ],
+      "status": "accepted",
+      "dev_total_tour": 49230.24892737678
+    },
+    {
+      "api_call": 39,
+      "operator": "M2",
+      "parents": [
+        38
+      ],
+      "status": "accepted",
+      "dev_total_tour": 50748.18753029158
+    },
+    {
+      "api_call": 40,
+      "operator": "M3",
+      "parents": [
+        38
+      ],
+      "status": "accepted",
+      "dev_total_tour": 49995.675301812655
+    },
+    {
+      "api_call": 41,
+      "operator": "E1",
+      "parents": [
+        0,
+        38,
+        3
+      ],
+      "status": "accepted",
+      "dev_total_tour": 50867.85408342913
+    },
+    {
+      "api_call": 42,
+      "operator": "E2",
+      "parents": [
+        0,
+        38,
+        3
+      ],
+      "status": "accepted",
+      "dev_total_tour": 51408.098160921545
+    },
+    {
+      "api_call": 43,
+      "operator": "M1",
+      "parents": [
+        3
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 44,
+      "operator": "M2",
+      "parents": [
+        38
+      ],
+      "status": "accepted",
+      "dev_total_tour": 53124.12801771959
+    },
+    {
+      "api_call": 45,
+      "operator": "M3",
+      "parents": [
+        0
+      ],
+      "status": "invalid",
+      "error": "unsafe_call"
+    },
+    {
+      "api_call": 46,
+      "operator": "E1",
+      "parents": [
+        0,
+        38,
+        3
+      ],
+      "status": "accepted",
+      "dev_total_tour": 51522.981905741486
+    },
+    {
+      "api_call": 47,
+      "operator": "E2",
+      "parents": [
+        0,
+        38,
+        3
+      ],
+      "status": "accepted",
+      "dev_total_tour": 51141.557131912465
+    },
+    {
+      "api_call": 48,
+      "operator": "M1",
+      "parents": [
+        38
+      ],
+      "status": "accepted",
+      "dev_total_tour": 65979.62158376443
+    },
+    {
+      "api_call": 49,
+      "operator": "M2",
+      "parents": [
+        3
+      ],
+      "status": "accepted",
+      "dev_total_tour": 51098.35912434637
+    },
+    {
+      "api_call": 50,
+      "operator": "M3",
+      "parents": [
+        0
+      ],
+      "status": "accepted",
+      "dev_total_tour": 49151.31132020792
+    },
+    {
+      "api_call": 51,
+      "operator": "E1",
+      "parents": [
+        50,
+        38,
+        3
+      ],
+      "status": "accepted",
+      "dev_total_tour": 51044.30689144581
+    },
+    {
+      "api_call": 52,
+      "operator": "E2",
+      "parents": [
+        50,
+        38,
+        3
+      ],
+      "status": "accepted",
+      "dev_total_tour": 51316.2373388808
+    },
+    {
+      "api_call": 53,
+      "operator": "M1",
+      "parents": [
+        38
+      ],
+      "status": "accepted",
+      "dev_total_tour": 53403.58672159121
+    },
+    {
+      "api_call": 54,
+      "operator": "M2",
+      "parents": [
+        3
+      ],
+      "status": "accepted",
+      "dev_total_tour": 66254.66908877838
+    },
+    {
+      "api_call": 55,
+      "operator": "M3",
+      "parents": [
+        50
+      ],
+      "status": "accepted",
+      "dev_total_tour": 104480.4918202061
+    },
+    {
+      "api_call": 56,
+      "operator": "E1",
+      "parents": [
+        50,
+        38,
+        3
+      ],
+      "status": "accepted",
+      "dev_total_tour": 50216.64376561327
+    },
+    {
+      "api_call": 57,
+      "operator": "E2",
+      "parents": [
+        50,
+        38,
+        3
+      ],
+      "status": "accepted",
+      "dev_total_tour": 51347.92580286881
+    },
+    {
+      "api_call": 58,
+      "operator": "M1",
+      "parents": [
+        3
+      ],
+      "status": "accepted",
+      "dev_total_tour": 51084.54845514188
+    },
+    {
+      "api_call": 59,
+      "operator": "M2",
+      "parents": [
+        50
+      ],
+      "status": "accepted",
+      "dev_total_tour": 49483.57821805529
+    },
+    {
+      "api_call": 60,
+      "operator": "M3",
+      "parents": [
+        3
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 50913.37503035018
+    },
+    {
+      "api_call": 61,
+      "operator": "E1",
+      "parents": [
+        50,
+        38,
+        3
+      ],
+      "status": "accepted",
+      "dev_total_tour": 55203.141995529855
+    },
+    {
+      "api_call": 62,
+      "operator": "E2",
+      "parents": [
+        50,
+        38,
+        3
+      ],
+      "status": "accepted",
+      "dev_total_tour": 57562.01295574993
+    },
+    {
+      "api_call": 63,
+      "operator": "M1",
+      "parents": [
+        50
+      ],
+      "status": "accepted",
+      "dev_total_tour": 49784.260926640796
+    },
+    {
+      "api_call": 64,
+      "operator": "M2",
+      "parents": [
+        63
+      ],
+      "status": "accepted",
+      "dev_total_tour": 49769.28672820839
+    },
+    {
+      "api_call": 65,
+      "operator": "M3",
+      "parents": [
+        63
+      ],
+      "status": "accepted",
+      "dev_total_tour": 52913.97671351982
+    },
+    {
+      "api_call": 66,
+      "operator": "E1",
+      "parents": [
+        50,
+        38,
+        63
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 49784.260926640796
+    },
+    {
+      "api_call": 67,
+      "operator": "E2",
+      "parents": [
+        50,
+        38,
+        63
+      ],
+      "status": "accepted",
+      "dev_total_tour": 49782.43103897775
+    },
+    {
+      "api_call": 68,
+      "operator": "M1",
+      "parents": [
+        50
+      ],
+      "status": "accepted",
+      "dev_total_tour": 56333.119316145276
+    },
+    {
+      "api_call": 69,
+      "operator": "M2",
+      "parents": [
+        38
+      ],
+      "status": "accepted",
+      "dev_total_tour": 53299.77092649114
+    },
+    {
+      "api_call": 70,
+      "operator": "M3",
+      "parents": [
+        50
+      ],
+      "status": "accepted",
+      "dev_total_tour": 49201.24718928242
+    },
+    {
+      "api_call": 71,
+      "operator": "E1",
+      "parents": [
+        50,
+        38,
+        67
+      ],
+      "status": "accepted",
+      "dev_total_tour": 51758.480876219066
+    },
+    {
+      "api_call": 72,
+      "operator": "E2",
+      "parents": [
+        50,
+        38,
+        67
+      ],
+      "status": "accepted",
+      "dev_total_tour": 49870.26842276698
+    },
+    {
+      "api_call": 73,
+      "operator": "M1",
+      "parents": [
+        67
+      ],
+      "status": "accepted",
+      "dev_total_tour": 49806.29466640365
+    },
+    {
+      "api_call": 74,
+      "operator": "M2",
+      "parents": [
+        38
+      ],
+      "status": "accepted",
+      "dev_total_tour": 53476.38240614012
+    },
+    {
+      "api_call": 75,
+      "operator": "M3",
+      "parents": [
+        67
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 76,
+      "operator": "E1",
+      "parents": [
+        50,
+        38,
+        67
+      ],
+      "status": "accepted",
+      "dev_total_tour": 51782.08768489866
+    },
+    {
+      "api_call": 77,
+      "operator": "E2",
+      "parents": [
+        50,
+        38,
+        67
+      ],
+      "status": "accepted",
+      "dev_total_tour": 49859.01732749288
+    },
+    {
+      "api_call": 78,
+      "operator": "M1",
+      "parents": [
+        67
+      ],
+      "status": "accepted",
+      "dev_total_tour": 51614.42015626526
+    },
+    {
+      "api_call": 79,
+      "operator": "M2",
+      "parents": [
+        50
+      ],
+      "status": "accepted",
+      "dev_total_tour": 49582.40931401905
+    },
+    {
+      "api_call": 80,
+      "operator": "M3",
+      "parents": [
+        38
+      ],
+      "status": "accepted",
+      "dev_total_tour": 53786.35837891168
+    },
+    {
+      "api_call": 81,
+      "operator": "E1",
+      "parents": [
+        50,
+        38,
+        67
+      ],
+      "status": "accepted",
+      "dev_total_tour": 53533.233787814504
+    },
+    {
+      "api_call": 82,
+      "operator": "E2",
+      "parents": [
+        50,
+        38,
+        67
+      ],
+      "status": "accepted",
+      "dev_total_tour": 49334.50822991352
+    },
+    {
+      "api_call": 83,
+      "operator": "M1",
+      "parents": [
+        67
+      ],
+      "status": "accepted",
+      "dev_total_tour": 49887.89902046928
+    },
+    {
+      "api_call": 84,
+      "operator": "M2",
+      "parents": [
+        38
+      ],
+      "status": "accepted",
+      "dev_total_tour": 52154.37187264274
+    },
+    {
+      "api_call": 85,
+      "operator": "M3",
+      "parents": [
+        38
+      ],
+      "status": "accepted",
+      "dev_total_tour": 52216.27760048206
+    },
+    {
+      "api_call": 86,
+      "operator": "E1",
+      "parents": [
+        50,
+        38,
+        67
+      ],
+      "status": "accepted",
+      "dev_total_tour": 55493.57406951108
+    },
+    {
+      "api_call": 87,
+      "operator": "E2",
+      "parents": [
+        50,
+        38,
+        67
+      ],
+      "status": "accepted",
+      "dev_total_tour": 49871.51792870342
+    },
+    {
+      "api_call": 88,
+      "operator": "M1",
+      "parents": [
+        63
+      ],
+      "status": "accepted",
+      "dev_total_tour": 52328.69870105321
+    },
+    {
+      "api_call": 89,
+      "operator": "M2",
+      "parents": [
+        63
+      ],
+      "status": "accepted",
+      "dev_total_tour": 62927.194287217164
+    },
+    {
+      "api_call": 90,
+      "operator": "M3",
+      "parents": [
+        87
+      ],
+      "status": "invalid",
+      "error": "program_too_complex"
+    },
+    {
+      "api_call": 91,
+      "operator": "E1",
+      "parents": [
+        50,
+        63,
+        87
+      ],
+      "status": "invalid",
+      "error": "program_too_complex"
+    },
+    {
+      "api_call": 92,
+      "operator": "E2",
+      "parents": [
+        50,
+        63,
+        87
+      ],
+      "status": "accepted",
+      "dev_total_tour": 49903.00754205434
+    },
+    {
+      "api_call": 93,
+      "operator": "M1",
+      "parents": [
+        63
+      ],
+      "status": "accepted",
+      "dev_total_tour": 49916.04240823497
+    },
+    {
+      "api_call": 94,
+      "operator": "M2",
+      "parents": [
+        50
+      ],
+      "status": "accepted",
+      "dev_total_tour": 49350.77242494642
+    },
+    {
+      "api_call": 95,
+      "operator": "M3",
+      "parents": [
+        63
+      ],
+      "status": "accepted",
+      "dev_total_tour": 52032.91750839818
+    },
+    {
+      "api_call": 96,
+      "operator": "E1",
+      "parents": [
+        50,
+        63,
+        87
+      ],
+      "status": "accepted",
+      "dev_total_tour": 49785.868157390214
+    },
+    {
+      "api_call": 97,
+      "operator": "E2",
+      "parents": [
+        50,
+        38,
+        96
+      ],
+      "status": "invalid",
+      "error": "program_too_complex"
+    },
+    {
+      "api_call": 98,
+      "operator": "M1",
+      "parents": [
+        50
+      ],
+      "status": "accepted",
+      "dev_total_tour": 49182.572206071825
+    },
+    {
+      "api_call": 99,
+      "operator": "M2",
+      "parents": [
+        96
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 100,
+      "operator": "M3",
+      "parents": [
+        50
+      ],
+      "status": "accepted",
+      "dev_total_tour": 49257.19220309275
+    }
+  ],
+  "incumbent": {
+    "program": "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return (\n        distance_matrix[0, i_idx]\n        + distance_matrix[0, j_idx]\n        - distance_matrix[i_idx, j_idx]\n        + (demands[i_idx] + demands[j_idx]) / capacity\n        - np.abs(demands[i_idx] - demands[j_idx]) / capacity\n        + np.minimum(demands[i_idx], demands[j_idx]) / capacity\n    )\n",
+    "request": 50,
+    "dev_total_tour": 49151.31132020792,
+    "dev_tour_vector": [
+      624.4818373156618,
+      364.3800146683376,
+      1340.885467696621,
+      421.35955016130106,
+      803.6723176069875,
+      456.7612696633967,
+      1583.579367049868,
+      609.6212115021272,
+      1091.7968268094714,
+      808.3773843919082,
+      1552.342731163219,
+      863.8451718917387,
+      1424.7885985243945,
+      686.7012410895185,
+      2311.8299381542174,
+      1591.3499299549785,
+      2220.4370848746,
+      762.1419930294776,
+      4204.459945808152,
+      919.3487388391661,
+      1792.6262993386279,
+      970.474828097249,
+      4453.255348090315,
+      1731.2310466113572,
+      1983.6238402689776,
+      853.7724915074796,
+      5751.704368874617,
+      2191.982762993257,
+      3049.8004689322283,
+      1730.679245298664
+    ]
+  },
+  "dev_elites": [
+    {
+      "program": "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return (\n        distance_matrix[0, i_idx]\n        + distance_matrix[0, j_idx]\n        - distance_matrix[i_idx, j_idx]\n        + (demands[i_idx] + demands[j_idx]) / capacity\n        - np.abs(demands[i_idx] - demands[j_idx]) / capacity\n        + np.minimum(demands[i_idx], demands[j_idx]) / capacity\n    )\n",
+      "request": 50,
+      "dev_total_tour": 49151.31132020792,
+      "dev_tour_vector": [
+        624.4818373156618,
+        364.3800146683376,
+        1340.885467696621,
+        421.35955016130106,
+        803.6723176069875,
+        456.7612696633967,
+        1583.579367049868,
+        609.6212115021272,
+        1091.7968268094714,
+        808.3773843919082,
+        1552.342731163219,
+        863.8451718917387,
+        1424.7885985243945,
+        686.7012410895185,
+        2311.8299381542174,
+        1591.3499299549785,
+        2220.4370848746,
+        762.1419930294776,
+        4204.459945808152,
+        919.3487388391661,
+        1792.6262993386279,
+        970.474828097249,
+        4453.255348090315,
+        1731.2310466113572,
+        1983.6238402689776,
+        853.7724915074796,
+        5751.704368874617,
+        2191.982762993257,
+        3049.8004689322283,
+        1730.679245298664
+      ]
+    },
+    {
+      "program": "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    di = demands[i_idx]\n    dj = demands[j_idx]\n    cap = capacity\n    sum_d = di + dj\n    diff_d = np.abs(di - dj)\n    min_d = np.minimum(di, dj)\n    max_d = np.maximum(di, dj)\n    ratio_sum = sum_d / cap\n    ratio_diff = diff_d / cap\n    ratio_min = min_d / cap\n    ratio_max = max_d / cap\n    feasible = (sum_d <= cap)\n    endpoint_gain = d0i + d0j - dij\n    merge_balance = ratio_min - ratio_diff\n    load_penalty = ratio_sum * ratio_sum\n    capacity_bonus = feasible * (1.0 - ratio_max)\n    return endpoint_gain + 0.35 * merge_balance + 0.20 * capacity_bonus - 0.15 * load_penalty\n",
+      "request": 98,
+      "dev_total_tour": 49182.572206071825,
+      "dev_tour_vector": [
+        624.4818373156618,
+        364.3800146683376,
+        1340.885467696621,
+        421.35955016130106,
+        803.6723176069875,
+        458.6915192164699,
+        1583.579367049868,
+        609.6212115021272,
+        1091.7813669103823,
+        811.7207796930385,
+        1552.342731163219,
+        858.3393185938623,
+        1424.7885985243945,
+        686.7836996729086,
+        2311.8299381542174,
+        1589.3467331882703,
+        2199.9832752628577,
+        759.4840019989529,
+        4207.596431273761,
+        914.7752736360133,
+        1790.9790078453013,
+        966.6739941336567,
+        4435.984157006592,
+        1730.102317141994,
+        1983.6238402689776,
+        855.3062113051134,
+        5801.096436339661,
+        2204.305784760016,
+        3062.903497323131,
+        1736.1535266581295
+      ]
+    },
+    {
+      "program": "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n",
+      "request": 0,
+      "dev_total_tour": 49195.49213299111,
+      "dev_tour_vector": [
+        624.4818373156618,
+        364.3800146683376,
+        1340.885467696621,
+        421.3140539863238,
+        803.6723176069875,
+        458.6915192164699,
+        1583.579367049868,
+        609.6212115021272,
+        1091.7813669103823,
+        811.7207796930385,
+        1552.342731163219,
+        858.3393185938623,
+        1424.7885985243945,
+        686.7836996729086,
+        2315.767938287948,
+        1589.3467331882703,
+        2199.9832752628577,
+        762.1756875370312,
+        4207.596431273761,
+        925.3668910991861,
+        1800.3500769422064,
+        970.421741739244,
+        4434.920575054438,
+        1728.866410472632,
+        1983.6238402689776,
+        855.3062113051134,
+        5801.042729985146,
+        2204.159617393023,
+        3055.065155358057,
+        1729.1165342230188
+      ]
+    },
+    {
+      "program": "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return (\n        distance_matrix[0, i_idx]\n        + distance_matrix[0, j_idx]\n        - distance_matrix[i_idx, j_idx]\n        + (demands[i_idx] + demands[j_idx]) / capacity\n        - np.abs(demands[i_idx] - demands[j_idx]) / capacity\n        + np.minimum(demands[i_idx], demands[j_idx]) / capacity\n        + (capacity - (demands[i_idx] + demands[j_idx])) / capacity\n        - np.abs((capacity - demands[i_idx]) - demands[j_idx]) / capacity\n        - np.abs((capacity - demands[j_idx]) - demands[i_idx]) / capacity\n    )\n",
+      "request": 70,
+      "dev_total_tour": 49201.24718928242,
+      "dev_tour_vector": [
+        624.4818373156618,
+        364.3800146683376,
+        1381.9489476743524,
+        428.70387300370317,
+        803.6723176069875,
+        454.79483378568654,
+        1583.579367049868,
+        609.9400195709507,
+        1089.635739223849,
+        803.3598555570644,
+        1551.9322079219378,
+        865.3285968205957,
+        1424.7885985243945,
+        682.1214023504722,
+        2311.8299381542174,
+        1584.304970902388,
+        2221.5506721708293,
+        766.8090553406188,
+        4197.41981716782,
+        930.3922380314359,
+        1792.3126685641664,
+        966.5710408542174,
+        4457.82771938813,
+        1728.945570586375,
+        1982.532546173017,
+        854.1768100927408,
+        5755.220400974738,
+        2199.2230834321117,
+        3054.838528082113,
+        1728.6245182936384
+      ]
+    },
+    {
+      "program": "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx] + demands[i_idx] * demands[j_idx] / capacity - distance_matrix[i_idx, j_idx] * (demands[i_idx] + demands[j_idx]) / capacity\n",
+      "request": 38,
+      "dev_total_tour": 49230.24892737678,
+      "dev_tour_vector": [
+        625.7535079769839,
+        364.79110136642123,
+        1369.4054971397172,
+        422.5914842055396,
+        760.9039413291571,
+        469.52692689535064,
+        1605.6723484162926,
+        613.8580637682528,
+        1101.37321934041,
+        809.7651173740841,
+        1545.1329101902688,
+        864.2653914903858,
+        1434.1143620630228,
+        684.8065811776747,
+        2303.25324491822,
+        1594.475519096699,
+        2204.9814261384317,
+        792.2653603758848,
+        4202.822427073959,
+        924.7519614685508,
+        1753.0122149835345,
+        954.0894749244704,
+        4438.782303828032,
+        1763.6934766651727,
+        1966.9477877721788,
+        846.3715680254112,
+        5781.343706383582,
+        2238.0871006680804,
+        3052.565321946338,
+        1740.8455803746722
+      ]
+    }
+  ],
+  "portfolio_members": [
+    {
+      "program": "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return (\n        distance_matrix[0, i_idx]\n        + distance_matrix[0, j_idx]\n        - distance_matrix[i_idx, j_idx]\n        + (demands[i_idx] + demands[j_idx]) / capacity\n        - np.abs(demands[i_idx] - demands[j_idx]) / capacity\n        + np.minimum(demands[i_idx], demands[j_idx]) / capacity\n    )\n",
+      "request": 50,
+      "dev_total_tour": 49151.31132020792,
+      "dev_tour_vector": [
+        624.4818373156618,
+        364.3800146683376,
+        1340.885467696621,
+        421.35955016130106,
+        803.6723176069875,
+        456.7612696633967,
+        1583.579367049868,
+        609.6212115021272,
+        1091.7968268094714,
+        808.3773843919082,
+        1552.342731163219,
+        863.8451718917387,
+        1424.7885985243945,
+        686.7012410895185,
+        2311.8299381542174,
+        1591.3499299549785,
+        2220.4370848746,
+        762.1419930294776,
+        4204.459945808152,
+        919.3487388391661,
+        1792.6262993386279,
+        970.474828097249,
+        4453.255348090315,
+        1731.2310466113572,
+        1983.6238402689776,
+        853.7724915074796,
+        5751.704368874617,
+        2191.982762993257,
+        3049.8004689322283,
+        1730.679245298664
+      ]
+    },
+    {
+      "program": "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx] + demands[i_idx] * demands[j_idx] / capacity - distance_matrix[i_idx, j_idx] * (demands[i_idx] + demands[j_idx]) / capacity\n",
+      "request": 38,
+      "dev_total_tour": 49230.24892737678,
+      "dev_tour_vector": [
+        625.7535079769839,
+        364.79110136642123,
+        1369.4054971397172,
+        422.5914842055396,
+        760.9039413291571,
+        469.52692689535064,
+        1605.6723484162926,
+        613.8580637682528,
+        1101.37321934041,
+        809.7651173740841,
+        1545.1329101902688,
+        864.2653914903858,
+        1434.1143620630228,
+        684.8065811776747,
+        2303.25324491822,
+        1594.475519096699,
+        2204.9814261384317,
+        792.2653603758848,
+        4202.822427073959,
+        924.7519614685508,
+        1753.0122149835345,
+        954.0894749244704,
+        4438.782303828032,
+        1763.6934766651727,
+        1966.9477877721788,
+        846.3715680254112,
+        5781.343706383582,
+        2238.0871006680804,
+        3052.565321946338,
+        1740.8455803746722
+      ]
+    },
+    {
+      "program": "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return (\n        distance_matrix[0, i_idx]\n        + distance_matrix[0, j_idx]\n        - distance_matrix[i_idx, j_idx]\n        + (demands[i_idx] + demands[j_idx]) / capacity\n        - np.abs(demands[i_idx] - demands[j_idx]) / capacity\n        + np.minimum(demands[i_idx], demands[j_idx]) / capacity\n        + np.maximum(0, capacity - (demands[i_idx] + demands[j_idx])) / capacity\n        - np.abs(distance_matrix[0, i_idx] - distance_matrix[0, j_idx]) / (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] + 1)\n        + np.minimum(distance_matrix[0, i_idx], distance_matrix[0, j_idx]) / (distance_matrix[i_idx, j_idx] + 1)\n        + (demands[i_idx] * demands[j_idx]) / (capacity * capacity)\n        - (distance_matrix[i_idx, j_idx] * (demands[i_idx] + demands[j_idx])) / (capacity * (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] + 1))\n        + np.minimum(distance_matrix[i_idx, j_idx], capacity - (demands[i_idx] + demands[j_idx])) / (capacity + 1)\n        + np.minimum(demands[i_idx], demands[j_idx]) / (distance_matrix[i_idx, j_idx] + 1)\n        - np.abs(demands[i_idx] - demands[j_idx]) / (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] + 1)\n        - np.maximum(demands[i_idx], demands[j_idx]) / (distance_matrix[i_idx, j_idx] + 1)\n        + np.minimum(distance_matrix[0, i_idx], distance_matrix[0, j_idx]) / (capacity + distance_matrix[i_idx, j_idx] + 1)\n        - np.abs(distance_matrix[0, i_idx] - distance_matrix[0, j_idx]) / (capacity + distance_matrix[i_idx, j_idx] + 1)\n    )\n",
+      "request": 96,
+      "dev_total_tour": 49785.868157390214,
+      "dev_tour_vector": [
+        625.7535079769839,
+        360.89519894159673,
+        1381.2602715442654,
+        399.98865875620385,
+        758.3364698327125,
+        466.1989178086126,
+        1561.6444599769095,
+        622.3396490982258,
+        1076.8626199445096,
+        813.6495516965022,
+        1568.3529555125906,
+        955.6170922886989,
+        1430.8382159209866,
+        701.2861099445107,
+        2359.0833565161797,
+        1581.4999393667993,
+        2186.552576352766,
+        811.225807662912,
+        4125.666445069508,
+        933.4092778183837,
+        1762.8289908198633,
+        979.485410199888,
+        4489.701276634927,
+        1837.0636282994378,
+        1942.1690890659124,
+        868.4672622264371,
+        6058.061697160503,
+        2348.4639525195025,
+        3021.555409456801,
+        1757.6103589770814
+      ]
+    }
+  ],
+  "frozen_portfolio": [
+    "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return (\n        distance_matrix[0, i_idx]\n        + distance_matrix[0, j_idx]\n        - distance_matrix[i_idx, j_idx]\n        + (demands[i_idx] + demands[j_idx]) / capacity\n        - np.abs(demands[i_idx] - demands[j_idx]) / capacity\n        + np.minimum(demands[i_idx], demands[j_idx]) / capacity\n    )\n",
+    "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx] + demands[i_idx] * demands[j_idx] / capacity - distance_matrix[i_idx, j_idx] * (demands[i_idx] + demands[j_idx]) / capacity\n",
+    "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return (\n        distance_matrix[0, i_idx]\n        + distance_matrix[0, j_idx]\n        - distance_matrix[i_idx, j_idx]\n        + (demands[i_idx] + demands[j_idx]) / capacity\n        - np.abs(demands[i_idx] - demands[j_idx]) / capacity\n        + np.minimum(demands[i_idx], demands[j_idx]) / capacity\n        + np.maximum(0, capacity - (demands[i_idx] + demands[j_idx])) / capacity\n        - np.abs(distance_matrix[0, i_idx] - distance_matrix[0, j_idx]) / (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] + 1)\n        + np.minimum(distance_matrix[0, i_idx], distance_matrix[0, j_idx]) / (distance_matrix[i_idx, j_idx] + 1)\n        + (demands[i_idx] * demands[j_idx]) / (capacity * capacity)\n        - (distance_matrix[i_idx, j_idx] * (demands[i_idx] + demands[j_idx])) / (capacity * (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] + 1))\n        + np.minimum(distance_matrix[i_idx, j_idx], capacity - (demands[i_idx] + demands[j_idx])) / (capacity + 1)\n        + np.minimum(demands[i_idx], demands[j_idx]) / (distance_matrix[i_idx, j_idx] + 1)\n        - np.abs(demands[i_idx] - demands[j_idx]) / (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] + 1)\n        - np.maximum(demands[i_idx], demands[j_idx]) / (distance_matrix[i_idx, j_idx] + 1)\n        + np.minimum(distance_matrix[0, i_idx], distance_matrix[0, j_idx]) / (capacity + distance_matrix[i_idx, j_idx] + 1)\n        - np.abs(distance_matrix[0, i_idx] - distance_matrix[0, j_idx]) / (capacity + distance_matrix[i_idx, j_idx] + 1)\n    )\n"
+  ],
+  "frozen_solver": {
+    "kind": "parallel_merge_static",
+    "programs": [
+      "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return (\n        distance_matrix[0, i_idx]\n        + distance_matrix[0, j_idx]\n        - distance_matrix[i_idx, j_idx]\n        + (demands[i_idx] + demands[j_idx]) / capacity\n        - np.abs(demands[i_idx] - demands[j_idx]) / capacity\n        + np.minimum(demands[i_idx], demands[j_idx]) / capacity\n    )\n",
+      "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx] + demands[i_idx] * demands[j_idx] / capacity - distance_matrix[i_idx, j_idx] * (demands[i_idx] + demands[j_idx]) / capacity\n",
+      "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return (\n        distance_matrix[0, i_idx]\n        + distance_matrix[0, j_idx]\n        - distance_matrix[i_idx, j_idx]\n        + (demands[i_idx] + demands[j_idx]) / capacity\n        - np.abs(demands[i_idx] - demands[j_idx]) / capacity\n        + np.minimum(demands[i_idx], demands[j_idx]) / capacity\n        + np.maximum(0, capacity - (demands[i_idx] + demands[j_idx])) / capacity\n        - np.abs(distance_matrix[0, i_idx] - distance_matrix[0, j_idx]) / (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] + 1)\n        + np.minimum(distance_matrix[0, i_idx], distance_matrix[0, j_idx]) / (distance_matrix[i_idx, j_idx] + 1)\n        + (demands[i_idx] * demands[j_idx]) / (capacity * capacity)\n        - (distance_matrix[i_idx, j_idx] * (demands[i_idx] + demands[j_idx])) / (capacity * (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] + 1))\n        + np.minimum(distance_matrix[i_idx, j_idx], capacity - (demands[i_idx] + demands[j_idx])) / (capacity + 1)\n        + np.minimum(demands[i_idx], demands[j_idx]) / (distance_matrix[i_idx, j_idx] + 1)\n        - np.abs(demands[i_idx] - demands[j_idx]) / (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] + 1)\n        - np.maximum(demands[i_idx], demands[j_idx]) / (distance_matrix[i_idx, j_idx] + 1)\n        + np.minimum(distance_matrix[0, i_idx], distance_matrix[0, j_idx]) / (capacity + distance_matrix[i_idx, j_idx] + 1)\n        - np.abs(distance_matrix[0, i_idx] - distance_matrix[0, j_idx]) / (capacity + distance_matrix[i_idx, j_idx] + 1)\n    )\n"
+    ]
+  }
+}

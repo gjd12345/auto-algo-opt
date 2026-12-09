@@ -1,0 +1,2537 @@
+{
+  "schema_version": "cvrp-quality-evolution/v1",
+  "status": "complete",
+  "method": "reevo_sisr",
+  "seed": 20261126,
+  "mode": "live",
+  "template": [
+    "cvrp_sisr_dual",
+    "v1"
+  ],
+  "model": "DeepSeek-V4.1-Flash",
+  "dev_suite": "cvrp_dev_hetero_24",
+  "dev_manifest_hash": "971ce96e5b6eef5071d6ac0e02f7039722989270f013e3fc6fc3260d7a0af8ca",
+  "dev_iterations": 120,
+  "eval_workers": 4,
+  "request_cap": 100,
+  "api_calls_used": 100,
+  "live_api_calls": 100,
+  "request_ledger": {
+    "run_id": "reevo_sisr_s20261126",
+    "ledger_path": "C:\\Users\\24294\\Projects\\auto-algo-opt\\experiments\\quality_upgrade\\cvrp_live\\live\\reevo_sisr_s20261126\\requests.sqlite3",
+    "max_requests": 100,
+    "attempted_requests": 100,
+    "remaining": 0,
+    "rejected_requests": 0,
+    "reconciled_unknown_count": 0,
+    "by_state": {
+      "response": 100
+    },
+    "by_purpose": {
+      "reflect_short": 25,
+      "crossover": 25,
+      "reflect_long": 25,
+      "mutation": 25
+    },
+    "input_tokens": 99058,
+    "output_tokens": 19908,
+    "total_tokens": 118966
+  },
+  "early_stopped": false,
+  "windows": [
+    {
+      "window_index": 1,
+      "api_calls": 25,
+      "dev_best_total_tour": 372.7594570540786,
+      "improvement_vs_prev_window_pct": 0.15288581866470455,
+      "valid_new_candidates": 8,
+      "duplicate_ratio": 0.3333333333333333,
+      "action": "continue"
+    },
+    {
+      "window_index": 2,
+      "api_calls": 50,
+      "dev_best_total_tour": 372.7594570540786,
+      "improvement_vs_prev_window_pct": 0.0,
+      "valid_new_candidates": 9,
+      "duplicate_ratio": 0.3076923076923077,
+      "action": "continue"
+    },
+    {
+      "window_index": 3,
+      "api_calls": 75,
+      "dev_best_total_tour": 372.7594570540786,
+      "improvement_vs_prev_window_pct": 0.0,
+      "valid_new_candidates": 1,
+      "duplicate_ratio": 0.9166666666666666,
+      "action": "continue"
+    },
+    {
+      "window_index": 4,
+      "api_calls": 100,
+      "dev_best_total_tour": 372.7594570540786,
+      "improvement_vs_prev_window_pct": 0.0,
+      "valid_new_candidates": 0,
+      "duplicate_ratio": 1.0,
+      "action": "continue"
+    }
+  ],
+  "window_size": 25,
+  "racing": null,
+  "starting_program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_shell_excess, route_load_frac, route_size_frac, iter_frac, stag_ratio):\n    return removal_saving_norm\n\ndef score_recreate_action(insert_delta_norm, regret2_norm, detour_delta_norm, radius_ext_norm, customer_radial_norm, route_load_after_frac, is_new_route, fleet_slack):\n    return 0.5 * regret2_norm - insert_delta_norm - 1.5 * is_new_route\n",
+  "incumbent": {
+    "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_shell_excess, route_load_frac, route_size_frac, iter_frac, stag_ratio):\n    return removal_saving_norm + 0.04 * radial_norm + 0.05 * route_detour_norm + 0.04 * route_shell_excess + 0.02 * route_load_frac - 0.03 * route_size_frac + 0.02 * iter_frac - 0.02 * stag_ratio\n\ndef score_recreate_action(insert_delta_norm, regret2_norm, detour_delta_norm, radius_ext_norm, customer_radial_norm, route_load_after_frac, is_new_route, fleet_slack):\n    return 1.0 * regret2_norm - 0.95 * insert_delta_norm - 0.15 * detour_delta_norm + 0.04 * radius_ext_norm - 0.02 * customer_radial_norm + 0.03 * route_load_after_frac - 0.8 * is_new_route * (1.0 - fleet_slack)\n",
+    "request": 20,
+    "dev_total_tour": 372.7594570540786,
+    "first_ruin_anchor": [
+      10,
+      41,
+      50,
+      40,
+      37,
+      26,
+      38,
+      22,
+      34,
+      17,
+      26,
+      15,
+      51,
+      98,
+      54,
+      14,
+      30,
+      79,
+      92,
+      66,
+      41,
+      23,
+      6,
+      64
+    ],
+    "dev_tour_vector": [
+      8.505702193787766,
+      9.126667148210297,
+      11.086235222609453,
+      17.36018593566592,
+      7.524652018132076,
+      10.051463983449993,
+      8.950391940112578,
+      13.216848539659509,
+      9.681446784819538,
+      11.468016007034196,
+      10.689165767643955,
+      13.425854315508566,
+      14.339688943496654,
+      18.6536389682793,
+      21.22367442031866,
+      29.421777969172904,
+      11.063688941642654,
+      14.486458657985473,
+      21.413197930060754,
+      26.223889698153624,
+      13.999230998699474,
+      19.740832100928078,
+      18.69720885905045,
+      32.40953970965675
+    ]
+  },
+  "dev_elites": [
+    {
+      "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_shell_excess, route_load_frac, route_size_frac, iter_frac, stag_ratio):\n    return removal_saving_norm + 0.04 * radial_norm + 0.05 * route_detour_norm + 0.04 * route_shell_excess + 0.02 * route_load_frac - 0.03 * route_size_frac + 0.02 * iter_frac - 0.02 * stag_ratio\n\ndef score_recreate_action(insert_delta_norm, regret2_norm, detour_delta_norm, radius_ext_norm, customer_radial_norm, route_load_after_frac, is_new_route, fleet_slack):\n    return 1.0 * regret2_norm - 0.95 * insert_delta_norm - 0.15 * detour_delta_norm + 0.04 * radius_ext_norm - 0.02 * customer_radial_norm + 0.03 * route_load_after_frac - 0.8 * is_new_route * (1.0 - fleet_slack)\n",
+      "request": 20,
+      "dev_total_tour": 372.7594570540786,
+      "first_ruin_anchor": [
+        10,
+        41,
+        50,
+        40,
+        37,
+        26,
+        38,
+        22,
+        34,
+        17,
+        26,
+        15,
+        51,
+        98,
+        54,
+        14,
+        30,
+        79,
+        92,
+        66,
+        41,
+        23,
+        6,
+        64
+      ],
+      "dev_tour_vector": [
+        8.505702193787766,
+        9.126667148210297,
+        11.086235222609453,
+        17.36018593566592,
+        7.524652018132076,
+        10.051463983449993,
+        8.950391940112578,
+        13.216848539659509,
+        9.681446784819538,
+        11.468016007034196,
+        10.689165767643955,
+        13.425854315508566,
+        14.339688943496654,
+        18.6536389682793,
+        21.22367442031866,
+        29.421777969172904,
+        11.063688941642654,
+        14.486458657985473,
+        21.413197930060754,
+        26.223889698153624,
+        13.999230998699474,
+        19.740832100928078,
+        18.69720885905045,
+        32.40953970965675
+      ]
+    },
+    {
+      "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_shell_excess, route_load_frac, route_size_frac, iter_frac, stag_ratio):\n    return removal_saving_norm + 0.045 * radial_norm + 0.05 * route_detour_norm + 0.045 * route_shell_excess + 0.02 * route_load_frac - 0.03 * route_size_frac + 0.02 * iter_frac - 0.02 * stag_ratio\n\ndef score_recreate_action(insert_delta_norm, regret2_norm, detour_delta_norm, radius_ext_norm, customer_radial_norm, route_load_after_frac, is_new_route, fleet_slack):\n    return 1.0 * regret2_norm - 0.95 * insert_delta_norm - 0.15 * detour_delta_norm + 0.04 * radius_ext_norm - 0.02 * customer_radial_norm + 0.03 * route_load_after_frac - 0.8 * is_new_route * (1.0 - fleet_slack)\n",
+      "request": 26,
+      "dev_total_tour": 372.8194151855729,
+      "first_ruin_anchor": [
+        10,
+        41,
+        50,
+        40,
+        37,
+        26,
+        38,
+        22,
+        34,
+        17,
+        26,
+        15,
+        51,
+        98,
+        54,
+        14,
+        30,
+        79,
+        92,
+        66,
+        41,
+        23,
+        6,
+        64
+      ],
+      "dev_tour_vector": [
+        8.47898100994609,
+        9.126667148210297,
+        11.27605137394102,
+        17.4255414963127,
+        7.524652018132076,
+        10.058046420307637,
+        8.950391940112578,
+        13.225564841045838,
+        9.681446784819538,
+        11.41515402907949,
+        10.835859611687372,
+        13.426246979598977,
+        14.34455418682116,
+        18.59276937131511,
+        21.08507095648727,
+        29.490480586347484,
+        10.741177123745793,
+        14.480469541845121,
+        21.432971152920665,
+        26.245522579610498,
+        14.048385334694716,
+        19.760068429312504,
+        18.764307675937253,
+        32.409034593341715
+      ]
+    },
+    {
+      "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_shell_excess, route_load_frac, route_size_frac, iter_frac, stag_ratio):\n    return removal_saving_norm + 0.03 * radial_norm + 0.04 * route_detour_norm + 0.04 * route_shell_excess + 0.01 * route_load_frac - 0.02 * route_size_frac + 0.01 * iter_frac - 0.01 * stag_ratio\n\ndef score_recreate_action(insert_delta_norm, regret2_norm, detour_delta_norm, radius_ext_norm, customer_radial_norm, route_load_after_frac, is_new_route, fleet_slack):\n    return 1.0 * regret2_norm - 1.0 * insert_delta_norm - 0.2 * detour_delta_norm + 0.05 * radius_ext_norm - 0.03 * customer_radial_norm + 0.04 * route_load_after_frac - 1.0 * is_new_route * (1.0 - fleet_slack)\n",
+      "request": 16,
+      "dev_total_tour": 372.8491723549759,
+      "first_ruin_anchor": [
+        10,
+        41,
+        50,
+        40,
+        37,
+        26,
+        38,
+        22,
+        34,
+        17,
+        26,
+        15,
+        51,
+        98,
+        54,
+        14,
+        30,
+        79,
+        92,
+        66,
+        41,
+        23,
+        6,
+        64
+      ],
+      "dev_tour_vector": [
+        8.535886383893157,
+        9.14711811079917,
+        11.086235222609455,
+        17.356621896606846,
+        7.524652018132076,
+        10.050827655855906,
+        8.950391940112578,
+        13.22556484104584,
+        9.820049773450357,
+        11.415154029079488,
+        10.874650374821952,
+        13.340163911921682,
+        14.41723752281779,
+        18.730857024007886,
+        21.0989112244057,
+        29.44092552685712,
+        10.74827692580638,
+        14.505219146761235,
+        21.45554788315784,
+        26.30313005936042,
+        14.052033821709825,
+        19.735449135932686,
+        18.782274732900117,
+        32.25199319293039
+      ]
+    },
+    {
+      "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_shell_excess, route_load_frac, route_size_frac, iter_frac, stag_ratio):\n    return removal_saving_norm + 0.05 * radial_norm + 0.05 * route_detour_norm + 0.05 * route_shell_excess + 0.02 * route_load_frac - 0.04 * route_size_frac + 0.02 * iter_frac - 0.02 * stag_ratio\n\ndef score_recreate_action(insert_delta_norm, regret2_norm, detour_delta_norm, radius_ext_norm, customer_radial_norm, route_load_after_frac, is_new_route, fleet_slack):\n    return 1.0 * regret2_norm - 0.05 * insert_delta_norm - 0.15 * detour_delta_norm + 0.05 * radius_ext_norm - 0.02 * customer_radial_norm + 0.03 * route_load_after_frac - 1.5 * is_new_route * (1.0 - fleet_slack)\n",
+      "request": 34,
+      "dev_total_tour": 372.86235048876006,
+      "first_ruin_anchor": [
+        10,
+        41,
+        50,
+        40,
+        37,
+        26,
+        38,
+        22,
+        34,
+        17,
+        26,
+        15,
+        51,
+        98,
+        54,
+        14,
+        30,
+        79,
+        92,
+        66,
+        41,
+        23,
+        6,
+        64
+      ],
+      "dev_tour_vector": [
+        8.55328209058125,
+        9.11621276244895,
+        11.086235222609453,
+        17.35433289126591,
+        7.524652018132076,
+        10.044726543752875,
+        8.950391940112578,
+        13.22439411182331,
+        9.820049773450357,
+        11.415154029079488,
+        10.749099723538949,
+        13.340163911921682,
+        14.332295915375724,
+        18.971068302053684,
+        21.10975855934555,
+        29.419900547311666,
+        10.737844281881111,
+        14.5223293406949,
+        21.70543627173869,
+        26.18796469871839,
+        14.069184457814226,
+        19.702886381484287,
+        18.754748050441158,
+        32.17023866318382
+      ]
+    },
+    {
+      "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_shell_excess, route_load_frac, route_size_frac, iter_frac, stag_ratio):\n    return removal_saving_norm + 0.045 * radial_norm + 0.05 * route_detour_norm + 0.04 * route_shell_excess + 0.025 * route_load_frac - 0.035 * route_size_frac + 0.015 * iter_frac - 0.025 * stag_ratio\n\ndef score_recreate_action(insert_delta_norm, regret2_norm, detour_delta_norm, radius_ext_norm, customer_radial_norm, route_load_after_frac, is_new_route, fleet_slack):\n    return 1.0 * regret2_norm - 0.97 * insert_delta_norm - 0.12 * detour_delta_norm + 0.03 * radius_ext_norm - 0.015 * customer_radial_norm + 0.025 * route_load_after_frac - 0.75 * is_new_route * (1.0 - fleet_slack)\n",
+      "request": 24,
+      "dev_total_tour": 373.0031505803453,
+      "first_ruin_anchor": [
+        10,
+        41,
+        50,
+        40,
+        37,
+        26,
+        38,
+        22,
+        34,
+        17,
+        26,
+        15,
+        51,
+        98,
+        54,
+        14,
+        30,
+        79,
+        92,
+        66,
+        41,
+        23,
+        6,
+        64
+      ],
+      "dev_tour_vector": [
+        8.47528172763294,
+        9.144988686801184,
+        11.291919388469246,
+        17.303581633855643,
+        7.524652018132076,
+        10.057565095553029,
+        8.950391940112578,
+        13.22439411182331,
+        9.603810012114819,
+        11.415154029079488,
+        10.843574674166822,
+        13.431867787475467,
+        14.332295915375722,
+        18.8217002213946,
+        21.14751747971431,
+        29.500166079276504,
+        11.014734353276705,
+        14.511292234094888,
+        21.468131425025867,
+        26.222986214089982,
+        14.0327370906711,
+        19.721682499140528,
+        18.756055596333287,
+        32.206670366735196
+      ]
+    }
+  ],
+  "portfolio_members": [],
+  "frozen_portfolio": null,
+  "frozen_solver": {
+    "kind": "single",
+    "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_shell_excess, route_load_frac, route_size_frac, iter_frac, stag_ratio):\n    return removal_saving_norm + 0.04 * radial_norm + 0.05 * route_detour_norm + 0.04 * route_shell_excess + 0.02 * route_load_frac - 0.03 * route_size_frac + 0.02 * iter_frac - 0.02 * stag_ratio\n\ndef score_recreate_action(insert_delta_norm, regret2_norm, detour_delta_norm, radius_ext_norm, customer_radial_norm, route_load_after_frac, is_new_route, fleet_slack):\n    return 1.0 * regret2_norm - 0.95 * insert_delta_norm - 0.15 * detour_delta_norm + 0.04 * radius_ext_norm - 0.02 * customer_radial_norm + 0.03 * route_load_after_frac - 0.8 * is_new_route * (1.0 - fleet_slack)\n"
+  },
+  "events": [
+    {
+      "api_call": 1,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Short-term: test whether rewarding high removal_saving_norm anchors plus low-detour, high-regret reinsertions reduces immediate dev cost.  \nLong-term: keep dual-hook scoring stable by favoring feasible recreate actions that avoid new routes unless fleet_slack is high.  \nInsight: prioritize ruin anchors with large removal_saving_norm, then recreate by strongly preferring low insert_delta_norm and high regret2_norm while penalizing new-route use only when fleet_slack is low."
+    },
+    {
+      "api_call": 2,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 374.0386974639877,
+      "fingerprint": [
+        [
+          10,
+          32,
+          50,
+          32,
+          37,
+          24,
+          43,
+          22,
+          22,
+          41,
+          23,
+          15,
+          76,
+          98,
+          96,
+          68,
+          23,
+          79,
+          92,
+          81,
+          48,
+          23,
+          27,
+          43
+        ],
+        [
+          8.58020094,
+          9.15063668,
+          11.29191939,
+          17.34201432,
+          7.52465202,
+          10.05146398,
+          8.95039194,
+          13.22439411,
+          9.60381001,
+          11.41515403,
+          10.68916577,
+          13.42748256,
+          14.36928024,
+          18.7124976,
+          21.32258595,
+          29.51788924,
+          11.0840956,
+          14.50972135,
+          21.73129714,
+          26.23057077,
+          14.06345201,
+          19.73588935,
+          19.13834706,
+          32.37178538
+        ]
+      ],
+      "status": "accepted"
+    },
+    {
+      "api_call": 3,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Reward ruin anchors by emphasizing removal_saving_norm together with route_detour_norm and route_shell_excess so high-saving removals are preferred when they also reduce detour burden and shell excess. For recreate scoring, keep the strong preference for high regret2_norm and low insert_delta_norm, but make the new-route penalty depend on fleet_slack: penalize new routes more when fleet_slack is low, and reduce that penalty when fleet_slack is high, while still favoring low detour_delta_norm and feasible load after insertion."
+    },
+    {
+      "api_call": 4,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 373.40666069910134,
+      "fingerprint": [
+        [
+          10,
+          41,
+          50,
+          40,
+          20,
+          26,
+          38,
+          22,
+          34,
+          17,
+          26,
+          15,
+          28,
+          98,
+          54,
+          98,
+          59,
+          79,
+          92,
+          66,
+          24,
+          23,
+          6,
+          64
+        ],
+        [
+          8.46169859,
+          9.15628413,
+          11.08623522,
+          17.36974771,
+          7.52465202,
+          10.06784179,
+          8.95039194,
+          13.22439411,
+          9.60381001,
+          11.41515403,
+          10.74392361,
+          13.34016391,
+          14.33968894,
+          18.81480935,
+          21.17803146,
+          29.80504209,
+          10.84309534,
+          14.47549109,
+          21.67685182,
+          26.20147269,
+          13.9744059,
+          19.70288638,
+          18.94147273,
+          32.50911583
+        ]
+      ],
+      "status": "accepted"
+    },
+    {
+      "api_call": 5,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "The better parent (dev 373.33) is the neutral baseline, while the worse parent (dev 374.04) adds weak, noisy ruin terms and an overly complex recreate penalty. The worse parent\u2019s ruin score dilutes the dominant removal_saving_norm signal with small coefficients on radial, detour, shell, load, size, iteration, and stagnation features, which likely adds variance without consistent benefit. Its recreate score also overweights insert_delta_norm (1.25) and detour_delta_norm (0.5) relative to regret2_norm (0.75), and its fleet_slack-dependent new-route penalty is directionally sensible but too aggressive for a short-term test. Actionable insight: keep the ruin score anchored almost entirely on removal_saving_norm, and in recreate scoring prioritize high regret2_norm and low insert_delta_norm with only a mild fleet_slack-scaled new-route penalty."
+    },
+    {
+      "api_call": 6,
+      "operator": "crossover",
+      "parents": [
+        0,
+        2
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 373.2017189764613,
+      "fingerprint": [
+        [
+          10,
+          32,
+          50,
+          40,
+          37,
+          26,
+          38,
+          22,
+          34,
+          17,
+          1,
+          15,
+          51,
+          98,
+          96,
+          14,
+          30,
+          79,
+          92,
+          66,
+          48,
+          23,
+          6,
+          85
+        ],
+        [
+          8.47528173,
+          9.12666715,
+          11.08623522,
+          17.3484514,
+          7.52465202,
+          10.05146398,
+          8.95039194,
+          13.24233903,
+          9.68144678,
+          11.41515403,
+          10.87213394,
+          13.37357006,
+          14.3241827,
+          18.67842629,
+          21.17574751,
+          29.41990055,
+          10.97090845,
+          14.48015063,
+          21.73994233,
+          26.23905758,
+          13.9880908,
+          19.69750342,
+          18.78958034,
+          32.55044111
+        ]
+      ],
+      "status": "accepted"
+    },
+    {
+      "api_call": 7,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Prioritize removal_saving_norm as the dominant ruin anchor, with only a mild bonus for route_detour_norm and route_shell_excess to favor removals that reduce detour burden and shell excess without diluting the main signal. For recreate, keep regret2_norm as the strongest positive driver and insert_delta_norm as the main negative driver, add a modest penalty for detour_delta_norm, and make the new-route penalty scale down as fleet_slack rises so feasible reuse is preferred only when slack is tight."
+    },
+    {
+      "api_call": 8,
+      "operator": "mutation",
+      "parents": [
+        6
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 373.110771527972,
+      "fingerprint": [
+        [
+          10,
+          41,
+          50,
+          40,
+          37,
+          26,
+          38,
+          22,
+          34,
+          17,
+          26,
+          15,
+          51,
+          98,
+          54,
+          14,
+          30,
+          79,
+          92,
+          66,
+          41,
+          23,
+          6,
+          64
+        ],
+        [
+          8.52980081,
+          9.12666715,
+          11.2162642,
+          17.3484514,
+          7.52465202,
+          10.05146398,
+          8.95039194,
+          13.23386476,
+          9.82004977,
+          11.41515403,
+          10.77083616,
+          13.34016391,
+          14.34027641,
+          18.87484072,
+          21.16469744,
+          29.42493119,
+          10.72274531,
+          14.48954879,
+          21.41617309,
+          26.20102617,
+          14.14808283,
+          19.73544914,
+          18.97547728,
+          32.28976303
+        ]
+      ],
+      "status": "accepted"
+    },
+    {
+      "api_call": 9,
+      "operator": "reflect_short",
+      "parents": [
+        8,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "The better parent keeps ruin scoring anchored on removal_saving_norm with only small auxiliary terms, while the worse parent dilutes that dominant signal with many weak coefficients and over-penalizes insert_delta_norm and detour_delta_norm relative to regret2_norm in recreate scoring. Actionable insight: preserve removal_saving_norm as the primary ruin anchor and let regret2_norm dominate recreate scoring, using insert_delta_norm as the main negative driver with only a mild fleet_slack-scaled new-route penalty."
+    },
+    {
+      "api_call": 10,
+      "operator": "crossover",
+      "parents": [
+        8,
+        2
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 11,
+      "operator": "reflect_long",
+      "parents": [
+        8,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep removal_saving_norm as the dominant ruin anchor and add only small positive weights for route_detour_norm and route_shell_excess, since these favor detour-relieving and shell-reducing removals without diluting the primary saving signal. For recreate, let regret2_norm be the strongest positive term and insert_delta_norm the main negative term, with a modest detour_delta_norm penalty; scale the is_new_route penalty by (1 - fleet_slack) so new routes are discouraged mainly when fleet slack is low."
+    },
+    {
+      "api_call": 12,
+      "operator": "mutation",
+      "parents": [
+        8
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 13,
+      "operator": "reflect_short",
+      "parents": [
+        8,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "The better parent keeps removal_saving_norm as the dominant ruin anchor with small auxiliary terms, while the worse parent dilutes it with larger coefficients (0.25 radial, -0.35 detour) that over-steer removals away from savings; on recreate, the better parent lets regret2_norm dominate at 1.0 with insert_delta_norm at -1.0, whereas the worse parent amplifies insert_delta_norm to -1.25 and weakens regret2_norm to 0.75, inverting the intended priority. Actionable insight: anchor ruin scoring on removal_saving_norm with auxiliary weights kept small (\u22640.05), and in recreate scoring keep regret2_norm as the largest positive coefficient with insert_delta_norm as its near-equal negative counterpart, avoiding the worse parent's over-weighted detour and insert penalties that suppress feasible high-regret reinsertions."
+    },
+    {
+      "api_call": 14,
+      "operator": "crossover",
+      "parents": [
+        8,
+        2
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 373.110771527972,
+      "fingerprint": [
+        [
+          10,
+          41,
+          50,
+          40,
+          37,
+          26,
+          38,
+          22,
+          34,
+          17,
+          26,
+          15,
+          51,
+          98,
+          54,
+          14,
+          30,
+          79,
+          92,
+          66,
+          41,
+          23,
+          6,
+          64
+        ],
+        [
+          8.52980081,
+          9.12666715,
+          11.2162642,
+          17.3484514,
+          7.52465202,
+          10.05146398,
+          8.95039194,
+          13.23386476,
+          9.82004977,
+          11.41515403,
+          10.77083616,
+          13.34016391,
+          14.34027641,
+          18.87484072,
+          21.16469744,
+          29.42493119,
+          10.72274531,
+          14.48954879,
+          21.41617309,
+          26.20102617,
+          14.14808283,
+          19.73544914,
+          18.97547728,
+          32.28976303
+        ]
+      ],
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 15,
+      "operator": "reflect_long",
+      "parents": [
+        8,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Anchor ruin scoring on removal_saving_norm with only small auxiliary weights (\u22640.05) for radial, detour, shell, load, size, iteration, and stagnation terms, keeping the savings signal dominant. For recreate, keep regret2_norm as the largest positive coefficient near 1.0 with insert_delta_norm as its near-equal negative counterpart, add a modest detour penalty, and scale the is_new_route penalty by (1 - fleet_slack) so new routes are discouraged mainly when fleet slack is low."
+    },
+    {
+      "api_call": 16,
+      "operator": "mutation",
+      "parents": [
+        8
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 372.8491723549759,
+      "fingerprint": [
+        [
+          10,
+          41,
+          50,
+          40,
+          37,
+          26,
+          38,
+          22,
+          34,
+          17,
+          26,
+          15,
+          51,
+          98,
+          54,
+          14,
+          30,
+          79,
+          92,
+          66,
+          41,
+          23,
+          6,
+          64
+        ],
+        [
+          8.53588638,
+          9.14711811,
+          11.08623522,
+          17.3566219,
+          7.52465202,
+          10.05082766,
+          8.95039194,
+          13.22556484,
+          9.82004977,
+          11.41515403,
+          10.87465037,
+          13.34016391,
+          14.41723752,
+          18.73085702,
+          21.09891122,
+          29.44092553,
+          10.74827693,
+          14.50521915,
+          21.45554788,
+          26.30313006,
+          14.05203382,
+          19.73544914,
+          18.78227473,
+          32.25199319
+        ]
+      ],
+      "status": "accepted"
+    },
+    {
+      "api_call": 17,
+      "operator": "reflect_short",
+      "parents": [
+        16,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Anchor ruin scoring on removal_saving_norm with auxiliary weights kept \u22640.05 so the savings signal stays dominant, and on recreate keep regret2_norm as the top positive term with insert_delta_norm as its near-equal negative\u2014the better parent's tighter, savings-anchored balance beats the worse parent's inflated detour and insert penalties that suppress feasible high-regret reinsertions."
+    },
+    {
+      "api_call": 18,
+      "operator": "crossover",
+      "parents": [
+        16,
+        2
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 19,
+      "operator": "reflect_long",
+      "parents": [
+        16,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Anchor ruin scoring on removal_saving_norm with auxiliary weights \u22640.05, and keep recreate centered on near-equal regret2_norm positive and insert_delta_norm negative terms, with only modest detour and radial adjustments and an is_new_route penalty moderated by fleet_slack."
+    },
+    {
+      "api_call": 20,
+      "operator": "mutation",
+      "parents": [
+        16
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 372.7594570540786,
+      "fingerprint": [
+        [
+          10,
+          41,
+          50,
+          40,
+          37,
+          26,
+          38,
+          22,
+          34,
+          17,
+          26,
+          15,
+          51,
+          98,
+          54,
+          14,
+          30,
+          79,
+          92,
+          66,
+          41,
+          23,
+          6,
+          64
+        ],
+        [
+          8.50570219,
+          9.12666715,
+          11.08623522,
+          17.36018594,
+          7.52465202,
+          10.05146398,
+          8.95039194,
+          13.21684854,
+          9.68144678,
+          11.46801601,
+          10.68916577,
+          13.42585432,
+          14.33968894,
+          18.65363897,
+          21.22367442,
+          29.42177797,
+          11.06368894,
+          14.48645866,
+          21.41319793,
+          26.2238897,
+          13.999231,
+          19.7408321,
+          18.69720886,
+          32.40953971
+        ]
+      ],
+      "status": "accepted"
+    },
+    {
+      "api_call": 21,
+      "operator": "reflect_short",
+      "parents": [
+        20,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "The better parent (372.759) keeps ruin auxiliary weights at \u22640.05 so removal_saving_norm dominates, and on recreate pairs a near-equal regret2_norm positive with insert_delta_norm negative while shrinking detour and is_new_route penalties; the worse parent's inflated radial, detour, and insert weights (0.25, \u22120.35, \u22121.25) over-constrain the search and suppress feasible high-regret reinsertions. Actionable insight: cap ruin auxiliary weights at ~0.05 of removal_saving_norm and keep recreate's insert_delta_norm penalty within ~5% of the regret2_norm reward, scaling is_new_route by (1 \u2212 fleet_slack), to preserve savings-anchored ruin and regret-driven feasible recreate."
+    },
+    {
+      "api_call": 22,
+      "operator": "crossover",
+      "parents": [
+        20,
+        2
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 374.34358721424996,
+      "fingerprint": [
+        [
+          10,
+          41,
+          50,
+          40,
+          37,
+          26,
+          38,
+          22,
+          34,
+          17,
+          26,
+          15,
+          51,
+          98,
+          54,
+          14,
+          30,
+          79,
+          92,
+          66,
+          41,
+          23,
+          6,
+          64
+        ],
+        [
+          8.53588638,
+          9.12666715,
+          11.2874436,
+          17.45947636,
+          7.52465202,
+          10.04472654,
+          8.95039194,
+          13.23033916,
+          9.60381001,
+          11.41515403,
+          10.90349432,
+          13.42748256,
+          14.33415035,
+          18.90256297,
+          21.47317426,
+          29.58818814,
+          11.0107168,
+          14.48800974,
+          21.61491842,
+          26.29136825,
+          14.03523642,
+          19.8468441,
+          18.81753859,
+          32.4313551
+        ]
+      ],
+      "status": "accepted"
+    },
+    {
+      "api_call": 23,
+      "operator": "reflect_long",
+      "parents": [
+        20,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Anchor ruin scores on removal_saving_norm with auxiliary weights capped near 0.04\u20130.05, letting radial, detour, shell, and load terms only lightly break ties while small negative route_size and stag_ratio terms discourage oversized or stagnant removals. Keep recreate regret-driven: regret2_norm reward should roughly offset the insert_delta_norm penalty, with detour and radial terms kept modest and is_new_route penalized only in proportion to fleet scarcity via (1 \u2212 fleet_slack). Avoid the over-weighted radial/detour/insert variants that over-constrain feasible high-regret reinsertions."
+    },
+    {
+      "api_call": 24,
+      "operator": "mutation",
+      "parents": [
+        20
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 373.0031505803453,
+      "fingerprint": [
+        [
+          10,
+          41,
+          50,
+          40,
+          37,
+          26,
+          38,
+          22,
+          34,
+          17,
+          26,
+          15,
+          51,
+          98,
+          54,
+          14,
+          30,
+          79,
+          92,
+          66,
+          41,
+          23,
+          6,
+          64
+        ],
+        [
+          8.47528173,
+          9.14498869,
+          11.29191939,
+          17.30358163,
+          7.52465202,
+          10.0575651,
+          8.95039194,
+          13.22439411,
+          9.60381001,
+          11.41515403,
+          10.84357467,
+          13.43186779,
+          14.33229592,
+          18.82170022,
+          21.14751748,
+          29.50016608,
+          11.01473435,
+          14.51129223,
+          21.46813143,
+          26.22298621,
+          14.03273709,
+          19.7216825,
+          18.7560556,
+          32.20667037
+        ]
+      ],
+      "status": "accepted"
+    },
+    {
+      "api_call": 25,
+      "operator": "reflect_short",
+      "parents": [
+        20,
+        22
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "The better parent keeps ruin anchored on removal_saving_norm with all auxiliary weights \u22640.05, so radial, detour, shell, load, and stagnation terms only break ties rather than over-constrain removals; the worse parent's inflated radial and detour weights dilute this anchor. On recreate, the better parent pairs regret2_norm reward with an insert_delta_norm penalty of comparable magnitude (\u22480.95\u00d7) and scales is_new_route by (1\u2212fleet_slack), preserving regret-driven feasible reinsertions, whereas the worse parent's oversized insert and detour penalties suppress them. Actionable insight: cap ruin auxiliary weights near 0.04\u20130.05 of removal_saving_norm and keep recreate's insert_delta_norm penalty within ~5% of the regret2_norm reward, gating is_new_route by (1\u2212fleet_slack), to sustain savings-anchored ruin and high-regret feasible recreate."
+    },
+    {
+      "api_call": 26,
+      "operator": "crossover",
+      "parents": [
+        20,
+        22
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 372.8194151855729,
+      "fingerprint": [
+        [
+          10,
+          41,
+          50,
+          40,
+          37,
+          26,
+          38,
+          22,
+          34,
+          17,
+          26,
+          15,
+          51,
+          98,
+          54,
+          14,
+          30,
+          79,
+          92,
+          66,
+          41,
+          23,
+          6,
+          64
+        ],
+        [
+          8.47898101,
+          9.12666715,
+          11.27605137,
+          17.4255415,
+          7.52465202,
+          10.05804642,
+          8.95039194,
+          13.22556484,
+          9.68144678,
+          11.41515403,
+          10.83585961,
+          13.42624698,
+          14.34455419,
+          18.59276937,
+          21.08507096,
+          29.49048059,
+          10.74117712,
+          14.48046954,
+          21.43297115,
+          26.24552258,
+          14.04838533,
+          19.76006843,
+          18.76430768,
+          32.40903459
+        ]
+      ],
+      "status": "accepted"
+    },
+    {
+      "api_call": 27,
+      "operator": "reflect_long",
+      "parents": [
+        20,
+        22
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Anchor ruin on removal_saving_norm with auxiliary weights capped near 0.04\u20130.05 so radial, detour, shell, load, and iteration terms only break ties, while small negative route_size_frac and stag_ratio discourage oversized or stagnant removals. Keep recreate regret-driven by pairing a strong regret2_norm reward with an insert_delta_norm penalty within roughly 5% of that reward, modest detour and radial adjustments, and an is_new_route penalty gated by (1 \u2212 fleet_slack) so feasible high-regret reinsertions survive fleet scarcity; avoid the over-weighted radial, detour, and insert variants that over-constrain removals and suppress feasible recreate actions."
+    },
+    {
+      "api_call": 28,
+      "operator": "mutation",
+      "parents": [
+        20
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 373.07855351750646,
+      "fingerprint": [
+        [
+          10,
+          41,
+          50,
+          40,
+          37,
+          26,
+          38,
+          22,
+          34,
+          17,
+          26,
+          15,
+          51,
+          98,
+          54,
+          14,
+          30,
+          79,
+          92,
+          66,
+          41,
+          23,
+          6,
+          64
+        ],
+        [
+          8.54544039,
+          9.11621276,
+          11.08623522,
+          17.49627454,
+          7.52465202,
+          10.05146398,
+          8.95039194,
+          13.22556484,
+          9.60381001,
+          11.41515403,
+          10.84357467,
+          13.42585432,
+          14.34027641,
+          18.65363897,
+          21.13529245,
+          29.50016608,
+          10.73790842,
+          14.49462073,
+          21.37481705,
+          26.23162627,
+          14.04746739,
+          19.86972665,
+          18.73811162,
+          32.67027274
+        ]
+      ],
+      "status": "accepted"
+    },
+    {
+      "api_call": 29,
+      "operator": "reflect_short",
+      "parents": [
+        20,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "The better parent anchors ruin scoring on removal_saving_norm with all auxiliary weights \u22640.05 so radial, detour, shell, load, and stagnation features only break ties, while the worse parent's inflated radial (+0.25) and detour (\u22120.35) weights dilute that anchor and over-constrain removals. On recreate, the better parent keeps the insert_delta_norm penalty (0.95) within roughly 5% of the regret2_norm reward (1.0) and gates is_new_route by (1\u2212fleet_slack), preserving high-regret feasible reinsertions, whereas the worse parent's oversized insert (1.25) and detour (0.5) penalties suppress them. Actionable insight: cap ruin auxiliary weights near 0.04\u20130.05 of removal_saving_norm and keep the recreate insert penalty within ~5% of the regret reward, gating is_new_route by (1\u2212fleet_slack), to sustain savings-anchored ruin and regret-driven feasible recreate."
+    },
+    {
+      "api_call": 30,
+      "operator": "crossover",
+      "parents": [
+        20,
+        2
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 373.20842603594593,
+      "fingerprint": [
+        [
+          10,
+          41,
+          50,
+          40,
+          37,
+          26,
+          38,
+          22,
+          34,
+          17,
+          26,
+          15,
+          51,
+          98,
+          54,
+          14,
+          30,
+          79,
+          92,
+          66,
+          41,
+          23,
+          6,
+          85
+        ],
+        [
+          8.50570219,
+          9.11621276,
+          11.29191939,
+          17.3938922,
+          7.52465202,
+          10.05146398,
+          8.95039194,
+          13.24512366,
+          9.60381001,
+          11.41515403,
+          10.87940692,
+          13.42748256,
+          14.32616985,
+          18.79549787,
+          21.15029179,
+          29.41990055,
+          10.75611938,
+          14.5051159,
+          21.75306971,
+          26.22006218,
+          14.035552,
+          19.77174336,
+          18.67686094,
+          32.39283083
+        ]
+      ],
+      "status": "accepted"
+    },
+    {
+      "api_call": 31,
+      "operator": "reflect_long",
+      "parents": [
+        20,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Anchor ruin scoring on removal_saving_norm with auxiliary weights capped near 0.04\u20130.05 so radial, detour, shell, load, iteration, size, and stagnation terms only break ties without diluting the savings signal. Keep recreate regret-driven: pair a strong regret2_norm reward with an insert_delta_norm penalty within roughly 5% of it, use modest detour and radial adjustments, and gate the is_new_route penalty by (1 \u2212 fleet_slack) so high-regret feasible reinsertions survive fleet scarcity; avoid the over-weighted radial, detour, and insert variants that over-constrain removals and suppress feasible recreate actions."
+    },
+    {
+      "api_call": 32,
+      "operator": "mutation",
+      "parents": [
+        20
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 373.0913408702264,
+      "fingerprint": [
+        [
+          10,
+          41,
+          50,
+          40,
+          37,
+          26,
+          38,
+          22,
+          34,
+          17,
+          26,
+          15,
+          51,
+          98,
+          54,
+          14,
+          30,
+          79,
+          92,
+          66,
+          41,
+          23,
+          6,
+          64
+        ],
+        [
+          8.47528173,
+          9.12666715,
+          11.29191939,
+          17.35010411,
+          7.52465202,
+          10.05146398,
+          8.95039194,
+          13.24675433,
+          9.60381001,
+          11.41515403,
+          10.78922365,
+          13.34492924,
+          14.33170844,
+          18.64865672,
+          21.2432621,
+          29.43513618,
+          10.73664308,
+          14.48532936,
+          21.61784625,
+          26.24640079,
+          13.98692273,
+          19.82181229,
+          19.06882338,
+          32.29844796
+        ]
+      ],
+      "status": "accepted"
+    },
+    {
+      "api_call": 33,
+      "operator": "reflect_short",
+      "parents": [
+        20,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Anchor ruin scoring on removal_saving_norm with auxiliary weights \u22640.05; on recreate, keep insert_delta_norm penalty near 5% of regret2_norm reward and gate is_new_route by (1\u2212fleet_slack) to preserve high-regret feasible reinsertions under fleet scarcity."
+    },
+    {
+      "api_call": 34,
+      "operator": "crossover",
+      "parents": [
+        20,
+        0
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 372.86235048876006,
+      "fingerprint": [
+        [
+          10,
+          41,
+          50,
+          40,
+          37,
+          26,
+          38,
+          22,
+          34,
+          17,
+          26,
+          15,
+          51,
+          98,
+          54,
+          14,
+          30,
+          79,
+          92,
+          66,
+          41,
+          23,
+          6,
+          64
+        ],
+        [
+          8.55328209,
+          9.11621276,
+          11.08623522,
+          17.35433289,
+          7.52465202,
+          10.04472654,
+          8.95039194,
+          13.22439411,
+          9.82004977,
+          11.41515403,
+          10.74909972,
+          13.34016391,
+          14.33229592,
+          18.9710683,
+          21.10975856,
+          29.41990055,
+          10.73784428,
+          14.52232934,
+          21.70543627,
+          26.1879647,
+          14.06918446,
+          19.70288638,
+          18.75474805,
+          32.17023866
+        ]
+      ],
+      "status": "accepted"
+    },
+    {
+      "api_call": 35,
+      "operator": "reflect_long",
+      "parents": [
+        20,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Anchor ruin scoring on removal_saving_norm with auxiliary weights \u22640.05, letting radial, detour, shell, load, iteration, size, and stagnation terms only break ties. Keep recreate regret-driven: strong regret2_norm reward, insert_delta_norm penalty near 5% of it, modest detour and radial adjustments, and gate is_new_route by (1 \u2212 fleet_slack) so feasible high-regret reinsertions survive fleet scarcity."
+    },
+    {
+      "api_call": 36,
+      "operator": "mutation",
+      "parents": [
+        20
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 373.72041014241506,
+      "fingerprint": [
+        [
+          10,
+          41,
+          50,
+          40,
+          37,
+          26,
+          38,
+          22,
+          34,
+          17,
+          26,
+          15,
+          51,
+          98,
+          54,
+          14,
+          30,
+          79,
+          92,
+          66,
+          41,
+          23,
+          6,
+          64
+        ],
+        [
+          8.52980081,
+          9.35046794,
+          11.29191939,
+          17.49730123,
+          7.52465202,
+          10.06826862,
+          8.95039194,
+          13.22556484,
+          9.68144678,
+          11.41515403,
+          10.84357467,
+          13.43186779,
+          14.38403458,
+          18.93254005,
+          21.11767711,
+          29.44850013,
+          11.06862982,
+          14.48899189,
+          21.38905143,
+          26.20349859,
+          13.98953663,
+          19.77927298,
+          18.67686094,
+          32.43140591
+        ]
+      ],
+      "status": "accepted"
+    },
+    {
+      "api_call": 37,
+      "operator": "reflect_short",
+      "parents": [
+        20,
+        30
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "The better parent (20) keeps recreate weights identical to parent 30 but uses slightly smaller, more conservative ruin auxiliary weights, yielding a marginally lower dev total. The worse parent (30) inflates every ruin auxiliary coefficient (radial, detour, shell, load, size, iter, stag) by ~25\u201350%, over-mixing tie-break signals into the ruin anchor and slightly degrading selection quality. Actionable insight: shrink ruin auxiliary weights toward zero (keep removal_saving_norm dominant) rather than scaling them up, since the recreate hook is already well-tuned and identical across both parents."
+    },
+    {
+      "api_call": 38,
+      "operator": "crossover",
+      "parents": [
+        20,
+        30
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 39,
+      "operator": "reflect_long",
+      "parents": [
+        20,
+        30
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Shrink ruin auxiliary weights rather than inflating them: keep removal_saving_norm dominant and let radial, detour, shell, load, size, iter, and stag terms only break ties at \u22640.05 magnitude, since the recreate hook is already well-tuned and identical across parents. Preserve the regret-driven recreate form\u2014strong regret2_norm reward, insert_delta_norm penalty near 5% of it, modest detour/radial adjustments, and is_new_route gated by (1 \u2212 fleet_slack) so feasible high-regret reinsertions survive fleet scarcity. Prioritize ruin anchors and feasible recreate actions by trusting the durable removal_saving_norm and regret2_norm signals, using auxiliary features only as tie-breakers."
+    },
+    {
+      "api_call": 40,
+      "operator": "mutation",
+      "parents": [
+        20
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 373.03559395009904,
+      "fingerprint": [
+        [
+          10,
+          41,
+          50,
+          40,
+          37,
+          26,
+          38,
+          22,
+          34,
+          17,
+          26,
+          15,
+          51,
+          98,
+          54,
+          14,
+          30,
+          79,
+          92,
+          66,
+          41,
+          23,
+          6,
+          64
+        ],
+        [
+          8.53588638,
+          9.14498869,
+          11.29191939,
+          17.3484514,
+          7.52465202,
+          10.05146398,
+          8.95039194,
+          13.22839432,
+          9.68771511,
+          11.41515403,
+          10.86905711,
+          13.34492924,
+          14.33356288,
+          18.64433923,
+          21.21420202,
+          29.62282033,
+          10.83214156,
+          14.51148654,
+          21.40297032,
+          26.23448034,
+          14.0111728,
+          19.70288638,
+          18.87537092,
+          32.25715703
+        ]
+      ],
+      "status": "accepted"
+    },
+    {
+      "api_call": 41,
+      "operator": "reflect_short",
+      "parents": [
+        20,
+        6
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep ruin auxiliary weights small and tie-breaking (\u2264~0.05), preserving removal_saving_norm as the dominant ruin anchor, and leave the regret-driven recreate hook intact since it is already well-tuned; the better parent confirms that over-weighting ruin auxiliaries (radial/detour/shell/load/size/iter/stag) degrades selection more than any recreate-side change can recover."
+    },
+    {
+      "api_call": 42,
+      "operator": "crossover",
+      "parents": [
+        20,
+        6
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 373.5236523720039,
+      "fingerprint": [
+        [
+          10,
+          41,
+          50,
+          40,
+          37,
+          26,
+          38,
+          22,
+          34,
+          17,
+          26,
+          15,
+          51,
+          98,
+          54,
+          14,
+          30,
+          79,
+          92,
+          66,
+          41,
+          23,
+          6,
+          64
+        ],
+        [
+          8.50570219,
+          9.12666715,
+          11.08623522,
+          17.34201432,
+          7.52465202,
+          10.05146398,
+          8.95039194,
+          13.21684854,
+          9.87018566,
+          11.49488359,
+          10.68916577,
+          13.42585432,
+          14.33415035,
+          18.6529566,
+          21.3905425,
+          29.48461719,
+          11.09561297,
+          14.49711543,
+          21.49076962,
+          26.26349045,
+          14.08975207,
+          19.76006843,
+          18.78835417,
+          32.3921579
+        ]
+      ],
+      "status": "accepted"
+    },
+    {
+      "api_call": 43,
+      "operator": "reflect_long",
+      "parents": [
+        20,
+        6
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep ruin auxiliary weights small and tie-breaking (\u2264~0.05), preserving removal_saving_norm as the dominant ruin anchor, and leave the regret-driven recreate hook intact since it is already well-tuned; the better parent confirms that over-weighting ruin auxiliaries (radial/detour/shell/load/size/iter/stag) degrades selection more than any recreate-side change can recover."
+    },
+    {
+      "api_call": 44,
+      "operator": "mutation",
+      "parents": [
+        20
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 45,
+      "operator": "reflect_short",
+      "parents": [
+        20,
+        6
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "The better parent (request 20) keeps ruin auxiliary weights small (\u22640.05) with removal_saving_norm dominant, while the worse parent (request 6) over-weights ruin auxiliaries (radial 0.12, detour \u22120.18, shell 0.08, size \u22120.07), and its recreate hook is also more aggressive (higher insert_delta, detour, new-route penalties). Actionable insight: cap all ruin auxiliary coefficients at ~0.05 and preserve removal_saving_norm as the primary anchor, since the better parent shows that diluting the dominant removal-saving signal with larger auxiliary weights hurts performance more than any recreate-side tuning can offset."
+    },
+    {
+      "api_call": 46,
+      "operator": "crossover",
+      "parents": [
+        20,
+        6
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 373.19861426702886,
+      "fingerprint": [
+        [
+          10,
+          41,
+          50,
+          40,
+          37,
+          26,
+          38,
+          22,
+          34,
+          17,
+          26,
+          15,
+          51,
+          98,
+          54,
+          14,
+          30,
+          79,
+          92,
+          66,
+          41,
+          23,
+          6,
+          64
+        ],
+        [
+          8.47528173,
+          9.14711811,
+          11.29191939,
+          17.34201432,
+          7.52465202,
+          10.07485106,
+          8.95039194,
+          13.24675433,
+          9.90964807,
+          11.41515403,
+          10.74392361,
+          13.34492924,
+          14.33356288,
+          18.87148686,
+          21.12663874,
+          29.45559295,
+          10.6768545,
+          14.4516457,
+          21.41217268,
+          26.20111062,
+          13.97235683,
+          19.86706199,
+          18.86856704,
+          32.49492562
+        ]
+      ],
+      "status": "accepted"
+    },
+    {
+      "api_call": 47,
+      "operator": "reflect_long",
+      "parents": [
+        20,
+        6
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Cap ruin auxiliary coefficients at ~0.05 and keep removal_saving_norm dominant; preserve the regret-driven recreate hook largely intact, since the better parent shows dilute ruin auxiliaries hurt more than recreate tuning can offset."
+    },
+    {
+      "api_call": 48,
+      "operator": "mutation",
+      "parents": [
+        20
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 49,
+      "operator": "reflect_short",
+      "parents": [
+        20,
+        46
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "The better parent (request 20) keeps every ruin auxiliary coefficient at or below 0.05 with removal_saving_norm as the dominant anchor, whereas the worse parent (request 46) differs only by lowering route_detour_norm from 0.05 to 0.03\u2014showing that even a small reduction in the detour auxiliary weight degrades performance. Actionable insight: keep ruin auxiliary weights near the better parent's values (especially route_detour_norm \u2248 0.05) and leave removal_saving_norm dominant, since the recreate hooks are identical and the entire performance gap comes from this ruin-side weighting."
+    },
+    {
+      "api_call": 50,
+      "operator": "crossover",
+      "parents": [
+        20,
+        46
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 51,
+      "operator": "reflect_long",
+      "parents": [
+        20,
+        46
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep removal_saving_norm as the dominant ruin anchor with radial_norm\u22480.04, route_detour_norm\u22480.05, route_shell_excess\u22480.04, route_load_frac\u22480.02, route_size_frac\u2248-0.03, iter_frac\u22480.02, stag_ratio\u2248-0.02; preserve the recreate hook unchanged with regret2_norm\u22481.0, insert_delta_norm\u2248-0.95, detour_delta_norm\u2248-0.15, radius_ext_norm\u22480.04, customer_radial_norm\u2248-0.02, route_load_after_frac\u22480.03, and is_new_route gated by fleet_slack."
+    },
+    {
+      "api_call": 52,
+      "operator": "mutation",
+      "parents": [
+        20
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 53,
+      "operator": "reflect_short",
+      "parents": [
+        20,
+        46
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "The better parent (request 20) dominates because its ruin hook keeps removal_saving_norm as the anchor while weighting route_detour_norm at 0.05; the worse parent (request 46) is identical except route_detour_norm drops to 0.03, and that single reduction in detour pressure is enough to lose ~0.44 total dev score. Actionable insight: preserve the better parent's ruin weights exactly\u2014especially route_detour_norm \u2248 0.05, which is the sole differentiator\u2014since both recreate hooks are identical and the entire gap is ruin-side; do not shrink detour weighting below 0.05."
+    },
+    {
+      "api_call": 54,
+      "operator": "crossover",
+      "parents": [
+        20,
+        46
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 55,
+      "operator": "reflect_long",
+      "parents": [
+        20,
+        46
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Reflect on the short-term comparison: request 20 beats request 46 solely because its ruin hook weights route_detour_norm at 0.05 instead of 0.03, so detour pressure must stay at 0.05 or higher. Keep removal_saving_norm as the ruin anchor and preserve all other ruin weights: radial_norm 0.04, route_shell_excess 0.04, route_load_frac 0.02, route_size_frac -0.03, iter_frac 0.02, stag_ratio -0.02. Carry forward the long-term recreate hook unchanged: regret2_norm 1.0, insert_delta_norm -0.95, detour_delta_norm -0.15, radius_ext_norm 0.04, customer_radial_norm -0.02, route_load_after_frac 0.03, and is_new_route gated by fleet_slack. Prioritize ruin anchors and feasible recreate actions, keeping all scores finite and signatures intact."
+    },
+    {
+      "api_call": 56,
+      "operator": "mutation",
+      "parents": [
+        20
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 373.1471374170382,
+      "fingerprint": [
+        [
+          10,
+          41,
+          50,
+          40,
+          37,
+          26,
+          38,
+          22,
+          34,
+          17,
+          26,
+          15,
+          51,
+          98,
+          54,
+          14,
+          30,
+          79,
+          92,
+          66,
+          41,
+          23,
+          6,
+          64
+        ],
+        [
+          8.52980081,
+          9.15628413,
+          11.29191939,
+          17.35777988,
+          7.52465202,
+          10.05146398,
+          8.95039194,
+          13.22439411,
+          9.62777455,
+          11.41515403,
+          10.74392361,
+          13.43186779,
+          14.27696537,
+          18.64563489,
+          21.47317426,
+          29.62282033,
+          10.72113772,
+          14.49107052,
+          21.39578548,
+          26.21510571,
+          13.95677229,
+          19.77283751,
+          18.85995382,
+          32.41047327
+        ]
+      ],
+      "status": "accepted"
+    },
+    {
+      "api_call": 57,
+      "operator": "reflect_short",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "The better parent (request 20, dev 372.75946) beats the worse parent (request 56, dev 373.14714) purely on the ruin hook: both share identical recreate hooks, but request 20 weights route_detour_norm at 0.05 versus request 56's 0.06, and that lower detour pressure wins by ~0.39 dev. Actionable insight: keep removal_saving_norm as the ruin anchor but hold route_detour_norm at 0.05, not higher\u2014excess detour weighting over-penalizes feasible ruin candidates, so tune detour pressure downward toward 0.05 while preserving the other ruin weights (radial_norm 0.04, route_shell_excess 0.04, route_load_frac 0.02, route_size_frac -0.03, iter_frac 0.02, stag_ratio -0.02) and the unchanged recreate hook."
+    },
+    {
+      "api_call": 58,
+      "operator": "crossover",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 59,
+      "operator": "reflect_long",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "The short-term comparison confirms request 20 (dev 372.75946) over request 56 (dev 373.14714): identical recreate hooks, differing only in ruin-hook route_detour_norm weight (0.05 vs 0.06), so lower detour pressure at 0.05 wins. The long-term note adds that request 20 also beats request 46, whose route_detour_norm weight was 0.03, implying detour pressure must stay at 0.05 or higher. Reconciling both: pin route_detour_norm at exactly 0.05\u2014not lower (loses to request 20) and not higher (loses to request 56). Keep removal_saving_norm as the ruin anchor, hold all other ruin weights fixed (radial_norm 0.04, route_shell_excess 0.04, route_load_frac 0.02, route_size_frac -0.03, iter_frac 0.02, stag_ratio -0.02), and carry the recreate hook unchanged (regret2_norm 1.0, insert_delta_norm -0.95, detour_delta_norm -0.15, radius_ext_norm 0.04, customer_radial_norm -0.02, route_load_after_frac 0.03, is_new_route gated by fleet_slack). Prioritize ruin anchors and feasible recreate actions, preserving signatures, finite scores, and the single-return structure."
+    },
+    {
+      "api_call": 60,
+      "operator": "mutation",
+      "parents": [
+        20
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 61,
+      "operator": "reflect_short",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep removal_saving_norm as the ruin anchor and pin route_detour_norm at 0.05\u2014request 20's 0.05 beats request 56's 0.06 and request 46's 0.03, so detour pressure is optimal exactly at 0.05; hold all other ruin weights and the unchanged feasible-recreate hook fixed to preserve the dev 372.75946 performance."
+    },
+    {
+      "api_call": 62,
+      "operator": "crossover",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 63,
+      "operator": "reflect_long",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Pin route_detour_norm at 0.05 in the ruin hook, since request 20 (dev 372.75946) beats both request 56 (0.06) and request 46 (0.03), making 0.05 the exact optimum; keep removal_saving_norm as the anchor and hold all other ruin weights fixed (radial_norm 0.04, route_shell_excess 0.04, route_load_frac 0.02, route_size_frac -0.03, iter_frac 0.02, stag_ratio -0.02). Carry the recreate hook unchanged (regret2_norm 1.0, insert_delta_norm -0.95, detour_delta_norm -0.15, radius_ext_norm 0.04, customer_radial_norm -0.02, route_load_after_frac 0.03, is_new_route gated by fleet_slack) to preserve feasible-recreate behavior and the dev 372.75946 performance, keeping signatures, finite per-entry scores, and the single-return structure intact."
+    },
+    {
+      "api_call": 64,
+      "operator": "mutation",
+      "parents": [
+        20
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 65,
+      "operator": "reflect_short",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "The better parent (request 20, dev 372.75946) differs from the worse parent (request 56, dev 373.14714) only in the ruin hook's route_detour_norm weight: 0.05 versus 0.06. This single-unit weight change is enough to degrade dev performance, indicating the ruin objective is sensitive to over-penalizing detour relative to the removal_saving_norm anchor. Actionable insight: keep route_detour_norm pinned at 0.05 while preserving removal_saving_norm as the dominant anchor and leaving the feasible-recreate hook untouched, since lowering detour pressure below or raising it above 0.05 (as in request 46's 0.03 or request 56's 0.06) both hurt dev totals."
+    },
+    {
+      "api_call": 66,
+      "operator": "crossover",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 67,
+      "operator": "reflect_long",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Pin route_detour_norm at 0.05 in the ruin hook\u2014request 20 (dev 372.75946) beats both 0.06 (request 56, 373.14714) and 0.03, so 0.05 is the exact optimum. Keep removal_saving_norm as the dominant anchor and hold all other ruin weights fixed (radial_norm 0.04, route_shell_excess 0.04, route_load_frac 0.02, route_size_frac -0.03, iter_frac 0.02, stag_ratio -0.02). Carry the recreate hook unchanged (regret2_norm 1.0, insert_delta_norm -0.95, detour_delta_norm -0.15, radius_ext_norm 0.04, customer_radial_norm -0.02, route_load_after_frac 0.03, is_new_route gated by fleet_slack) to preserve feasible-recreate behavior and dev 372.75946, keeping signatures, finite per-entry scores, and the single-return structure intact."
+    },
+    {
+      "api_call": 68,
+      "operator": "mutation",
+      "parents": [
+        20
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 69,
+      "operator": "reflect_short",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "The better parent (request 20, dev 372.75946) beats the worse parent (request 56, dev 373.14714) solely because its ruin hook uses route_detour_norm weight 0.05 instead of 0.06, so over-penalizing detour erodes the removal_saving_norm anchor; actionable insight: pin route_detour_norm at 0.05 while keeping removal_saving_norm dominant and the recreate hook unchanged."
+    },
+    {
+      "api_call": 70,
+      "operator": "crossover",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 71,
+      "operator": "reflect_long",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Pin route_detour_norm at 0.05 in the ruin hook, since request 20 (dev 372.75946) beats both 0.06 (request 56, 373.14714) and 0.03; keep removal_saving_norm dominant and hold all other ruin weights fixed (radial_norm 0.04, route_shell_excess 0.04, route_load_frac 0.02, route_size_frac -0.03, iter_frac 0.02, stag_ratio -0.02), and carry the recreate hook unchanged (regret2_norm 1.0, insert_delta_norm -0.95, detour_delta_norm -0.15, radius_ext_norm 0.04, customer_radial_norm -0.02, route_load_after_frac 0.03, is_new_route gated by fleet_slack) to preserve feasible-recreate behavior and dev 372.75946 with signatures and single-return structure intact."
+    },
+    {
+      "api_call": 72,
+      "operator": "mutation",
+      "parents": [
+        20
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 73,
+      "operator": "reflect_short",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Pin route_detour_norm at 0.05 in the ruin hook: request 20 (dev 372.75946) beats request 56 (373.14714) only because 0.05 avoids over-penalizing detour, so keep removal_saving_norm dominant, hold all other ruin weights fixed, and leave the recreate hook unchanged."
+    },
+    {
+      "api_call": 74,
+      "operator": "crossover",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 75,
+      "operator": "reflect_long",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Pin route_detour_norm at 0.05 in the ruin hook, keeping removal_saving_norm dominant and all other ruin weights fixed (radial_norm 0.04, route_shell_excess 0.04, route_load_frac 0.02, route_size_frac -0.03, iter_frac 0.02, stag_ratio -0.02), and leave the recreate hook unchanged with regret2_norm 1.0, insert_delta_norm -0.95, detour_delta_norm -0.15, radius_ext_norm 0.04, customer_radial_norm -0.02, route_load_after_frac 0.03, and is_new_route gated by fleet_slack, preserving signatures and single-return structure."
+    },
+    {
+      "api_call": 76,
+      "operator": "mutation",
+      "parents": [
+        20
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 77,
+      "operator": "reflect_short",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "The better parent (request 20, dev 372.75946) differs from the worse parent (request 56, dev 373.14714) solely in the ruin hook's route_detour_norm weight: 0.05 versus 0.06, so lower detour emphasis on ruin anchors is the winning direction. Actionable insight: set route_detour_norm to 0.05 in score_ruin_nodes, keep removal_saving_norm as the dominant term and all other ruin weights and the entire score_recreate_action hook unchanged, since the recreate hook is identical across both parents and the only observed performance gap comes from this one ruin weight."
+    },
+    {
+      "api_call": 78,
+      "operator": "crossover",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 79,
+      "operator": "reflect_long",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "The short-term comparison isolates a single decisive change: reducing the ruin hook's route_detour_norm weight from 0.06 to 0.05 improves dev performance (372.75946 vs 373.14714), indicating ruin anchors should de-emphasize detour magnitude while keeping removal_saving_norm dominant. The long-term guidance confirms this and fixes the full coefficient set, so the durable update is to pin route_detour_norm at 0.05 in score_ruin_nodes and leave score_recreate_action entirely unchanged, preserving immutable vector arguments, finite per-entry scores, and the single-return positional-numpy/math structure."
+    },
+    {
+      "api_call": 80,
+      "operator": "mutation",
+      "parents": [
+        20
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 81,
+      "operator": "reflect_short",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "The better parent (request 20, dev 372.75946) beats the worse parent (request 56, dev 373.14714) only by lowering the ruin hook's route_detour_norm weight from 0.06 to 0.05, with identical recreate hooks and all other ruin weights equal. Actionable insight: in score_ruin_nodes, set route_detour_norm to 0.05 while keeping removal_saving_norm dominant and all other coefficients and the entire score_recreate_action hook unchanged, since this single reduction is the only observed source of improvement."
+    },
+    {
+      "api_call": 82,
+      "operator": "crossover",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 83,
+      "operator": "reflect_long",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Set route_detour_norm coefficient to 0.05 in score_ruin_nodes, keeping removal_saving_norm dominant and all other ruin and recreate coefficients exactly as in the better parent (request 20); leave score_recreate_action unchanged."
+    },
+    {
+      "api_call": 84,
+      "operator": "mutation",
+      "parents": [
+        20
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 85,
+      "operator": "reflect_short",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "The better parent (request 20) differs from the worse parent only in the ruin hook's route_detour_norm coefficient (0.05 vs 0.06); since recreate hooks are identical and all other ruin weights match, lowering route_detour_norm to 0.05 is the sole actionable lever\u2014keep removal_saving_norm dominant and leave score_recreate_action untouched."
+    },
+    {
+      "api_call": 86,
+      "operator": "crossover",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 87,
+      "operator": "reflect_long",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Lower route_detour_norm weight to 0.05 in score_ruin_nodes, keeping removal_saving_norm dominant and all other coefficients from request 20; leave score_recreate_action unchanged."
+    },
+    {
+      "api_call": 88,
+      "operator": "mutation",
+      "parents": [
+        20
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 89,
+      "operator": "reflect_short",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Lower route_detour_norm to 0.05 in score_ruin_nodes and leave score_recreate_action unchanged."
+    },
+    {
+      "api_call": 90,
+      "operator": "crossover",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 91,
+      "operator": "reflect_long",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Reduce the route_detour_norm coefficient in score_ruin_nodes from 0.06 to 0.05, preserving removal_saving_norm as the dominant ruin anchor while keeping all other ruin coefficients and the entire score_recreate_action signature and weights unchanged."
+    },
+    {
+      "api_call": 92,
+      "operator": "mutation",
+      "parents": [
+        20
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 93,
+      "operator": "reflect_short",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "The better parent (20) uses a 0.05 coefficient on route_detour_norm in score_ruin_nodes, while the worse parent (56) uses 0.06; all other terms are identical, so the entire 0.388 dev gap is attributable to over-weighting route detour during ruin selection. Actionable insight: lower route_detour_norm to 0.05 in score_ruin_nodes to keep removal_saving_norm as the dominant ruin anchor and avoid over-penalizing detour-heavy nodes that may still be valuable removal targets."
+    },
+    {
+      "api_call": 94,
+      "operator": "crossover",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 95,
+      "operator": "reflect_long",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Reduce route_detour_norm weight in score_ruin_nodes from 0.06 to 0.05, keeping removal_saving_norm dominant and all other ruin/recreate terms unchanged."
+    },
+    {
+      "api_call": 96,
+      "operator": "mutation",
+      "parents": [
+        20
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 97,
+      "operator": "reflect_short",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "The better parent (20) lowers the route_detour_norm coefficient from 0.06 to 0.05 in score_ruin_nodes, with all other terms identical, so the 0.388 dev gap is attributable to over-weighting detour during ruin selection. Actionable insight: set route_detour_norm to 0.05 in score_ruin_nodes to preserve removal_saving_norm as the dominant ruin anchor and avoid over-penalizing detour-heavy nodes that remain valuable removal targets."
+    },
+    {
+      "api_call": 98,
+      "operator": "crossover",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 99,
+      "operator": "reflect_long",
+      "parents": [
+        20,
+        56
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Set route_detour_norm coefficient to 0.05 in score_ruin_nodes, keeping removal_saving_norm dominant and all other ruin/recreate terms unchanged."
+    },
+    {
+      "api_call": 100,
+      "operator": "mutation",
+      "parents": [
+        20
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    }
+  ],
+  "evolution_wall_ms": 233396.10760007054
+}

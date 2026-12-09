@@ -1,0 +1,959 @@
+{
+  "schema_version": "tsp-v2-evolution/v1",
+  "status": "complete",
+  "method": "ours_v2_bilevel_racing_tsp",
+  "seed": 20261126,
+  "mode": "live",
+  "template": [
+    "tsp_v2_alpha_gls",
+    "v1"
+  ],
+  "model": "DeepSeek-V4.1-Flash",
+  "dev_suite": "tsp_m31_dev_36",
+  "dev_iterations": 60,
+  "request_cap": 60,
+  "api_calls_used": 45,
+  "live_api_calls": 45,
+  "request_ledger": {
+    "run_id": "ours_v2_bilevel_racing_tsp_s20261126",
+    "ledger_path": "C:\\Users\\24294\\Projects\\auto-algo-opt\\experiments\\quality_v2\\tsp_live\\live\\ours_v2_bilevel_racing_tsp_s20261126\\requests.sqlite3",
+    "max_requests": 60,
+    "attempted_requests": 45,
+    "remaining": 15,
+    "rejected_requests": 0,
+    "reconciled_unknown_count": 0,
+    "by_state": {
+      "response": 44,
+      "invalid": 1
+    },
+    "by_purpose": {
+      "mutation": 30,
+      "directed_restart": 15
+    },
+    "input_tokens": 28564,
+    "output_tokens": 7748,
+    "total_tokens": 36312
+  },
+  "early_stopped": true,
+  "windows": [
+    {
+      "window_index": 1,
+      "api_calls": 15,
+      "dev_best_total_tour": 2904995.0800826666,
+      "improvement_vs_prev_window_pct": 0.0,
+      "valid_new_candidates": 6,
+      "duplicate_ratio": 0.6,
+      "action": "continue"
+    },
+    {
+      "window_index": 2,
+      "api_calls": 30,
+      "dev_best_total_tour": 2904995.0800826666,
+      "improvement_vs_prev_window_pct": 0.0,
+      "valid_new_candidates": 6,
+      "duplicate_ratio": 0.6,
+      "action": "directed_restart"
+    },
+    {
+      "window_index": 3,
+      "api_calls": 45,
+      "dev_best_total_tour": 2904995.0800826666,
+      "improvement_vs_prev_window_pct": 0.0,
+      "valid_new_candidates": 10,
+      "duplicate_ratio": 0.2857142857142857,
+      "action": "early_stop"
+    }
+  ],
+  "window_size": 15,
+  "racing": {
+    "suite": "tsp_m31_dev_36",
+    "pilot_iterations": 25,
+    "scorecard": {
+      "tsp_nn_2opt": {
+        "total_tour": 3066469.3034580075,
+        "wall_ms": 483.29839995130897,
+        "api_calls": 0
+      },
+      "tsp_native_raw_gls": {
+        "total_tour": 3037947.36878767,
+        "pilot_iterations": 25,
+        "wall_ms": 5988.414300139993,
+        "api_calls": 0
+      },
+      "tsp_v2_alpha_gls": {
+        "total_tour": 2916180.707630081,
+        "pilot_iterations": 25,
+        "wall_ms": 10718.351199990138,
+        "api_calls": 0
+      }
+    },
+    "winner_by_pilot_tour": "tsp_v2_alpha_gls",
+    "selected_mechanism": "tsp_v2_alpha_gls",
+    "api_calls": 0
+  },
+  "starting_program": "def score_penalize_edges(edge_len_norm, alpha_norm, alpha_rank_u, alpha_rank_v, dual_gap_norm, penalty_norm, iter_frac, stag_ratio):\n    return edge_len_norm / (1.0 + penalty_norm)\n",
+  "incumbent": {
+    "program": "def score_penalize_edges(edge_len_norm, alpha_norm, alpha_rank_u, alpha_rank_v, dual_gap_norm, penalty_norm, iter_frac, stag_ratio):\n    return edge_len_norm / (1.0 + penalty_norm)\n",
+    "request": 0,
+    "iterations": 60,
+    "dev_total_tour": 2904995.0800826666,
+    "dev_tour_vector": [
+      64879.2589838309,
+      60085.54484682262,
+      62128.43610725041,
+      64701.49250600723,
+      55159.21352778853,
+      54411.98499370019,
+      57827.39873616861,
+      58730.225509275246,
+      62737.14662874287,
+      63592.818996554524,
+      63479.091810547354,
+      62490.69077767165,
+      82819.33183266196,
+      82754.4198749719,
+      85093.48236599045,
+      81986.05029149521,
+      68582.08177575603,
+      61939.0827710102,
+      69166.05643448228,
+      67530.60664326372,
+      85156.78646328511,
+      83900.73671830578,
+      82559.2961148349,
+      83815.23261892417,
+      117699.11464467301,
+      111671.01585363815,
+      111993.60510288182,
+      106728.24454280168,
+      83430.56243507007,
+      85965.12111168027,
+      83679.50578565792,
+      83563.22043054012,
+      114825.42544974192,
+      113815.12779390863,
+      112714.02303664062,
+      113383.64656609065
+    ]
+  },
+  "dev_elites": [
+    {
+      "program": "def score_penalize_edges(edge_len_norm, alpha_norm, alpha_rank_u, alpha_rank_v, dual_gap_norm, penalty_norm, iter_frac, stag_ratio):\n    return edge_len_norm / (1.0 + penalty_norm)\n",
+      "request": 0,
+      "iterations": 60,
+      "dev_total_tour": 2904995.0800826666,
+      "dev_tour_vector": [
+        64879.2589838309,
+        60085.54484682262,
+        62128.43610725041,
+        64701.49250600723,
+        55159.21352778853,
+        54411.98499370019,
+        57827.39873616861,
+        58730.225509275246,
+        62737.14662874287,
+        63592.818996554524,
+        63479.091810547354,
+        62490.69077767165,
+        82819.33183266196,
+        82754.4198749719,
+        85093.48236599045,
+        81986.05029149521,
+        68582.08177575603,
+        61939.0827710102,
+        69166.05643448228,
+        67530.60664326372,
+        85156.78646328511,
+        83900.73671830578,
+        82559.2961148349,
+        83815.23261892417,
+        117699.11464467301,
+        111671.01585363815,
+        111993.60510288182,
+        106728.24454280168,
+        83430.56243507007,
+        85965.12111168027,
+        83679.50578565792,
+        83563.22043054012,
+        114825.42544974192,
+        113815.12779390863,
+        112714.02303664062,
+        113383.64656609065
+      ]
+    },
+    {
+      "program": "def score_penalize_edges(edge_len_norm, alpha_norm, alpha_rank_u, alpha_rank_v, dual_gap_norm, penalty_norm, iter_frac, stag_ratio):\n    return edge_len_norm * (1.0 + alpha_norm + alpha_rank_u + alpha_rank_v) / (1.0 + penalty_norm + dual_gap_norm + iter_frac + stag_ratio)\n",
+      "request": 1,
+      "iterations": 60,
+      "dev_total_tour": 2905223.6252948195,
+      "dev_tour_vector": [
+        64879.2589838309,
+        60085.54484682262,
+        62128.436107250425,
+        64701.49250600723,
+        55061.87682496002,
+        54490.4093315634,
+        57827.39873616861,
+        58730.225509275246,
+        62737.14662874287,
+        63592.818996554524,
+        63479.091810547354,
+        62490.69077767165,
+        82819.33183266196,
+        83314.76339402953,
+        85093.48236599045,
+        81986.05029149521,
+        68582.08177575603,
+        61939.0827710102,
+        69166.05643448228,
+        67530.60664326372,
+        84737.404365451,
+        83900.73671830574,
+        82559.2961148349,
+        83806.82579208468,
+        116921.65016685342,
+        111293.1663349458,
+        111898.85124092206,
+        107608.2480603908,
+        83430.56243507007,
+        85965.12111168027,
+        83679.50578565792,
+        83563.22043054012,
+        114825.42544974192,
+        113815.12779390863,
+        112903.18494168468,
+        113679.45198466316
+      ]
+    },
+    {
+      "program": "def score_penalize_edges(edge_len_norm, alpha_norm, alpha_rank_u, alpha_rank_v, dual_gap_norm, penalty_norm, iter_frac, stag_ratio):\n    return edge_len_norm * (1.0 + alpha_norm * (1.0 + dual_gap_norm)) * (1.0 + (alpha_rank_u + alpha_rank_v) * (1.0 - iter_frac)) * (1.0 + iter_frac * stag_ratio) / (1.0 + penalty_norm + alpha_norm * dual_gap_norm + (alpha_rank_u + alpha_rank_v) * iter_frac + stag_ratio * (1.0 - iter_frac))\n",
+      "request": 33,
+      "iterations": 60,
+      "dev_total_tour": 2905634.491980651,
+      "dev_tour_vector": [
+        64879.2589838309,
+        60085.54484682262,
+        62128.436107250425,
+        64701.49250600723,
+        55159.21352778853,
+        54490.4093315634,
+        57827.39873616861,
+        58730.225509275246,
+        63386.1766312734,
+        63592.818996554524,
+        63479.091810547354,
+        62490.69077767165,
+        82819.33183266196,
+        83314.76339402953,
+        85093.48236599045,
+        81986.05029149521,
+        68582.08177575603,
+        61939.0827710102,
+        69166.05643448228,
+        67530.60664326372,
+        84498.97094395268,
+        83900.73671830572,
+        82559.2961148349,
+        84443.69318464142,
+        116862.16532100139,
+        112045.17333518022,
+        111898.85124092206,
+        106214.15059211027,
+        83430.56243507007,
+        85965.12111168027,
+        83603.6232912947,
+        83563.22043054012,
+        114825.4254497419,
+        113815.12779390863,
+        112946.70875936032,
+        113679.45198466316
+      ]
+    },
+    {
+      "program": "def score_penalize_edges(edge_len_norm, alpha_norm, alpha_rank_u, alpha_rank_v, dual_gap_norm, penalty_norm, iter_frac, stag_ratio):\n    return edge_len_norm * (1.0 + alpha_norm * (1.0 + dual_gap_norm) * (1.0 + iter_frac)) * (1.0 + (alpha_rank_u + alpha_rank_v) * (1.0 - iter_frac) * (1.0 + stag_ratio)) / (1.0 + penalty_norm + alpha_norm * dual_gap_norm * (1.0 + stag_ratio) + (alpha_rank_u + alpha_rank_v) * iter_frac + stag_ratio * (1.0 - iter_frac))\n",
+      "request": 34,
+      "iterations": 60,
+      "dev_total_tour": 2906262.8885011207,
+      "dev_tour_vector": [
+        64879.25898383089,
+        60085.54484682262,
+        62128.436107250425,
+        64701.49250600723,
+        55061.87682496002,
+        54490.4093315634,
+        57827.39873616861,
+        58730.225509275246,
+        63386.1766312734,
+        63592.818996554524,
+        63479.091810547354,
+        62490.69077767165,
+        82819.33183266193,
+        83131.80731926629,
+        85093.48236599045,
+        81986.05029149521,
+        68582.08177575603,
+        61939.0827710102,
+        69166.05643448228,
+        67088.41420940199,
+        85533.37939157487,
+        83900.73671830572,
+        82559.2961148349,
+        84443.69318464142,
+        116921.65016685342,
+        111293.1663349458,
+        112907.84667960557,
+        106214.15059211027,
+        83430.56243507007,
+        85965.12111168027,
+        83603.6232912947,
+        83563.22043054012,
+        114825.42544974192,
+        113815.12779390863,
+        112946.70875936032,
+        113679.45198466316
+      ]
+    },
+    {
+      "program": "def score_penalize_edges(edge_len_norm, alpha_norm, alpha_rank_u, alpha_rank_v, dual_gap_norm, penalty_norm, iter_frac, stag_ratio):\n    return edge_len_norm * (1.0 + alpha_norm) * (1.0 + alpha_rank_u + alpha_rank_v) / (1.0 + penalty_norm + dual_gap_norm + iter_frac + stag_ratio)\n",
+      "request": 19,
+      "iterations": 60,
+      "dev_total_tour": 2906265.912651303,
+      "dev_tour_vector": [
+        64879.25898383089,
+        60085.54484682262,
+        62128.436107250425,
+        64701.49250600723,
+        55061.87682496002,
+        54490.4093315634,
+        57827.39873616861,
+        58730.225509275246,
+        62737.14662874287,
+        63592.818996554524,
+        63479.091810547354,
+        62490.69077767165,
+        82819.33183266196,
+        83314.76339402953,
+        85093.48236599045,
+        81986.05029149521,
+        68582.08177575603,
+        61939.0827710102,
+        69166.05643448228,
+        67088.41420940199,
+        83943.09539393129,
+        83900.73671830574,
+        82559.2961148349,
+        83806.82579208468,
+        116921.65016685342,
+        111293.1663349458,
+        111898.85124092206,
+        107608.2480603908,
+        83430.56243507007,
+        85965.12111168027,
+        83679.50578565792,
+        83563.22043054012,
+        115605.1168429081,
+        113815.12779390863,
+        112903.18494168468,
+        115178.54935336242
+      ]
+    }
+  ],
+  "portfolio_members": [],
+  "events": [
+    {
+      "api_call": 1,
+      "request_seed": 20443476135,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "dev_total_tour": 2905223.6252948195,
+      "status": "accepted"
+    },
+    {
+      "api_call": 2,
+      "request_seed": 20443476136,
+      "operator": "mutation",
+      "parents": [
+        0,
+        1
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "dev_total_tour": 2908156.5720566274,
+      "status": "accepted"
+    },
+    {
+      "api_call": 3,
+      "request_seed": 20443476137,
+      "operator": "mutation",
+      "parents": [
+        0,
+        2
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 4,
+      "request_seed": 20443476138,
+      "operator": "mutation",
+      "parents": [
+        0,
+        1
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 5,
+      "request_seed": 20443476139,
+      "operator": "mutation",
+      "parents": [
+        0,
+        1
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "dev_total_tour": 2908150.11838701,
+      "status": "accepted"
+    },
+    {
+      "api_call": 6,
+      "request_seed": 20443476140,
+      "operator": "mutation",
+      "parents": [
+        0,
+        1
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 7,
+      "request_seed": 20443476141,
+      "operator": "mutation",
+      "parents": [
+        0,
+        5
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "dev_total_tour": 2908511.1741569396,
+      "status": "accepted"
+    },
+    {
+      "api_call": 8,
+      "request_seed": 20443476142,
+      "operator": "mutation",
+      "parents": [
+        0,
+        7
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 9,
+      "request_seed": 20443476143,
+      "operator": "mutation",
+      "parents": [
+        0,
+        2
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 10,
+      "request_seed": 20443476144,
+      "operator": "mutation",
+      "parents": [
+        0,
+        2
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "dev_total_tour": 2906621.7702936935,
+      "status": "accepted"
+    },
+    {
+      "api_call": 11,
+      "request_seed": 20443476145,
+      "operator": "mutation",
+      "parents": [
+        0,
+        1
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 12,
+      "request_seed": 20443476146,
+      "operator": "mutation",
+      "parents": [
+        0,
+        2
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 13,
+      "request_seed": 20443476147,
+      "operator": "mutation",
+      "parents": [
+        0,
+        2
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 14,
+      "request_seed": 20443476148,
+      "operator": "mutation",
+      "parents": [
+        0,
+        1
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 15,
+      "request_seed": 20443476149,
+      "operator": "mutation",
+      "parents": [
+        0,
+        10
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "dev_total_tour": 2906587.8084122874,
+      "status": "accepted"
+    },
+    {
+      "api_call": 16,
+      "request_seed": 20443476150,
+      "operator": "mutation",
+      "parents": [
+        0,
+        7
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 17,
+      "request_seed": 20443476151,
+      "operator": "mutation",
+      "parents": [
+        0,
+        10
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 18,
+      "request_seed": 20443476152,
+      "operator": "mutation",
+      "parents": [
+        0,
+        1
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 19,
+      "request_seed": 20443476153,
+      "operator": "mutation",
+      "parents": [
+        0,
+        1
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "dev_total_tour": 2906265.912651303,
+      "status": "accepted"
+    },
+    {
+      "api_call": 20,
+      "request_seed": 20443476154,
+      "operator": "mutation",
+      "parents": [
+        0,
+        2
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "dev_total_tour": 2908480.4273101017,
+      "status": "accepted"
+    },
+    {
+      "api_call": 21,
+      "request_seed": 20443476155,
+      "operator": "mutation",
+      "parents": [
+        0,
+        1
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 22,
+      "request_seed": 20443476156,
+      "operator": "mutation",
+      "parents": [
+        0,
+        5
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 23,
+      "request_seed": 20443476157,
+      "operator": "mutation",
+      "parents": [
+        0,
+        20
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 24,
+      "request_seed": 20443476158,
+      "operator": "mutation",
+      "parents": [
+        0,
+        1
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "dev_total_tour": 2906425.073822557,
+      "status": "accepted"
+    },
+    {
+      "api_call": 25,
+      "request_seed": 20443476159,
+      "operator": "mutation",
+      "parents": [
+        0,
+        19
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 26,
+      "request_seed": 20443476160,
+      "operator": "mutation",
+      "parents": [
+        0,
+        20
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "dev_total_tour": 2907393.1105715563,
+      "status": "accepted"
+    },
+    {
+      "api_call": 27,
+      "request_seed": 20443476161,
+      "operator": "mutation",
+      "parents": [
+        0,
+        19
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 28,
+      "request_seed": 20443476162,
+      "operator": "mutation",
+      "parents": [
+        0,
+        24
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "dev_total_tour": 2908934.2398843765,
+      "status": "accepted"
+    },
+    {
+      "api_call": 29,
+      "request_seed": 20443476163,
+      "operator": "mutation",
+      "parents": [
+        0,
+        24
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "dev_total_tour": 2906928.8066749615,
+      "status": "accepted"
+    },
+    {
+      "api_call": 30,
+      "request_seed": 20443476164,
+      "operator": "mutation",
+      "parents": [
+        0,
+        1
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 31,
+      "request_seed": 20443476165,
+      "operator": "directed_restart",
+      "parents": [
+        0
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "status": "invalid",
+      "error": "expected_local_assignment"
+    },
+    {
+      "api_call": 32,
+      "request_seed": 20443476166,
+      "operator": "directed_restart",
+      "parents": [
+        0
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "dev_total_tour": 2908091.1656728955,
+      "status": "accepted"
+    },
+    {
+      "api_call": 33,
+      "request_seed": 20443476167,
+      "operator": "directed_restart",
+      "parents": [
+        0,
+        32
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "dev_total_tour": 2905634.491980651,
+      "status": "accepted"
+    },
+    {
+      "api_call": 34,
+      "request_seed": 20443476168,
+      "operator": "directed_restart",
+      "parents": [
+        0,
+        32,
+        33
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "dev_total_tour": 2906262.8885011207,
+      "status": "accepted"
+    },
+    {
+      "api_call": 35,
+      "request_seed": 20443476169,
+      "operator": "directed_restart",
+      "parents": [
+        0,
+        32,
+        33
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "dev_total_tour": 2907957.9180190405,
+      "status": "accepted"
+    },
+    {
+      "api_call": 36,
+      "request_seed": 20443476170,
+      "operator": "directed_restart",
+      "parents": [
+        0,
+        33,
+        34
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "dev_total_tour": 2907405.963069811,
+      "status": "accepted"
+    },
+    {
+      "api_call": 37,
+      "request_seed": 20443476171,
+      "operator": "directed_restart",
+      "parents": [
+        0,
+        36,
+        34
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 38,
+      "request_seed": 20443476172,
+      "operator": "directed_restart",
+      "parents": [
+        0,
+        36,
+        35
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 39,
+      "request_seed": 20443476173,
+      "operator": "directed_restart",
+      "parents": [
+        0,
+        34,
+        33
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "dev_total_tour": 2909296.599504903,
+      "status": "accepted"
+    },
+    {
+      "api_call": 40,
+      "request_seed": 20443476174,
+      "operator": "directed_restart",
+      "parents": [
+        0,
+        35,
+        34
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "dev_total_tour": 2908250.2984493203,
+      "status": "accepted"
+    },
+    {
+      "api_call": 41,
+      "request_seed": 20443476175,
+      "operator": "directed_restart",
+      "parents": [
+        0,
+        35,
+        39
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "dev_total_tour": 2907920.115027501,
+      "status": "accepted"
+    },
+    {
+      "api_call": 42,
+      "request_seed": 20443476176,
+      "operator": "directed_restart",
+      "parents": [
+        0,
+        34,
+        41
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "dev_total_tour": 2907578.4898783695,
+      "status": "accepted"
+    },
+    {
+      "api_call": 43,
+      "request_seed": 20443476177,
+      "operator": "directed_restart",
+      "parents": [
+        0,
+        34,
+        40
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "dev_total_tour": 2906603.255366423,
+      "status": "accepted"
+    },
+    {
+      "api_call": 44,
+      "request_seed": 20443476178,
+      "operator": "directed_restart",
+      "parents": [
+        0,
+        40,
+        41
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 45,
+      "request_seed": 20443476179,
+      "operator": "directed_restart",
+      "parents": [
+        0,
+        42,
+        41
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B2 reference-free development diagnostics. Per-distribution means of (L(H) - L_1T)/L_1T, nonzero-alpha edge share, sum(alpha_e/sigma), in that order: clustered: 0.023765, 0.16875, 2.3172; grid: 0.018873, 0.14708, 1.7218; uniform: 0.016326, 0.13958, 1.5872. Each edge of an optimal tour has alpha_e at most L(H) - L_1T. Use alpha with the incumbent gap and penalty progress to prioritize suspect edges.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    }
+  ],
+  "evolution_wall_ms": 150354.91170012392
+}

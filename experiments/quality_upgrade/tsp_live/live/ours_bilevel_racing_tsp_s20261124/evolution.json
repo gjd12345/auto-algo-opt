@@ -1,0 +1,1122 @@
+{
+  "schema_version": "tsp-quality-evolution/v1",
+  "status": "complete",
+  "method": "ours_bilevel_racing_tsp",
+  "seed": 20261124,
+  "mode": "live",
+  "template": [
+    "tsp_gls_ils_dual",
+    "v1"
+  ],
+  "model": "DeepSeek-V4.1-Flash",
+  "dev_suite": "tsp_m31_dev_36",
+  "dev_iterations": 60,
+  "request_cap": 60,
+  "api_calls_used": 60,
+  "live_api_calls": 60,
+  "request_ledger": {
+    "run_id": "ours_bilevel_racing_tsp_s20261124",
+    "ledger_path": "C:\\Users\\24294\\Projects\\auto-algo-opt\\experiments\\quality_upgrade\\tsp_live\\live\\ours_bilevel_racing_tsp_s20261124\\requests.sqlite3",
+    "max_requests": 60,
+    "attempted_requests": 60,
+    "remaining": 0,
+    "rejected_requests": 0,
+    "reconciled_unknown_count": 0,
+    "by_state": {
+      "response": 60
+    },
+    "by_purpose": {
+      "mutation": 60
+    },
+    "input_tokens": 53647,
+    "output_tokens": 15002,
+    "total_tokens": 68649
+  },
+  "early_stopped": false,
+  "windows": [
+    {
+      "window_index": 1,
+      "api_calls": 15,
+      "dev_best_total_tour": 2956731.683720522,
+      "improvement_vs_prev_window_pct": 0.0,
+      "valid_new_candidates": 10,
+      "duplicate_ratio": 0.3333333333333333,
+      "action": "continue"
+    },
+    {
+      "window_index": 2,
+      "api_calls": 30,
+      "dev_best_total_tour": 2956731.683720522,
+      "improvement_vs_prev_window_pct": 0.0,
+      "valid_new_candidates": 3,
+      "duplicate_ratio": 0.8,
+      "action": "directed_restart"
+    },
+    {
+      "window_index": 3,
+      "api_calls": 45,
+      "dev_best_total_tour": 2954633.107189122,
+      "improvement_vs_prev_window_pct": 0.07097622496334488,
+      "valid_new_candidates": 11,
+      "duplicate_ratio": 0.26666666666666666,
+      "action": "continue"
+    },
+    {
+      "window_index": 4,
+      "api_calls": 60,
+      "dev_best_total_tour": 2951806.5748728393,
+      "improvement_vs_prev_window_pct": 0.09566440954734536,
+      "valid_new_candidates": 14,
+      "duplicate_ratio": 0.06666666666666667,
+      "action": "continue"
+    }
+  ],
+  "window_size": 15,
+  "racing": {
+    "suite": "tsp_m31_dev_36",
+    "pilot_iterations": 25,
+    "scorecard": {
+      "tsp_nn_2opt": {
+        "total_tour": 3066469.3034580075,
+        "wall_ms": 527.6701999828219,
+        "api_calls": 0,
+        "format_fallbacks": 0
+      },
+      "tsp_guided_insertion_knn_2opt": {
+        "total_tour": 3066507.8864356866,
+        "wall_ms": 545.5855999607593,
+        "api_calls": 0,
+        "format_fallbacks": 0
+      },
+      "tsp_gls_ils_dual": {
+        "total_tour": 2970466.190758644,
+        "wall_ms": 302.9155000112951,
+        "api_calls": 0,
+        "format_fallbacks": 0,
+        "pilot_iterations": 25
+      }
+    },
+    "winner_by_pilot_tour": "tsp_gls_ils_dual",
+    "selected_mechanism": "tsp_gls_ils_dual",
+    "selection_rule": "zero_api_short_pilot_racing",
+    "api_calls": 0,
+    "format_fallbacks": 0
+  },
+  "starting_program": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return edge_len_norm / (1.0 + penalty_norm)\n",
+  "incumbent": {
+    "program": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return (edge_len_norm * (1.0 + delta_norm * (rank_u_norm + rank_v_norm) * (1.0 - iter_frac) * stag_ratio) + delta_norm * rank_u_norm * rank_v_norm * (1.0 + iter_frac) * stag_ratio * (1.0 + penalty_norm)) / (1.0 + penalty_norm + delta_norm * delta_norm * (rank_u_norm + rank_v_norm) * (1.0 - stag_ratio) * (1.0 - iter_frac) + penalty_norm * delta_norm * (rank_u_norm + rank_v_norm) * iter_frac * stag_ratio + edge_len_norm * delta_norm * rank_u_norm * rank_v_norm * (1.0 - iter_frac) * (1.0 - stag_ratio)) + (delta_norm * (rank_u_norm + rank_v_norm) * iter_frac * stag_ratio * (1.0 + penalty_norm * edge_len_norm * (1.0 - stag_ratio))) / (1.0 + penalty_norm + edge_len_norm + delta_norm * (rank_u_norm + rank_v_norm) * (1.0 - stag_ratio) * (1.0 - iter_frac)) + (edge_len_norm * delta_norm * rank_u_norm * rank_v_norm * (1.0 - iter_frac) * (1.0 - stag_ratio) * (1.0 + penalty_norm * iter_frac)) / (1.0 + penalty_norm + edge_len_norm * delta_norm * (rank_u_norm + rank_v_norm) * (1.0 + stag_ratio) * (1.0 + iter_frac))\n",
+    "request": 57,
+    "dev_total_tour": 2951806.5748728393,
+    "dev_tour_vector": [
+      64879.25898383089,
+      60085.54484682261,
+      62662.354326547276,
+      64921.44087840407,
+      56048.60352748753,
+      54678.28984908625,
+      57983.278056341245,
+      59452.94202842786,
+      64447.25949962905,
+      63592.81899655454,
+      63823.48340017634,
+      62980.404062198606,
+      85286.96245018943,
+      84141.86936254844,
+      87197.0136228037,
+      84933.10379661644,
+      68340.90086477656,
+      62638.8309036278,
+      69482.8561975151,
+      67437.05705399139,
+      85885.71589377173,
+      84708.17970542646,
+      83603.17563357503,
+      84033.38428668423,
+      123221.10172434142,
+      113108.3142598392,
+      116895.7837313742,
+      111278.47003027132,
+      84449.90570560862,
+      88735.77531894582,
+      82669.9582251571,
+      84354.85040399163,
+      118320.50578528995,
+      114618.61967148093,
+      115675.71734793163,
+      115232.84444157482
+    ]
+  },
+  "dev_elites": [
+    {
+      "program": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return (edge_len_norm * (1.0 + delta_norm * (rank_u_norm + rank_v_norm) * (1.0 - iter_frac) * stag_ratio) + delta_norm * rank_u_norm * rank_v_norm * (1.0 + iter_frac) * stag_ratio * (1.0 + penalty_norm)) / (1.0 + penalty_norm + delta_norm * delta_norm * (rank_u_norm + rank_v_norm) * (1.0 - stag_ratio) * (1.0 - iter_frac) + penalty_norm * delta_norm * (rank_u_norm + rank_v_norm) * iter_frac * stag_ratio + edge_len_norm * delta_norm * rank_u_norm * rank_v_norm * (1.0 - iter_frac) * (1.0 - stag_ratio)) + (delta_norm * (rank_u_norm + rank_v_norm) * iter_frac * stag_ratio * (1.0 + penalty_norm * edge_len_norm * (1.0 - stag_ratio))) / (1.0 + penalty_norm + edge_len_norm + delta_norm * (rank_u_norm + rank_v_norm) * (1.0 - stag_ratio) * (1.0 - iter_frac)) + (edge_len_norm * delta_norm * rank_u_norm * rank_v_norm * (1.0 - iter_frac) * (1.0 - stag_ratio) * (1.0 + penalty_norm * iter_frac)) / (1.0 + penalty_norm + edge_len_norm * delta_norm * (rank_u_norm + rank_v_norm) * (1.0 + stag_ratio) * (1.0 + iter_frac))\n",
+      "request": 57,
+      "dev_total_tour": 2951806.5748728393,
+      "dev_tour_vector": [
+        64879.25898383089,
+        60085.54484682261,
+        62662.354326547276,
+        64921.44087840407,
+        56048.60352748753,
+        54678.28984908625,
+        57983.278056341245,
+        59452.94202842786,
+        64447.25949962905,
+        63592.81899655454,
+        63823.48340017634,
+        62980.404062198606,
+        85286.96245018943,
+        84141.86936254844,
+        87197.0136228037,
+        84933.10379661644,
+        68340.90086477656,
+        62638.8309036278,
+        69482.8561975151,
+        67437.05705399139,
+        85885.71589377173,
+        84708.17970542646,
+        83603.17563357503,
+        84033.38428668423,
+        123221.10172434142,
+        113108.3142598392,
+        116895.7837313742,
+        111278.47003027132,
+        84449.90570560862,
+        88735.77531894582,
+        82669.9582251571,
+        84354.85040399163,
+        118320.50578528995,
+        114618.61967148093,
+        115675.71734793163,
+        115232.84444157482
+      ]
+    },
+    {
+      "program": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return (edge_len_norm * (1.0 + delta_norm * (rank_u_norm + rank_v_norm) * (1.0 - iter_frac) * stag_ratio + penalty_norm * (1.0 - stag_ratio) * (1.0 - iter_frac)) + delta_norm * rank_u_norm * rank_v_norm * (1.0 + iter_frac) * stag_ratio * (1.0 + penalty_norm)) / (1.0 + penalty_norm + edge_len_norm * delta_norm * (rank_u_norm + rank_v_norm) * (1.0 - stag_ratio) * (1.0 - iter_frac) + penalty_norm * delta_norm * (rank_u_norm + rank_v_norm) * iter_frac * stag_ratio) + (delta_norm * (rank_u_norm + rank_v_norm) * iter_frac * stag_ratio * (1.0 + penalty_norm * edge_len_norm)) / (1.0 + penalty_norm + edge_len_norm + delta_norm * (rank_u_norm + rank_v_norm) * (1.0 - stag_ratio) * (1.0 - iter_frac))\n",
+      "request": 55,
+      "dev_total_tour": 2953397.433822967,
+      "dev_tour_vector": [
+        64879.25898383089,
+        60085.54484682261,
+        62662.354326547276,
+        64921.44087840407,
+        55797.81728471911,
+        54678.28984908625,
+        59688.92980031785,
+        59452.94202842786,
+        64447.25949962905,
+        64045.72531844187,
+        63823.48340017634,
+        62980.404062198606,
+        83426.20868312806,
+        84141.86936254844,
+        86106.36538298502,
+        82900.32287412386,
+        71443.7260419452,
+        62638.8309036278,
+        69283.73035151087,
+        67494.24959430555,
+        86153.09891719976,
+        84708.17970542646,
+        83603.17563357503,
+        84730.17226610873,
+        123221.10172434142,
+        113108.3142598392,
+        116895.7837313742,
+        111438.71885444764,
+        85369.67764202018,
+        88735.77531894582,
+        81699.43579152356,
+        84095.87317094521,
+        118424.77920195051,
+        114792.99327170676,
+        113039.45848024785,
+        118482.14238053808
+      ]
+    },
+    {
+      "program": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return (edge_len_norm * (1.0 + delta_norm * delta_norm * (rank_u_norm + rank_v_norm) * (1.0 - iter_frac) * stag_ratio) + delta_norm * (rank_u_norm + rank_v_norm) * (1.0 + penalty_norm * penalty_norm) * (1.0 + iter_frac) * stag_ratio * (1.0 - stag_ratio)) / (1.0 + penalty_norm + delta_norm * (rank_u_norm + rank_v_norm) * (1.0 - stag_ratio) * (1.0 - iter_frac) + edge_len_norm * delta_norm * rank_u_norm * rank_v_norm * iter_frac * stag_ratio * (1.0 - stag_ratio) + penalty_norm * delta_norm * (rank_u_norm + rank_v_norm) * iter_frac * stag_ratio) + (delta_norm * (rank_u_norm + rank_v_norm) * (1.0 + penalty_norm * edge_len_norm * iter_frac) * (1.0 - iter_frac) * stag_ratio * stag_ratio) / (1.0 + penalty_norm + edge_len_norm * edge_len_norm + delta_norm * (rank_u_norm + rank_v_norm) * (1.0 - stag_ratio) * (1.0 - iter_frac) + delta_norm * penalty_norm * rank_u_norm * rank_v_norm * (1.0 + iter_frac)) + (edge_len_norm * delta_norm * rank_u_norm * rank_v_norm * (1.0 - iter_frac) * (1.0 - stag_ratio) * (1.0 + penalty_norm * iter_frac * stag_ratio)) / (1.0 + penalty_norm + edge_len_norm * delta_norm * (rank_u_norm + rank_v_norm) * (1.0 + stag_ratio) * (1.0 + iter_frac) + delta_norm * delta_norm * rank_u_norm * rank_v_norm * stag_ratio * (1.0 - iter_frac))\n",
+      "request": 58,
+      "dev_total_tour": 2953815.871620491,
+      "dev_tour_vector": [
+        65682.77229358732,
+        60085.54484682261,
+        62501.266794877985,
+        65651.48868310655,
+        56048.60352748753,
+        54678.28984908625,
+        57983.278056341245,
+        59452.94202842786,
+        64447.25949962905,
+        63592.81899655454,
+        63823.48340017634,
+        62980.404062198606,
+        83568.26490715728,
+        84141.86936254844,
+        86278.97444867236,
+        84933.10379661644,
+        68340.90086477656,
+        62638.8309036278,
+        69814.41295408983,
+        67437.05705399139,
+        85842.20527812542,
+        84708.17970542646,
+        83603.17563357503,
+        84927.63807804536,
+        123221.10172434142,
+        113108.3142598392,
+        116895.7837313742,
+        112109.3832883241,
+        85322.82410287306,
+        88735.77531894582,
+        82669.9582251571,
+        84354.85040399163,
+        118320.50578528995,
+        114792.99327170676,
+        113423.633237541,
+        117697.9832461585
+      ]
+    },
+    {
+      "program": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return (edge_len_norm * (1.0 + stag_ratio * (1.0 - iter_frac) * (rank_u_norm + rank_v_norm) * (1.0 + delta_norm * penalty_norm)) + delta_norm * (rank_u_norm + rank_v_norm) * (1.0 - stag_ratio) * (1.0 + iter_frac * penalty_norm) + delta_norm * rank_u_norm * rank_v_norm * stag_ratio * (1.0 + iter_frac) * (1.0 + penalty_norm * edge_len_norm)) / (1.0 + penalty_norm + edge_len_norm * delta_norm * (rank_u_norm + rank_v_norm) * (1.0 - stag_ratio) * (1.0 + iter_frac) + delta_norm * delta_norm * (rank_u_norm + rank_v_norm) * stag_ratio * (1.0 - iter_frac) + penalty_norm * edge_len_norm * rank_u_norm * rank_v_norm * (1.0 - stag_ratio) * (1.0 - iter_frac)) + (delta_norm * (rank_u_norm + rank_v_norm) * iter_frac * stag_ratio * (1.0 + penalty_norm * (1.0 - edge_len_norm) * (1.0 - stag_ratio))) / (1.0 + penalty_norm + edge_len_norm + delta_norm * (rank_u_norm + rank_v_norm) * (1.0 - stag_ratio) * (1.0 - iter_frac) + edge_len_norm * penalty_norm * rank_u_norm * rank_v_norm * stag_ratio * iter_frac) + (edge_len_norm * delta_norm * rank_u_norm * rank_v_norm * (1.0 - iter_frac) * (1.0 - stag_ratio) * (1.0 + penalty_norm * stag_ratio * (1.0 + delta_norm))) / (1.0 + penalty_norm + edge_len_norm * delta_norm * (rank_u_norm + rank_v_norm) * (1.0 + stag_ratio) * (1.0 + iter_frac) + delta_norm * (rank_u_norm + rank_v_norm) * iter_frac * stag_ratio * (1.0 - penalty_norm * edge_len_norm))\n",
+      "request": 60,
+      "dev_total_tour": 2954246.257041904,
+      "dev_tour_vector": [
+        65682.77229358732,
+        60085.54484682261,
+        62501.266794877985,
+        64921.44087840407,
+        55938.84478460703,
+        54678.28984908625,
+        58890.51712488328,
+        59452.94202842786,
+        64447.25949962905,
+        63776.100367589665,
+        63823.48340017634,
+        62490.69077767165,
+        83568.26490715728,
+        84141.86936254844,
+        86106.36538298502,
+        84933.10379661644,
+        69343.89527014422,
+        62638.8309036278,
+        69814.41295408983,
+        67437.05705399139,
+        86153.09891719976,
+        84708.17970542646,
+        83603.17563357503,
+        84962.65821057248,
+        123221.10172434142,
+        113108.3142598392,
+        115393.31796872547,
+        111331.28007634431,
+        85369.67764202018,
+        89667.57610459294,
+        82980.2183185562,
+        84095.87317094521,
+        116996.05808367113,
+        114792.99327170676,
+        114707.63929692584,
+        118482.14238053808
+      ]
+    },
+    {
+      "program": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return (edge_len_norm * (1.0 + delta_norm * (rank_u_norm + rank_v_norm) * (1.0 - iter_frac) * stag_ratio) * (1.0 + penalty_norm * (1.0 - stag_ratio) * (1.0 - iter_frac)) + delta_norm * (rank_u_norm * rank_v_norm) * (1.0 + iter_frac) * stag_ratio) / (1.0 + penalty_norm + delta_norm * delta_norm * (rank_u_norm + rank_v_norm) * (1.0 - stag_ratio) * (1.0 - iter_frac) + penalty_norm * delta_norm * (rank_u_norm + rank_v_norm) * iter_frac * stag_ratio) + (delta_norm * (rank_u_norm + rank_v_norm) * iter_frac * stag_ratio) / (1.0 + penalty_norm + edge_len_norm + delta_norm * (1.0 - stag_ratio))\n",
+      "request": 33,
+      "dev_total_tour": 2954633.107189122,
+      "dev_tour_vector": [
+        64879.25898383089,
+        60085.54484682261,
+        62662.354326547276,
+        64921.44087840407,
+        56048.60352748753,
+        54678.28984908625,
+        57983.278056341245,
+        59452.94202842786,
+        64447.25949962905,
+        63592.81899655454,
+        63823.48340017634,
+        62981.29139514194,
+        85286.96245018943,
+        84141.86936254844,
+        87111.9470044471,
+        83621.63140981056,
+        71443.7260419452,
+        62638.8309036278,
+        69814.41295408983,
+        67437.05705399139,
+        85885.71589377173,
+        84708.17970542646,
+        83603.17563357503,
+        84117.56428404164,
+        121965.97687179619,
+        113108.3142598392,
+        116895.7837313742,
+        111278.47003027132,
+        84449.90570560862,
+        88735.77531894582,
+        82669.9582251571,
+        84095.87317094521,
+        117879.40458332881,
+        114792.99327170676,
+        114910.87115369677,
+        118482.14238053808
+      ]
+    }
+  ],
+  "portfolio_members": [],
+  "events": [
+    {
+      "api_call": 1,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2956731.7, mean gap above L_1T=4.46% (clustered:4.86%, grid:4.12%, uniform:4.40%), mean sum(delta_e/sigma)=3.93, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: delta_norm, rank_u_norm, rank_v_norm, iter_frac, stag_ratio.",
+      "dev_total_tour": 2962605.618803814,
+      "status": "accepted"
+    },
+    {
+      "api_call": 2,
+      "operator": "mutation",
+      "parents": [
+        0,
+        1
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2956731.7, mean gap above L_1T=4.46% (clustered:4.86%, grid:4.12%, uniform:4.40%), mean sum(delta_e/sigma)=3.93, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: delta_norm, rank_u_norm, rank_v_norm, iter_frac, stag_ratio.",
+      "dev_total_tour": 2959268.260498685,
+      "status": "accepted"
+    },
+    {
+      "api_call": 3,
+      "operator": "mutation",
+      "parents": [
+        0,
+        1
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2956731.7, mean gap above L_1T=4.46% (clustered:4.86%, grid:4.12%, uniform:4.40%), mean sum(delta_e/sigma)=3.93, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: delta_norm, rank_u_norm, rank_v_norm, iter_frac, stag_ratio.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 4,
+      "operator": "mutation",
+      "parents": [
+        0,
+        2
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2956731.7, mean gap above L_1T=4.46% (clustered:4.86%, grid:4.12%, uniform:4.40%), mean sum(delta_e/sigma)=3.93, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: delta_norm, rank_u_norm, rank_v_norm, iter_frac, stag_ratio.",
+      "dev_total_tour": 2964071.4990783157,
+      "status": "accepted"
+    },
+    {
+      "api_call": 5,
+      "operator": "mutation",
+      "parents": [
+        0,
+        2
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2956731.7, mean gap above L_1T=4.46% (clustered:4.86%, grid:4.12%, uniform:4.40%), mean sum(delta_e/sigma)=3.93, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: delta_norm, rank_u_norm, rank_v_norm, iter_frac, stag_ratio.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 6,
+      "operator": "mutation",
+      "parents": [
+        0,
+        1
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2956731.7, mean gap above L_1T=4.46% (clustered:4.86%, grid:4.12%, uniform:4.40%), mean sum(delta_e/sigma)=3.93, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: delta_norm, rank_u_norm, rank_v_norm, iter_frac, stag_ratio.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 7,
+      "operator": "mutation",
+      "parents": [
+        0,
+        1
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2956731.7, mean gap above L_1T=4.46% (clustered:4.86%, grid:4.12%, uniform:4.40%), mean sum(delta_e/sigma)=3.93, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: delta_norm, rank_u_norm, rank_v_norm, iter_frac, stag_ratio.",
+      "dev_total_tour": 2962160.6357450983,
+      "status": "accepted"
+    },
+    {
+      "api_call": 8,
+      "operator": "mutation",
+      "parents": [
+        0,
+        4
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2956731.7, mean gap above L_1T=4.46% (clustered:4.86%, grid:4.12%, uniform:4.40%), mean sum(delta_e/sigma)=3.93, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: delta_norm, rank_u_norm, rank_v_norm, iter_frac, stag_ratio.",
+      "dev_total_tour": 2971425.5458527296,
+      "status": "accepted"
+    },
+    {
+      "api_call": 9,
+      "operator": "mutation",
+      "parents": [
+        0,
+        8
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2956731.7, mean gap above L_1T=4.46% (clustered:4.86%, grid:4.12%, uniform:4.40%), mean sum(delta_e/sigma)=3.93, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: delta_norm, rank_u_norm, rank_v_norm, iter_frac, stag_ratio.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 10,
+      "operator": "mutation",
+      "parents": [
+        0,
+        8
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2956731.7, mean gap above L_1T=4.46% (clustered:4.86%, grid:4.12%, uniform:4.40%), mean sum(delta_e/sigma)=3.93, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: delta_norm, rank_u_norm, rank_v_norm, iter_frac, stag_ratio.",
+      "dev_total_tour": 2966900.7135473513,
+      "status": "accepted"
+    },
+    {
+      "api_call": 11,
+      "operator": "mutation",
+      "parents": [
+        0,
+        2
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2956731.7, mean gap above L_1T=4.46% (clustered:4.86%, grid:4.12%, uniform:4.40%), mean sum(delta_e/sigma)=3.93, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: delta_norm, rank_u_norm, rank_v_norm, iter_frac, stag_ratio.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 12,
+      "operator": "mutation",
+      "parents": [
+        0,
+        4
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2956731.7, mean gap above L_1T=4.46% (clustered:4.86%, grid:4.12%, uniform:4.40%), mean sum(delta_e/sigma)=3.93, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: delta_norm, rank_u_norm, rank_v_norm, iter_frac, stag_ratio.",
+      "dev_total_tour": 2964765.0867068637,
+      "status": "accepted"
+    },
+    {
+      "api_call": 13,
+      "operator": "mutation",
+      "parents": [
+        0,
+        12
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2956731.7, mean gap above L_1T=4.46% (clustered:4.86%, grid:4.12%, uniform:4.40%), mean sum(delta_e/sigma)=3.93, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: delta_norm, rank_u_norm, rank_v_norm, iter_frac, stag_ratio.",
+      "dev_total_tour": 2962060.4875937873,
+      "status": "accepted"
+    },
+    {
+      "api_call": 14,
+      "operator": "mutation",
+      "parents": [
+        0,
+        7
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2956731.7, mean gap above L_1T=4.46% (clustered:4.86%, grid:4.12%, uniform:4.40%), mean sum(delta_e/sigma)=3.93, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: delta_norm, rank_u_norm, rank_v_norm, iter_frac, stag_ratio.",
+      "dev_total_tour": 2966010.4541705097,
+      "status": "accepted"
+    },
+    {
+      "api_call": 15,
+      "operator": "mutation",
+      "parents": [
+        0,
+        4
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2956731.7, mean gap above L_1T=4.46% (clustered:4.86%, grid:4.12%, uniform:4.40%), mean sum(delta_e/sigma)=3.93, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: delta_norm, rank_u_norm, rank_v_norm, iter_frac, stag_ratio.",
+      "dev_total_tour": 2966939.7665462387,
+      "status": "accepted"
+    },
+    {
+      "api_call": 16,
+      "operator": "mutation",
+      "parents": [
+        0,
+        15
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2956731.7, mean gap above L_1T=4.46% (clustered:4.86%, grid:4.12%, uniform:4.40%), mean sum(delta_e/sigma)=3.93, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: delta_norm, rank_u_norm, rank_v_norm, iter_frac, stag_ratio.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 17,
+      "operator": "mutation",
+      "parents": [
+        0,
+        15
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2956731.7, mean gap above L_1T=4.46% (clustered:4.86%, grid:4.12%, uniform:4.40%), mean sum(delta_e/sigma)=3.93, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: delta_norm, rank_u_norm, rank_v_norm, iter_frac, stag_ratio.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 18,
+      "operator": "mutation",
+      "parents": [
+        0,
+        7
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2956731.7, mean gap above L_1T=4.46% (clustered:4.86%, grid:4.12%, uniform:4.40%), mean sum(delta_e/sigma)=3.93, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: delta_norm, rank_u_norm, rank_v_norm, iter_frac, stag_ratio.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 19,
+      "operator": "mutation",
+      "parents": [
+        0,
+        15
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2956731.7, mean gap above L_1T=4.46% (clustered:4.86%, grid:4.12%, uniform:4.40%), mean sum(delta_e/sigma)=3.93, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: delta_norm, rank_u_norm, rank_v_norm, iter_frac, stag_ratio.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 20,
+      "operator": "mutation",
+      "parents": [
+        0,
+        15
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2956731.7, mean gap above L_1T=4.46% (clustered:4.86%, grid:4.12%, uniform:4.40%), mean sum(delta_e/sigma)=3.93, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: delta_norm, rank_u_norm, rank_v_norm, iter_frac, stag_ratio.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 21,
+      "operator": "mutation",
+      "parents": [
+        0,
+        1
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2956731.7, mean gap above L_1T=4.46% (clustered:4.86%, grid:4.12%, uniform:4.40%), mean sum(delta_e/sigma)=3.93, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: delta_norm, rank_u_norm, rank_v_norm, iter_frac, stag_ratio.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 22,
+      "operator": "mutation",
+      "parents": [
+        0,
+        10
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2956731.7, mean gap above L_1T=4.46% (clustered:4.86%, grid:4.12%, uniform:4.40%), mean sum(delta_e/sigma)=3.93, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: delta_norm, rank_u_norm, rank_v_norm, iter_frac, stag_ratio.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 23,
+      "operator": "mutation",
+      "parents": [
+        0,
+        7
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2956731.7, mean gap above L_1T=4.46% (clustered:4.86%, grid:4.12%, uniform:4.40%), mean sum(delta_e/sigma)=3.93, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: delta_norm, rank_u_norm, rank_v_norm, iter_frac, stag_ratio.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 24,
+      "operator": "mutation",
+      "parents": [
+        0,
+        7
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2956731.7, mean gap above L_1T=4.46% (clustered:4.86%, grid:4.12%, uniform:4.40%), mean sum(delta_e/sigma)=3.93, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: delta_norm, rank_u_norm, rank_v_norm, iter_frac, stag_ratio.",
+      "dev_total_tour": 2961239.4194438537,
+      "status": "accepted"
+    },
+    {
+      "api_call": 25,
+      "operator": "mutation",
+      "parents": [
+        0,
+        7
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2956731.7, mean gap above L_1T=4.46% (clustered:4.86%, grid:4.12%, uniform:4.40%), mean sum(delta_e/sigma)=3.93, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: delta_norm, rank_u_norm, rank_v_norm, iter_frac, stag_ratio.",
+      "dev_total_tour": 2962160.6357450983,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 26,
+      "operator": "mutation",
+      "parents": [
+        0,
+        7
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2956731.7, mean gap above L_1T=4.46% (clustered:4.86%, grid:4.12%, uniform:4.40%), mean sum(delta_e/sigma)=3.93, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: delta_norm, rank_u_norm, rank_v_norm, iter_frac, stag_ratio.",
+      "dev_total_tour": 2959987.0300187813,
+      "status": "accepted"
+    },
+    {
+      "api_call": 27,
+      "operator": "mutation",
+      "parents": [
+        0,
+        1
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2956731.7, mean gap above L_1T=4.46% (clustered:4.86%, grid:4.12%, uniform:4.40%), mean sum(delta_e/sigma)=3.93, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: delta_norm, rank_u_norm, rank_v_norm, iter_frac, stag_ratio.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 28,
+      "operator": "mutation",
+      "parents": [
+        0,
+        7
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2956731.7, mean gap above L_1T=4.46% (clustered:4.86%, grid:4.12%, uniform:4.40%), mean sum(delta_e/sigma)=3.93, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: delta_norm, rank_u_norm, rank_v_norm, iter_frac, stag_ratio.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 29,
+      "operator": "mutation",
+      "parents": [
+        0,
+        7
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2956731.7, mean gap above L_1T=4.46% (clustered:4.86%, grid:4.12%, uniform:4.40%), mean sum(delta_e/sigma)=3.93, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: delta_norm, rank_u_norm, rank_v_norm, iter_frac, stag_ratio.",
+      "dev_total_tour": 2964589.270402497,
+      "status": "accepted"
+    },
+    {
+      "api_call": 30,
+      "operator": "mutation",
+      "parents": [
+        0,
+        12
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2956731.7, mean gap above L_1T=4.46% (clustered:4.86%, grid:4.12%, uniform:4.40%), mean sum(delta_e/sigma)=3.93, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: delta_norm, rank_u_norm, rank_v_norm, iter_frac, stag_ratio.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 31,
+      "operator": "mutation",
+      "parents": [
+        0,
+        7,
+        26
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2956731.7, mean gap above L_1T=4.46% (clustered:4.86%, grid:4.12%, uniform:4.40%), mean sum(delta_e/sigma)=3.93, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: delta_norm, rank_u_norm, rank_v_norm, iter_frac, stag_ratio.",
+      "dev_total_tour": 2959987.0300187813,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 32,
+      "operator": "mutation",
+      "parents": [
+        0,
+        29,
+        2
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2956731.7, mean gap above L_1T=4.46% (clustered:4.86%, grid:4.12%, uniform:4.40%), mean sum(delta_e/sigma)=3.93, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: delta_norm, rank_u_norm, rank_v_norm, iter_frac, stag_ratio.",
+      "dev_total_tour": 2955007.408753146,
+      "status": "accepted"
+    },
+    {
+      "api_call": 33,
+      "operator": "mutation",
+      "parents": [
+        32,
+        26,
+        1
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2955007.4, mean gap above L_1T=4.40% (clustered:5.17%, grid:3.99%, uniform:4.06%), mean sum(delta_e/sigma)=3.84, nonzero-delta edge share=21.6%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: none.",
+      "dev_total_tour": 2954633.107189122,
+      "status": "accepted"
+    },
+    {
+      "api_call": 34,
+      "operator": "mutation",
+      "parents": [
+        33,
+        13,
+        1
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2954633.1, mean gap above L_1T=4.38% (clustered:5.09%, grid:3.90%, uniform:4.16%), mean sum(delta_e/sigma)=3.78, nonzero-delta edge share=21.7%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: none.",
+      "dev_total_tour": 2957150.0720651187,
+      "status": "accepted"
+    },
+    {
+      "api_call": 35,
+      "operator": "mutation",
+      "parents": [
+        33,
+        32,
+        34
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2954633.1, mean gap above L_1T=4.38% (clustered:5.09%, grid:3.90%, uniform:4.16%), mean sum(delta_e/sigma)=3.78, nonzero-delta edge share=21.7%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: none.",
+      "dev_total_tour": 2955684.5300520267,
+      "status": "accepted"
+    },
+    {
+      "api_call": 36,
+      "operator": "mutation",
+      "parents": [
+        33,
+        13,
+        2
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2954633.1, mean gap above L_1T=4.38% (clustered:5.09%, grid:3.90%, uniform:4.16%), mean sum(delta_e/sigma)=3.78, nonzero-delta edge share=21.7%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: none.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 37,
+      "operator": "mutation",
+      "parents": [
+        33,
+        24,
+        2
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2954633.1, mean gap above L_1T=4.38% (clustered:5.09%, grid:3.90%, uniform:4.16%), mean sum(delta_e/sigma)=3.78, nonzero-delta edge share=21.7%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: none.",
+      "dev_total_tour": 2954633.107189122,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 38,
+      "operator": "mutation",
+      "parents": [
+        33,
+        13,
+        24
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2954633.1, mean gap above L_1T=4.38% (clustered:5.09%, grid:3.90%, uniform:4.16%), mean sum(delta_e/sigma)=3.78, nonzero-delta edge share=21.7%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: none.",
+      "dev_total_tour": 2960743.8620305457,
+      "status": "accepted"
+    },
+    {
+      "api_call": 39,
+      "operator": "mutation",
+      "parents": [
+        33,
+        13,
+        26
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2954633.1, mean gap above L_1T=4.38% (clustered:5.09%, grid:3.90%, uniform:4.16%), mean sum(delta_e/sigma)=3.78, nonzero-delta edge share=21.7%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: none.",
+      "dev_total_tour": 2956221.1819354193,
+      "status": "accepted"
+    },
+    {
+      "api_call": 40,
+      "operator": "mutation",
+      "parents": [
+        33,
+        2,
+        38
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2954633.1, mean gap above L_1T=4.38% (clustered:5.09%, grid:3.90%, uniform:4.16%), mean sum(delta_e/sigma)=3.78, nonzero-delta edge share=21.7%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: none.",
+      "dev_total_tour": 2958861.552969724,
+      "status": "accepted"
+    },
+    {
+      "api_call": 41,
+      "operator": "mutation",
+      "parents": [
+        33,
+        26,
+        2
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2954633.1, mean gap above L_1T=4.38% (clustered:5.09%, grid:3.90%, uniform:4.16%), mean sum(delta_e/sigma)=3.78, nonzero-delta edge share=21.7%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: none.",
+      "dev_total_tour": 2969162.9281482003,
+      "status": "accepted"
+    },
+    {
+      "api_call": 42,
+      "operator": "mutation",
+      "parents": [
+        33,
+        13,
+        34
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2954633.1, mean gap above L_1T=4.38% (clustered:5.09%, grid:3.90%, uniform:4.16%), mean sum(delta_e/sigma)=3.78, nonzero-delta edge share=21.7%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: none.",
+      "dev_total_tour": 2955049.2188701704,
+      "status": "accepted"
+    },
+    {
+      "api_call": 43,
+      "operator": "mutation",
+      "parents": [
+        33,
+        42,
+        41
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2954633.1, mean gap above L_1T=4.38% (clustered:5.09%, grid:3.90%, uniform:4.16%), mean sum(delta_e/sigma)=3.78, nonzero-delta edge share=21.7%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: none.",
+      "dev_total_tour": 2959603.8463419056,
+      "status": "accepted"
+    },
+    {
+      "api_call": 44,
+      "operator": "mutation",
+      "parents": [
+        33,
+        40,
+        13
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2954633.1, mean gap above L_1T=4.38% (clustered:5.09%, grid:3.90%, uniform:4.16%), mean sum(delta_e/sigma)=3.78, nonzero-delta edge share=21.7%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: none.",
+      "dev_total_tour": 2962083.5427340977,
+      "status": "accepted"
+    },
+    {
+      "api_call": 45,
+      "operator": "mutation",
+      "parents": [
+        33,
+        40,
+        13
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2954633.1, mean gap above L_1T=4.38% (clustered:5.09%, grid:3.90%, uniform:4.16%), mean sum(delta_e/sigma)=3.78, nonzero-delta edge share=21.7%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: none.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 46,
+      "operator": "mutation",
+      "parents": [
+        33,
+        41,
+        34
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2954633.1, mean gap above L_1T=4.38% (clustered:5.09%, grid:3.90%, uniform:4.16%), mean sum(delta_e/sigma)=3.78, nonzero-delta edge share=21.7%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: none.",
+      "dev_total_tour": 2959158.9559371206,
+      "status": "accepted"
+    },
+    {
+      "api_call": 47,
+      "operator": "mutation",
+      "parents": [
+        33,
+        32,
+        13
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2954633.1, mean gap above L_1T=4.38% (clustered:5.09%, grid:3.90%, uniform:4.16%), mean sum(delta_e/sigma)=3.78, nonzero-delta edge share=21.7%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: none.",
+      "dev_total_tour": 2958202.469356934,
+      "status": "accepted"
+    },
+    {
+      "api_call": 48,
+      "operator": "mutation",
+      "parents": [
+        33,
+        39,
+        42
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2954633.1, mean gap above L_1T=4.38% (clustered:5.09%, grid:3.90%, uniform:4.16%), mean sum(delta_e/sigma)=3.78, nonzero-delta edge share=21.7%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: none.",
+      "dev_total_tour": 2956587.9732101285,
+      "status": "accepted"
+    },
+    {
+      "api_call": 49,
+      "operator": "mutation",
+      "parents": [
+        33,
+        41,
+        40
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2954633.1, mean gap above L_1T=4.38% (clustered:5.09%, grid:3.90%, uniform:4.16%), mean sum(delta_e/sigma)=3.78, nonzero-delta edge share=21.7%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: none.",
+      "dev_total_tour": 2954992.162753604,
+      "status": "accepted"
+    },
+    {
+      "api_call": 50,
+      "operator": "mutation",
+      "parents": [
+        33,
+        39,
+        40
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2954633.1, mean gap above L_1T=4.38% (clustered:5.09%, grid:3.90%, uniform:4.16%), mean sum(delta_e/sigma)=3.78, nonzero-delta edge share=21.7%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: none.",
+      "dev_total_tour": 2960242.8765795436,
+      "status": "accepted"
+    },
+    {
+      "api_call": 51,
+      "operator": "mutation",
+      "parents": [
+        33,
+        32,
+        39
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2954633.1, mean gap above L_1T=4.38% (clustered:5.09%, grid:3.90%, uniform:4.16%), mean sum(delta_e/sigma)=3.78, nonzero-delta edge share=21.7%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: none.",
+      "dev_total_tour": 2959899.6559684076,
+      "status": "accepted"
+    },
+    {
+      "api_call": 52,
+      "operator": "mutation",
+      "parents": [
+        33,
+        42,
+        39
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2954633.1, mean gap above L_1T=4.38% (clustered:5.09%, grid:3.90%, uniform:4.16%), mean sum(delta_e/sigma)=3.78, nonzero-delta edge share=21.7%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: none.",
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 53,
+      "operator": "mutation",
+      "parents": [
+        33,
+        41,
+        0
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2954633.1, mean gap above L_1T=4.38% (clustered:5.09%, grid:3.90%, uniform:4.16%), mean sum(delta_e/sigma)=3.78, nonzero-delta edge share=21.7%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: none.",
+      "dev_total_tour": 2965079.627228948,
+      "status": "accepted"
+    },
+    {
+      "api_call": 54,
+      "operator": "mutation",
+      "parents": [
+        33,
+        41,
+        49
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2954633.1, mean gap above L_1T=4.38% (clustered:5.09%, grid:3.90%, uniform:4.16%), mean sum(delta_e/sigma)=3.78, nonzero-delta edge share=21.7%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: none.",
+      "dev_total_tour": 2964164.790391427,
+      "status": "accepted"
+    },
+    {
+      "api_call": 55,
+      "operator": "mutation",
+      "parents": [
+        33,
+        0,
+        41
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2954633.1, mean gap above L_1T=4.38% (clustered:5.09%, grid:3.90%, uniform:4.16%), mean sum(delta_e/sigma)=3.78, nonzero-delta edge share=21.7%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: none.",
+      "dev_total_tour": 2953397.433822967,
+      "status": "accepted"
+    },
+    {
+      "api_call": 56,
+      "operator": "mutation",
+      "parents": [
+        55,
+        40,
+        0
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2953397.4, mean gap above L_1T=4.36% (clustered:5.23%, grid:3.95%, uniform:3.90%), mean sum(delta_e/sigma)=3.79, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: none.",
+      "dev_total_tour": 2961333.885603237,
+      "status": "accepted"
+    },
+    {
+      "api_call": 57,
+      "operator": "mutation",
+      "parents": [
+        55,
+        40,
+        42
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2953397.4, mean gap above L_1T=4.36% (clustered:5.23%, grid:3.95%, uniform:3.90%), mean sum(delta_e/sigma)=3.79, nonzero-delta edge share=21.5%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: none.",
+      "dev_total_tour": 2951806.5748728393,
+      "status": "accepted"
+    },
+    {
+      "api_call": 58,
+      "operator": "mutation",
+      "parents": [
+        57,
+        0,
+        40
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2951806.6, mean gap above L_1T=4.27% (clustered:4.68%, grid:3.73%, uniform:4.39%), mean sum(delta_e/sigma)=3.72, nonzero-delta edge share=21.4%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: none.",
+      "dev_total_tour": 2953815.871620491,
+      "status": "accepted"
+    },
+    {
+      "api_call": 59,
+      "operator": "mutation",
+      "parents": [
+        57,
+        55,
+        49
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2951806.6, mean gap above L_1T=4.27% (clustered:4.68%, grid:3.73%, uniform:4.39%), mean sum(delta_e/sigma)=3.72, nonzero-delta edge share=21.4%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: none.",
+      "dev_total_tour": 2955629.79271829,
+      "status": "accepted"
+    },
+    {
+      "api_call": 60,
+      "operator": "mutation",
+      "parents": [
+        57,
+        0,
+        54
+      ],
+      "directed_restart": true,
+      "theorem_feedback": "Theorem B 1-Tree Dual Diagnostics (dev_36): total=2951806.6, mean gap above L_1T=4.27% (clustered:4.68%, grid:3.73%, uniform:4.39%), mean sum(delta_e/sigma)=3.72, nonzero-delta edge share=21.4%. Mathematical guidance: L(H)-L_1T >= sum delta_e >= 0; edges with high delta_norm AND high rank_u_norm/rank_v_norm are forced-inclusion bottlenecks escaping 2-opt/Or-opt traps, while excessive static delta_norm weight over-penalizes necessary clustered/grid bridges; modulate delta_norm with penalty_norm, iter_frac, stag_ratio. Unused args: none.",
+      "dev_total_tour": 2954246.257041904,
+      "status": "accepted"
+    }
+  ],
+  "evolution_wall_ms": 179504.28249989636
+}

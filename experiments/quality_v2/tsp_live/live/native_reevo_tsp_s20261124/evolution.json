@@ -1,0 +1,827 @@
+{
+  "schema_version": "tsp-v2-evolution/v1",
+  "status": "complete",
+  "method": "native_reevo_tsp",
+  "seed": 20261124,
+  "mode": "live",
+  "template": [
+    "tsp_native_raw_gls",
+    "v1"
+  ],
+  "model": "DeepSeek-V4.1-Flash",
+  "dev_suite": "tsp_m31_dev_36",
+  "dev_iterations": 60,
+  "request_cap": 60,
+  "api_calls_used": 60,
+  "live_api_calls": 60,
+  "request_ledger": {
+    "run_id": "native_reevo_tsp_s20261124",
+    "ledger_path": "C:\\Users\\24294\\Projects\\auto-algo-opt\\experiments\\quality_v2\\tsp_live\\live\\native_reevo_tsp_s20261124\\requests.sqlite3",
+    "max_requests": 60,
+    "attempted_requests": 60,
+    "remaining": 0,
+    "rejected_requests": 0,
+    "reconciled_unknown_count": 0,
+    "by_state": {
+      "response": 60
+    },
+    "by_purpose": {
+      "reflect_short": 15,
+      "crossover": 15,
+      "reflect_long": 15,
+      "mutation": 15
+    },
+    "input_tokens": 23888,
+    "output_tokens": 3539,
+    "total_tokens": 27427
+  },
+  "early_stopped": false,
+  "windows": [],
+  "window_size": 15,
+  "racing": null,
+  "starting_program": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return edge_len_norm / (1.0 + penalty_norm)\n",
+  "incumbent": {
+    "program": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return edge_len_norm / (1.0 + penalty_norm)\n",
+    "request": 0,
+    "iterations": 60,
+    "dev_total_tour": 3015282.8936781595,
+    "dev_tour_vector": [
+      65315.178911398536,
+      61210.957858363814,
+      63590.33700411503,
+      66288.91362507988,
+      56604.17310286111,
+      54755.621168664744,
+      57827.398736168616,
+      59446.977122910605,
+      64447.25949962905,
+      64045.72531844188,
+      65093.64458380382,
+      63716.70477144951,
+      88945.03387395112,
+      85185.06991282328,
+      88914.60820454868,
+      85910.24670011217,
+      69794.70527629071,
+      65250.66231422311,
+      77377.26019265168,
+      69890.16832297135,
+      85800.6793068724,
+      87291.73541402217,
+      83427.53388772246,
+      89575.33807602029,
+      126126.96787871738,
+      117109.18673434091,
+      121927.05614170243,
+      110632.15758463732,
+      87504.65850152087,
+      88846.59257446656,
+      87447.56535603774,
+      84980.65554636614,
+      118072.10154811633,
+      117300.99537833015,
+      118334.99290599057,
+      117294.03034283698
+    ]
+  },
+  "dev_elites": [
+    {
+      "program": "def score_penalize_edges(edge_len_norm, penalty_norm):\n    return edge_len_norm / (1.0 + penalty_norm)\n",
+      "request": 0,
+      "iterations": 60,
+      "dev_total_tour": 3015282.8936781595,
+      "dev_tour_vector": [
+        65315.178911398536,
+        61210.957858363814,
+        63590.33700411503,
+        66288.91362507988,
+        56604.17310286111,
+        54755.621168664744,
+        57827.398736168616,
+        59446.977122910605,
+        64447.25949962905,
+        64045.72531844188,
+        65093.64458380382,
+        63716.70477144951,
+        88945.03387395112,
+        85185.06991282328,
+        88914.60820454868,
+        85910.24670011217,
+        69794.70527629071,
+        65250.66231422311,
+        77377.26019265168,
+        69890.16832297135,
+        85800.6793068724,
+        87291.73541402217,
+        83427.53388772246,
+        89575.33807602029,
+        126126.96787871738,
+        117109.18673434091,
+        121927.05614170243,
+        110632.15758463732,
+        87504.65850152087,
+        88846.59257446656,
+        87447.56535603774,
+        84980.65554636614,
+        118072.10154811633,
+        117300.99537833015,
+        118334.99290599057,
+        117294.03034283698
+      ]
+    }
+  ],
+  "portfolio_members": [],
+  "events": [
+    {
+      "api_call": 1,
+      "request_seed": 20443474117,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "The better rule keeps the penalty term additive in the denominator, so long edges are penalized smoothly while still being suppressed by high penalty values. The worse rule would likely multiply or otherwise combine the two features in a way that lets either term dominate too aggressively, making edge ordering unstable. Actionable insight: keep the denominator form `(1 + penalty_norm)` rather than using a product or ratio of penalties, because it preserves monotonicity in both edge length and penalty without creating runaway scores."
+    },
+    {
+      "api_call": 2,
+      "request_seed": 20443474118,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 3,
+      "request_seed": 20443474119,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the edge score as `edge_len_norm / (1.0 + penalty_norm)`: a positive, monotone-increasing function of edge length and monotone-decreasing function of penalty. Favor additive penalty in the denominator over products or ratios, since this preserves stable ordering and avoids runaway scores when either feature is large."
+    },
+    {
+      "api_call": 4,
+      "request_seed": 20443474120,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 5,
+      "request_seed": 20443474121,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the edge score as `edge_len_norm / (1.0 + penalty_norm)`: a positive, monotone-increasing function of edge length and monotone-decreasing function of penalty. Favor additive penalty in the denominator over products or ratios, since this preserves stable ordering and avoids runaway scores when either feature is large."
+    },
+    {
+      "api_call": 6,
+      "request_seed": 20443474122,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 7,
+      "request_seed": 20443474123,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the edge score as `edge_len_norm / (1.0 + penalty_norm)`: positive, monotone-increasing in edge length, monotone-decreasing in penalty. Prefer additive penalty in the denominator over products or ratios, since this preserves stable ordering and avoids runaway scores when either feature is large."
+    },
+    {
+      "api_call": 8,
+      "request_seed": 20443474124,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 9,
+      "request_seed": 20443474125,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep `edge_len_norm / (1.0 + penalty_norm)`. The better rule is the additive-penalty denominator: it stays positive, increases with edge length, decreases with penalty, and remains bounded/stable when either feature grows. The worse alternatives use products or ratios (e.g., multiplying length by penalty, or dividing penalty by length), which can create runaway scores, sign issues, or unstable ordering. Actionable insight: penalize edges by length scaled down smoothly by penalty, not by combining length and penalty multiplicatively."
+    },
+    {
+      "api_call": 10,
+      "request_seed": 20443474126,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 11,
+      "request_seed": 20443474127,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep `edge_len_norm / (1.0 + penalty_norm)`: positive, monotone-increasing in edge length, monotone-decreasing in penalty, and stable when either feature grows. Prefer additive penalty in the denominator over products or ratios, which can cause runaway scores, sign issues, or unstable ordering."
+    },
+    {
+      "api_call": 12,
+      "request_seed": 20443474128,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 13,
+      "request_seed": 20443474129,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep `edge_len_norm / (1.0 + penalty_norm)`: it is positive, increases with edge length, decreases with penalty, and stays stable as either feature grows. Avoid multiplicative or ratio combinations of length and penalty, which can create runaway scores, sign issues, or unstable ordering. Actionable insight: penalize edges by length scaled down smoothly through an additive penalty in the denominator, not by multiplying length and penalty together."
+    },
+    {
+      "api_call": 14,
+      "request_seed": 20443474130,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 15,
+      "request_seed": 20443474131,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep `edge_len_norm / (1.0 + penalty_norm)`: it is positive, increases monotonically with edge length, decreases monotonically with penalty, and remains stable for large feature values. Prefer an additive penalty in the denominator over products or ratios, which can cause runaway scores, sign issues, or unstable ordering."
+    },
+    {
+      "api_call": 16,
+      "request_seed": 20443474132,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 17,
+      "request_seed": 20443474133,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep `edge_len_norm / (1.0 + penalty_norm)`: it is positive, increases with edge length, decreases with penalty, and stays stable as either feature grows. Avoid multiplicative or ratio combinations of length and penalty, which can create runaway scores, sign issues, or unstable ordering. Actionable insight: penalize edges by length scaled down smoothly through an additive penalty in the denominator, not by multiplying length and penalty together."
+    },
+    {
+      "api_call": 18,
+      "request_seed": 20443474134,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 19,
+      "request_seed": 20443474135,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep `edge_len_norm / (1.0 + penalty_norm)`: it is positive, increases with edge length, decreases with penalty, and stays bounded/stable as features grow. Avoid multiplicative or ratio combinations of length and penalty, which can create runaway scores, sign issues, or unstable ordering. Actionable insight: penalize edges by length scaled down smoothly through an additive penalty in the denominator, not by multiplying length and penalty together."
+    },
+    {
+      "api_call": 20,
+      "request_seed": 20443474136,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 21,
+      "request_seed": 20443474137,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep `edge_len_norm / (1.0 + penalty_norm)`: it is positive, increases with edge length, decreases with penalty, and stays stable as either feature grows. Avoid multiplicative or ratio combinations of length and penalty, which can create runaway scores, sign issues, or unstable ordering. Actionable insight: penalize edges by length scaled down smoothly through an additive penalty in the denominator, not by multiplying length and penalty together."
+    },
+    {
+      "api_call": 22,
+      "request_seed": 20443474138,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 23,
+      "request_seed": 20443474139,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep `edge_len_norm / (1.0 + penalty_norm)`: it is positive, increases with edge length, decreases with penalty, and remains bounded/stable as either feature grows. Avoid multiplicative or ratio combinations of length and penalty, which can cause runaway scores, sign issues, or unstable ordering. Actionable insight: penalize edges by length scaled down smoothly through an additive penalty in the denominator, not by multiplying length and penalty together."
+    },
+    {
+      "api_call": 24,
+      "request_seed": 20443474140,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 25,
+      "request_seed": 20443474141,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep `edge_len_norm / (1.0 + penalty_norm)`: it stays positive, grows with edge length, shrinks with penalty, and remains stable as either feature grows. Avoid multiplicative or ratio combinations of length and penalty, which can cause runaway scores, sign issues, or unstable ordering. Actionable insight: penalize edges by length scaled down smoothly through an additive penalty in the denominator, not by multiplying length and penalty together."
+    },
+    {
+      "api_call": 26,
+      "request_seed": 20443474142,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 27,
+      "request_seed": 20443474143,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep `edge_len_norm / (1.0 + penalty_norm)`: it stays positive, grows with edge length, shrinks with penalty, and remains bounded/stable as either feature grows. Avoid multiplicative or ratio combinations of length and penalty, which can cause runaway scores, sign issues, or unstable ordering. Actionable insight: penalize edges by length scaled down smoothly through an additive penalty in the denominator, not by multiplying length and penalty together."
+    },
+    {
+      "api_call": 28,
+      "request_seed": 20443474144,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 29,
+      "request_seed": 20443474145,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep `edge_len_norm / (1.0 + penalty_norm)`: it stays positive, grows with edge length, shrinks with penalty, and remains stable as either feature grows. Avoid multiplicative or ratio combinations of length and penalty, which can cause runaway scores, sign issues, or unstable ordering. Actionable insight: penalize edges by length scaled down smoothly through an additive penalty in the denominator, not by multiplying length and penalty together."
+    },
+    {
+      "api_call": 30,
+      "request_seed": 20443474146,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 31,
+      "request_seed": 20443474147,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep `edge_len_norm / (1.0 + penalty_norm)`: it stays positive, grows with edge length, shrinks with penalty, and remains stable as either feature grows. Avoid multiplicative or ratio combinations of length and penalty, which can cause runaway scores, sign issues, or unstable ordering. Actionable insight: penalize edges by length scaled down smoothly through an additive penalty in the denominator, not by multiplying length and penalty together."
+    },
+    {
+      "api_call": 32,
+      "request_seed": 20443474148,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 33,
+      "request_seed": 20443474149,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep `edge_len_norm / (1.0 + penalty_norm)`: it stays positive, grows with edge length, shrinks with penalty, and remains stable as either feature grows. Avoid multiplicative or ratio combinations of length and penalty, which can cause runaway scores, sign issues, or unstable ordering. Actionable insight: penalize edges by length scaled down smoothly through an additive penalty in the denominator, not by multiplying length and penalty together."
+    },
+    {
+      "api_call": 34,
+      "request_seed": 20443474150,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 35,
+      "request_seed": 20443474151,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep `edge_len_norm / (1.0 + penalty_norm)`: positive, monotone in length, smoothly suppressed by penalty, stable for large inputs. Avoid multiplying length by penalty or using raw ratios, which risk runaway scores, sign flips, or unstable ordering. Prefer an additive penalty in the denominator over multiplicative combinations."
+    },
+    {
+      "api_call": 36,
+      "request_seed": 20443474152,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 37,
+      "request_seed": 20443474153,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep `edge_len_norm / (1.0 + penalty_norm)`: it stays positive, grows with edge length, shrinks with penalty, and remains stable as either feature grows. Avoid multiplicative or ratio combinations of length and penalty, which can cause runaway scores, sign issues, or unstable ordering. Actionable insight: penalize edges by length scaled down smoothly through an additive penalty in the denominator, not by multiplying length and penalty together."
+    },
+    {
+      "api_call": 38,
+      "request_seed": 20443474154,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 39,
+      "request_seed": 20443474155,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep `edge_len_norm / (1.0 + penalty_norm)`: it is positive, monotone in length, smoothly suppressed by penalty, and stable for large inputs. Avoid multiplying length by penalty or using raw ratios, which risk runaway scores, sign flips, or unstable ordering. Prefer an additive penalty in the denominator over multiplicative combinations."
+    },
+    {
+      "api_call": 40,
+      "request_seed": 20443474156,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 41,
+      "request_seed": 20443474157,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep `edge_len_norm / (1.0 + penalty_norm)`: it is positive, monotone in length, smoothly suppressed by penalty, and stable for large inputs. Avoid multiplying length by penalty or using raw ratios, which risk runaway scores, sign flips, or unstable ordering. Prefer an additive penalty in the denominator over multiplicative combinations."
+    },
+    {
+      "api_call": 42,
+      "request_seed": 20443474158,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 43,
+      "request_seed": 20443474159,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep `edge_len_norm / (1.0 + penalty_norm)`: it is positive, monotone in length, smoothly suppressed by penalty, and stable for large inputs. Avoid multiplying length by penalty or using raw ratios, which risk runaway scores, sign flips, or unstable ordering. Prefer an additive penalty in the denominator over multiplicative combinations."
+    },
+    {
+      "api_call": 44,
+      "request_seed": 20443474160,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 45,
+      "request_seed": 20443474161,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep `edge_len_norm / (1.0 + penalty_norm)`: it is positive, monotone in length, smoothly suppressed by penalty, and stable for large inputs. Avoid multiplying length by penalty or using raw ratios, which risk runaway scores, sign flips, or unstable ordering. Prefer an additive penalty in the denominator over multiplicative combinations."
+    },
+    {
+      "api_call": 46,
+      "request_seed": 20443474162,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 47,
+      "request_seed": 20443474163,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep `edge_len_norm / (1.0 + penalty_norm)`: positive, monotone in length, smoothly penalty-suppressed, and stable for large inputs. Avoid multiplying length by penalty or raw ratios, which risk runaway scores, sign flips, or unstable ordering; prefer an additive penalty in the denominator."
+    },
+    {
+      "api_call": 48,
+      "request_seed": 20443474164,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 49,
+      "request_seed": 20443474165,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep `edge_len_norm / (1.0 + penalty_norm)`: it is positive, monotone in length, smoothly suppressed by penalty, and stable for large inputs. Avoid multiplying length by penalty or using raw ratios, which risk runaway scores, sign flips, or unstable ordering. Prefer an additive penalty in the denominator over multiplicative combinations."
+    },
+    {
+      "api_call": 50,
+      "request_seed": 20443474166,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 51,
+      "request_seed": 20443474167,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep `edge_len_norm / (1.0 + penalty_norm)`: positive, monotone in length, smoothly penalty-suppressed, and stable for large inputs. Avoid multiplying length by penalty or using raw ratios, which risk runaway scores, sign flips, or unstable ordering; prefer an additive penalty in the denominator."
+    },
+    {
+      "api_call": 52,
+      "request_seed": 20443474168,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 53,
+      "request_seed": 20443474169,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep `edge_len_norm / (1.0 + penalty_norm)`: it is positive, monotone in length, smoothly suppressed by penalty, and stable for large inputs. Avoid multiplying length by penalty or using raw ratios, which risk runaway scores, sign flips, or unstable ordering. Prefer an additive penalty in the denominator over multiplicative combinations."
+    },
+    {
+      "api_call": 54,
+      "request_seed": 20443474170,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 55,
+      "request_seed": 20443474171,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep `edge_len_norm / (1.0 + penalty_norm)`: it is positive, monotone in length, smoothly suppressed by penalty, and stable for large inputs. Avoid multiplying length by penalty or using raw ratios, which risk runaway scores, sign flips, or unstable ordering; prefer an additive penalty in the denominator."
+    },
+    {
+      "api_call": 56,
+      "request_seed": 20443474172,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 57,
+      "request_seed": 20443474173,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep `edge_len_norm / (1.0 + penalty_norm)` as the better rule: it preserves a positive, monotone length signal while smoothly and stably penalizing high-penalty edges. Worse rules, such as multiplying length by penalty or taking raw ratios, can explode, flip sign, or destabilize ordering. Actionable insight: always place the penalty in an additive denominator term, not as a multiplicative factor or direct ratio, to keep scores bounded and ranking-consistent."
+    },
+    {
+      "api_call": 58,
+      "request_seed": 20443474174,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 59,
+      "request_seed": 20443474175,
+      "operator": "reflect_long",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep `edge_len_norm / (1.0 + penalty_norm)`: it stays positive, monotone in length, smoothly suppressed by penalty, and stable for large inputs. Avoid multiplying length by penalty or using raw ratios, which risk runaway scores, sign flips, or unstable ordering; put the penalty as an additive denominator term."
+    },
+    {
+      "api_call": 60,
+      "request_seed": 20443474176,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    }
+  ],
+  "evolution_wall_ms": 85131.09159981832
+}

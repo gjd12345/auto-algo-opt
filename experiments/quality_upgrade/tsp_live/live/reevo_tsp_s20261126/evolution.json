@@ -1,0 +1,946 @@
+{
+  "schema_version": "tsp-quality-evolution/v1",
+  "status": "complete",
+  "method": "reevo_tsp",
+  "seed": 20261126,
+  "mode": "live",
+  "template": [
+    "tsp_gls_ils_dual",
+    "v1"
+  ],
+  "model": "DeepSeek-V4.1-Flash",
+  "dev_suite": "tsp_m31_dev_36",
+  "dev_iterations": 60,
+  "request_cap": 60,
+  "api_calls_used": 60,
+  "live_api_calls": 60,
+  "request_ledger": {
+    "run_id": "reevo_tsp_s20261126",
+    "ledger_path": "C:\\Users\\24294\\Projects\\auto-algo-opt\\experiments\\quality_upgrade\\tsp_live\\live\\reevo_tsp_s20261126\\requests.sqlite3",
+    "max_requests": 60,
+    "attempted_requests": 60,
+    "remaining": 0,
+    "rejected_requests": 0,
+    "reconciled_unknown_count": 0,
+    "by_state": {
+      "response": 60
+    },
+    "by_purpose": {
+      "reflect_short": 15,
+      "crossover": 15,
+      "reflect_long": 15,
+      "mutation": 15
+    },
+    "input_tokens": 28967,
+    "output_tokens": 3939,
+    "total_tokens": 32906
+  },
+  "early_stopped": false,
+  "windows": [
+    {
+      "window_index": 1,
+      "api_calls": 15,
+      "dev_best_total_tour": 2956501.171951408,
+      "improvement_vs_prev_window_pct": 0.026712637944907757,
+      "valid_new_candidates": 3,
+      "duplicate_ratio": 0.5714285714285714,
+      "action": "continue"
+    },
+    {
+      "window_index": 2,
+      "api_calls": 30,
+      "dev_best_total_tour": 2956501.171951408,
+      "improvement_vs_prev_window_pct": 0.0,
+      "valid_new_candidates": 0,
+      "duplicate_ratio": 1.0,
+      "action": "continue"
+    },
+    {
+      "window_index": 3,
+      "api_calls": 45,
+      "dev_best_total_tour": 2956501.171951408,
+      "improvement_vs_prev_window_pct": 0.0,
+      "valid_new_candidates": 0,
+      "duplicate_ratio": 1.0,
+      "action": "continue"
+    },
+    {
+      "window_index": 4,
+      "api_calls": 60,
+      "dev_best_total_tour": 2956501.171951408,
+      "improvement_vs_prev_window_pct": 0.0,
+      "valid_new_candidates": 0,
+      "duplicate_ratio": 1.0,
+      "action": "continue"
+    }
+  ],
+  "window_size": 15,
+  "racing": null,
+  "starting_program": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return edge_len_norm / (1.0 + penalty_norm)\n",
+  "incumbent": {
+    "program": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return edge_len_norm / (1.0 + penalty_norm) + 0.05 * delta_norm\n",
+    "request": 10,
+    "dev_total_tour": 2956501.171951408,
+    "dev_tour_vector": [
+      65682.77229358732,
+      60085.54484682261,
+      62501.266794877985,
+      64921.44087840407,
+      55053.902653737605,
+      54678.28984908625,
+      57983.278056341245,
+      59452.94202842786,
+      64447.25949962905,
+      64254.56661054289,
+      63823.48340017634,
+      62980.404062198606,
+      85429.01867421862,
+      84141.86936254844,
+      87197.0136228037,
+      84933.10379661644,
+      71731.17213227342,
+      62638.8309036278,
+      69814.41295408983,
+      67437.05705399139,
+      86153.09891719976,
+      84708.17970542646,
+      83603.17563357503,
+      86960.01496730724,
+      123221.10172434142,
+      113108.3142598392,
+      116895.7837313742,
+      110181.03307014512,
+      85322.82410287306,
+      88670.37282032077,
+      80791.1475591216,
+      84095.87317094521,
+      117879.40458332881,
+      114792.99327170676,
+      112448.08257936363,
+      118482.14238053808
+    ]
+  },
+  "dev_elites": [
+    {
+      "program": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return edge_len_norm / (1.0 + penalty_norm) + 0.05 * delta_norm\n",
+      "request": 10,
+      "dev_total_tour": 2956501.171951408,
+      "dev_tour_vector": [
+        65682.77229358732,
+        60085.54484682261,
+        62501.266794877985,
+        64921.44087840407,
+        55053.902653737605,
+        54678.28984908625,
+        57983.278056341245,
+        59452.94202842786,
+        64447.25949962905,
+        64254.56661054289,
+        63823.48340017634,
+        62980.404062198606,
+        85429.01867421862,
+        84141.86936254844,
+        87197.0136228037,
+        84933.10379661644,
+        71731.17213227342,
+        62638.8309036278,
+        69814.41295408983,
+        67437.05705399139,
+        86153.09891719976,
+        84708.17970542646,
+        83603.17563357503,
+        86960.01496730724,
+        123221.10172434142,
+        113108.3142598392,
+        116895.7837313742,
+        110181.03307014512,
+        85322.82410287306,
+        88670.37282032077,
+        80791.1475591216,
+        84095.87317094521,
+        117879.40458332881,
+        114792.99327170676,
+        112448.08257936363,
+        118482.14238053808
+      ]
+    },
+    {
+      "program": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return edge_len_norm / (1.0 + penalty_norm)\n",
+      "request": 0,
+      "dev_total_tour": 2957291.1424272615,
+      "dev_tour_vector": [
+        65682.77229358732,
+        60085.54484682261,
+        62501.266794877985,
+        64921.44087840407,
+        55053.902653737605,
+        54678.28984908625,
+        57983.278056341245,
+        59452.94202842786,
+        64447.25949962905,
+        63776.100367589665,
+        63823.48340017634,
+        62980.404062198606,
+        85429.01867421862,
+        84141.86936254844,
+        87197.0136228037,
+        84933.10379661644,
+        71731.17213227342,
+        62638.8309036278,
+        69814.41295408983,
+        67437.05705399139,
+        86153.09891719976,
+        84708.17970542646,
+        83603.17563357503,
+        86960.01496730724,
+        123221.10172434142,
+        113108.3142598392,
+        116895.7837313742,
+        110691.67358418825,
+        85322.82410287306,
+        88670.37282032077,
+        80791.1475591216,
+        84095.87317094521,
+        117661.65012991516,
+        114792.99327170676,
+        113423.633237541,
+        118482.14238053808
+      ]
+    },
+    {
+      "program": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return edge_len_norm / (1.0 + penalty_norm) + 0.03 * delta_norm * (1.0 - iter_frac)\n",
+      "request": 12,
+      "dev_total_tour": 2958241.890502226,
+      "dev_tour_vector": [
+        65682.77229358732,
+        60085.54484682261,
+        62501.266794877985,
+        64921.44087840407,
+        55053.902653737605,
+        54678.28984908625,
+        57983.278056341245,
+        59452.94202842786,
+        64447.25949962905,
+        63776.100367589665,
+        63823.48340017634,
+        62980.404062198606,
+        85429.01867421862,
+        84141.86936254844,
+        87197.0136228037,
+        84933.10379661644,
+        71731.17213227342,
+        62638.8309036278,
+        69814.41295408983,
+        67437.05705399139,
+        86153.09891719976,
+        84708.17970542646,
+        83603.17563357503,
+        86960.01496730724,
+        123221.10172434142,
+        113108.3142598392,
+        116895.7837313742,
+        111424.66720573901,
+        85322.82410287306,
+        88670.37282032077,
+        80791.1475591216,
+        84095.87317094521,
+        117879.40458332881,
+        114792.99327170676,
+        113423.633237541,
+        118482.14238053808
+      ]
+    },
+    {
+      "program": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return edge_len_norm / (1.0 + penalty_norm) + 0.1 * delta_norm\n",
+      "request": 2,
+      "dev_total_tour": 2958679.8554991772,
+      "dev_tour_vector": [
+        65682.77229358732,
+        60085.54484682261,
+        62501.266794877985,
+        64921.44087840407,
+        55053.902653737605,
+        54678.28984908625,
+        57983.278056341245,
+        59452.94202842786,
+        64447.25949962905,
+        64254.56661054289,
+        63823.48340017634,
+        62980.404062198606,
+        85429.01867421862,
+        84141.86936254844,
+        87197.0136228037,
+        84933.10379661644,
+        71731.17213227342,
+        62638.8309036278,
+        69814.41295408983,
+        67437.05705399139,
+        86153.09891719976,
+        84708.17970542646,
+        81541.63713577147,
+        86960.01496730724,
+        123221.10172434142,
+        113108.3142598392,
+        116895.7837313742,
+        111738.21227660334,
+        85322.82410287306,
+        88670.37282032077,
+        80791.1475591216,
+        84095.87317094521,
+        117879.40458332881,
+        114792.99327170676,
+        115131.12541847824,
+        118482.14238053808
+      ]
+    }
+  ],
+  "portfolio_members": [],
+  "events": [
+    {
+      "api_call": 1,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Better rule: plain edge_len_norm/(1+penalty_norm) is the stronger baseline because it already exploits the penalty signal; adding delta/rank terms likely overweights noisy local structure. Worse rule: variants that add many normalized features without scaling tend to double-count length and penalty, breaking the right edges too early. Actionable insight: keep the score dominated by edge_len_norm/(1+penalty_norm) and only add delta_norm with a small fixed coefficient if it improves dev_36."
+    },
+    {
+      "api_call": 2,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 2958679.8554991772,
+      "status": "accepted"
+    },
+    {
+      "api_call": 3,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        0
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the core score as edge_len_norm/(1+penalty_norm), since it is the proven strong baseline and directly exploits the penalty signal. Any added terms such as delta_norm, rank_u_norm, or rank_v_norm should be treated as optional small perturbations only; they likely help only if scaled well below the dominant length/penalty ratio. Avoid summing many normalized features with comparable weights, because that tends to double-count length and penalty and prematurely break useful edges. For this operator, durable guidance is: preserve the simple ratio, test at most one small additive/ multiplicative correction at a time, and prefer corrections involving delta_norm over rank terms unless dev_36 clearly improves."
+    },
+    {
+      "api_call": 4,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 5,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the score dominated by edge_len_norm/(1+penalty_norm); only add delta_norm with a small fixed coefficient if it improves dev_36, and avoid summing multiple normalized features."
+    },
+    {
+      "api_call": 6,
+      "operator": "crossover",
+      "parents": [
+        0,
+        2
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 7,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Preserve the proven core score edge_len_norm/(1.0 + penalty_norm) as the dominant term. Any refinement should be a single, small correction\u2014preferably a modest delta_norm addition\u2014rather than combining multiple normalized features, since that risks double-counting length/penalty and breaking useful edges too early."
+    },
+    {
+      "api_call": 8,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 9,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "The better rule keeps the score dominated by edge_len_norm/(1+penalty_norm), while the worse one adds a second normalized feature (delta_norm) with a fixed 0.1 weight, which double-counts edge disruption and breaks useful edges too early. Actionable insight: preserve the proven length/penalty core and only add a single small delta_norm correction if it measurably improves dev_36."
+    },
+    {
+      "api_call": 10,
+      "operator": "crossover",
+      "parents": [
+        0,
+        2
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 2956501.171951408,
+      "status": "accepted"
+    },
+    {
+      "api_call": 11,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep the core score edge_len_norm/(1.0 + penalty_norm) as the dominant term; avoid stacking multiple normalized features. A single small delta_norm correction is the only refinement worth testing, and it should stay modest so it cannot override the length/penalty signal or break useful edges prematurely."
+    },
+    {
+      "api_call": 12,
+      "operator": "mutation",
+      "parents": [
+        10
+      ],
+      "directed_restart": false,
+      "dev_total_tour": 2958241.890502226,
+      "status": "accepted"
+    },
+    {
+      "api_call": 13,
+      "operator": "reflect_short",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "The better rule (0.05\u00b7delta_norm) beats the worse one (0.1\u00b7delta_norm) because a smaller delta correction lets the length/penalty core stay dominant; the larger weight over-penalizes disrupted edges and breaks useful ones too early. Actionable insight: keep edge_len_norm/(1+penalty_norm) as the primary signal and cap any delta_norm addition at ~0.05 so it refines rather than overrides edge selection."
+    },
+    {
+      "api_call": 14,
+      "operator": "crossover",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 15,
+      "operator": "reflect_long",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep edge_len_norm/(1.0 + penalty_norm) as the dominant core, with at most a small delta_norm addition (~0.05) that refines rather than overrides; avoid stacking other normalized features, since larger delta weights or extra terms break useful edges too early."
+    },
+    {
+      "api_call": 16,
+      "operator": "mutation",
+      "parents": [
+        10
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 17,
+      "operator": "reflect_short",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "The better rule weights delta_norm at 0.05 versus 0.1, so a smaller disruption correction preserves the dominant length/penalty core and avoids prematurely breaking useful edges. Actionable insight: keep edge_len_norm/(1+penalty_norm) as the primary signal and cap any delta_norm addition near 0.05 so it refines rather than overrides edge selection."
+    },
+    {
+      "api_call": 18,
+      "operator": "crossover",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 19,
+      "operator": "reflect_long",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep edge_len_norm/(1.0 + penalty_norm) as the dominant core, with only a small delta_norm addition near 0.05 to refine edge-breaking order; avoid larger delta weights or extra feature terms that prematurely break useful edges."
+    },
+    {
+      "api_call": 20,
+      "operator": "mutation",
+      "parents": [
+        10
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 21,
+      "operator": "reflect_short",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep edge_len_norm/(1+penalty_norm) as the dominant core and add only a small delta_norm correction (~0.05); larger delta weights over-penalize and break useful edges."
+    },
+    {
+      "api_call": 22,
+      "operator": "crossover",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 23,
+      "operator": "reflect_long",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep edge_len_norm/(1.0 + penalty_norm) as the dominant core, with a small delta_norm correction around 0.05; larger delta weights or additional feature terms over-penalize and prematurely break useful edges."
+    },
+    {
+      "api_call": 24,
+      "operator": "mutation",
+      "parents": [
+        10
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 25,
+      "operator": "reflect_short",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep edge_len_norm/(1+penalty_norm) as the dominant core and add a small delta_norm correction (~0.05); larger delta weights over-penalize and prematurely break useful edges."
+    },
+    {
+      "api_call": 26,
+      "operator": "crossover",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 27,
+      "operator": "reflect_long",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep edge_len_norm/(1.0 + penalty_norm) as the dominant core and add only a small delta_norm correction around 0.05; avoid larger delta weights or extra feature terms, as they over-penalize and prematurely break useful edges."
+    },
+    {
+      "api_call": 28,
+      "operator": "mutation",
+      "parents": [
+        10
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 29,
+      "operator": "reflect_short",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep edge_len_norm/(1.0 + penalty_norm) as the dominant core and add only a small delta_norm correction (~0.05); larger delta weights over-penalize and prematurely break useful edges."
+    },
+    {
+      "api_call": 30,
+      "operator": "crossover",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 31,
+      "operator": "reflect_long",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep edge_len_norm/(1.0 + penalty_norm) as the dominant core and add only a small delta_norm correction around 0.05; avoid larger delta weights or extra feature terms, as they over-penalize and prematurely break useful edges."
+    },
+    {
+      "api_call": 32,
+      "operator": "mutation",
+      "parents": [
+        10
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 33,
+      "operator": "reflect_short",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep edge_len_norm/(1.0 + penalty_norm) as the dominant core and add only a small delta_norm correction (~0.05); larger delta weights over-penalize and prematurely break useful edges."
+    },
+    {
+      "api_call": 34,
+      "operator": "crossover",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 35,
+      "operator": "reflect_long",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep edge_len_norm/(1.0 + penalty_norm) as the dominant core and add only a small delta_norm correction around 0.05; avoid larger delta weights and extra feature terms, as they over-penalize and prematurely break useful edges."
+    },
+    {
+      "api_call": 36,
+      "operator": "mutation",
+      "parents": [
+        10
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 37,
+      "operator": "reflect_short",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep edge_len_norm/(1.0 + penalty_norm) as the dominant term and add only a small delta_norm correction (~0.05); larger delta weights over-penalize and prematurely break useful edges."
+    },
+    {
+      "api_call": 38,
+      "operator": "crossover",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 39,
+      "operator": "reflect_long",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep edge_len_norm/(1.0 + penalty_norm) as the dominant core and add only a small delta_norm correction near 0.05; larger delta weights or extra feature terms over-penalize and prematurely break useful edges."
+    },
+    {
+      "api_call": 40,
+      "operator": "mutation",
+      "parents": [
+        10
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 41,
+      "operator": "reflect_short",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "The better rule keeps edge_len_norm/(1.0 + penalty_norm) as the dominant term with only a small delta_norm correction (~0.05); adding a larger delta weight (0.1) over-penalizes and prematurely breaks useful edges."
+    },
+    {
+      "api_call": 42,
+      "operator": "crossover",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 43,
+      "operator": "reflect_long",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep edge_len_norm/(1.0 + penalty_norm) as the dominant core and add only a small delta_norm correction near 0.05; larger delta weights or extra feature terms over-penalize and prematurely break useful edges."
+    },
+    {
+      "api_call": 44,
+      "operator": "mutation",
+      "parents": [
+        10
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 45,
+      "operator": "reflect_short",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "The better rule adds only a small delta_norm correction (0.05) to the dominant edge_len_norm/(1.0 + penalty_norm) core, while the worse rule doubles that delta weight to 0.1. Actionable insight: keep delta_norm's weight near 0.05 and resist increasing it, since heavier delta penalties prematurely break useful edges and hurt tour quality."
+    },
+    {
+      "api_call": 46,
+      "operator": "crossover",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 47,
+      "operator": "reflect_long",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep edge_len_norm/(1.0 + penalty_norm) as the dominant core and retain only a small delta_norm correction around 0.05; do not raise delta_norm\u2019s weight, since larger values prematurely break useful edges and reduce tour quality."
+    },
+    {
+      "api_call": 48,
+      "operator": "mutation",
+      "parents": [
+        10
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 49,
+      "operator": "reflect_short",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep delta_norm\u2019s weight near 0.05; increasing it to 0.1 over-penalizes edges and worsens tour quality."
+    },
+    {
+      "api_call": 50,
+      "operator": "crossover",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 51,
+      "operator": "reflect_long",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep edge_len_norm/(1.0 + penalty_norm) as the dominant core and retain only a small delta_norm correction near 0.05; avoid increasing delta_norm\u2019s weight, since larger values prematurely break useful edges and worsen tour quality."
+    },
+    {
+      "api_call": 52,
+      "operator": "mutation",
+      "parents": [
+        10
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 53,
+      "operator": "reflect_short",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep delta_norm\u2019s weight at ~0.05 as a small tie-breaker; raising it to 0.1 over-penalizes edges and worsens tour quality."
+    },
+    {
+      "api_call": 54,
+      "operator": "crossover",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 55,
+      "operator": "reflect_long",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep edge_len_norm/(1.0 + penalty_norm) as the dominant core signal, and retain delta_norm only as a small tie-breaker around 0.05; increasing delta_norm\u2019s weight to 0.1 over-penalizes edges and worsens tour quality, so avoid larger delta_norm contributions."
+    },
+    {
+      "api_call": 56,
+      "operator": "mutation",
+      "parents": [
+        10
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 57,
+      "operator": "reflect_short",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep edge_len_norm/(1.0 + penalty_norm) as the dominant penalty signal and delta_norm as a small ~0.05 tie-breaker; increasing delta_norm\u2019s weight to 0.1 over-penalizes edges and worsens tour quality."
+    },
+    {
+      "api_call": 58,
+      "operator": "crossover",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 59,
+      "operator": "reflect_long",
+      "parents": [
+        10,
+        2
+      ],
+      "directed_restart": false,
+      "status": "reflected",
+      "reflection": "Keep edge_len_norm/(1.0 + penalty_norm) as the dominant penalty core, with delta_norm as only a small tie-breaker around 0.05; raising delta_norm\u2019s weight to 0.1 over-penalizes edges and degrades tour quality."
+    },
+    {
+      "api_call": 60,
+      "operator": "mutation",
+      "parents": [
+        10
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    }
+  ],
+  "evolution_wall_ms": 86334.94039997458
+}

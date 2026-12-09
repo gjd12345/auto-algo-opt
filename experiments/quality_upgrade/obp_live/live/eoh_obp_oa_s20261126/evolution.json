@@ -1,0 +1,939 @@
+{
+  "schema_version": "obp-quality-evolution/v1",
+  "status": "complete",
+  "method": "eoh_obp_oa",
+  "seed": 20261126,
+  "mode": "live",
+  "action_space": "open_aware",
+  "template": [
+    "obp_open_aware_dimless",
+    "v1"
+  ],
+  "model": "DeepSeek-V4.1-Flash",
+  "dev_suite": "obp_stream_dev_24",
+  "request_cap": 60,
+  "api_calls_used": 60,
+  "live_api_calls": 60,
+  "request_ledger": {
+    "run_id": "eoh_obp_oa_s20261126",
+    "ledger_path": "C:\\Users\\24294\\Projects\\auto-algo-opt\\experiments\\quality_upgrade\\obp_live\\live\\eoh_obp_oa_s20261126\\requests.sqlite3",
+    "max_requests": 60,
+    "attempted_requests": 60,
+    "remaining": 0,
+    "rejected_requests": 0,
+    "reconciled_unknown_count": 0,
+    "by_state": {
+      "response": 57,
+      "invalid": 3
+    },
+    "by_purpose": {
+      "I1": 10,
+      "E1": 10,
+      "E2": 10,
+      "M1": 10,
+      "M2": 10,
+      "M3": 10
+    },
+    "input_tokens": 30429,
+    "output_tokens": 10530,
+    "total_tokens": 40959
+  },
+  "early_stopped": false,
+  "windows": [
+    {
+      "window_index": 1,
+      "api_calls": 15,
+      "dev_best_total_tour": 7642.0,
+      "improvement_vs_prev_window_pct": 0.0,
+      "valid_new_candidates": 1,
+      "duplicate_ratio": 0.9333333333333333,
+      "action": "continue"
+    },
+    {
+      "window_index": 2,
+      "api_calls": 30,
+      "dev_best_total_tour": 7642.0,
+      "improvement_vs_prev_window_pct": 0.0,
+      "valid_new_candidates": 2,
+      "duplicate_ratio": 0.8461538461538461,
+      "action": "continue"
+    },
+    {
+      "window_index": 3,
+      "api_calls": 45,
+      "dev_best_total_tour": 7642.0,
+      "improvement_vs_prev_window_pct": 0.0,
+      "valid_new_candidates": 7,
+      "duplicate_ratio": 0.5333333333333333,
+      "action": "continue"
+    },
+    {
+      "window_index": 4,
+      "api_calls": 60,
+      "dev_best_total_tour": 7636.0,
+      "improvement_vs_prev_window_pct": 0.07851347814708191,
+      "valid_new_candidates": 6,
+      "duplicate_ratio": 0.5714285714285714,
+      "action": "continue"
+    }
+  ],
+  "window_size": 15,
+  "racing": null,
+  "starting_program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -rem_norm - 1e6 * is_new_bin\n",
+  "incumbent": {
+    "program": "import numpy as np\nimport math\n\ndef score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -1e6 * is_new_bin + 2.0 * (1.0 - after_norm) * (1.0 - surv_after) + 1.5 * item_norm * (1.0 - after_norm) + 1.2 * (rem_norm - after_norm) / (rem_norm + 0.05) - 0.8 * surv_before + 0.6 * surv_after + 0.5 * np.tanh(3.0 * (1.0 - after_norm) - 2.0 * rem_norm) - 0.3 * std_seen * (1.0 - fill_frac_mean) - 0.2 * delta_deadzone + 0.1 * mean_seen\n",
+    "request": 51,
+    "dev_total_bins": 7636,
+    "dev_bins_vector": [
+      204,
+      195,
+      198,
+      407,
+      400,
+      403,
+      224,
+      214,
+      224,
+      420,
+      432,
+      432,
+      178,
+      176,
+      179,
+      353,
+      352,
+      353,
+      251,
+      255,
+      251,
+      497,
+      523,
+      515
+    ]
+  },
+  "dev_elites": [
+    {
+      "program": "import numpy as np\nimport math\n\ndef score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -1e6 * is_new_bin + 2.0 * (1.0 - after_norm) * (1.0 - surv_after) + 1.5 * item_norm * (1.0 - after_norm) + 1.2 * (rem_norm - after_norm) / (rem_norm + 0.05) - 0.8 * surv_before + 0.6 * surv_after + 0.5 * np.tanh(3.0 * (1.0 - after_norm) - 2.0 * rem_norm) - 0.3 * std_seen * (1.0 - fill_frac_mean) - 0.2 * delta_deadzone + 0.1 * mean_seen\n",
+      "request": 51,
+      "dev_total_bins": 7636,
+      "dev_bins_vector": [
+        204,
+        195,
+        198,
+        407,
+        400,
+        403,
+        224,
+        214,
+        224,
+        420,
+        432,
+        432,
+        178,
+        176,
+        179,
+        353,
+        352,
+        353,
+        251,
+        255,
+        251,
+        497,
+        523,
+        515
+      ]
+    },
+    {
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -rem_norm - 1e6 * is_new_bin\n",
+      "request": 0,
+      "dev_total_bins": 7642,
+      "dev_bins_vector": [
+        202,
+        196,
+        198,
+        407,
+        403,
+        403,
+        225,
+        215,
+        224,
+        422,
+        435,
+        435,
+        178,
+        178,
+        177,
+        355,
+        356,
+        354,
+        250,
+        253,
+        247,
+        495,
+        522,
+        512
+      ]
+    },
+    {
+      "program": "import numpy as np\nimport math\n\ndef score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -1e6 * is_new_bin + 2.0 * (rem_norm - after_norm) / (rem_norm + 0.05) - 3.0 * surv_after + 0.8 * fill_frac_mean - 0.4 * std_seen + 0.15 * surv_before - 0.1 * delta_deadzone + 0.05 * mean_seen + 0.4 * (1.0 - after_norm) * (1.0 - surv_after) + 0.3 * np.tanh(3.0 * (1.0 - after_norm) - 2.0 * rem_norm) - 0.2 * np.exp(-5.0 * after_norm)\n",
+      "request": 57,
+      "dev_total_bins": 7889,
+      "dev_bins_vector": [
+        204,
+        196,
+        198,
+        407,
+        399,
+        404,
+        223,
+        214,
+        225,
+        420,
+        430,
+        431,
+        177,
+        176,
+        177,
+        352,
+        352,
+        353,
+        272,
+        279,
+        279,
+        552,
+        591,
+        578
+      ]
+    },
+    {
+      "program": "import numpy as np\nimport math\n\ndef score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -1e6 * is_new_bin + 2.4 * (after_norm - rem_norm) - 4.2 * surv_after + 0.9 * fill_frac_mean - 0.5 * std_seen + 0.2 * surv_before - 0.15 * delta_deadzone + 0.06 * mean_seen + 0.35 * np.exp(-8.0 * after_norm) - 0.25 * np.exp(-5.0 * rem_norm) + 0.18 * (1.0 - after_norm) * (1.0 - surv_after) + 0.12 * np.tanh(4.0 * (1.0 - after_norm) - 1.5 * rem_norm) - 0.08 * (rem_norm - after_norm) / (rem_norm + 0.1)\n",
+      "request": 56,
+      "dev_total_bins": 8007,
+      "dev_bins_vector": [
+        207,
+        208,
+        205,
+        421,
+        415,
+        413,
+        227,
+        219,
+        230,
+        429,
+        436,
+        440,
+        179,
+        177,
+        177,
+        350,
+        351,
+        351,
+        275,
+        280,
+        282,
+        560,
+        595,
+        580
+      ]
+    },
+    {
+      "program": "import numpy as np\nimport math\n\ndef score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, mean_seen, std_seen, fill_frac_mean, is_new_bin):\n    return -1e6 * is_new_bin + 1.8 * (after_norm - rem_norm) - 3.5 * surv_after + 0.6 * fill_frac_mean - 0.3 * std_seen + 0.15 * surv_before - 0.1 * delta_deadzone + 0.04 * mean_seen\n",
+      "request": 37,
+      "dev_total_bins": 8080,
+      "dev_bins_vector": [
+        214,
+        210,
+        210,
+        432,
+        423,
+        432,
+        230,
+        221,
+        231,
+        433,
+        440,
+        445,
+        179,
+        178,
+        178,
+        350,
+        351,
+        350,
+        275,
+        280,
+        282,
+        560,
+        596,
+        580
+      ]
+    }
+  ],
+  "events": [
+    {
+      "api_call": 1,
+      "operator": "I1",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "dev_total_bins": 7642,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 2,
+      "operator": "I1",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "dev_total_bins": 7642,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 3,
+      "operator": "I1",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "dev_total_bins": 7642,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 4,
+      "operator": "I1",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 5,
+      "operator": "I1",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "dev_total_bins": 7642,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 6,
+      "operator": "I1",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 7,
+      "operator": "I1",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 8,
+      "operator": "I1",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "dev_total_bins": 7642,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 9,
+      "operator": "I1",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 10,
+      "operator": "I1",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 11,
+      "operator": "E1",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "dev_total_bins": 8261,
+      "status": "accepted"
+    },
+    {
+      "api_call": 12,
+      "operator": "E2",
+      "parents": [
+        0,
+        11
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 13,
+      "operator": "M1",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "dev_total_bins": 7642,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 14,
+      "operator": "M2",
+      "parents": [
+        11
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 15,
+      "operator": "M3",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 16,
+      "operator": "E1",
+      "parents": [
+        11,
+        0
+      ],
+      "directed_restart": false,
+      "dev_total_bins": 8196,
+      "status": "accepted"
+    },
+    {
+      "api_call": 17,
+      "operator": "E2",
+      "parents": [
+        0,
+        11,
+        16
+      ],
+      "directed_restart": false,
+      "dev_total_bins": 8257,
+      "status": "accepted"
+    },
+    {
+      "api_call": 18,
+      "operator": "M1",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "dev_total_bins": 7642,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 19,
+      "operator": "M2",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "dev_total_bins": 7642,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 20,
+      "operator": "M3",
+      "parents": [
+        17
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 21,
+      "operator": "E1",
+      "parents": [
+        0,
+        16,
+        17,
+        11
+      ],
+      "directed_restart": false,
+      "status": "invalid",
+      "error": "TypeError"
+    },
+    {
+      "api_call": 22,
+      "operator": "E2",
+      "parents": [
+        17,
+        16,
+        0,
+        11
+      ],
+      "directed_restart": false,
+      "dev_total_bins": 8261,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 23,
+      "operator": "M1",
+      "parents": [
+        16
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 24,
+      "operator": "M2",
+      "parents": [
+        17
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 25,
+      "operator": "M3",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 26,
+      "operator": "E1",
+      "parents": [
+        16,
+        17,
+        0,
+        11
+      ],
+      "directed_restart": false,
+      "status": "invalid",
+      "error": "TypeError"
+    },
+    {
+      "api_call": 27,
+      "operator": "E2",
+      "parents": [
+        0,
+        16,
+        17,
+        11
+      ],
+      "directed_restart": false,
+      "dev_total_bins": 8261,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 28,
+      "operator": "M1",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "dev_total_bins": 7642,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 29,
+      "operator": "M2",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "dev_total_bins": 7642,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 30,
+      "operator": "M3",
+      "parents": [
+        17
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 31,
+      "operator": "E1",
+      "parents": [
+        0,
+        11,
+        17,
+        16
+      ],
+      "directed_restart": false,
+      "dev_total_bins": 8116,
+      "status": "accepted"
+    },
+    {
+      "api_call": 32,
+      "operator": "E2",
+      "parents": [
+        31,
+        11,
+        17,
+        0
+      ],
+      "directed_restart": false,
+      "dev_total_bins": 8205,
+      "status": "accepted"
+    },
+    {
+      "api_call": 33,
+      "operator": "M1",
+      "parents": [
+        11
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 34,
+      "operator": "M2",
+      "parents": [
+        17
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 35,
+      "operator": "M3",
+      "parents": [
+        32
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 36,
+      "operator": "E1",
+      "parents": [
+        0,
+        31,
+        16,
+        32
+      ],
+      "directed_restart": false,
+      "dev_total_bins": 8259,
+      "status": "accepted"
+    },
+    {
+      "api_call": 37,
+      "operator": "E2",
+      "parents": [
+        31,
+        32,
+        11,
+        0
+      ],
+      "directed_restart": false,
+      "dev_total_bins": 8080,
+      "status": "accepted"
+    },
+    {
+      "api_call": 38,
+      "operator": "M1",
+      "parents": [
+        31
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 39,
+      "operator": "M2",
+      "parents": [
+        36
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 40,
+      "operator": "M3",
+      "parents": [
+        16
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 41,
+      "operator": "E1",
+      "parents": [
+        31,
+        11,
+        0,
+        16
+      ],
+      "directed_restart": false,
+      "dev_total_bins": 8247,
+      "status": "accepted"
+    },
+    {
+      "api_call": 42,
+      "operator": "E2",
+      "parents": [
+        36,
+        16,
+        31,
+        37
+      ],
+      "directed_restart": false,
+      "dev_total_bins": 8247,
+      "status": "accepted"
+    },
+    {
+      "api_call": 43,
+      "operator": "M1",
+      "parents": [
+        17
+      ],
+      "directed_restart": false,
+      "dev_total_bins": 8208,
+      "status": "accepted"
+    },
+    {
+      "api_call": 44,
+      "operator": "M2",
+      "parents": [
+        17
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 45,
+      "operator": "M3",
+      "parents": [
+        31
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 46,
+      "operator": "E1",
+      "parents": [
+        43,
+        37,
+        41,
+        31
+      ],
+      "directed_restart": false,
+      "status": "invalid",
+      "error": "TypeError"
+    },
+    {
+      "api_call": 47,
+      "operator": "E2",
+      "parents": [
+        17,
+        31,
+        16,
+        37
+      ],
+      "directed_restart": false,
+      "dev_total_bins": 8083,
+      "status": "accepted"
+    },
+    {
+      "api_call": 48,
+      "operator": "M1",
+      "parents": [
+        47
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 49,
+      "operator": "M2",
+      "parents": [
+        43
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 50,
+      "operator": "M3",
+      "parents": [
+        16
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 51,
+      "operator": "E1",
+      "parents": [
+        0,
+        32,
+        31,
+        42
+      ],
+      "directed_restart": false,
+      "dev_total_bins": 7636,
+      "status": "accepted"
+    },
+    {
+      "api_call": 52,
+      "operator": "E2",
+      "parents": [
+        16,
+        47,
+        37,
+        32
+      ],
+      "directed_restart": false,
+      "dev_total_bins": 8084,
+      "status": "accepted"
+    },
+    {
+      "api_call": 53,
+      "operator": "M1",
+      "parents": [
+        51
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 54,
+      "operator": "M2",
+      "parents": [
+        16
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 55,
+      "operator": "M3",
+      "parents": [
+        47
+      ],
+      "directed_restart": false,
+      "dev_total_bins": 8083,
+      "status": "duplicate",
+      "duplicate_kind": "behavior"
+    },
+    {
+      "api_call": 56,
+      "operator": "E1",
+      "parents": [
+        51,
+        37,
+        52,
+        47
+      ],
+      "directed_restart": false,
+      "dev_total_bins": 8007,
+      "status": "accepted"
+    },
+    {
+      "api_call": 57,
+      "operator": "E2",
+      "parents": [
+        51,
+        0,
+        52,
+        56
+      ],
+      "directed_restart": false,
+      "dev_total_bins": 7889,
+      "status": "accepted"
+    },
+    {
+      "api_call": 58,
+      "operator": "M1",
+      "parents": [
+        31
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 59,
+      "operator": "M2",
+      "parents": [
+        51
+      ],
+      "directed_restart": false,
+      "status": "duplicate",
+      "duplicate_kind": "source"
+    },
+    {
+      "api_call": 60,
+      "operator": "M3",
+      "parents": [
+        37
+      ],
+      "directed_restart": false,
+      "dev_total_bins": 8125,
+      "status": "accepted"
+    }
+  ],
+  "evolution_wall_ms": 147750.3466999624
+}

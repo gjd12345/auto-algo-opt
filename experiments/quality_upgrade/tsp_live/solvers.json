@@ -1,0 +1,139 @@
+{
+  "solvers": [
+    {
+      "solver_id": "eoh_tsp_s20261124",
+      "hook_code": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return (edge_len_norm * (1.0 + delta_norm + rank_u_norm * rank_v_norm * penalty_norm)) / (1.0 + penalty_norm + iter_frac * stag_ratio) + (rank_u_norm + rank_v_norm) * penalty_norm * stag_ratio / (1.0 + edge_len_norm + delta_norm + iter_frac)\n",
+      "hook_code_sha256": "c7e8f4e7f6728e4491da372f51a95ccd3a1d19a358532fd511c6cbfb5156e782"
+    },
+    {
+      "solver_id": "eoh_tsp_s20261125",
+      "hook_code": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return (edge_len_norm * (1.0 + delta_norm) / (1.0 + penalty_norm)) * (1.0 + rank_u_norm * rank_v_norm * stag_ratio) + (rank_u_norm + rank_v_norm) * iter_frac * (1.0 + penalty_norm) + delta_norm * (1.0 - iter_frac) * (1.0 + stag_ratio) * (rank_u_norm + rank_v_norm)\n",
+      "hook_code_sha256": "8385ffcb9ac2e2e062511de9491496d8135aa8002595d81a141320e374f6c1b3"
+    },
+    {
+      "solver_id": "eoh_tsp_s20261126",
+      "hook_code": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return (edge_len_norm * (1.0 + delta_norm) * (1.0 + rank_u_norm + rank_v_norm)) / (1.0 + penalty_norm + iter_frac + stag_ratio)\n",
+      "hook_code_sha256": "5494a072c35b91303660f9f58ac7f62a9e3207839101abd2091a45eb3f6f36b4"
+    },
+    {
+      "solver_id": "eohs_tsp_s20261124",
+      "rules": [
+        {
+          "solver_id": "eohs_tsp_s20261124_m1",
+          "hook_code": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return (edge_len_norm * (1.0 + delta_norm) + rank_u_norm * rank_v_norm * stag_ratio + iter_frac * (1.0 - stag_ratio) + penalty_norm * (rank_u_norm + rank_v_norm) * (1.0 - iter_frac)) / (1.0 + penalty_norm + iter_frac * (rank_u_norm + rank_v_norm) + stag_ratio * (edge_len_norm + delta_norm))\n",
+          "hook_code_sha256": "0b6010b998cd850e92cb6abbea66246bc99351a8a07d9a12a6335d3b9036cb77"
+        },
+        {
+          "solver_id": "eohs_tsp_s20261124_m2",
+          "hook_code": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return (edge_len_norm * (1.0 + delta_norm) * (1.0 + iter_frac * (rank_u_norm + rank_v_norm))) / (1.0 + penalty_norm * (1.0 + stag_ratio) + rank_u_norm * rank_v_norm * (1.0 - iter_frac) + iter_frac * stag_ratio)\n",
+          "hook_code_sha256": "570b475dcb0f5b48724f94bcd1298a708c04f646a5513b8afa342eb181ae3ef0"
+        },
+        {
+          "solver_id": "eohs_tsp_s20261124_m3",
+          "hook_code": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return (edge_len_norm * (1.0 + delta_norm) * (1.0 + rank_u_norm) * (1.0 + rank_v_norm) * (1.0 + iter_frac)) / ((1.0 + penalty_norm) ** 2 * (1.0 + stag_ratio))\n",
+          "hook_code_sha256": "55ceeda497e6f53cfebf421a12a14b6f30ccfdf9360f2f4b04f195cbdb9f23df"
+        }
+      ]
+    },
+    {
+      "solver_id": "eohs_tsp_s20261125",
+      "rules": [
+        {
+          "solver_id": "eohs_tsp_s20261125_m1",
+          "hook_code": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return (edge_len_norm * (1.0 + delta_norm) + 0.5 * (rank_u_norm + rank_v_norm)) / (1.0 + penalty_norm * (1.0 + stag_ratio)) + stag_ratio * (rank_u_norm * rank_v_norm) + iter_frac * (delta_norm + penalty_norm) + 0.2 * delta_norm * (rank_u_norm + rank_v_norm) - 0.1 * penalty_norm * stag_ratio\n",
+          "hook_code_sha256": "0616cf107e2bfc22725767c25132375547e7c794fa31a14b735eecdaa34140ff"
+        },
+        {
+          "solver_id": "eohs_tsp_s20261125_m2",
+          "hook_code": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return edge_len_norm * (1.0 + delta_norm) / (1.0 + penalty_norm + rank_u_norm + rank_v_norm) + stag_ratio * (rank_u_norm + rank_v_norm) + iter_frac * delta_norm + 0.1 * delta_norm * (rank_u_norm + rank_v_norm) - 0.05 * penalty_norm * stag_ratio + 0.02 * (rank_u_norm * rank_v_norm) * (1.0 - iter_frac) - 0.03 * edge_len_norm * stag_ratio\n",
+          "hook_code_sha256": "fb4a558e47e05935af8b60cec4f51669fc92819274c0dcfa642874841d6b240c"
+        },
+        {
+          "solver_id": "eohs_tsp_s20261125_m3",
+          "hook_code": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return (edge_len_norm * (1.0 + delta_norm + rank_u_norm + rank_v_norm) + delta_norm * (rank_u_norm + rank_v_norm) * (1.0 + iter_frac)) / (1.0 + penalty_norm * (1.0 + stag_ratio)) + iter_frac * (rank_u_norm * rank_v_norm + delta_norm) + stag_ratio * (rank_u_norm + rank_v_norm) * delta_norm + 0.2 * (rank_u_norm * rank_v_norm) * (1.0 - iter_frac) + 0.1 * delta_norm * penalty_norm * stag_ratio - 0.05 * edge_len_norm * stag_ratio + 0.03 * (edge_len_norm * delta_norm) / (1.0 + penalty_norm)\n",
+          "hook_code_sha256": "14d5a400aff7a8ad909f68b913aa0cfd45cf05c42ac57d409d4a5df91f3ac098"
+        }
+      ]
+    },
+    {
+      "solver_id": "eohs_tsp_s20261126",
+      "rules": [
+        {
+          "solver_id": "eohs_tsp_s20261126_m1",
+          "hook_code": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return (edge_len_norm * (1.0 + delta_norm) * (1.0 + rank_u_norm + rank_v_norm)) / (1.0 + penalty_norm + iter_frac + stag_ratio) + (edge_len_norm * delta_norm * (rank_u_norm + rank_v_norm) * (1.0 + iter_frac + stag_ratio)) / (1.0 + penalty_norm * (1.0 + iter_frac) * (1.0 + stag_ratio)) + (edge_len_norm * rank_u_norm * rank_v_norm * (1.0 + delta_norm + penalty_norm)) / (1.0 + iter_frac + stag_ratio) + (edge_len_norm * delta_norm * penalty_norm * (1.0 + rank_u_norm + rank_v_norm)) / (1.0 + iter_frac + stag_ratio)\n",
+          "hook_code_sha256": "c4a6490dba3da9dc7feec8178c8f35c7069d807a0d12501bc7f95d12b1c2993a"
+        },
+        {
+          "solver_id": "eohs_tsp_s20261126_m2",
+          "hook_code": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return (edge_len_norm * (1.0 + delta_norm) + (rank_u_norm + rank_v_norm) * (1.0 - penalty_norm)) / (1.0 + penalty_norm + iter_frac * stag_ratio)\n",
+          "hook_code_sha256": "bdc9c4073deffbc636437f78f0d5fd6456340081ed4f7cbb7653dafd7dbf802b"
+        },
+        {
+          "solver_id": "eohs_tsp_s20261126_m3",
+          "hook_code": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return (edge_len_norm * (1.0 + delta_norm) * (1.0 + rank_u_norm + rank_v_norm) * (1.0 + stag_ratio)) / (1.0 + penalty_norm + iter_frac + penalty_norm * iter_frac) + (edge_len_norm * delta_norm * (rank_u_norm + rank_v_norm) * (1.0 + iter_frac)) / (1.0 + penalty_norm * (1.0 + stag_ratio))\n",
+          "hook_code_sha256": "16fafd6c414de0b8b4c7141d3806a5be00ad0aa1109d01eb9c4e4344d660bf7a"
+        }
+      ]
+    },
+    {
+      "solver_id": "ours_bilevel_racing_tsp_s20261124",
+      "hook_code": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return (edge_len_norm * (1.0 + stag_ratio * (1.0 - iter_frac) * (rank_u_norm + rank_v_norm) * (1.0 + delta_norm * penalty_norm)) + delta_norm * (rank_u_norm + rank_v_norm) * (1.0 - stag_ratio) * (1.0 + iter_frac * penalty_norm) + delta_norm * rank_u_norm * rank_v_norm * stag_ratio * (1.0 + iter_frac) * (1.0 + penalty_norm * edge_len_norm)) / (1.0 + penalty_norm + edge_len_norm * delta_norm * (rank_u_norm + rank_v_norm) * (1.0 - stag_ratio) * (1.0 + iter_frac) + delta_norm * delta_norm * (rank_u_norm + rank_v_norm) * stag_ratio * (1.0 - iter_frac) + penalty_norm * edge_len_norm * rank_u_norm * rank_v_norm * (1.0 - stag_ratio) * (1.0 - iter_frac)) + (delta_norm * (rank_u_norm + rank_v_norm) * iter_frac * stag_ratio * (1.0 + penalty_norm * (1.0 - edge_len_norm) * (1.0 - stag_ratio))) / (1.0 + penalty_norm + edge_len_norm + delta_norm * (rank_u_norm + rank_v_norm) * (1.0 - stag_ratio) * (1.0 - iter_frac) + edge_len_norm * penalty_norm * rank_u_norm * rank_v_norm * stag_ratio * iter_frac) + (edge_len_norm * delta_norm * rank_u_norm * rank_v_norm * (1.0 - iter_frac) * (1.0 - stag_ratio) * (1.0 + penalty_norm * stag_ratio * (1.0 + delta_norm))) / (1.0 + penalty_norm + edge_len_norm * delta_norm * (rank_u_norm + rank_v_norm) * (1.0 + stag_ratio) * (1.0 + iter_frac) + delta_norm * (rank_u_norm + rank_v_norm) * iter_frac * stag_ratio * (1.0 - penalty_norm * edge_len_norm))\n",
+      "hook_code_sha256": "f41433f5aa4e2e77fce06592096d99d6aa1d31bb1884e24963c5ffcacc2fa877"
+    },
+    {
+      "solver_id": "ours_bilevel_racing_tsp_s20261125",
+      "hook_code": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return edge_len_norm / (1.0 + penalty_norm) + delta_norm * (rank_u_norm + rank_v_norm) * (1.0 - iter_frac) * (1.0 + stag_ratio) / (1.0 + penalty_norm + iter_frac) + (delta_norm * (rank_u_norm + rank_v_norm) * penalty_norm * (1.0 - iter_frac)) / ((1.0 + penalty_norm) * (1.0 + stag_ratio + delta_norm)) + (delta_norm * (rank_u_norm + rank_v_norm) * iter_frac) / ((1.0 + penalty_norm) * (1.0 + stag_ratio)) + delta_norm * penalty_norm * stag_ratio / (1.0 + rank_u_norm + rank_v_norm + iter_frac)\n",
+      "hook_code_sha256": "99aebf73a1c41f65608d3fd2648a1345dccb8a5698db5312451fea6626ee6a5a"
+    },
+    {
+      "solver_id": "ours_bilevel_racing_tsp_s20261126",
+      "hook_code": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return edge_len_norm / (1.0 + penalty_norm) + delta_norm * (rank_u_norm + rank_v_norm) * (1.0 - stag_ratio) * iter_frac / (1.0 + penalty_norm + iter_frac) - 0.15 * delta_norm * penalty_norm * (1.0 - iter_frac) / (1.0 + rank_u_norm + rank_v_norm) + 0.35 * delta_norm * (rank_u_norm * rank_v_norm) * (1.0 - iter_frac) * stag_ratio / (1.0 + penalty_norm + edge_len_norm) - 0.25 * edge_len_norm * delta_norm * (1.0 - iter_frac) * (1.0 - stag_ratio) / (1.0 + rank_u_norm + rank_v_norm + penalty_norm) + 0.4 * delta_norm * (rank_u_norm + rank_v_norm) * (1.0 - iter_frac) * (1.0 - stag_ratio) / (1.0 + penalty_norm + edge_len_norm) + 0.3 * edge_len_norm * delta_norm * penalty_norm * iter_frac * stag_ratio / (1.0 + rank_u_norm * rank_v_norm + penalty_norm) - 0.2 * (rank_u_norm + rank_v_norm) * penalty_norm * (1.0 - iter_frac) * stag_ratio / (1.0 + edge_len_norm + delta_norm)\n",
+      "hook_code_sha256": "4a3b888fb26c33362dc17a4a1232af0e9b13d58fc0e610aebafce86ff58befa4"
+    },
+    {
+      "solver_id": "ours_math_tsp_s20261124",
+      "hook_code": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return (edge_len_norm * (1.0 + 0.30 * penalty_norm * (1.0 - iter_frac)) + delta_norm * (rank_u_norm + rank_v_norm) * (1.0 - iter_frac) * (1.0 + 0.45 * stag_ratio) * (1.0 - 0.55 * penalty_norm)) / (1.0 + penalty_norm * (1.0 + 0.45 * delta_norm * (1.0 - iter_frac)) + 0.12 * (rank_u_norm + rank_v_norm) * penalty_norm * (1.0 - iter_frac) * (1.0 - 0.30 * stag_ratio))\n",
+      "hook_code_sha256": "4e66b36075011345b2a382b19a3052af2f5951e4d3ea64bccdb2ddfef6a51f96"
+    },
+    {
+      "solver_id": "ours_math_tsp_s20261125",
+      "hook_code": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return edge_len_norm / (1.0 + penalty_norm) + delta_norm * (rank_u_norm + rank_v_norm) * (1.0 + stag_ratio) * (iter_frac + 0.5) / (1.0 + penalty_norm * penalty_norm) + delta_norm * (rank_u_norm * rank_v_norm) * iter_frac / (1.0 + penalty_norm * penalty_norm * penalty_norm) - delta_norm * penalty_norm * (rank_u_norm + rank_v_norm) * stag_ratio / (1.0 + penalty_norm * penalty_norm) + delta_norm * (rank_u_norm * rank_v_norm) * stag_ratio * (1.0 - iter_frac) / (1.0 + penalty_norm)\n",
+      "hook_code_sha256": "924cc107caf06186eb86f9a15f5787ca1d41bcf46b3c4ec98a19699f4b8e2ffc"
+    },
+    {
+      "solver_id": "ours_math_tsp_s20261126",
+      "hook_code": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return edge_len_norm / (1.0 + penalty_norm) + (delta_norm * (rank_u_norm + rank_v_norm) * (1.0 + iter_frac)) / (1.0 + penalty_norm + stag_ratio) + (delta_norm * rank_u_norm * rank_v_norm * (1.0 + stag_ratio)) / (1.0 + penalty_norm + iter_frac + edge_len_norm) - (delta_norm * penalty_norm * stag_ratio) / (1.0 + rank_u_norm + rank_v_norm + iter_frac) - (edge_len_norm * stag_ratio) / (1.0 + penalty_norm + rank_u_norm + rank_v_norm + delta_norm) + (delta_norm * stag_ratio * iter_frac) / (1.0 + penalty_norm + rank_u_norm + rank_v_norm + edge_len_norm) - (delta_norm * penalty_norm * (rank_u_norm + rank_v_norm) * iter_frac) / (1.0 + stag_ratio + edge_len_norm) + (delta_norm * rank_u_norm * rank_v_norm * (1.0 - iter_frac)) / (1.0 + penalty_norm + stag_ratio + edge_len_norm) - (delta_norm * penalty_norm * rank_u_norm * rank_v_norm) / (1.0 + iter_frac + stag_ratio + edge_len_norm) + (delta_norm * iter_frac * stag_ratio) / (1.0 + penalty_norm + rank_u_norm + rank_v_norm)\n",
+      "hook_code_sha256": "b345d590ff978fd4dffe733be1dcb7a0ba9c5484e10dd1b4fa9da5651fe90fc4"
+    },
+    {
+      "solver_id": "ours_no_math_tsp_s20261124",
+      "hook_code": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return (edge_len_norm * (1.0 + rank_u_norm + rank_v_norm + delta_norm * (1.0 + stag_ratio) + iter_frac * stag_ratio * (1.0 + penalty_norm) + stag_ratio * rank_u_norm * rank_v_norm + iter_frac * delta_norm * penalty_norm + stag_ratio * penalty_norm * rank_u_norm + iter_frac * rank_u_norm * rank_v_norm * penalty_norm + delta_norm * penalty_norm * stag_ratio * iter_frac * (1.0 + rank_u_norm + rank_v_norm))) / (1.0 + penalty_norm + delta_norm + iter_frac + stag_ratio + delta_norm * penalty_norm + iter_frac * stag_ratio + stag_ratio * penalty_norm + iter_frac * rank_u_norm * rank_v_norm + delta_norm * penalty_norm * stag_ratio + iter_frac * rank_u_norm * rank_v_norm * penalty_norm)\n",
+      "hook_code_sha256": "72c6cf2ef14caf7622dc730f053717456f592722564d0dbf9d41b5395b47039c"
+    },
+    {
+      "solver_id": "ours_no_math_tsp_s20261125",
+      "hook_code": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return (edge_len_norm * (1.0 + delta_norm) * (1.0 + rank_u_norm) * (1.0 + rank_v_norm)) / (1.0 + penalty_norm + iter_frac * stag_ratio)\n",
+      "hook_code_sha256": "fd750eab195abed1684b1009b984094ada68f54827a900c6d0aae80edcf65f61"
+    },
+    {
+      "solver_id": "ours_no_math_tsp_s20261126",
+      "hook_code": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return (edge_len_norm * (1.0 + 0.85 * rank_u_norm + 0.85 * rank_v_norm) + 0.555 * delta_norm) / (1.0 + penalty_norm + 0.305 * iter_frac + 0.205 * stag_ratio + 0.02 * stag_ratio * stag_ratio)\n",
+      "hook_code_sha256": "31b1e8f85d31da05703d2b3200cfe432eacb70acfd362f67a9f95baa8928e224"
+    },
+    {
+      "solver_id": "reevo_tsp_s20261124",
+      "hook_code": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return edge_len_norm / (1.0 + penalty_norm) + 0.01 * delta_norm * (rank_u_norm + rank_v_norm) * (1.0 - iter_frac) * (1.0 - stag_ratio)\n",
+      "hook_code_sha256": "a3943bf67a7bd8d1defab32b39d096b0f5170ecb7d922a47deb9ddd256a175c5"
+    },
+    {
+      "solver_id": "reevo_tsp_s20261125",
+      "hook_code": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return edge_len_norm / (1.0 + penalty_norm)\n",
+      "hook_code_sha256": "2c6841b577dceb5b922686aa4e9c6b1b20493ba1ee635032939b7d313e69eabc"
+    },
+    {
+      "solver_id": "reevo_tsp_s20261126",
+      "hook_code": "def score_penalize_edges(edge_len_norm, delta_norm, rank_u_norm, rank_v_norm, penalty_norm, iter_frac, stag_ratio):\n    return edge_len_norm / (1.0 + penalty_norm) + 0.1 * delta_norm\n",
+      "hook_code_sha256": "9bb3109f370d633b62376741a35b3d659685c5b81692ff0d278e1e10397f34dd"
+    }
+  ]
+}

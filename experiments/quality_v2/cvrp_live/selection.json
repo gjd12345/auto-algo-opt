@@ -1,0 +1,1087 @@
+{
+  "schema_version": "cvrp-v2-selection/v1",
+  "mode": "live",
+  "suite": "cvrp_v2_select_36",
+  "data_manifest_hash": "c522a795f6cc9ac6e6edff72fdc1e2767d24d477db252a97a1e3c958f24eca50",
+  "api_calls": 0,
+  "selection_iterations": 250,
+  "n_instances": 36,
+  "cells": {
+    "native_eoh_cvrp_s20261124": {
+      "winner_index": 4,
+      "candidates": [
+        {
+          "selection_total_tour": 64231.50954837559,
+          "member_iteration_budgets": [
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    dem_i = demands[i_idx]\n    dem_j = demands[j_idx]\n    load = dem_i + dem_j\n    slack = capacity - load\n    score = d0i + d0j - dij + slack * 0.001\n    return score\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 64211.07528797526,
+          "member_iteration_budgets": [
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 64177.283081335416,
+          "member_iteration_budgets": [
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    di = demands[i_idx]\n    dj = demands[j_idx]\n    load = di + dj\n    slack = capacity - load\n    base = d0i + d0j - dij\n    return base + (slack / (capacity + 1.0)) * (1.0 - dij / (d0i + d0j + 1.0)) - (di * dj) / (capacity * capacity + 1.0) + (d0i * d0j) / (capacity * capacity + 1.0) - np.abs(di - dj) / (capacity + 1.0)\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 64216.2672073726,
+          "member_iteration_budgets": [
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    di = demands[i_idx]\n    dj = demands[j_idx]\n    return d0i + d0j - dij + (capacity - di - dj) / (capacity + 1e-9)\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 64004.87603595853,
+          "member_iteration_budgets": [
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    di = demands[i_idx]\n    dj = demands[j_idx]\n    return d0i + d0j - dij + (capacity - di - dj) / (capacity + 1e-9) + (d0i + d0j) / (capacity + 1e-9) - (di + dj) / (capacity + 1e-9) + np.log1p(capacity - di - dj) - np.log1p(dij)\n"
+            ]
+          }
+        }
+      ]
+    },
+    "native_eoh_cvrp_s20261125": {
+      "winner_index": 2,
+      "candidates": [
+        {
+          "selection_total_tour": 64270.79343094637,
+          "member_iteration_budgets": [
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx] + (demands[i_idx] + demands[j_idx]) / capacity\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 64231.50954837559,
+          "member_iteration_budgets": [
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    load_i = demands[i_idx]\n    load_j = demands[j_idx]\n    excess = np.maximum(load_i + load_j - capacity, 0.0)\n    feasible = capacity - load_i - load_j\n    score = (d0i + d0j - dij) * (feasible >= 0.0) - excess * 1000.0 + feasible * 0.001\n    return score\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 64211.07528797526,
+          "member_iteration_budgets": [
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 64219.25524957941,
+          "member_iteration_budgets": [
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    load_i = demands[i_idx]\n    load_j = demands[j_idx]\n    load = load_i + load_j\n    slack = capacity - load\n    feasible = slack >= 0.0\n    savings = d0i + d0j - dij\n    radial = d0i + d0j\n    balance = np.abs(load_i - load_j)\n    fill = load / capacity\n    feasible_bonus = feasible * (savings + radial / capacity + slack * 0.01 - balance * 0.001)\n    infeasible_penalty = (1.0 - feasible) * (load - capacity) * 1000.0\n    return feasible_bonus - infeasible_penalty - fill * dij * 0.1\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 64243.38235214516,
+          "member_iteration_budgets": [
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    load_i = demands[i_idx]\n    load_j = demands[j_idx]\n    load = load_i + load_j\n    slack = capacity - load\n    feasible = slack >= 0.0\n    savings = d0i + d0j - dij\n    radial = d0i + d0j\n    fill = load / capacity\n    balance = np.abs(load_i - load_j)\n    return feasible * (savings + radial * (1.0 - fill) / capacity + slack * 0.001 - balance * 0.001) - (1.0 - feasible) * (load - capacity) * 1000.0 + (d0i + d0j) / capacity\n"
+            ]
+          }
+        }
+      ]
+    },
+    "native_eoh_cvrp_s20261126": {
+      "winner_index": 0,
+      "candidates": [
+        {
+          "selection_total_tour": 64235.123487328725,
+          "member_iteration_budgets": [
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    di = demands[i_idx]\n    dj = demands[j_idx]\n    combined = di + dj\n    slack = capacity - combined\n    savings = d0i + d0j - dij\n    feasible = (slack >= 0.0) * 1.0\n    tightness = slack / (capacity + 1.0)\n    return feasible * (savings * (1.0 + 0.0031 * tightness) + 0.00135 * slack - 0.00000052 * savings * savings - 0.000245 * combined * dij / (d0i + d0j + 1.0) - 0.00000105 * d0i * d0j) + 0.0008 * (d0i + d0j) - 0.00000085 * d0i * d0j\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 64300.9465431121,
+          "member_iteration_budgets": [
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    di = demands[i_idx]\n    dj = demands[j_idx]\n    combined = di + dj\n    slack = capacity - combined\n    feasible = (slack >= 0.0) * 1.0\n    savings = d0i + d0j - dij\n    tightness = slack / (capacity + 1.0)\n    endpoint_balance = (d0i - d0j) * (d0i - d0j) / (d0i + d0j + 1.0)\n    return feasible * (savings * (1.0 + 0.00255 * tightness) + 0.00118 * slack - 0.00000057 * savings * savings - 0.000225 * combined * dij / (d0i + d0j + 1.0)) + 0.00095 * (d0i + d0j) - 0.00000092 * d0i * d0j - 0.00000105 * combined * slack - 0.000018 * endpoint_balance\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 64299.68316248156,
+          "member_iteration_budgets": [
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    di = demands[i_idx]\n    dj = demands[j_idx]\n    combined = di + dj\n    slack = capacity - combined\n    savings = d0i + d0j - dij\n    feasible = (slack >= 0.0) * 1.0\n    return feasible * (savings * (1.0 + 0.00245 * slack / (capacity + 1.0)) + 0.00115 * slack - 0.00000058 * savings * savings - 0.000245 * combined * dij / (d0i + d0j + 1.0)) + 0.0009 * (d0i + d0j) - 0.00000095 * d0i * d0j - 0.0000011 * combined * slack\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 64291.38230702853,
+          "member_iteration_budgets": [
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    di = demands[i_idx]\n    dj = demands[j_idx]\n    combined = di + dj\n    slack = capacity - combined\n    feasible = (slack >= 0.0) * 1.0\n    savings = d0i + d0j - dij\n    return feasible * (savings * (1.0 + 0.0021 * slack / (capacity + 1.0)) + 0.0009 * slack - 0.0000005 * savings * savings - 0.00016 * combined * dij / (d0i + d0j + 1.0)) + 0.0012 * (d0i + d0j) - 0.0000010 * d0i * d0j\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 64260.36412832749,
+          "member_iteration_budgets": [
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    di = demands[i_idx]\n    dj = demands[j_idx]\n    combined = di + dj\n    slack = capacity - combined\n    savings = d0i + d0j - dij\n    feasible = (slack >= 0.0) * 1.0\n    tightness = slack / (capacity + 1.0)\n    return feasible * (savings * (1.0 + 0.0028 * tightness) + 0.00125 * slack - 0.00000055 * savings * savings - 0.000245 * combined * dij / (d0i + d0j + 1.0)) + 0.00085 * (d0i + d0j) - 0.00000095 * d0i * d0j - 0.000001 * combined * slack\n"
+            ]
+          }
+        }
+      ]
+    },
+    "native_eohs_cvrp_s20261124": {
+      "winner_index": 0,
+      "candidates": [
+        {
+          "selection_total_tour": 64185.25979064088,
+          "member_iteration_budgets": [
+            0,
+            0,
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]) * 1.0 + (capacity - demands[i_idx] - demands[j_idx]) * 0.001 + (distance_matrix[0, i_idx] + distance_matrix[0, j_idx]) * 0.0001 + (distance_matrix[i_idx, j_idx] - np.abs(distance_matrix[0, i_idx] - distance_matrix[0, j_idx])) * 0.0002 + (distance_matrix[0, i_idx] * distance_matrix[0, j_idx]) * 0.00001 + (capacity - demands[i_idx] - demands[j_idx]) * (distance_matrix[0, i_idx] + distance_matrix[0, j_idx]) * 0.000001\n",
+              "import numpy as np\nimport math\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    total_demand = demands[i_idx] + demands[j_idx]\n    slack = capacity - total_demand\n    feasible = np.maximum(slack, 0.0) / capacity\n    savings = distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n    pair_dist = distance_matrix[i_idx, j_idx]\n    balance = 1.0 - np.abs(demands[i_idx] - demands[j_idx]) / capacity\n    coverage = feasible * (savings + balance * capacity / (1.0 + pair_dist)) + (savings / (1.0 + total_demand / capacity))\n    return coverage + feasible * savings / (1.0 + pair_dist) + balance * savings / (1.0 + total_demand / capacity)\n",
+              "import numpy as np\nimport math\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    qi = demands[i_idx]\n    qj = demands[j_idx]\n    qsum = qi + qj\n    slack = capacity - qsum\n    feasible = np.maximum(slack, 0.0) / capacity\n    load_ratio = qsum / capacity\n    balance = 1.0 - np.abs(qi - qj) / capacity\n    savings = d0i + d0j - dij\n    radial = d0i + d0j\n    endpoint_penalty = np.abs(d0i - d0j) / (radial + 1.0)\n    compactness = capacity / (capacity + dij)\n    merge_gain = savings * feasible * compactness\n    load_bonus = balance * feasible * capacity / (1.0 + qsum)\n    depot_pull = (d0i + d0j) * (1.0 - feasible) / (1.0 + dij)\n    complementary = (d0i * qj + d0j * qi) / (capacity * (1.0 + dij))\n    return merge_gain + load_bonus - endpoint_penalty * feasible + depot_pull + complementary * feasible\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 64196.6244278707,
+          "member_iteration_budgets": [
+            0,
+            0,
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]) + (capacity - demands[i_idx] - demands[j_idx]) * 0.001 + (distance_matrix[0, i_idx] + distance_matrix[0, j_idx]) * 0.0001 + (distance_matrix[i_idx, j_idx] - np.abs(distance_matrix[0, i_idx] - distance_matrix[0, j_idx])) * 0.0002\n",
+              "import numpy as np\nimport math\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    total_demand = demands[i_idx] + demands[j_idx]\n    slack = capacity - total_demand\n    feasible = np.maximum(slack, 0.0) / capacity\n    savings = distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n    pair_dist = distance_matrix[i_idx, j_idx]\n    balance = 1.0 - np.abs(demands[i_idx] - demands[j_idx]) / capacity\n    coverage = feasible * (savings + balance * capacity / (1.0 + pair_dist)) + (savings / (1.0 + total_demand / capacity))\n    return coverage + feasible * savings / (1.0 + pair_dist) + balance * savings / (1.0 + total_demand / capacity)\n",
+              "import numpy as np\nimport math\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    qi = demands[i_idx]\n    qj = demands[j_idx]\n    qsum = qi + qj\n    slack = capacity - qsum\n    feasible = np.maximum(slack, 0.0) / capacity\n    load_ratio = qsum / capacity\n    balance = 1.0 - np.abs(qi - qj) / capacity\n    savings = d0i + d0j - dij\n    radial = d0i + d0j\n    endpoint_penalty = np.abs(d0i - d0j) / (radial + 1.0)\n    compactness = capacity / (capacity + dij)\n    merge_gain = savings * feasible * compactness\n    load_bonus = balance * feasible * capacity / (1.0 + qsum)\n    depot_pull = (d0i + d0j) * (1.0 - feasible) / (1.0 + dij)\n    complementary = (d0i * qj + d0j * qi) / (capacity * (1.0 + dij))\n    return merge_gain + load_bonus - endpoint_penalty * feasible + depot_pull + complementary * feasible\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 64213.23583901628,
+          "member_iteration_budgets": [
+            0,
+            0,
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]) + (capacity - demands[i_idx] - demands[j_idx]) * 0.001 + (distance_matrix[0, i_idx] + distance_matrix[0, j_idx]) * 0.0001\n",
+              "import numpy as np\nimport math\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    total_demand = demands[i_idx] + demands[j_idx]\n    slack = capacity - total_demand\n    feasible = np.maximum(slack, 0.0) / capacity\n    savings = distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n    pair_dist = distance_matrix[i_idx, j_idx]\n    balance = 1.0 - np.abs(demands[i_idx] - demands[j_idx]) / capacity\n    coverage = feasible * (savings + balance * capacity / (1.0 + pair_dist)) + (savings / (1.0 + total_demand / capacity))\n    return coverage + feasible * savings / (1.0 + pair_dist) + balance * savings / (1.0 + total_demand / capacity)\n",
+              "import numpy as np\nimport math\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    qi = demands[i_idx]\n    qj = demands[j_idx]\n    qsum = qi + qj\n    slack = capacity - qsum\n    feasible = np.maximum(slack, 0.0) / capacity\n    load_ratio = qsum / capacity\n    balance = 1.0 - np.abs(qi - qj) / capacity\n    savings = d0i + d0j - dij\n    radial = d0i + d0j\n    endpoint_penalty = np.abs(d0i - d0j) / (radial + 1.0)\n    compactness = capacity / (capacity + dij)\n    merge_gain = savings * feasible * compactness\n    load_bonus = balance * feasible * capacity / (1.0 + qsum)\n    depot_pull = (d0i + d0j) * (1.0 - feasible) / (1.0 + dij)\n    complementary = (d0i * qj + d0j * qi) / (capacity * (1.0 + dij))\n    return merge_gain + load_bonus - endpoint_penalty * feasible + depot_pull + complementary * feasible\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 64199.678895867524,
+          "member_iteration_budgets": [
+            0,
+            0,
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return (\n        (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx])\n        + (capacity - demands[i_idx] - demands[j_idx]) * 0.001\n        + (distance_matrix[0, i_idx] + distance_matrix[0, j_idx]) * 0.0001\n        + (distance_matrix[i_idx, j_idx] - np.abs(distance_matrix[0, i_idx] - distance_matrix[0, j_idx])) * 0.0002\n        + np.minimum(demands[i_idx], demands[j_idx]) * 0.0003\n        + np.maximum(0.0, capacity - demands[i_idx] - demands[j_idx]) * 0.0004\n        + (distance_matrix[0, i_idx] * distance_matrix[0, j_idx]) * 0.0000001\n    )\n",
+              "import numpy as np\nimport math\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    total_demand = demands[i_idx] + demands[j_idx]\n    slack = capacity - total_demand\n    feasible = np.maximum(slack, 0.0) / capacity\n    savings = distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n    pair_dist = distance_matrix[i_idx, j_idx]\n    balance = 1.0 - np.abs(demands[i_idx] - demands[j_idx]) / capacity\n    coverage = feasible * (savings + balance * capacity / (1.0 + pair_dist)) + (savings / (1.0 + total_demand / capacity))\n    return coverage + feasible * savings / (1.0 + pair_dist) + balance * savings / (1.0 + total_demand / capacity)\n",
+              "import numpy as np\nimport math\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    qi = demands[i_idx]\n    qj = demands[j_idx]\n    qsum = qi + qj\n    slack = capacity - qsum\n    feasible = np.maximum(slack, 0.0) / capacity\n    load_ratio = qsum / capacity\n    balance = 1.0 - np.abs(qi - qj) / capacity\n    savings = d0i + d0j - dij\n    radial = d0i + d0j\n    endpoint_penalty = np.abs(d0i - d0j) / (radial + 1.0)\n    compactness = capacity / (capacity + dij)\n    merge_gain = savings * feasible * compactness\n    load_bonus = balance * feasible * capacity / (1.0 + qsum)\n    depot_pull = (d0i + d0j) * (1.0 - feasible) / (1.0 + dij)\n    complementary = (d0i * qj + d0j * qi) / (capacity * (1.0 + dij))\n    return merge_gain + load_bonus - endpoint_penalty * feasible + depot_pull + complementary * feasible\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 64192.80157861595,
+          "member_iteration_budgets": [
+            0,
+            0,
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n",
+              "import numpy as np\nimport math\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    total_demand = demands[i_idx] + demands[j_idx]\n    slack = capacity - total_demand\n    feasible = np.maximum(slack, 0.0) / capacity\n    savings = distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n    pair_dist = distance_matrix[i_idx, j_idx]\n    balance = 1.0 - np.abs(demands[i_idx] - demands[j_idx]) / capacity\n    coverage = feasible * (savings + balance * capacity / (1.0 + pair_dist)) + (savings / (1.0 + total_demand / capacity))\n    return coverage + feasible * savings / (1.0 + pair_dist) + balance * savings / (1.0 + total_demand / capacity)\n",
+              "import numpy as np\nimport math\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    qi = demands[i_idx]\n    qj = demands[j_idx]\n    qsum = qi + qj\n    slack = capacity - qsum\n    feasible = np.maximum(slack, 0.0) / capacity\n    load_ratio = qsum / capacity\n    balance = 1.0 - np.abs(qi - qj) / capacity\n    savings = d0i + d0j - dij\n    radial = d0i + d0j\n    endpoint_penalty = np.abs(d0i - d0j) / (radial + 1.0)\n    compactness = capacity / (capacity + dij)\n    merge_gain = savings * feasible * compactness\n    load_bonus = balance * feasible * capacity / (1.0 + qsum)\n    depot_pull = (d0i + d0j) * (1.0 - feasible) / (1.0 + dij)\n    complementary = (d0i * qj + d0j * qi) / (capacity * (1.0 + dij))\n    return merge_gain + load_bonus - endpoint_penalty * feasible + depot_pull + complementary * feasible\n"
+            ]
+          }
+        }
+      ]
+    },
+    "native_eohs_cvrp_s20261125": {
+      "winner_index": 3,
+      "candidates": [
+        {
+          "selection_total_tour": 63608.578051293174,
+          "member_iteration_budgets": [
+            0,
+            0,
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return (\n        distance_matrix[0, i_idx]\n        + distance_matrix[0, j_idx]\n        - distance_matrix[i_idx, j_idx]\n        + (demands[i_idx] + demands[j_idx]) / capacity\n        - np.abs(demands[i_idx] - demands[j_idx]) / capacity\n        + np.minimum(demands[i_idx], demands[j_idx]) / capacity\n    )\n",
+              "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx] + demands[i_idx] * demands[j_idx] / capacity - distance_matrix[i_idx, j_idx] * (demands[i_idx] + demands[j_idx]) / capacity\n",
+              "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return (\n        distance_matrix[0, i_idx]\n        + distance_matrix[0, j_idx]\n        - distance_matrix[i_idx, j_idx]\n        + (demands[i_idx] + demands[j_idx]) / capacity\n        - np.abs(demands[i_idx] - demands[j_idx]) / capacity\n        + np.minimum(demands[i_idx], demands[j_idx]) / capacity\n        + np.maximum(0, capacity - (demands[i_idx] + demands[j_idx])) / capacity\n        - np.abs(distance_matrix[0, i_idx] - distance_matrix[0, j_idx]) / (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] + 1)\n        + np.minimum(distance_matrix[0, i_idx], distance_matrix[0, j_idx]) / (distance_matrix[i_idx, j_idx] + 1)\n        + (demands[i_idx] * demands[j_idx]) / (capacity * capacity)\n        - (distance_matrix[i_idx, j_idx] * (demands[i_idx] + demands[j_idx])) / (capacity * (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] + 1))\n        + np.minimum(distance_matrix[i_idx, j_idx], capacity - (demands[i_idx] + demands[j_idx])) / (capacity + 1)\n        + np.minimum(demands[i_idx], demands[j_idx]) / (distance_matrix[i_idx, j_idx] + 1)\n        - np.abs(demands[i_idx] - demands[j_idx]) / (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] + 1)\n        - np.maximum(demands[i_idx], demands[j_idx]) / (distance_matrix[i_idx, j_idx] + 1)\n        + np.minimum(distance_matrix[0, i_idx], distance_matrix[0, j_idx]) / (capacity + distance_matrix[i_idx, j_idx] + 1)\n        - np.abs(distance_matrix[0, i_idx] - distance_matrix[0, j_idx]) / (capacity + distance_matrix[i_idx, j_idx] + 1)\n    )\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 63656.57661699505,
+          "member_iteration_budgets": [
+            0,
+            0,
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    di = demands[i_idx]\n    dj = demands[j_idx]\n    cap = capacity\n    sum_d = di + dj\n    diff_d = np.abs(di - dj)\n    min_d = np.minimum(di, dj)\n    max_d = np.maximum(di, dj)\n    ratio_sum = sum_d / cap\n    ratio_diff = diff_d / cap\n    ratio_min = min_d / cap\n    ratio_max = max_d / cap\n    feasible = (sum_d <= cap)\n    endpoint_gain = d0i + d0j - dij\n    merge_balance = ratio_min - ratio_diff\n    load_penalty = ratio_sum * ratio_sum\n    capacity_bonus = feasible * (1.0 - ratio_max)\n    return endpoint_gain + 0.35 * merge_balance + 0.20 * capacity_bonus - 0.15 * load_penalty\n",
+              "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return (\n        distance_matrix[0, i_idx]\n        + distance_matrix[0, j_idx]\n        - distance_matrix[i_idx, j_idx]\n        + (demands[i_idx] + demands[j_idx]) / capacity\n        - np.abs(demands[i_idx] - demands[j_idx]) / capacity\n        + np.minimum(demands[i_idx], demands[j_idx]) / capacity\n        + (capacity - (demands[i_idx] + demands[j_idx])) / capacity\n        - np.abs((capacity - demands[i_idx]) - demands[j_idx]) / capacity\n        - np.abs((capacity - demands[j_idx]) - demands[i_idx]) / capacity\n    )\n",
+              "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return (\n        distance_matrix[0, i_idx]\n        + distance_matrix[0, j_idx]\n        - distance_matrix[i_idx, j_idx]\n        + (demands[i_idx] + demands[j_idx]) / capacity\n        - np.abs(demands[i_idx] - demands[j_idx]) / capacity\n        + np.minimum(demands[i_idx], demands[j_idx]) / capacity\n        + np.maximum(0, capacity - (demands[i_idx] + demands[j_idx])) / capacity\n        - np.abs(distance_matrix[0, i_idx] - distance_matrix[0, j_idx]) / (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] + 1)\n        + np.minimum(distance_matrix[0, i_idx], distance_matrix[0, j_idx]) / (distance_matrix[i_idx, j_idx] + 1)\n        + (demands[i_idx] * demands[j_idx]) / (capacity * capacity)\n        - (distance_matrix[i_idx, j_idx] * (demands[i_idx] + demands[j_idx])) / (capacity * (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] + 1))\n        + np.minimum(distance_matrix[i_idx, j_idx], capacity - (demands[i_idx] + demands[j_idx])) / (capacity + 1)\n        + np.minimum(demands[i_idx], demands[j_idx]) / (distance_matrix[i_idx, j_idx] + 1)\n        - np.abs(demands[i_idx] - demands[j_idx]) / (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] + 1)\n        - np.maximum(demands[i_idx], demands[j_idx]) / (distance_matrix[i_idx, j_idx] + 1)\n        + np.minimum(distance_matrix[0, i_idx], distance_matrix[0, j_idx]) / (capacity + distance_matrix[i_idx, j_idx] + 1)\n        - np.abs(distance_matrix[0, i_idx] - distance_matrix[0, j_idx]) / (capacity + distance_matrix[i_idx, j_idx] + 1)\n    )\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 63654.69959406064,
+          "member_iteration_budgets": [
+            0,
+            0,
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return (\n        distance_matrix[0, i_idx]\n        + distance_matrix[0, j_idx]\n        - distance_matrix[i_idx, j_idx]\n        + (demands[i_idx] + demands[j_idx]) / capacity\n        - np.abs(demands[i_idx] - demands[j_idx]) / capacity\n        + np.minimum(demands[i_idx], demands[j_idx]) / capacity\n    )\n",
+              "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    di = demands[i_idx]\n    dj = demands[j_idx]\n    cap = capacity\n    sum_d = di + dj\n    diff_d = np.abs(di - dj)\n    min_d = np.minimum(di, dj)\n    max_d = np.maximum(di, dj)\n    ratio_sum = sum_d / cap\n    ratio_diff = diff_d / cap\n    ratio_min = min_d / cap\n    ratio_max = max_d / cap\n    feasible = (sum_d <= cap)\n    endpoint_gain = d0i + d0j - dij\n    merge_balance = ratio_min - ratio_diff\n    load_penalty = ratio_sum * ratio_sum\n    capacity_bonus = feasible * (1.0 - ratio_max)\n    return endpoint_gain + 0.35 * merge_balance + 0.20 * capacity_bonus - 0.15 * load_penalty\n",
+              "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return (\n        distance_matrix[0, i_idx]\n        + distance_matrix[0, j_idx]\n        - distance_matrix[i_idx, j_idx]\n        + (demands[i_idx] + demands[j_idx]) / capacity\n        - np.abs(demands[i_idx] - demands[j_idx]) / capacity\n        + np.minimum(demands[i_idx], demands[j_idx]) / capacity\n        + np.maximum(0, capacity - (demands[i_idx] + demands[j_idx])) / capacity\n        - np.abs(distance_matrix[0, i_idx] - distance_matrix[0, j_idx]) / (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] + 1)\n        + np.minimum(distance_matrix[0, i_idx], distance_matrix[0, j_idx]) / (distance_matrix[i_idx, j_idx] + 1)\n        + (demands[i_idx] * demands[j_idx]) / (capacity * capacity)\n        - (distance_matrix[i_idx, j_idx] * (demands[i_idx] + demands[j_idx])) / (capacity * (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] + 1))\n        + np.minimum(distance_matrix[i_idx, j_idx], capacity - (demands[i_idx] + demands[j_idx])) / (capacity + 1)\n        + np.minimum(demands[i_idx], demands[j_idx]) / (distance_matrix[i_idx, j_idx] + 1)\n        - np.abs(demands[i_idx] - demands[j_idx]) / (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] + 1)\n        - np.maximum(demands[i_idx], demands[j_idx]) / (distance_matrix[i_idx, j_idx] + 1)\n        + np.minimum(distance_matrix[0, i_idx], distance_matrix[0, j_idx]) / (capacity + distance_matrix[i_idx, j_idx] + 1)\n        - np.abs(distance_matrix[0, i_idx] - distance_matrix[0, j_idx]) / (capacity + distance_matrix[i_idx, j_idx] + 1)\n    )\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 63591.42007874341,
+          "member_iteration_budgets": [
+            0,
+            0,
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    di = demands[i_idx]\n    dj = demands[j_idx]\n    cap = capacity\n    sum_d = di + dj\n    diff_d = np.abs(di - dj)\n    min_d = np.minimum(di, dj)\n    max_d = np.maximum(di, dj)\n    ratio_sum = sum_d / cap\n    ratio_diff = diff_d / cap\n    ratio_min = min_d / cap\n    ratio_max = max_d / cap\n    feasible = (sum_d <= cap)\n    endpoint_gain = d0i + d0j - dij\n    merge_balance = ratio_min - ratio_diff\n    load_penalty = ratio_sum * ratio_sum\n    capacity_bonus = feasible * (1.0 - ratio_max)\n    return endpoint_gain + 0.35 * merge_balance + 0.20 * capacity_bonus - 0.15 * load_penalty\n",
+              "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx] + demands[i_idx] * demands[j_idx] / capacity - distance_matrix[i_idx, j_idx] * (demands[i_idx] + demands[j_idx]) / capacity\n",
+              "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return (\n        distance_matrix[0, i_idx]\n        + distance_matrix[0, j_idx]\n        - distance_matrix[i_idx, j_idx]\n        + (demands[i_idx] + demands[j_idx]) / capacity\n        - np.abs(demands[i_idx] - demands[j_idx]) / capacity\n        + np.minimum(demands[i_idx], demands[j_idx]) / capacity\n        + np.maximum(0, capacity - (demands[i_idx] + demands[j_idx])) / capacity\n        - np.abs(distance_matrix[0, i_idx] - distance_matrix[0, j_idx]) / (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] + 1)\n        + np.minimum(distance_matrix[0, i_idx], distance_matrix[0, j_idx]) / (distance_matrix[i_idx, j_idx] + 1)\n        + (demands[i_idx] * demands[j_idx]) / (capacity * capacity)\n        - (distance_matrix[i_idx, j_idx] * (demands[i_idx] + demands[j_idx])) / (capacity * (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] + 1))\n        + np.minimum(distance_matrix[i_idx, j_idx], capacity - (demands[i_idx] + demands[j_idx])) / (capacity + 1)\n        + np.minimum(demands[i_idx], demands[j_idx]) / (distance_matrix[i_idx, j_idx] + 1)\n        - np.abs(demands[i_idx] - demands[j_idx]) / (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] + 1)\n        - np.maximum(demands[i_idx], demands[j_idx]) / (distance_matrix[i_idx, j_idx] + 1)\n        + np.minimum(distance_matrix[0, i_idx], distance_matrix[0, j_idx]) / (capacity + distance_matrix[i_idx, j_idx] + 1)\n        - np.abs(distance_matrix[0, i_idx] - distance_matrix[0, j_idx]) / (capacity + distance_matrix[i_idx, j_idx] + 1)\n    )\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 63619.77352200588,
+          "member_iteration_budgets": [
+            0,
+            0,
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return (\n        distance_matrix[0, i_idx]\n        + distance_matrix[0, j_idx]\n        - distance_matrix[i_idx, j_idx]\n        + (demands[i_idx] + demands[j_idx]) / capacity\n        - np.abs(demands[i_idx] - demands[j_idx]) / capacity\n        + np.minimum(demands[i_idx], demands[j_idx]) / capacity\n        + (capacity - (demands[i_idx] + demands[j_idx])) / capacity\n        - np.abs((capacity - demands[i_idx]) - demands[j_idx]) / capacity\n        - np.abs((capacity - demands[j_idx]) - demands[i_idx]) / capacity\n    )\n",
+              "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx] + demands[i_idx] * demands[j_idx] / capacity - distance_matrix[i_idx, j_idx] * (demands[i_idx] + demands[j_idx]) / capacity\n",
+              "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return (\n        distance_matrix[0, i_idx]\n        + distance_matrix[0, j_idx]\n        - distance_matrix[i_idx, j_idx]\n        + (demands[i_idx] + demands[j_idx]) / capacity\n        - np.abs(demands[i_idx] - demands[j_idx]) / capacity\n        + np.minimum(demands[i_idx], demands[j_idx]) / capacity\n        + np.maximum(0, capacity - (demands[i_idx] + demands[j_idx])) / capacity\n        - np.abs(distance_matrix[0, i_idx] - distance_matrix[0, j_idx]) / (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] + 1)\n        + np.minimum(distance_matrix[0, i_idx], distance_matrix[0, j_idx]) / (distance_matrix[i_idx, j_idx] + 1)\n        + (demands[i_idx] * demands[j_idx]) / (capacity * capacity)\n        - (distance_matrix[i_idx, j_idx] * (demands[i_idx] + demands[j_idx])) / (capacity * (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] + 1))\n        + np.minimum(distance_matrix[i_idx, j_idx], capacity - (demands[i_idx] + demands[j_idx])) / (capacity + 1)\n        + np.minimum(demands[i_idx], demands[j_idx]) / (distance_matrix[i_idx, j_idx] + 1)\n        - np.abs(demands[i_idx] - demands[j_idx]) / (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] + 1)\n        - np.maximum(demands[i_idx], demands[j_idx]) / (distance_matrix[i_idx, j_idx] + 1)\n        + np.minimum(distance_matrix[0, i_idx], distance_matrix[0, j_idx]) / (capacity + distance_matrix[i_idx, j_idx] + 1)\n        - np.abs(distance_matrix[0, i_idx] - distance_matrix[0, j_idx]) / (capacity + distance_matrix[i_idx, j_idx] + 1)\n    )\n"
+            ]
+          }
+        }
+      ]
+    },
+    "native_eohs_cvrp_s20261126": {
+      "winner_index": 1,
+      "candidates": [
+        {
+          "selection_total_tour": 63854.612418797624,
+          "member_iteration_budgets": [
+            0,
+            0,
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n",
+              "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    cap_left = capacity - demands[i_idx] - demands[j_idx]\n    base = d0i + d0j - dij\n    return (\n        base\n        + (cap_left / capacity) * base * 0.35\n        + (cap_left / capacity) * d0i * 0.18\n        + (cap_left / capacity) * d0j * 0.12\n        + (d0i + d0j) * 0.07\n        - dij * 0.11\n        + (d0i * d0j) / (1.0 + dij) * 0.04\n        + (d0i + d0j) / (1.0 + dij) * 0.06\n        + (cap_left / capacity) * 0.15\n    )\n",
+              "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    qi = demands[i_idx]\n    qj = demands[j_idx]\n    slack = capacity - qi - qj\n    lr = slack / capacity\n    saving = d0i + d0j - dij\n    rule1 = saving * 1.28 + lr * (d0i + d0j) * 0.42 + lr * saving * 0.38\n    rule2 = (d0i * d0j) / (1.0 + dij) * 0.12 + (d0i + d0j) / (1.0 + dij) * 0.10 - dij * 0.19\n    rule3 = np.minimum(d0i, d0j) * 0.16 + np.maximum(d0i, d0j) * 0.06 - np.abs(d0i - d0j) * 0.07\n    return rule1 + rule2 + rule3 + lr * 0.34 + (qi + qj) / capacity * saving * 0.17\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 63852.7034600529,
+          "member_iteration_budgets": [
+            0,
+            0,
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "import numpy as np\nimport math\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    di = demands[i_idx]\n    dj = demands[j_idx]\n    cap = capacity\n    rem = cap - di - dj\n    return (d0i + d0j - dij) * (1.0 + 0.25 * (rem >= 0.0)) + 0.05 * np.maximum(0.0, dij - d0i) + 0.05 * np.maximum(0.0, dij - d0j)\n",
+              "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    cap_left = capacity - demands[i_idx] - demands[j_idx]\n    base = d0i + d0j - dij\n    return (\n        base\n        + (cap_left / capacity) * base * 0.35\n        + (cap_left / capacity) * d0i * 0.18\n        + (cap_left / capacity) * d0j * 0.12\n        + (d0i + d0j) * 0.07\n        - dij * 0.11\n        + (d0i * d0j) / (1.0 + dij) * 0.04\n        + (d0i + d0j) / (1.0 + dij) * 0.06\n        + (cap_left / capacity) * 0.15\n    )\n",
+              "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    qi = demands[i_idx]\n    qj = demands[j_idx]\n    slack = capacity - qi - qj\n    lr = slack / capacity\n    saving = d0i + d0j - dij\n    rule1 = saving * 1.28 + lr * (d0i + d0j) * 0.42 + lr * saving * 0.38\n    rule2 = (d0i * d0j) / (1.0 + dij) * 0.12 + (d0i + d0j) / (1.0 + dij) * 0.10 - dij * 0.19\n    rule3 = np.minimum(d0i, d0j) * 0.16 + np.maximum(d0i, d0j) * 0.06 - np.abs(d0i - d0j) * 0.07\n    return rule1 + rule2 + rule3 + lr * 0.34 + (qi + qj) / capacity * saving * 0.17\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 63911.343698879995,
+          "member_iteration_budgets": [
+            0,
+            0,
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n",
+              "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]) + (capacity - demands[i_idx] - demands[j_idx]) / capacity * distance_matrix[0, i_idx] * 0.3 + (distance_matrix[0, i_idx] + distance_matrix[0, j_idx]) * 0.1 - distance_matrix[i_idx, j_idx] * 0.15\n",
+              "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    cap_left = capacity - demands[i_idx] - demands[j_idx]\n    base = d0i + d0j - dij\n    return (\n        base\n        + (cap_left / capacity) * base * 0.35\n        + (cap_left / capacity) * d0i * 0.18\n        + (cap_left / capacity) * d0j * 0.12\n        + (d0i + d0j) * 0.07\n        - dij * 0.11\n        + (d0i * d0j) / (1.0 + dij) * 0.04\n        + (d0i + d0j) / (1.0 + dij) * 0.06\n        + (cap_left / capacity) * 0.15\n    )\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 63903.91629504485,
+          "member_iteration_budgets": [
+            0,
+            0,
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "import numpy as np\nimport math\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    di = demands[i_idx]\n    dj = demands[j_idx]\n    cap = capacity\n    rem = cap - di - dj\n    return (d0i + d0j - dij) * (1.0 + 0.25 * (rem >= 0.0)) + 0.05 * np.maximum(0.0, dij - d0i) + 0.05 * np.maximum(0.0, dij - d0j)\n",
+              "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]) + (capacity - demands[i_idx] - demands[j_idx]) / capacity * distance_matrix[0, i_idx] * 0.3 + (distance_matrix[0, i_idx] + distance_matrix[0, j_idx]) * 0.1 - distance_matrix[i_idx, j_idx] * 0.15\n",
+              "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    cap_left = capacity - demands[i_idx] - demands[j_idx]\n    base = d0i + d0j - dij\n    return (\n        base\n        + (cap_left / capacity) * base * 0.35\n        + (cap_left / capacity) * d0i * 0.18\n        + (cap_left / capacity) * d0j * 0.12\n        + (d0i + d0j) * 0.07\n        - dij * 0.11\n        + (d0i * d0j) / (1.0 + dij) * 0.04\n        + (d0i + d0j) / (1.0 + dij) * 0.06\n        + (cap_left / capacity) * 0.15\n    )\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 63915.25179591216,
+          "member_iteration_budgets": [
+            0,
+            0,
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n",
+              "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]) + (capacity - demands[i_idx] - demands[j_idx]) / capacity * distance_matrix[0, i_idx] * 0.3 + (distance_matrix[0, i_idx] + distance_matrix[0, j_idx]) * 0.1 - distance_matrix[i_idx, j_idx] * 0.15\n",
+              "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    d0i = distance_matrix[0, i_idx]\n    d0j = distance_matrix[0, j_idx]\n    dij = distance_matrix[i_idx, j_idx]\n    qi = demands[i_idx]\n    qj = demands[j_idx]\n    slack = capacity - qi - qj\n    lr = slack / capacity\n    saving = d0i + d0j - dij\n    rule1 = saving * 1.28 + lr * (d0i + d0j) * 0.42 + lr * saving * 0.38\n    rule2 = (d0i * d0j) / (1.0 + dij) * 0.12 + (d0i + d0j) / (1.0 + dij) * 0.10 - dij * 0.19\n    rule3 = np.minimum(d0i, d0j) * 0.16 + np.maximum(d0i, d0j) * 0.06 - np.abs(d0i - d0j) * 0.07\n    return rule1 + rule2 + rule3 + lr * 0.34 + (qi + qj) / capacity * saving * 0.17\n"
+            ]
+          }
+        }
+      ]
+    },
+    "native_reevo_cvrp_s20261124": {
+      "winner_index": 1,
+      "candidates": [
+        {
+          "selection_total_tour": 64231.50954837559,
+          "member_iteration_budgets": [
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    depot_savings = distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n    combined_demand = demands[i_idx] + demands[j_idx]\n    feasibility_margin = capacity - combined_demand\n    return depot_savings + 0.001 * feasibility_margin\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 64211.07528797526,
+          "member_iteration_budgets": [
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 64246.60881282054,
+          "member_iteration_budgets": [
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    depot_savings = distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n    load_ratio = (demands[i_idx] + demands[j_idx]) / capacity\n    feasibility_penalty = load_ratio * load_ratio\n    return depot_savings - feasibility_penalty\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 64216.2672073726,
+          "member_iteration_budgets": [
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx] - (demands[i_idx] + demands[j_idx]) / capacity\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 64473.9841884877,
+          "member_iteration_budgets": [
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx] + demands[i_idx] * demands[j_idx] / capacity\n"
+            ]
+          }
+        }
+      ]
+    },
+    "native_reevo_cvrp_s20261125": {
+      "winner_index": 0,
+      "candidates": [
+        {
+          "selection_total_tour": 64211.07528797526,
+          "member_iteration_budgets": [
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 68751.8155918115,
+          "member_iteration_budgets": [
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]) / (1.0 + np.abs(demands[i_idx] + demands[j_idx] - capacity))\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 73268.29267237616,
+          "member_iteration_budgets": [
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "import numpy as np\n\ndef score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return (distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]) / (1.0 + np.abs(demands[i_idx] + demands[j_idx] - capacity)) * (1.0 + np.minimum(demands[i_idx] + demands[j_idx], capacity) / capacity)\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 74092.09484166848,
+          "member_iteration_budgets": [
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    depot_saving = distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n    combined_demand = demands[i_idx] + demands[j_idx]\n    slack = capacity - combined_demand\n    return depot_saving / (1.0 + slack * slack)\n"
+            ]
+          }
+        }
+      ]
+    },
+    "native_reevo_cvrp_s20261126": {
+      "winner_index": 0,
+      "candidates": [
+        {
+          "selection_total_tour": 64211.07528797526,
+          "member_iteration_budgets": [
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 64216.2672073726,
+          "member_iteration_budgets": [
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    saving = distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n    load = demands[i_idx] + demands[j_idx]\n    return saving + (capacity - load) / capacity\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 66476.90368885577,
+          "member_iteration_budgets": [
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    base = distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n    load = demands[i_idx] + demands[j_idx]\n    slack = capacity - load\n    feas = (slack >= 0.0) * (1.0 + slack / capacity)\n    return base * feas\n"
+            ]
+          }
+        },
+        {
+          "selection_total_tour": 69445.13020980648,
+          "member_iteration_budgets": [
+            0
+          ],
+          "solver": {
+            "kind": "parallel_merge_static",
+            "programs": [
+              "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    saving = distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n    load = demands[i_idx] + demands[j_idx]\n    feasible = load <= capacity\n    return saving + feasible * (capacity - load)\n"
+            ]
+          }
+        }
+      ]
+    },
+    "ours_v2_bilevel_racing_cvrp_s20261124": {
+      "winner_index": 0,
+      "candidates": [
+        {
+          "selection_total_tour": 60491.95271811826,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return radial_norm * 0.0 + removal_saving_norm * 0.38 + route_detour_norm * 0.17 + route_angular_detour_norm * 0.11 + route_shell_excess * 0.07 + route_slack_norm * 0.055 + scale_m_norm * 0.04 + fleet_rho_q * 0.03 + iter_frac * 0.02 + stag_ratio * 0.02\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.7 * regret2_norm - delta_len_norm - 0.15 * marginal_detour_norm - 0.12 * radius_increase_norm + 0.1 * radial_norm - 0.08 * after_load_frac - 0.25 * overload_frac - 0.1 * is_new_route + 0.05 * fleet_slack_frac\n"
+          }
+        },
+        {
+          "selection_total_tour": 60557.10922231224,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return radial_norm * 0.0 + removal_saving_norm * 0.42 + route_detour_norm * 0.16 + route_angular_detour_norm * 0.1 + route_shell_excess * 0.06 + route_slack_norm * 0.05 + scale_m_norm * 0.04 + fleet_rho_q * 0.03 + iter_frac * 0.02 + stag_ratio * 0.02\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.7 * regret2_norm - delta_len_norm - 0.15 * marginal_detour_norm - 0.12 * radius_increase_norm + 0.1 * radial_norm - 0.08 * after_load_frac - 0.25 * overload_frac - 0.1 * is_new_route + 0.05 * fleet_slack_frac\n"
+          }
+        },
+        {
+          "selection_total_tour": 60504.168297463555,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return removal_saving_norm * 0.47 + route_detour_norm * 0.14 + route_angular_detour_norm * 0.09 + route_shell_excess * 0.05 + route_slack_norm * 0.06 + scale_m_norm * 0.04 + fleet_rho_q * 0.03 + iter_frac * 0.02 + stag_ratio * 0.02 + radial_norm * 0.0\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return regret2_norm * 0.72 - delta_len_norm * 1.0 - marginal_detour_norm * 0.14 - radius_increase_norm * 0.11 + radial_norm * 0.1 - after_load_frac * 0.07 - overload_frac * 0.24 - is_new_route * 0.1 + fleet_slack_frac * 0.06\n"
+          }
+        },
+        {
+          "selection_total_tour": 60506.0382186649,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return radial_norm * 0.0\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.7 * regret2_norm - delta_len_norm\n"
+          }
+        },
+        {
+          "selection_total_tour": 60550.58856185686,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return radial_norm * 0.0 + removal_saving_norm * 0.43 + route_detour_norm * 0.165 + route_angular_detour_norm * 0.105 + route_shell_excess * 0.06 + route_slack_norm * 0.05 + scale_m_norm * 0.04 + fleet_rho_q * 0.03 + iter_frac * 0.02 + stag_ratio * 0.02\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.7 * regret2_norm - delta_len_norm - 0.15 * marginal_detour_norm - 0.12 * radius_increase_norm + 0.1 * radial_norm - 0.08 * after_load_frac - 0.25 * overload_frac - 0.1 * is_new_route + 0.05 * fleet_slack_frac\n"
+          }
+        }
+      ]
+    },
+    "ours_v2_bilevel_racing_cvrp_s20261125": {
+      "winner_index": 1,
+      "candidates": [
+        {
+          "selection_total_tour": 60593.96198645412,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return radial_norm * 0.0\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.7 * regret2_norm - delta_len_norm\n"
+          }
+        },
+        {
+          "selection_total_tour": 60497.70615403846,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return radial_norm * 0.0 + removal_saving_norm * 0.62 + route_detour_norm * 0.18 + route_angular_detour_norm * 0.12 + route_shell_excess * 0.08 + route_slack_norm * 0.05 + scale_m_norm * 0.04 + fleet_rho_q * 0.03 + iter_frac * 0.02 + stag_ratio * 0.01\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.7 * regret2_norm - delta_len_norm + 0.22 * marginal_detour_norm + 0.16 * radius_increase_norm + 0.11 * radial_norm + 0.09 * after_load_frac - 0.14 * overload_frac + 0.06 * is_new_route + 0.05 * fleet_slack_frac\n"
+          }
+        }
+      ]
+    },
+    "ours_v2_bilevel_racing_cvrp_s20261126": {
+      "winner_index": 4,
+      "candidates": [
+        {
+          "selection_total_tour": 60498.418102493524,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return 0.183125 * radial_norm + 0.221875 * removal_saving_norm + 0.140625 * route_detour_norm + 0.1203125 * route_angular_detour_norm + 0.0996875 * route_shell_excess + 0.0796875 * route_slack_norm + 0.0596875 * scale_m_norm + 0.04 * fleet_rho_q + 0.0289375 * iter_frac - 0.0310625 * stag_ratio\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.343125 * regret2_norm - 0.30125 * delta_len_norm - 0.120625 * marginal_detour_norm - 0.0803125 * radius_increase_norm + 0.0603125 * radial_norm - 0.0503125 * after_load_frac - 0.100625 * overload_frac + 0.0703125 * is_new_route + 0.0403125 * fleet_slack_frac\n"
+          }
+        },
+        {
+          "selection_total_tour": 60585.22760587434,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return 0.2115625 * radial_norm + 0.2390625 * removal_saving_norm + 0.1463125 * route_detour_norm + 0.12265625 * route_angular_detour_norm + 0.09884375 * route_shell_excess + 0.07884375 * route_slack_norm + 0.05884375 * scale_m_norm + 0.04 * fleet_rho_q + 0.02846875 * iter_frac - 0.03203125 * stag_ratio\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.3540625 * regret2_norm - 0.308125 * delta_len_norm - 0.1233125 * marginal_detour_norm - 0.08165625 * radius_increase_norm + 0.06165625 * radial_norm - 0.05165625 * after_load_frac - 0.1038125 * overload_frac + 0.07165625 * is_new_route + 0.04165625 * fleet_slack_frac\n"
+          }
+        },
+        {
+          "selection_total_tour": 60583.433273425435,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return 0.18 * radial_norm + 0.22 * removal_saving_norm + 0.14 * route_detour_norm + 0.12 * route_angular_detour_norm + 0.1 * route_shell_excess + 0.08 * route_slack_norm + 0.06 * scale_m_norm + 0.04 * fleet_rho_q + 0.03 * iter_frac - 0.03 * stag_ratio\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.34 * regret2_norm - 0.3 * delta_len_norm - 0.12 * marginal_detour_norm - 0.08 * radius_increase_norm + 0.06 * radial_norm - 0.05 * after_load_frac - 0.1 * overload_frac + 0.07 * is_new_route + 0.04 * fleet_slack_frac\n"
+          }
+        },
+        {
+          "selection_total_tour": 60477.56065386726,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return 0.184140625 * radial_norm + 0.223046875 * removal_saving_norm + 0.141328125 * route_detour_norm + 0.1208984375 * route_angular_detour_norm + 0.0995703125 * route_shell_excess + 0.0795703125 * route_slack_norm + 0.0595703125 * scale_m_norm + 0.04005859375 * fleet_rho_q + 0.0289140625 * iter_frac - 0.0310859375 * stag_ratio\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.345703125 * regret2_norm - 0.3023046875 * delta_len_norm - 0.12109375 * marginal_detour_norm - 0.080546875 * radius_increase_norm + 0.060546875 * radial_norm - 0.050546875 * after_load_frac - 0.10109375 * overload_frac + 0.070546875 * is_new_route + 0.040546875 * fleet_slack_frac\n"
+          }
+        },
+        {
+          "selection_total_tour": 60473.49020655984,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return 0.0 * radial_norm + 0.23 * removal_saving_norm + 0.145 * route_detour_norm + 0.1225 * route_angular_detour_norm + 0.0975 * route_shell_excess + 0.0775 * route_slack_norm + 0.0575 * scale_m_norm + 0.04 * fleet_rho_q + 0.0275 * iter_frac - 0.0325 * stag_ratio\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.36 * regret2_norm - 0.31 * delta_len_norm - 0.125 * marginal_detour_norm - 0.0825 * radius_increase_norm + 0.0625 * radial_norm - 0.0525 * after_load_frac - 0.105 * overload_frac + 0.0725 * is_new_route + 0.0425 * fleet_slack_frac\n"
+          }
+        }
+      ]
+    },
+    "ours_v2_math_cvrp_s20261124": {
+      "winner_index": 0,
+      "candidates": [
+        {
+          "selection_total_tour": 60497.56957364813,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return radial_norm * 0.0 + removal_saving_norm * 0.512 + route_detour_norm * 0.347 + route_angular_detour_norm * 0.296 + route_shell_excess * 0.214 + route_slack_norm * 0.151 + scale_m_norm * 0.086 + fleet_rho_q * 0.131 + iter_frac * 0.061 + stag_ratio * 0.039\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.752 * regret2_norm - 1.061 * delta_len_norm + marginal_detour_norm * 0.263 + radius_increase_norm * 0.198 + radial_norm * 0.154 + after_load_frac * 0.099 - overload_frac * 0.241 + is_new_route * 0.067 + fleet_slack_frac * 0.056\n"
+          }
+        },
+        {
+          "selection_total_tour": 60563.33585356325,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return radial_norm * 0.0 + removal_saving_norm * 0.495 + route_detour_norm * 0.335 + route_angular_detour_norm * 0.285 + route_shell_excess * 0.205 + route_slack_norm * 0.145 + scale_m_norm * 0.082 + fleet_rho_q * 0.125 + iter_frac * 0.058 + stag_ratio * 0.036\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.735 * regret2_norm - 1.04 * delta_len_norm + marginal_detour_norm * 0.255 + radius_increase_norm * 0.192 + radial_norm * 0.148 + after_load_frac * 0.095 - overload_frac * 0.235 + is_new_route * 0.064 + fleet_slack_frac * 0.053\n"
+          }
+        },
+        {
+          "selection_total_tour": 60583.69268025627,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return (radial_norm * 0.0 + removal_saving_norm * 0.42 + route_detour_norm * 0.31 + route_angular_detour_norm * 0.27 + route_shell_excess * 0.19 + route_slack_norm * 0.13 + scale_m_norm * 0.07 + fleet_rho_q * 0.11 + iter_frac * 0.05 + stag_ratio * 0.03) / 1.58\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return (0.7 * regret2_norm - delta_len_norm + marginal_detour_norm * 0.24 + radius_increase_norm * 0.18 + radial_norm * 0.14 + after_load_frac * 0.09 - overload_frac * 0.22 + is_new_route * 0.06 + fleet_slack_frac * 0.05) / 1.54\n"
+          }
+        },
+        {
+          "selection_total_tour": 60505.19813233749,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return radial_norm * 0.0 + removal_saving_norm * 0.512 + route_detour_norm * 0.347 + route_angular_detour_norm * 0.296 + route_shell_excess * 0.214 + route_slack_norm * 0.151 + scale_m_norm * 0.085 + fleet_rho_q * 0.132 + iter_frac * 0.061 + stag_ratio * 0.039\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.748 * regret2_norm - 1.052 * delta_len_norm + marginal_detour_norm * 0.263 + radius_increase_norm * 0.198 + radial_norm * 0.153 + after_load_frac * 0.098 - overload_frac * 0.241 + is_new_route * 0.067 + fleet_slack_frac * 0.055\n"
+          }
+        },
+        {
+          "selection_total_tour": 60506.0382186649,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return radial_norm * 0.0\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.7 * regret2_norm - delta_len_norm\n"
+          }
+        }
+      ]
+    },
+    "ours_v2_math_cvrp_s20261125": {
+      "winner_index": 4,
+      "candidates": [
+        {
+          "selection_total_tour": 60593.96198645412,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return radial_norm * 0.0\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.7 * regret2_norm - delta_len_norm\n"
+          }
+        },
+        {
+          "selection_total_tour": 60632.084441401596,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return removal_saving_norm * (0.42 + 0.31 * fleet_rho_q + 0.18 * stag_ratio) + route_angular_detour_norm * (0.37 + 0.24 * iter_frac - 0.11 * stag_ratio) + route_detour_norm * (0.29 + 0.16 * scale_m_norm - 0.14 * iter_frac) + route_shell_excess * (0.21 + 0.19 * (1.0 - iter_frac) + 0.13 * fleet_rho_q) + route_slack_norm * (0.11 + 0.17 * scale_m_norm + 0.09 * stag_ratio) + radial_norm * (0.08 + 0.27 * iter_frac + 0.22 * stag_ratio) + scale_m_norm * (0.06 + 0.04 * fleet_rho_q)\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.64 * regret2_norm + 0.28 * marginal_detour_norm + 0.19 * radial_norm + 0.14 * after_load_frac + 0.12 * fleet_slack_frac - 0.23 * delta_len_norm - 0.18 * radius_increase_norm - 0.31 * overload_frac - 0.07 * is_new_route\n"
+          }
+        },
+        {
+          "selection_total_tour": 60711.746397897994,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return radial_norm * (0.55 * iter_frac + 0.35 * stag_ratio) + removal_saving_norm * (0.65 + 0.25 * fleet_rho_q) + route_detour_norm * (0.45 - 0.2 * iter_frac) + route_angular_detour_norm * (0.35 + 0.15 * stag_ratio) + route_shell_excess * (0.25 + 0.2 * (1.0 - iter_frac)) + route_slack_norm * (0.15 + 0.1 * scale_m_norm) + scale_m_norm * 0.05 + fleet_rho_q * 0.1\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.7 * regret2_norm - delta_len_norm + 0.25 * radial_norm + 0.15 * marginal_detour_norm - 0.2 * radius_increase_norm - 0.3 * overload_frac + 0.12 * after_load_frac + 0.08 * fleet_slack_frac - 0.05 * is_new_route\n"
+          }
+        },
+        {
+          "selection_total_tour": 60614.13483717585,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return radial_norm * 0.0\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.7 * regret2_norm - delta_len_norm + 0.25 * radial_norm + 0.15 * marginal_detour_norm - 0.2 * radius_increase_norm - 0.3 * overload_frac + 0.12 * after_load_frac + 0.08 * fleet_slack_frac - 0.05 * is_new_route\n"
+          }
+        },
+        {
+          "selection_total_tour": 60588.45387192851,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return 0.42 * radial_norm + 0.31 * removal_saving_norm - 0.24 * route_detour_norm - 0.18 * route_angular_detour_norm + 0.16 * route_shell_excess - 0.12 * route_slack_norm + 0.09 * scale_m_norm + 0.07 * fleet_rho_q + 0.05 * iter_frac - 0.11 * stag_ratio\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.7 * regret2_norm - delta_len_norm + 0.25 * radial_norm + 0.15 * marginal_detour_norm - 0.2 * radius_increase_norm - 0.3 * overload_frac + 0.12 * after_load_frac + 0.08 * fleet_slack_frac - 0.05 * is_new_route\n"
+          }
+        }
+      ]
+    },
+    "ours_v2_math_cvrp_s20261126": {
+      "winner_index": 2,
+      "candidates": [
+        {
+          "selection_total_tour": 60628.59428894103,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return 0.5525 * removal_saving_norm + 0.3475 * route_detour_norm + 0.2525 * route_angular_detour_norm + 0.1985 * route_shell_excess - 0.3025 * radial_norm - 0.1525 * route_slack_norm + 0.1015 * scale_m_norm + 0.0495 * fleet_rho_q - 0.0815 * iter_frac - 0.1215 * stag_ratio\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.7225 * regret2_norm - 0.8515 * delta_len_norm - 0.4485 * marginal_detour_norm - 0.3485 * radius_increase_norm - 0.2015 * radial_norm - 0.2995 * after_load_frac - 0.8975 * overload_frac - 0.2485 * is_new_route + 0.1525 * fleet_slack_frac\n"
+          }
+        },
+        {
+          "selection_total_tour": 60712.66318048399,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return 0.5375 * removal_saving_norm + 0.3525 * route_detour_norm + 0.2475 * route_angular_detour_norm + 0.1985 * route_shell_excess - 0.3025 * radial_norm - 0.1475 * route_slack_norm + 0.1015 * scale_m_norm + 0.0475 * fleet_rho_q - 0.0825 * iter_frac - 0.1225 * stag_ratio\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.7215 * regret2_norm - 0.8515 * delta_len_norm - 0.4475 * marginal_detour_norm - 0.3475 * radius_increase_norm - 0.2015 * radial_norm - 0.2975 * after_load_frac - 0.8975 * overload_frac - 0.2475 * is_new_route + 0.1525 * fleet_slack_frac\n"
+          }
+        },
+        {
+          "selection_total_tour": 60515.20930552172,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return radial_norm * 0.0\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.7 * regret2_norm - delta_len_norm\n"
+          }
+        },
+        {
+          "selection_total_tour": 60523.11178923549,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return 0.55 * removal_saving_norm + 0.35 * route_detour_norm + 0.25 * route_angular_detour_norm + 0.2 * route_shell_excess - 0.3 * radial_norm - 0.15 * route_slack_norm + 0.1 * scale_m_norm + 0.05 * fleet_rho_q - 0.08 * iter_frac - 0.12 * stag_ratio\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.72 * regret2_norm - 0.85 * delta_len_norm - 0.45 * marginal_detour_norm - 0.35 * radius_increase_norm - 0.2 * radial_norm - 0.3 * after_load_frac - 0.9 * overload_frac - 0.25 * is_new_route + 0.15 * fleet_slack_frac\n"
+          }
+        }
+      ]
+    },
+    "ours_v2_no_math_cvrp_s20261124": {
+      "winner_index": 0,
+      "candidates": [
+        {
+          "selection_total_tour": 60506.0382186649,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return radial_norm * 0.0\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.7 * regret2_norm - delta_len_norm\n"
+          }
+        },
+        {
+          "selection_total_tour": 60667.086829704094,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return radial_norm * (0.35 + 0.45 * removal_saving_norm) + route_detour_norm * (0.25 + 0.4 * route_angular_detour_norm) + route_shell_excess * (0.2 + 0.25 * route_slack_norm) + scale_m_norm * (0.15 + 0.25 * fleet_rho_q) + iter_frac * (0.1 + 0.15 * stag_ratio) + removal_saving_norm * (0.2 + 0.3 * radial_norm) + route_angular_detour_norm * (0.15 + 0.2 * route_detour_norm) + route_slack_norm * (0.1 + 0.2 * route_shell_excess) + fleet_rho_q * (0.1 + 0.2 * scale_m_norm) + stag_ratio * (0.05 + 0.1 * iter_frac)\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.85 * regret2_norm - 0.75 * delta_len_norm + 0.45 * marginal_detour_norm + 0.35 * radius_increase_norm + 0.25 * radial_norm + 0.2 * after_load_frac - 0.4 * overload_frac + 0.15 * is_new_route + 0.3 * fleet_slack_frac + regret2_norm * (0.2 * marginal_detour_norm + 0.15 * radius_increase_norm) + is_new_route * (0.1 * fleet_slack_frac - 0.05 * delta_len_norm)\n"
+          }
+        },
+        {
+          "selection_total_tour": 60606.59747132417,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return radial_norm * (0.32 + 0.42 * removal_saving_norm) + route_detour_norm * (0.23 + 0.38 * route_angular_detour_norm) + route_shell_excess * (0.18 + 0.23 * route_slack_norm) + scale_m_norm * (0.14 + 0.23 * fleet_rho_q) + iter_frac * (0.09 + 0.14 * stag_ratio) + removal_saving_norm * (0.18 + 0.28 * radial_norm) + route_angular_detour_norm * (0.14 + 0.19 * route_detour_norm) + route_slack_norm * (0.09 + 0.19 * route_shell_excess) + fleet_rho_q * (0.09 + 0.19 * scale_m_norm) + stag_ratio * (0.04 + 0.09 * iter_frac)\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.82 * regret2_norm - 0.72 * delta_len_norm + 0.43 * marginal_detour_norm + 0.33 * radius_increase_norm + 0.24 * radial_norm + 0.19 * after_load_frac - 0.38 * overload_frac + 0.14 * is_new_route + 0.29 * fleet_slack_frac + regret2_norm * (0.19 * marginal_detour_norm + 0.14 * radius_increase_norm) + is_new_route * (0.09 * fleet_slack_frac - 0.05 * delta_len_norm)\n"
+          }
+        },
+        {
+          "selection_total_tour": 60558.258419879014,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return radial_norm * (0.35 + 0.45 * removal_saving_norm) + route_detour_norm * (0.25 + 0.4 * route_angular_detour_norm) + route_shell_excess * (0.2 + 0.25 * route_slack_norm) + scale_m_norm * (0.15 + 0.25 * fleet_rho_q) + iter_frac * (0.1 + 0.15 * stag_ratio)\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.85 * regret2_norm - 0.75 * delta_len_norm + 0.45 * marginal_detour_norm + 0.35 * radius_increase_norm + 0.25 * radial_norm + 0.2 * after_load_frac - 0.4 * overload_frac + 0.15 * is_new_route + 0.3 * fleet_slack_frac\n"
+          }
+        },
+        {
+          "selection_total_tour": 60629.14869281972,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return radial_norm * (0.24 + 0.41 * removal_saving_norm) + route_detour_norm * (0.16 + 0.35 * route_angular_detour_norm) + route_shell_excess * (0.12 + 0.26 * route_slack_norm) + scale_m_norm * (0.08 + 0.23 * fleet_rho_q) + iter_frac * (0.05 + 0.13 * stag_ratio)\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.72 * regret2_norm - delta_len_norm + 0.31 * marginal_detour_norm + 0.27 * radius_increase_norm + 0.18 * radial_norm + 0.14 * after_load_frac - 0.33 * overload_frac + 0.11 * is_new_route + 0.22 * fleet_slack_frac\n"
+          }
+        }
+      ]
+    },
+    "ours_v2_no_math_cvrp_s20261125": {
+      "winner_index": 4,
+      "candidates": [
+        {
+          "selection_total_tour": 60615.77912881512,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return removal_saving_norm * 0.355 + route_detour_norm * 0.245 + route_angular_detour_norm * 0.205 + route_shell_excess * 0.1 + radial_norm * 0.095 + route_slack_norm * 0.015 + scale_m_norm * 0.0 + fleet_rho_q * 0.0 + iter_frac * 0.0 + stag_ratio * 0.0\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.61 * regret2_norm - 0.3225 * delta_len_norm - 0.2075 * marginal_detour_norm - 0.15 * radius_increase_norm - 0.1 * overload_frac + 0.05 * after_load_frac + 0.05 * fleet_slack_frac - 0.05 * radial_norm - 0.02 * is_new_route\n"
+          }
+        },
+        {
+          "selection_total_tour": 60629.93455058438,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return removal_saving_norm * 0.355 + route_detour_norm * 0.245 + route_angular_detour_norm * 0.205 + route_shell_excess * 0.1 + radial_norm * 0.095 + route_slack_norm * 0.015 + scale_m_norm * 0.0 + fleet_rho_q * 0.0 + iter_frac * 0.0 + stag_ratio * 0.0\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.59 * regret2_norm - 0.315 * delta_len_norm - 0.205 * marginal_detour_norm - 0.15 * radius_increase_norm - 0.1 * overload_frac + 0.05 * after_load_frac + 0.05 * fleet_slack_frac - 0.05 * radial_norm - 0.02 * is_new_route\n"
+          }
+        },
+        {
+          "selection_total_tour": 60639.144512548846,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return removal_saving_norm * 0.355 + route_detour_norm * 0.245 + route_angular_detour_norm * 0.205 + route_shell_excess * 0.1 + radial_norm * 0.095 + route_slack_norm * 0.015 + scale_m_norm * 0.0 + fleet_rho_q * 0.0 + iter_frac * 0.0 + stag_ratio * 0.0\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.60925 * regret2_norm - 0.3220625 * delta_len_norm - 0.2073125 * marginal_detour_norm - 0.15 * radius_increase_norm - 0.1 * overload_frac + 0.05 * after_load_frac + 0.05 * fleet_slack_frac - 0.05 * radial_norm - 0.02 * is_new_route\n"
+          }
+        },
+        {
+          "selection_total_tour": 60662.761235980426,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return removal_saving_norm * 0.355 + route_detour_norm * 0.245 + route_angular_detour_norm * 0.205 + route_shell_excess * 0.1 + radial_norm * 0.095 + route_slack_norm * 0.015 + scale_m_norm * 0.0 + fleet_rho_q * 0.0 + iter_frac * 0.0 + stag_ratio * 0.0\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.6 * regret2_norm - 0.319 * delta_len_norm - 0.206 * marginal_detour_norm - 0.15 * radius_increase_norm - 0.1 * overload_frac + 0.05 * after_load_frac + 0.05 * fleet_slack_frac - 0.05 * radial_norm - 0.02 * is_new_route\n"
+          }
+        },
+        {
+          "selection_total_tour": 60606.710279208666,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return removal_saving_norm * 0.355 + route_detour_norm * 0.245 + route_angular_detour_norm * 0.205 + route_shell_excess * 0.1 + radial_norm * 0.095 + route_slack_norm * 0.015 + scale_m_norm * 0.0 + fleet_rho_q * 0.0 + iter_frac * 0.0 + stag_ratio * 0.0\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.6085 * regret2_norm - 0.32175 * delta_len_norm - 0.207125 * marginal_detour_norm - 0.15 * radius_increase_norm - 0.1 * overload_frac + 0.05 * after_load_frac + 0.05 * fleet_slack_frac - 0.05 * radial_norm - 0.02 * is_new_route\n"
+          }
+        }
+      ]
+    },
+    "ours_v2_no_math_cvrp_s20261126": {
+      "winner_index": 2,
+      "candidates": [
+        {
+          "selection_total_tour": 60574.17200051335,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return radial_norm * (0.3518 + 0.2488 * removal_saving_norm + 0.2022 * route_detour_norm + 0.0978 * route_angular_detour_norm + 0.0832 * route_shell_excess - 0.1185 * route_slack_norm - 0.0478 * scale_m_norm + 0.1022 * fleet_rho_q + 0.0585 * iter_frac + 0.0422 * stag_ratio)\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.674 * regret2_norm - 0.8022 * delta_len_norm - 0.2385 * marginal_detour_norm - 0.1648 * radius_increase_norm + 0.1208 * radial_norm - 0.0875 * after_load_frac - 0.2908 * overload_frac - 0.1425 * is_new_route + 0.0908 * fleet_slack_frac\n"
+          }
+        },
+        {
+          "selection_total_tour": 60577.37897002854,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return radial_norm * (0.3518 + 0.2488 * removal_saving_norm + 0.2022 * route_detour_norm + 0.0978 * route_angular_detour_norm + 0.0832 * route_shell_excess - 0.1185 * route_slack_norm - 0.0478 * scale_m_norm + 0.1022 * fleet_rho_q + 0.0585 * iter_frac + 0.0422 * stag_ratio) + 0.001 * removal_saving_norm * route_detour_norm\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.674 * regret2_norm - 0.8022 * delta_len_norm - 0.2385 * marginal_detour_norm - 0.1648 * radius_increase_norm + 0.1208 * radial_norm - 0.0875 * after_load_frac - 0.2908 * overload_frac - 0.1425 * is_new_route + 0.0908 * fleet_slack_frac + 0.001 * regret2_norm * radial_norm\n"
+          }
+        },
+        {
+          "selection_total_tour": 60537.57848715044,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return radial_norm * (0.3518 + 0.2488 * removal_saving_norm + 0.2022 * route_detour_norm + 0.0978 * route_angular_detour_norm + 0.0832 * route_shell_excess - 0.1185 * route_slack_norm - 0.0478 * scale_m_norm + 0.1022 * fleet_rho_q + 0.0585 * iter_frac + 0.0422 * stag_ratio) + 0.001 * removal_saving_norm * route_detour_norm + 0.0007 * route_detour_norm * route_shell_excess + 0.0005 * fleet_rho_q * stag_ratio\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.674 * regret2_norm - 0.8022 * delta_len_norm - 0.2385 * marginal_detour_norm - 0.1648 * radius_increase_norm + 0.1208 * radial_norm - 0.0875 * after_load_frac - 0.2908 * overload_frac - 0.1425 * is_new_route + 0.0908 * fleet_slack_frac + 0.001 * regret2_norm * radial_norm + 0.0006 * fleet_slack_frac * radial_norm - 0.0004 * overload_frac * delta_len_norm\n"
+          }
+        },
+        {
+          "selection_total_tour": 60598.12463000105,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return radial_norm * (0.3515 + 0.2495 * removal_saving_norm + 0.2015 * route_detour_norm + 0.0985 * route_angular_detour_norm + 0.082 * route_shell_excess - 0.119 * route_slack_norm - 0.0485 * scale_m_norm + 0.1015 * fleet_rho_q + 0.059 * iter_frac + 0.0415 * stag_ratio)\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.676 * regret2_norm - 0.8015 * delta_len_norm - 0.239 * marginal_detour_norm - 0.1655 * radius_increase_norm + 0.1205 * radial_norm - 0.088 * after_load_frac - 0.2905 * overload_frac - 0.143 * is_new_route + 0.0905 * fleet_slack_frac\n"
+          }
+        },
+        {
+          "selection_total_tour": 60561.50364042385,
+          "member_iteration_budgets": [
+            250
+          ],
+          "solver": {
+            "kind": "single",
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return radial_norm * (0.3515 + 0.2495 * removal_saving_norm + 0.2015 * route_detour_norm + 0.0985 * route_angular_detour_norm + 0.0823 * route_shell_excess - 0.1191 * route_slack_norm - 0.0485 * scale_m_norm + 0.1016 * fleet_rho_q + 0.059 * iter_frac + 0.0416 * stag_ratio)\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.676 * regret2_norm - 0.8016 * delta_len_norm - 0.239 * marginal_detour_norm - 0.1655 * radius_increase_norm + 0.1205 * radial_norm - 0.088 * after_load_frac - 0.2905 * overload_frac - 0.143 * is_new_route + 0.0905 * fleet_slack_frac\n"
+          }
+        }
+      ]
+    }
+  }
+}

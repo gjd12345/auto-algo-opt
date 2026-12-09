@@ -1,0 +1,40 @@
+{
+  "solvers": [
+    {
+      "solver_id": "ours_v2_bilevel_racing_obp_s20261124",
+      "action_space": "open_aware",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    exact = np.exp(-80.0 * after_norm)\n    nonempty = 1.0 - exact\n    gate = surv_after - match_tight_after - match_wide_after\n    dead_zone = delta_deadzone - match_tight_after + match_wide_after\n    open_need = gate * frac_large_seen * (1.0 + std_seen)\n    new_pen = is_new_bin * (0.72 - 0.4 * open_need - 0.1 * std_seen + 0.12 * mean_seen - 0.08 * dead_zone)\n    return -after_norm + 0.38 * exact - 0.34 * nonempty * surv_after + 0.27 * match_tight_after + 0.125 * match_wide_after - 0.52 * delta_comp_pot - new_pen\n",
+      "hook_code_sha256": "a27cdef1ff84f623d9bc65899865a28bac866c4308c68757c701e58054b77796"
+    },
+    {
+      "solver_id": "ours_v2_bilevel_racing_obp_s20261125",
+      "action_space": "open_aware",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    exact_fit = 1.04 * np.exp(-85.0 * after_norm)\n    nonempty = 1.0 - np.exp(-85.0 * after_norm)\n    surv_pen = -0.86 * nonempty * surv_after\n    tight_rw = 0.145 * match_tight_after\n    wide_rw = 0.056 * match_wide_after\n    comp_cost = -0.88 * delta_comp_pot\n    dz_cost = -0.118 * delta_deadzone\n    new_pen = -0.62 * is_new_bin\n    gate_mean = np.exp(-13.6 * (mean_seen - 0.408) ** 2.0)\n    gate_std = np.exp(-21.5 * (std_seen - 0.144) ** 2.0)\n    gate_large = np.exp(-9.6 * (frac_large_seen - 0.062) ** 2.0)\n    gate_surv = np.exp(-11.8 * (surv_after - 0.562) ** 2.0)\n    new_gate = 0.3 * is_new_bin * gate_mean * gate_std * gate_large * gate_surv\n    tight_new = -0.335 * match_tight_after * is_new_bin\n    wide_new = -0.235 * match_wide_after * is_new_bin\n    return -after_norm + exact_fit + surv_pen + tight_rw + wide_rw + comp_cost + dz_cost + new_pen + new_gate + tight_new + wide_new\n",
+      "hook_code_sha256": "2557440c6653d6f79a5bbc623bb56be951bbaec587252940eb3bc57380046252"
+    },
+    {
+      "solver_id": "ours_v2_bilevel_racing_obp_s20261126",
+      "action_space": "open_aware",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -after_norm + 0.92 * np.exp(-80.0 * after_norm) - 0.78 * (1.0 - np.exp(-80.0 * after_norm)) * surv_after - 0.82 * delta_comp_pot + 0.36 * match_tight_after + 0.17 * match_wide_after - 0.19 * delta_deadzone - (0.74 * np.exp(-1.8 * frac_large_seen) + 0.25 * np.exp(-2.2 * std_seen) + 0.3 * np.exp(-1.2 * mean_seen)) * is_new_bin\n",
+      "hook_code_sha256": "84a9a345a70f9b09851076a7c2938bfcdafe0d19f4e299617eb10e9e0b60f50b"
+    },
+    {
+      "solver_id": "ours_v2_math_obp_oa_s20261124",
+      "action_space": "open_aware",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    exact = np.exp(-80.0 * after_norm)\n    nonempty = 1.0 - exact\n    dead_zone = surv_after * (1.0 - match_tight_after)\n    gate = dead_zone * (0.5 + std_seen + frac_large_seen) * (0.4 + mean_seen) * (1.0 - 0.5 * match_wide_after)\n    return -after_norm + 0.65 * exact - 0.85 * nonempty * surv_after - 0.9 * delta_comp_pot + 0.36 * match_tight_after + 0.19 * match_wide_after + is_new_bin * (-0.72 + 0.85 * gate)\n",
+      "hook_code_sha256": "c0cdf3f8682acf30b0606d1598c4251a63f7f4eaf5b0d5300db0acb2a3eca2a8"
+    },
+    {
+      "solver_id": "ours_v2_math_obp_oa_s20261125",
+      "action_space": "open_aware",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -after_norm + 0.78 * np.exp(-80.0 * after_norm) - 0.58 * (1.0 - np.exp(-80.0 * after_norm)) * surv_after - 0.55 * delta_comp_pot + 0.46 * match_tight_after + 0.26 * match_wide_after - 0.32 * delta_deadzone + 0.15 * (mean_seen - 0.4) - 0.1 * std_seen - 0.13 * frac_large_seen * (1.0 - surv_after) - is_new_bin * (0.68 + 0.42 * surv_after + 0.38 * frac_large_seen - 0.58 * match_tight_after - 0.34 * match_wide_after + 0.18 * (mean_seen - 0.4) + 0.1 * std_seen + 0.26 * delta_deadzone + 0.2 * delta_comp_pot)\n",
+      "hook_code_sha256": "78f8d5266c39736b6887042b733729701526866efcf4117d248d48e720b06d56"
+    },
+    {
+      "solver_id": "ours_v2_math_obp_oa_s20261126",
+      "action_space": "open_aware",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -after_norm + 0.62 * np.exp(-80.0 * after_norm) - 0.52 * (1.0 - np.exp(-80.0 * after_norm)) * surv_after - 0.74 * delta_comp_pot + 0.46 * match_tight_after + 0.28 * match_wide_after - is_new_bin * (0.42 + 0.3 * np.exp(-3.0 * mean_seen) + 0.24 * (1.0 - np.exp(-4.0 * std_seen)) + 0.2 * (1.0 - np.exp(-5.0 * frac_large_seen)) - 0.28 * np.exp(-4.0 * match_tight_after) - 0.18 * np.exp(-6.0 * match_wide_after) + 0.1 * (1.0 - np.exp(-3.0 * surv_after))) + 0.22 * is_new_bin * (1.0 - np.exp(-3.0 * mean_seen)) * np.exp(-4.0 * match_tight_after) * np.exp(-6.0 * match_wide_after) * (1.0 - np.exp(-4.0 * surv_after)) + 0.14 * is_new_bin * (1.0 - np.exp(-4.0 * std_seen)) * np.exp(-4.0 * match_tight_after) * np.exp(-6.0 * match_wide_after) * (1.0 - np.exp(-3.0 * frac_large_seen))\n",
+      "hook_code_sha256": "80aa5e242a9c7f5eda8e789fc2e691905ea3158a65438240ea6615dbd1ffd3bf"
+    }
+  ]
+}

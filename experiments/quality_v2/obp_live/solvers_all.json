@@ -1,0 +1,142 @@
+{
+  "solvers": [
+    {
+      "solver_id": "native_eoh_obp_s20261124",
+      "action_space": "obp_native_raw",
+      "program": "def score_bins(item_raw, rem_raw, cap_raw):\n    return -rem_raw\n",
+      "hook_code_sha256": "ddb13d0221b4a89d10f81a5a0afd7d5654b6c5ebe439e5eab4f38115236123a8"
+    },
+    {
+      "solver_id": "native_eoh_obp_s20261125",
+      "action_space": "obp_native_raw",
+      "program": "def score_bins(item_raw, rem_raw, cap_raw):\n    return -rem_raw\n",
+      "hook_code_sha256": "ddb13d0221b4a89d10f81a5a0afd7d5654b6c5ebe439e5eab4f38115236123a8"
+    },
+    {
+      "solver_id": "native_eoh_obp_s20261126",
+      "action_space": "obp_native_raw",
+      "program": "def score_bins(item_raw, rem_raw, cap_raw):\n    return np.exp(-np.sin(np.pi * rem_raw / item_raw) ** 2.0) * np.exp(-rem_raw / cap_raw) * np.exp(-(rem_raw - item_raw) ** 2.0 / (2.0 * cap_raw ** 2.0))\n",
+      "hook_code_sha256": "7b183a5c6430586e4db444fb98383202a5b95bf088cd05140e06cb3114526ee3"
+    },
+    {
+      "solver_id": "native_reevo_obp_s20261124",
+      "action_space": "obp_native_raw",
+      "program": "def score_bins(item_raw, rem_raw, cap_raw):\n    return -rem_raw\n",
+      "hook_code_sha256": "ddb13d0221b4a89d10f81a5a0afd7d5654b6c5ebe439e5eab4f38115236123a8"
+    },
+    {
+      "solver_id": "native_reevo_obp_s20261125",
+      "action_space": "obp_native_raw",
+      "program": "def score_bins(item_raw, rem_raw, cap_raw):\n    return -rem_raw\n",
+      "hook_code_sha256": "ddb13d0221b4a89d10f81a5a0afd7d5654b6c5ebe439e5eab4f38115236123a8"
+    },
+    {
+      "solver_id": "native_reevo_obp_s20261126",
+      "action_space": "obp_native_raw",
+      "program": "def score_bins(item_raw, rem_raw, cap_raw):\n    return -rem_raw\n",
+      "hook_code_sha256": "ddb13d0221b4a89d10f81a5a0afd7d5654b6c5ebe439e5eab4f38115236123a8"
+    },
+    {
+      "solver_id": "ours_v2_math_obp_af_s20261124",
+      "action_space": "anyfit",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    exact_gate = np.exp(-80.0 * after_norm)\n    nonempty_gate = 1.0 - exact_gate\n    return -after_norm + 0.7 * exact_gate - 0.155 * nonempty_gate * surv_after - 0.58 * delta_comp_pot + 1.6 * match_tight_after + 0.72 * match_wide_after - 0.065 * delta_deadzone + 0.045 * match_tight_before - 0.02 * frac_large_seen - 0.012 * is_new_bin - 0.02 * rem_norm + 0.01 * surv_before\n",
+      "hook_code_sha256": "8e9d0b3881b3c0dd1dec34a342d641ac569dd6962987cd1834acc6efbb28d21b"
+    },
+    {
+      "solver_id": "ours_v2_math_obp_af_s20261125",
+      "action_space": "anyfit",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -after_norm + 0.08 * np.exp(-80.0 * after_norm) - (1.0 - np.exp(-80.0 * after_norm)) * surv_after - 0.35 * delta_comp_pot + 0.25 * match_tight_after + 0.12 * match_wide_after - 0.1 * frac_large_seen - 0.03 * is_new_bin\n",
+      "hook_code_sha256": "535e34d3475b4b0ddc7664f86224301b6c06a5065e79cf8e8afbaf2a4b3938a6"
+    },
+    {
+      "solver_id": "ours_v2_math_obp_af_s20261126",
+      "action_space": "anyfit",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -after_norm + 0.5 * np.exp(-80.0 * after_norm) - (1.0 - np.exp(-80.0 * after_norm)) * surv_after * 0.33 - delta_comp_pot * 0.29 + match_tight_after * 0.28 + match_wide_after * 0.15 - rem_norm * 0.07 + is_new_bin * 0.02 - np.abs(after_norm - mean_seen) * 0.045 - std_seen * 0.007 - frac_large_seen * 0.02 + (1.0 - np.exp(-80.0 * after_norm)) * match_tight_before * 0.05\n",
+      "hook_code_sha256": "51f97fbb8eefdf2a7dfb4bf1ce8616ceb934e33a9f964dd250eceb0f7f0489f4"
+    },
+    {
+      "solver_id": "ours_v2_no_math_obp_af_s20261124",
+      "action_space": "anyfit",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -1.1 * rem_norm + 0.35 * after_norm - 0.55 * surv_after + 0.2 * surv_before + 0.18 * match_tight_after - 0.12 * match_tight_before + 0.09 * match_wide_after - 0.28 * delta_deadzone + 0.17 * delta_comp_pot + 0.05 * np.exp(-((item_norm - mean_seen) / (std_seen + 1e-09)) ** 2.0) - 0.1 * frac_large_seen - 0.1 * is_new_bin\n",
+      "hook_code_sha256": "9c3cbe8a1cec9df115db5638dce951008d26e9b85dfdb3e8ead438e2c945cb35"
+    },
+    {
+      "solver_id": "ours_v2_no_math_obp_af_s20261125",
+      "action_space": "anyfit",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return (-rem_norm * (1.0 + 0.673 * surv_after + 0.323 * match_tight_after + 0.179 * match_wide_after) + 0.429 * match_tight_after + 0.249 * match_wide_after - 0.409 * delta_deadzone + 0.363 * delta_comp_pot - 0.184 * after_norm + 0.125 * surv_before + 0.1 * match_tight_before - 0.067 * mean_seen - 0.055 * std_seen - 0.131 * frac_large_seen - 0.244 * is_new_bin + 0.199 * np.exp(-4.48 * after_norm) + 0.128 * np.exp(-6.58 * (1.0 - item_norm)) + 0.087 * np.exp(-4.98 * abs(item_norm - rem_norm)) - 0.073 * np.exp(-5.33 * match_tight_after) + 0.032 * np.exp(-6.73 * delta_comp_pot)) / (1.0 + np.exp(-5.78 * (item_norm - rem_norm)))\n",
+      "hook_code_sha256": "73a5fbeee5add944e3f079e239e480ad348642831b5d2bf4a1c52cb2d0b9c1ed"
+    },
+    {
+      "solver_id": "ours_v2_no_math_obp_af_s20261126",
+      "action_space": "anyfit",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -0.95 * rem_norm + 0.42 * after_norm + 0.18 * surv_after - 0.12 * surv_before - 0.22 * delta_deadzone + 0.34 * match_tight_after - 0.18 * match_tight_before + 0.12 * match_wide_after + 0.24 * delta_comp_pot - 0.16 * frac_large_seen - 0.08 * std_seen + 0.06 * mean_seen - 0.45 * is_new_bin + 0.11 * item_norm + 0.03 * np.exp(-4.0 * rem_norm) - 0.02 * np.exp(-6.0 * after_norm) + 0.05 * np.exp(-8.0 * after_norm) - 0.03 * np.exp(-5.0 * rem_norm)\n",
+      "hook_code_sha256": "f8d6403fc9a2eff533a72b2562900c5750c68b65a7bf243913f63418269459cd"
+    },
+    {
+      "solver_id": "ours_v2_bilevel_racing_obp_s20261124",
+      "action_space": "open_aware",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    exact = np.exp(-80.0 * after_norm)\n    nonempty = 1.0 - exact\n    gate = surv_after - match_tight_after - match_wide_after\n    dead_zone = delta_deadzone - match_tight_after + match_wide_after\n    open_need = gate * frac_large_seen * (1.0 + std_seen)\n    new_pen = is_new_bin * (0.72 - 0.4 * open_need - 0.1 * std_seen + 0.12 * mean_seen - 0.08 * dead_zone)\n    return -after_norm + 0.38 * exact - 0.34 * nonempty * surv_after + 0.27 * match_tight_after + 0.125 * match_wide_after - 0.52 * delta_comp_pot - new_pen\n",
+      "hook_code_sha256": "a27cdef1ff84f623d9bc65899865a28bac866c4308c68757c701e58054b77796"
+    },
+    {
+      "solver_id": "ours_v2_bilevel_racing_obp_s20261125",
+      "action_space": "open_aware",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    exact_fit = 1.04 * np.exp(-85.0 * after_norm)\n    nonempty = 1.0 - np.exp(-85.0 * after_norm)\n    surv_pen = -0.86 * nonempty * surv_after\n    tight_rw = 0.145 * match_tight_after\n    wide_rw = 0.056 * match_wide_after\n    comp_cost = -0.88 * delta_comp_pot\n    dz_cost = -0.118 * delta_deadzone\n    new_pen = -0.62 * is_new_bin\n    gate_mean = np.exp(-13.6 * (mean_seen - 0.408) ** 2.0)\n    gate_std = np.exp(-21.5 * (std_seen - 0.144) ** 2.0)\n    gate_large = np.exp(-9.6 * (frac_large_seen - 0.062) ** 2.0)\n    gate_surv = np.exp(-11.8 * (surv_after - 0.562) ** 2.0)\n    new_gate = 0.3 * is_new_bin * gate_mean * gate_std * gate_large * gate_surv\n    tight_new = -0.335 * match_tight_after * is_new_bin\n    wide_new = -0.235 * match_wide_after * is_new_bin\n    return -after_norm + exact_fit + surv_pen + tight_rw + wide_rw + comp_cost + dz_cost + new_pen + new_gate + tight_new + wide_new\n",
+      "hook_code_sha256": "2557440c6653d6f79a5bbc623bb56be951bbaec587252940eb3bc57380046252"
+    },
+    {
+      "solver_id": "ours_v2_bilevel_racing_obp_s20261126",
+      "action_space": "open_aware",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -after_norm + 0.92 * np.exp(-80.0 * after_norm) - 0.78 * (1.0 - np.exp(-80.0 * after_norm)) * surv_after - 0.82 * delta_comp_pot + 0.36 * match_tight_after + 0.17 * match_wide_after - 0.19 * delta_deadzone - (0.74 * np.exp(-1.8 * frac_large_seen) + 0.25 * np.exp(-2.2 * std_seen) + 0.3 * np.exp(-1.2 * mean_seen)) * is_new_bin\n",
+      "hook_code_sha256": "84a9a345a70f9b09851076a7c2938bfcdafe0d19f4e299617eb10e9e0b60f50b"
+    },
+    {
+      "solver_id": "ours_v2_math_obp_oa_s20261124",
+      "action_space": "open_aware",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    exact = np.exp(-80.0 * after_norm)\n    nonempty = 1.0 - exact\n    dead_zone = surv_after * (1.0 - match_tight_after)\n    gate = dead_zone * (0.5 + std_seen + frac_large_seen) * (0.4 + mean_seen) * (1.0 - 0.5 * match_wide_after)\n    return -after_norm + 0.65 * exact - 0.85 * nonempty * surv_after - 0.9 * delta_comp_pot + 0.36 * match_tight_after + 0.19 * match_wide_after + is_new_bin * (-0.72 + 0.85 * gate)\n",
+      "hook_code_sha256": "c0cdf3f8682acf30b0606d1598c4251a63f7f4eaf5b0d5300db0acb2a3eca2a8"
+    },
+    {
+      "solver_id": "ours_v2_math_obp_oa_s20261125",
+      "action_space": "open_aware",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -after_norm + 0.78 * np.exp(-80.0 * after_norm) - 0.58 * (1.0 - np.exp(-80.0 * after_norm)) * surv_after - 0.55 * delta_comp_pot + 0.46 * match_tight_after + 0.26 * match_wide_after - 0.32 * delta_deadzone + 0.15 * (mean_seen - 0.4) - 0.1 * std_seen - 0.13 * frac_large_seen * (1.0 - surv_after) - is_new_bin * (0.68 + 0.42 * surv_after + 0.38 * frac_large_seen - 0.58 * match_tight_after - 0.34 * match_wide_after + 0.18 * (mean_seen - 0.4) + 0.1 * std_seen + 0.26 * delta_deadzone + 0.2 * delta_comp_pot)\n",
+      "hook_code_sha256": "78f8d5266c39736b6887042b733729701526866efcf4117d248d48e720b06d56"
+    },
+    {
+      "solver_id": "ours_v2_math_obp_oa_s20261126",
+      "action_space": "open_aware",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -after_norm + 0.62 * np.exp(-80.0 * after_norm) - 0.52 * (1.0 - np.exp(-80.0 * after_norm)) * surv_after - 0.74 * delta_comp_pot + 0.46 * match_tight_after + 0.28 * match_wide_after - is_new_bin * (0.42 + 0.3 * np.exp(-3.0 * mean_seen) + 0.24 * (1.0 - np.exp(-4.0 * std_seen)) + 0.2 * (1.0 - np.exp(-5.0 * frac_large_seen)) - 0.28 * np.exp(-4.0 * match_tight_after) - 0.18 * np.exp(-6.0 * match_wide_after) + 0.1 * (1.0 - np.exp(-3.0 * surv_after))) + 0.22 * is_new_bin * (1.0 - np.exp(-3.0 * mean_seen)) * np.exp(-4.0 * match_tight_after) * np.exp(-6.0 * match_wide_after) * (1.0 - np.exp(-4.0 * surv_after)) + 0.14 * is_new_bin * (1.0 - np.exp(-4.0 * std_seen)) * np.exp(-4.0 * match_tight_after) * np.exp(-6.0 * match_wide_after) * (1.0 - np.exp(-3.0 * frac_large_seen))\n",
+      "hook_code_sha256": "80aa5e242a9c7f5eda8e789fc2e691905ea3158a65438240ea6615dbd1ffd3bf"
+    },
+    {
+      "solver_id": "ours_v2_math_obp_guarded_s20261124",
+      "action_space": "guarded_open_aware",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -rem_norm\n",
+      "hook_code_sha256": "67f80617b2d7aaf5bbf35b871c6552961d74ee464e34b51ed4c5d3eebbe0ea6c",
+      "guard": {
+        "b0": 2,
+        "eps": 0.01
+      }
+    },
+    {
+      "solver_id": "ours_v2_math_obp_guarded_s20261125",
+      "action_space": "guarded_open_aware",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -rem_norm\n",
+      "hook_code_sha256": "67f80617b2d7aaf5bbf35b871c6552961d74ee464e34b51ed4c5d3eebbe0ea6c",
+      "guard": {
+        "b0": 2,
+        "eps": 0.01
+      }
+    },
+    {
+      "solver_id": "ours_v2_math_obp_guarded_s20261126",
+      "action_space": "guarded_open_aware",
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -rem_norm\n",
+      "hook_code_sha256": "67f80617b2d7aaf5bbf35b871c6552961d74ee464e34b51ed4c5d3eebbe0ea6c",
+      "guard": {
+        "b0": 2,
+        "eps": 0.01
+      }
+    }
+  ]
+}

@@ -1,0 +1,1191 @@
+{
+  "schema_version": "cvrp-v2-evolution/v1",
+  "status": "complete",
+  "method": "native_reevo_cvrp",
+  "seed": 20261126,
+  "mode": "live",
+  "template": "cvrp_parallel_merge_static_v1",
+  "model": "DeepSeek-V4.1-Flash",
+  "dev_suite": "cvrp_v2_dev_30",
+  "dev_manifest_hash": "d4af030edab49d8ed3aaacd9833519b5011029443d5ddaffac580e98b9713b13",
+  "dev_iterations": 120,
+  "request_cap": 100,
+  "eval_workers": 4,
+  "api_calls_used": 100,
+  "live_api_calls": 100,
+  "request_ledger": {
+    "run_id": "native_reevo_cvrp_s20261126",
+    "ledger_path": "C:\\Users\\24294\\Projects\\auto-algo-opt\\experiments\\quality_v2\\cvrp_live\\live\\native_reevo_cvrp_s20261126\\requests.sqlite3",
+    "max_requests": 100,
+    "attempted_requests": 100,
+    "remaining": 0,
+    "rejected_requests": 0,
+    "reconciled_unknown_count": 0,
+    "by_state": {
+      "invalid": 5,
+      "response": 95
+    },
+    "by_purpose": {
+      "I1": 2,
+      "reflect_short": 25,
+      "crossover": 25,
+      "reflect_long": 24,
+      "mutation": 24
+    },
+    "input_tokens": 48479,
+    "output_tokens": 8743,
+    "total_tokens": 57222
+  },
+  "starting_program": "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n",
+  "racing": null,
+  "window_size": null,
+  "windows": [],
+  "events": [
+    {
+      "api_call": 1,
+      "operator": "I1",
+      "parents": [
+        0
+      ],
+      "status": "invalid",
+      "error": "expected_native_pair_gather"
+    },
+    {
+      "api_call": 2,
+      "operator": "I1",
+      "parents": [
+        0
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 3,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        0
+      ],
+      "status": "reflected",
+      "reflection": "The two merge rules are behaviorally identical here: both score a candidate endpoint pair by the detour-style saving `d(0,i) + d(0,j) - d(i,j)`, so there is no better-vs-worse distinction in the supplied parents. One actionable insight is that this rule ignores capacity feasibility and demand, so for a static parallel-merge construction it can rank high-saving but infeasible pairs ahead of feasible ones; the next useful change is to incorporate a capacity-aware feasibility term while keeping the same signature and local-assignment-only form."
+    },
+    {
+      "api_call": 4,
+      "operator": "crossover",
+      "parents": [
+        0,
+        0
+      ],
+      "status": "accepted",
+      "dev_total_tour": 50825.242425031145
+    },
+    {
+      "api_call": 5,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        0
+      ],
+      "status": "reflected",
+      "reflection": "The short-term and long-term guidance converge on a single structural weakness: the parent rule is purely distance-based and capacity-blind, so it cannot distinguish feasible from infeasible endpoint pairs in a static parallel-merge construction. The long-term implication is to preserve the detour-saving core while adding a demand-aware feasibility signal, using only the supplied demands, capacity, and pair indices. The safest consolidation is a score that rewards the saving but penalizes pairs whose combined demand exceeds capacity, keeping the signature, immutability, and one-return local-assignment form intact."
+    },
+    {
+      "api_call": 6,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "accepted",
+      "dev_total_tour": 53377.54270528522
+    },
+    {
+      "api_call": 7,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The better and worse merge rules are indistinguishable in the supplied parents: both reduce to the same capacity-blind saving `d(0,i) + d(0,j) - d(i,j)`, so neither prioritizes feasible endpoint pairs. Actionable insight: add a demand-aware feasibility term (e.g., reward pairs with `demands[i] + demands[j] <= capacity`) while preserving the saving core, signature, and local-assignment-only form."
+    },
+    {
+      "api_call": 8,
+      "operator": "crossover",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 53377.54270528522
+    },
+    {
+      "api_call": 9,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The parent rule is capacity-blind: both supplied programs reduce to the Clarke-Wright saving `d(0,i) + d(0,j) - d(i,j)`, so infeasible endpoint pairs can outrank feasible ones in the static parallel-merge construction. Consolidating short- and long-term guidance: keep the saving core as the primary signal, but add a demand-aware feasibility term using only `demands`, `capacity`, and the candidate indices. The safest form rewards pairs with `demands[i] + demands[j] <= capacity` and penalizes overloaded pairs, preserving signatures, immutability, local-assignment-only structure, and a single positional return."
+    },
+    {
+      "api_call": 10,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 49195.49213299111
+    },
+    {
+      "api_call": 11,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The better and worse merge rules are effectively the same capacity-blind Clarke-Wright saving `d(0,i) + d(0,j) \u2212 d(i,j)`, so neither prioritizes feasible endpoint pairs; the actionable fix is to keep that saving core but add a demand-aware feasibility term that rewards `demands[i] + demands[j] <= capacity` and penalizes overloaded pairs, using only local assignments and one positional return."
+    },
+    {
+      "api_call": 12,
+      "operator": "crossover",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 13,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "Keep the Clarke-Wright saving core `d(0,i) + d(0,j) - d(i,j)` as the primary merge signal, but make it demand-aware so feasible endpoint pairs are prioritized in the static parallel-merge construction. Add a feasibility margin based on `demands[i] + demands[j]` versus `capacity`, rewarding under-capacity pairs and penalizing overloaded ones, while preserving the signature, immutable inputs, local assignments only, and one final positional return."
+    },
+    {
+      "api_call": 14,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 53377.54270528522
+    },
+    {
+      "api_call": 15,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The better parent adds a demand-aware feasibility term on top of the Clarke-Wright saving, while the worse parent uses the same saving without any capacity consideration. This shows the core saving alone is capacity-blind and cannot prioritize feasible endpoint pairs. The actionable insight is to keep the saving term but add a margin that rewards under-capacity pairs and penalizes overloaded ones, ensuring feasible merges are favored in the static parallel-merge construction."
+    },
+    {
+      "api_call": 16,
+      "operator": "crossover",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 49195.49213299111
+    },
+    {
+      "api_call": 17,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "Keep the Clarke-Wright saving core `distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]` as the primary signal, and make it demand-aware by adding a feasibility margin from `demands[i_idx] + demands[j_idx]` versus `capacity`. Reward under-capacity endpoint pairs and penalize overloaded ones so feasible merges are prioritized in the static parallel-merge construction, while preserving the signature, immutable inputs, local assignments only, and a single final positional return."
+    },
+    {
+      "api_call": 18,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "accepted",
+      "dev_total_tour": 49247.792080104184
+    },
+    {
+      "api_call": 19,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The better parent keeps the Clarke-Wright saving but adds a demand-aware feasibility term, while the worse parent uses the raw saving alone. This shows the saving is capacity-blind: it cannot distinguish feasible endpoint pairs from overloaded ones in a static parallel-merge construction. Actionable insight: retain the saving core and add a margin based on `capacity - (demands[i_idx] + demands[j_idx])`, rewarding under-capacity pairs and penalizing overloads so feasible merges are prioritized."
+    },
+    {
+      "api_call": 20,
+      "operator": "crossover",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 53377.54270528522
+    },
+    {
+      "api_call": 21,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware parent improves over the raw saving by making the score feasibility-sensitive: it keeps the Clarke-Wright saving core but adds a margin `capacity - (demands[i_idx] + demands[j_idx])`, so under-capacity endpoint pairs are rewarded and overloaded pairs are penalized. This is the right direction for a static parallel-merge construction because raw saving alone is capacity-blind and may prioritize infeasible merges. The reflection should consolidate this into a concise rule: preserve the saving core, add a demand-aware feasibility margin, and return a finite higher-is-better score using only local assignments and one positional return."
+    },
+    {
+      "api_call": 22,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 53377.54270528522
+    },
+    {
+      "api_call": 23,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The better merge rule keeps the Clarke-Wright saving `d[0,i] + d[0,j] - d[i,j]` but adds a capacity-feasibility margin `capacity - (demands[i] + demands[j])`, so feasible under-capacity pairs score higher and overloaded pairs are penalized. The worse rule uses the raw saving alone, which is capacity-blind and can rank infeasible endpoint pairs above feasible ones in the static parallel-merge construction. Actionable insight: preserve the saving core and add the demand-aware feasibility margin to prioritize feasible merges."
+    },
+    {
+      "api_call": 24,
+      "operator": "crossover",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 53377.54270528522
+    },
+    {
+      "api_call": 25,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware rule is the stronger merge scorer: it preserves the Clarke-Wright saving core `d[0,i] + d[0,j] - d[i,j]` while adding a demand-aware feasibility margin `capacity - (demands[i] + demands[j])`, so feasible under-capacity pairs are rewarded and overloaded pairs are penalized. The raw-saving rule is capacity-blind and can rank infeasible endpoint pairs above feasible ones in a static parallel-merge construction. Consolidate both signals into one finite, higher-is-better score using only local assignments and a single positional return."
+    },
+    {
+      "api_call": 26,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 27,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The better rule augments the Clarke-Wright saving with a capacity-feasibility margin: `saving + (load <= capacity) * (capacity - load)`. This preserves the distance-saving core while rewarding feasible endpoint pairs and penalizing overloaded ones. The worse rule uses raw saving alone, which is capacity-blind and can rank infeasible pairs above feasible ones in static parallel-merge construction. Actionable insight: always add a demand-aware feasibility term to the merge score so capacity-compatible pairs are prioritized without discarding the classic saving signal."
+    },
+    {
+      "api_call": 28,
+      "operator": "crossover",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "invalid",
+      "error": "TypeError"
+    },
+    {
+      "api_call": 29,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware merge scorer is the stronger rule: it keeps the Clarke-Wright saving core `d[0,i] + d[0,j] - d[i,j]` while adding a demand-aware feasibility margin `capacity - (demands[i] + demands[j])`, so feasible under-capacity pairs are rewarded and overloaded pairs are penalized. The raw-saving rule is capacity-blind and can rank infeasible endpoint pairs above feasible ones in static parallel-merge construction. Consolidate both signals into one finite, higher-is-better score using only local assignments and a single positional return."
+    },
+    {
+      "api_call": 30,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "invalid",
+      "error": "TypeError"
+    },
+    {
+      "api_call": 31,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware rule is better: it keeps the Clarke-Wright saving core while adding a demand-aware feasibility margin, so feasible under-capacity pairs rank above overloaded ones. The raw-saving rule is capacity-blind and can prefer infeasible endpoint pairs in static parallel-merge construction. Actionable insight: combine the distance saving with a capacity-feasibility term in the merge score."
+    },
+    {
+      "api_call": 32,
+      "operator": "crossover",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 53377.54270528522
+    },
+    {
+      "api_call": 33,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware scorer is the reliable choice: it preserves the Clarke-Wright saving core while adding a demand-aware feasibility margin that rewards under-capacity pairs and penalizes overloaded ones. Consolidate both signals into one finite higher-is-better score using only local assignments and one positional return, with no branching or keyword arguments."
+    },
+    {
+      "api_call": 34,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 35,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware rule is better: it preserves the Clarke-Wright saving core while adding a demand-aware feasibility margin, so feasible under-capacity pairs rank above overloaded ones, whereas the raw-saving rule is capacity-blind and may prefer infeasible endpoint pairs. Actionable insight: combine the distance saving with a capacity-feasibility term in the merge score."
+    },
+    {
+      "api_call": 36,
+      "operator": "crossover",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "invalid",
+      "error": "TypeError"
+    },
+    {
+      "api_call": 37,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "Use the capacity-aware Clarke-Wright saving as the main signal and add a demand-aware feasibility margin so feasible under-capacity endpoint pairs rank above overloaded ones. Consolidate short-term and long-term guidance into one finite higher-is-better score using only local variable assignments and one final positional return."
+    },
+    {
+      "api_call": 38,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 39,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware merge rule outperforms the raw Clarke\u2013Wright saving because it keeps the distance-saving signal while explicitly rewarding feasible under-capacity pairs; the neutral rule is capacity-blind and can rank overloaded endpoint pairs highly. Actionable insight: fold a demand-aware feasibility margin into the merge score so feasible pairs dominate infeasible ones."
+    },
+    {
+      "api_call": 40,
+      "operator": "crossover",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 53377.54270528522
+    },
+    {
+      "api_call": 41,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware Clarke\u2013Wright variant is the better merge rule: it preserves the distance-saving signal while adding a demand-aware feasibility margin, so feasible under-capacity endpoint pairs are prioritized over overloaded ones. The neutral rule is capacity-blind and can over-rank infeasible merges. Consolidating short-term and long-term guidance, the score should combine the standard saving with an explicit feasible-load bonus, keeping the result finite and higher-is-better."
+    },
+    {
+      "api_call": 42,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 49247.792080104184
+    },
+    {
+      "api_call": 43,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware merge rule outperforms the neutral Clarke\u2013Wright saving: it keeps the distance-saving signal while adding a demand-aware feasibility margin, so feasible under-capacity endpoint pairs outrank overloaded ones. The neutral rule is capacity-blind and can highly rank infeasible merges. Actionable insight: fold an explicit feasible-load bonus into the merge score to prioritize feasible endpoint pairs."
+    },
+    {
+      "api_call": 44,
+      "operator": "crossover",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 53377.54270528522
+    },
+    {
+      "api_call": 45,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware Clarke\u2013Wright variant is the stronger merge rule: it preserves the standard distance-saving signal while adding an explicit demand-aware feasibility margin, so feasible under-capacity endpoint pairs outrank overloaded ones. The neutral rule is capacity-blind and can over-rank infeasible merges. Consolidating short-term and long-term guidance, the score should combine the standard saving with a feasible-load bonus, keeping the result finite and higher-is-better."
+    },
+    {
+      "api_call": 46,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 49195.49213299111
+    },
+    {
+      "api_call": 47,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware merge rule outperforms the neutral Clarke\u2013Wright saving because it preserves the distance-saving signal while adding an explicit demand-aware feasibility margin, so feasible under-capacity endpoint pairs outrank overloaded ones. The neutral rule is capacity-blind and can highly rank infeasible merges. Actionable insight: fold a feasible-load bonus into the merge score to prioritize feasible endpoint pairs."
+    },
+    {
+      "api_call": 48,
+      "operator": "crossover",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 49,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The short-term and long-term guidance converge on the same conclusion: the capacity-aware Clarke\u2013Wright variant is superior because it preserves the distance-saving signal while adding an explicit demand-aware feasibility margin, ensuring feasible under-capacity endpoint pairs outrank overloaded ones, whereas the neutral rule is capacity-blind and can over-rank infeasible merges. Consolidating both, the reflection is that the score should combine the standard saving with a feasible-load bonus, keeping the result finite and higher-is-better."
+    },
+    {
+      "api_call": 50,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 53377.54270528522
+    },
+    {
+      "api_call": 51,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware merge rule beats the neutral Clarke\u2013Wright saving because it keeps the distance-saving signal but adds a demand-aware feasibility margin, so feasible under-capacity endpoint pairs outrank overloaded ones; the neutral rule is capacity-blind and can over-rank infeasible merges. Actionable insight: fold a feasible-load bonus into the merge score to prioritize feasible endpoint pairs."
+    },
+    {
+      "api_call": 52,
+      "operator": "crossover",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 53377.54270528522
+    },
+    {
+      "api_call": 53,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware Clarke\u2013Wright variant is the clear choice: it keeps the standard distance-saving signal while adding a demand-aware feasibility margin, so under-capacity endpoint pairs reliably outrank overloaded ones. The neutral saving rule is capacity-blind and can promote infeasible merges. Consolidating short- and long-term guidance, the merge score should combine the classic saving with a finite, higher-is-better feasible-load bonus."
+    },
+    {
+      "api_call": 54,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 55,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware rule is better: it adds a feasible-load bonus `(capacity - load)` to the Clarke\u2013Wright saving, so under-capacity pairs outrank overloaded ones, while the neutral rule is capacity-blind and can promote infeasible merges. Actionable insight: fold a finite feasible-load bonus into the merge score to prioritize feasible endpoint pairs."
+    },
+    {
+      "api_call": 56,
+      "operator": "crossover",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 57,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware Clarke\u2013Wright merge score is the stronger operator: it preserves the classic distance-saving signal while adding a finite, higher-is-better feasible-load bonus `(capacity - load)` for under-capacity endpoint pairs. This demand-aware margin reliably ranks feasible merges above overloaded ones, whereas the neutral saving rule is capacity-blind and can promote infeasible pairs. Consolidating short- and long-term guidance: keep the standard saving term and fold in a finite feasible-load bonus, using only supplied distances, demands, capacity, and candidate pair indices."
+    },
+    {
+      "api_call": 58,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "invalid",
+      "error": "unsafe_assignment_target"
+    },
+    {
+      "api_call": 59,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware merge rule outperforms the neutral Clarke\u2013Wright saving rule because it preserves the distance-saving signal but adds a finite feasible-load bonus `(capacity - load)` for under-capacity pairs, so feasible endpoint pairs reliably outrank overloaded ones while the neutral rule is capacity-blind and can promote infeasible merges. Actionable insight: fold a finite feasible-load bonus into the merge score to prioritize feasible endpoint pairs."
+    },
+    {
+      "api_call": 60,
+      "operator": "crossover",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 61,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware Clarke\u2013Wright merge score remains the stronger operator: it keeps the classic distance-saving signal while adding a finite feasible-load bonus `(capacity - load)` for under-capacity endpoint pairs, so feasible merges reliably outrank overloaded ones. The neutral saving rule is capacity-blind and can promote infeasible pairs. Consolidating guidance: preserve the standard saving term and fold in that finite feasible-load bonus, using only supplied distances, demands, capacity, and candidate pair indices."
+    },
+    {
+      "api_call": 62,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 53377.54270528522
+    },
+    {
+      "api_call": 63,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware Clarke\u2013Wright merge rule outperforms the neutral saving rule because it retains the distance-saving signal while adding a finite feasible-load bonus `(capacity - load)` for under-capacity endpoint pairs, so feasible merges reliably outrank overloaded ones; the neutral rule is capacity-blind and can promote infeasible pairs. Actionable insight: fold the finite feasible-load bonus into the merge score to prioritize feasible endpoint pairs."
+    },
+    {
+      "api_call": 64,
+      "operator": "crossover",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 53377.54270528522
+    },
+    {
+      "api_call": 65,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware Clarke\u2013Wright merge rule is the stronger operator: it preserves the classic distance-saving signal `d[0,i] + d[0,j] - d[i,j]` while adding a finite feasible-load bonus `(capacity - load)` for under-capacity endpoint pairs, so feasible merges reliably outrank overloaded ones. The neutral rule is capacity-blind and can promote infeasible pairs. Consolidating short-term and long-term guidance: keep the standard saving term and fold in that finite feasible-load bonus, using only the supplied distances, demands, capacity, and candidate pair indices."
+    },
+    {
+      "api_call": 66,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 67,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware rule is better: it keeps the Clarke\u2013Wright saving term but adds a finite feasible-load bonus `(capacity - load)`, so feasible endpoint pairs reliably outrank overloaded ones, whereas the neutral rule is capacity-blind. Actionable insight: include that finite feasible-load bonus in the merge score to prioritize feasible pairs."
+    },
+    {
+      "api_call": 68,
+      "operator": "crossover",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 53377.54270528522
+    },
+    {
+      "api_call": 69,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware Clarke\u2013Wright rule is the stronger operator: keep the classic saving term `d[0,i] + d[0,j] - d[i,j]` and add a finite feasible-load bonus `(capacity - load)` when `demands[i] + demands[j] <= capacity`, so feasible endpoint pairs reliably outrank overloaded ones. The neutral rule is capacity-blind and may promote infeasible merges. Consolidated guidance: preserve the standard saving signal and fold in that finite feasible-load bonus, using only the supplied distances, demands, capacity, and candidate pair indices."
+    },
+    {
+      "api_call": 70,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 53377.54270528522
+    },
+    {
+      "api_call": 71,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware rule is better: it preserves the Clarke\u2013Wright saving `d[0,i]+d[0,j]-d[i,j]` while adding a finite feasible-load bonus `(capacity - load)` when `demands[i]+demands[j] <= capacity`, so feasible endpoint pairs reliably outrank overloaded ones; the neutral rule is capacity-blind and may promote infeasible merges. Actionable insight: include that finite feasible-load bonus in the merge score to prioritize feasible pairs."
+    },
+    {
+      "api_call": 72,
+      "operator": "crossover",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 53377.54270528522
+    },
+    {
+      "api_call": 73,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "Use the capacity-aware Clarke\u2013Wright merge score: keep the standard saving `distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]`, then add a finite feasible-load bonus `(capacity - demands[i_idx] - demands[j_idx])` only when `demands[i_idx] + demands[j_idx] <= capacity`, implemented via multiplication by the boolean feasibility term to avoid branching. This preserves the neutral saving signal while reliably prioritizing feasible endpoint pairs over overloaded ones, using only the supplied distances, demands, capacity, and candidate indices."
+    },
+    {
+      "api_call": 74,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 75,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware rule is better: it keeps the Clarke\u2013Wright saving and adds a finite feasible-load bonus `(capacity - load)` only when the pair fits, so feasible endpoints reliably outrank overloaded ones, whereas the neutral rule is capacity-blind and can promote infeasible merges. Actionable insight: add that finite feasible-load bonus to the merge score to prioritize feasible pairs."
+    },
+    {
+      "api_call": 76,
+      "operator": "crossover",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 77,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware Clarke\u2013Wright merge score is the stronger choice: it preserves the neutral saving signal while adding a finite feasible-load bonus `(capacity - demands[i_idx] - demands[j_idx])` only when the pair fits, implemented via multiplication by a boolean feasibility term. This reliably prioritizes feasible endpoint pairs over overloaded ones, using only the supplied distances, demands, capacity, and candidate indices, with no branching and a single finite score vector returned."
+    },
+    {
+      "api_call": 78,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 79,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware rule is better: it keeps the Clarke\u2013Wright saving and adds a finite feasible-load bonus only when the pair fits, so feasible endpoints reliably outrank overloaded ones, whereas the neutral rule is capacity-blind and can promote infeasible merges. Actionable insight: add that finite feasible-load bonus to the merge score to prioritize feasible pairs."
+    },
+    {
+      "api_call": 80,
+      "operator": "crossover",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 81,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "Keep the Clarke\u2013Wright saving as the base signal, then add a finite feasible-load bonus `(capacity - demands[i_idx] - demands[j_idx])` gated by the boolean feasibility term `demands[i_idx] + demands[j_idx] <= capacity`, so feasible endpoint pairs reliably outrank overloaded ones while preserving the neutral distance-based ordering among feasible candidates."
+    },
+    {
+      "api_call": 82,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 83,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware rule is better: it preserves the Clarke\u2013Wright saving while adding a finite, feasibility-gated load bonus, so feasible endpoint pairs reliably outrank overloaded ones without distorting distance-based ordering among feasible candidates. Actionable insight: include the finite bonus `(capacity - demands[i_idx] - demands[j_idx])` multiplied by the boolean feasibility term in the merge score to prioritize feasible pairs."
+    },
+    {
+      "api_call": 84,
+      "operator": "crossover",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 85,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "Use the capacity-aware Clarke\u2013Wright merge score: compute the standard saving, then add a finite bonus `(capacity - demands[i_idx] - demands[j_idx])` multiplied by the boolean feasibility term `demands[i_idx] + demands[j_idx] <= capacity`. This preserves distance-based ordering among feasible endpoint pairs while ensuring feasible pairs outrank overloaded ones."
+    },
+    {
+      "api_call": 86,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate",
+      "dev_total_tour": 53377.54270528522
+    },
+    {
+      "api_call": 87,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware rule is better: it keeps the Clarke\u2013Wright saving as the primary signal while adding a finite, feasibility-gated load bonus, so feasible endpoint pairs reliably outrank overloaded ones without distorting distance-based ordering among feasible candidates. Actionable insight: add `(capacity - demands[i_idx] - demands[j_idx])` times the boolean feasibility term to the merge score to prioritize feasible pairs."
+    },
+    {
+      "api_call": 88,
+      "operator": "crossover",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 89,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware Clarke\u2013Wright merge score is the stronger static parallel-merge rule: keep the standard endpoint saving as the main ordering signal, then add a finite feasibility-gated load bonus `(capacity - demands[i_idx] - demands[j_idx]) * (demands[i_idx] + demands[j_idx] <= capacity)`. This preserves distance-based ordering among feasible pairs while ensuring feasible pairs outrank overloaded ones, using only supplied distances, demands, capacity, and candidate indices."
+    },
+    {
+      "api_call": 90,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 91,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware rule is better: it retains the Clarke\u2013Wright saving as the primary ordering signal while adding a finite feasibility-gated load bonus, so feasible endpoint pairs reliably outrank overloaded ones without distorting distance ordering among feasible candidates. Actionable insight: add `(capacity - demands[i_idx] - demands[j_idx]) * (demands[i_idx] + demands[j_idx] <= capacity)` to the merge score to prioritize feasible pairs."
+    },
+    {
+      "api_call": 92,
+      "operator": "crossover",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 93,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "Keep the Clarke\u2013Wright endpoint saving as the primary merge signal, then add a finite feasibility-gated load bonus: `(capacity - demands[i_idx] - demands[j_idx]) * (demands[i_idx] + demands[j_idx] <= capacity)`. This preserves distance-based ordering among feasible endpoint pairs while ensuring feasible pairs outrank overloaded ones, using only the supplied distances, demands, capacity, and candidate indices."
+    },
+    {
+      "api_call": 94,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 95,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware merge rule is better: it preserves the Clarke\u2013Wright saving as the main ordering signal and adds a finite feasibility bonus for pairs whose combined demand fits capacity, so feasible endpoint pairs reliably outrank infeasible ones without disrupting distance-based ordering among feasible candidates. Actionable insight: incorporate a feasibility-gated load term such as `(capacity - demands[i_idx] - demands[j_idx]) * (demands[i_idx] + demands[j_idx] <= capacity)` into the merge score to prioritize feasible pairs."
+    },
+    {
+      "api_call": 96,
+      "operator": "crossover",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 97,
+      "operator": "reflect_long",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "Use the Clarke\u2013Wright endpoint saving as the primary ordering signal, then add a finite feasibility-gated load bonus `(capacity - demands[i_idx] - demands[j_idx]) * (demands[i_idx] + demands[j_idx] <= capacity)` so feasible endpoint pairs reliably outrank infeasible ones while preserving distance-based ordering among feasible candidates."
+    },
+    {
+      "api_call": 98,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "status": "duplicate"
+    },
+    {
+      "api_call": 99,
+      "operator": "reflect_short",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "reflected",
+      "reflection": "The capacity-aware rule is better: it keeps the Clarke\u2013Wright saving as the primary signal and adds a finite feasibility-gated load bonus, so feasible endpoint pairs outrank infeasible ones without disturbing distance ordering among feasible candidates. Actionable insight: add `(capacity - demands[i_idx] - demands[j_idx]) * (demands[i_idx] + demands[j_idx] <= capacity)` to the merge score to prioritize feasible pairs."
+    },
+    {
+      "api_call": 100,
+      "operator": "crossover",
+      "parents": [
+        0,
+        6
+      ],
+      "status": "duplicate"
+    }
+  ],
+  "incumbent": {
+    "program": "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n",
+    "request": 0,
+    "dev_total_tour": 49195.49213299111,
+    "dev_tour_vector": [
+      624.4818373156618,
+      364.3800146683376,
+      1340.885467696621,
+      421.3140539863238,
+      803.6723176069875,
+      458.6915192164699,
+      1583.579367049868,
+      609.6212115021272,
+      1091.7813669103823,
+      811.7207796930385,
+      1552.342731163219,
+      858.3393185938623,
+      1424.7885985243945,
+      686.7836996729086,
+      2315.767938287948,
+      1589.3467331882703,
+      2199.9832752628577,
+      762.1756875370312,
+      4207.596431273761,
+      925.3668910991861,
+      1800.3500769422064,
+      970.421741739244,
+      4434.920575054438,
+      1728.866410472632,
+      1983.6238402689776,
+      855.3062113051134,
+      5801.042729985146,
+      2204.159617393023,
+      3055.065155358057,
+      1729.1165342230188
+    ]
+  },
+  "dev_elites": [
+    {
+      "program": "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n",
+      "request": 0,
+      "dev_total_tour": 49195.49213299111,
+      "dev_tour_vector": [
+        624.4818373156618,
+        364.3800146683376,
+        1340.885467696621,
+        421.3140539863238,
+        803.6723176069875,
+        458.6915192164699,
+        1583.579367049868,
+        609.6212115021272,
+        1091.7813669103823,
+        811.7207796930385,
+        1552.342731163219,
+        858.3393185938623,
+        1424.7885985243945,
+        686.7836996729086,
+        2315.767938287948,
+        1589.3467331882703,
+        2199.9832752628577,
+        762.1756875370312,
+        4207.596431273761,
+        925.3668910991861,
+        1800.3500769422064,
+        970.421741739244,
+        4434.920575054438,
+        1728.866410472632,
+        1983.6238402689776,
+        855.3062113051134,
+        5801.042729985146,
+        2204.159617393023,
+        3055.065155358057,
+        1729.1165342230188
+      ]
+    },
+    {
+      "program": "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    saving = distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n    load = demands[i_idx] + demands[j_idx]\n    return saving + (capacity - load) / capacity\n",
+      "request": 18,
+      "dev_total_tour": 49247.792080104184,
+      "dev_tour_vector": [
+        624.4818373156618,
+        364.3800146683376,
+        1340.885467696621,
+        421.3140539863238,
+        801.8942730607587,
+        458.6915192164699,
+        1583.579367049868,
+        609.1778432750252,
+        1091.7813669103823,
+        812.2878995197584,
+        1555.4914917570134,
+        911.5358607679021,
+        1424.3401792014715,
+        686.102731934938,
+        2315.815030084662,
+        1590.2186327622676,
+        2206.574814564123,
+        761.5481217117934,
+        4197.273408772965,
+        924.9844950178377,
+        1790.73274828926,
+        966.6739941336567,
+        4447.592896141098,
+        1723.3404493431506,
+        1984.1266317993657,
+        855.4523230852789,
+        5802.02941471145,
+        2202.983827987906,
+        3055.065155358057,
+        1737.4362299807792
+      ]
+    },
+    {
+      "program": "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    base = distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n    load = demands[i_idx] + demands[j_idx]\n    slack = capacity - load\n    feas = (slack >= 0.0) * (1.0 + slack / capacity)\n    return base * feas\n",
+      "request": 4,
+      "dev_total_tour": 50825.242425031145,
+      "dev_tour_vector": [
+        629.9638694430788,
+        367.39744473807934,
+        1409.2320064973073,
+        432.56066585050064,
+        759.951130529301,
+        467.109785033261,
+        1655.2506407968854,
+        621.9484174012829,
+        1099.5180817898745,
+        834.0768219803188,
+        1566.8578154642032,
+        935.8636594782231,
+        1418.214997366287,
+        694.5054111514963,
+        2433.073767052557,
+        1653.4553134003281,
+        2257.584686790273,
+        803.8645085435609,
+        4354.465078487199,
+        953.2226515454415,
+        1792.6599989448423,
+        980.113874734247,
+        4650.210307738905,
+        1820.8347143786355,
+        2014.8826407607041,
+        880.4881412783391,
+        6068.286661734468,
+        2367.0713236293604,
+        3136.9651060643664,
+        1765.6129024278177
+      ]
+    },
+    {
+      "program": "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    saving = distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n    load = demands[i_idx] + demands[j_idx]\n    feasible = load <= capacity\n    return saving + feasible * (capacity - load)\n",
+      "request": 6,
+      "dev_total_tour": 53377.54270528522,
+      "dev_tour_vector": [
+        653.2203207372609,
+        382.92953628341473,
+        1421.3830217721093,
+        470.7718008180668,
+        776.3063045334436,
+        510.5757761161835,
+        1623.834964482618,
+        700.3210195116648,
+        1134.9557646393434,
+        930.2385960524509,
+        1580.1133978078838,
+        963.9949112419831,
+        1467.554932861954,
+        768.370327277733,
+        2443.2498785292373,
+        1828.486222651202,
+        2490.0097212094347,
+        931.2221973446573,
+        4305.544181602736,
+        1040.7751629554193,
+        1893.9663611998974,
+        1082.7452920077403,
+        4688.035117953286,
+        2052.541657227914,
+        2059.4965452557544,
+        1016.4910510049613,
+        6148.043242979995,
+        2523.3013423607777,
+        3430.3758981373603,
+        2058.688158728733
+      ]
+    }
+  ],
+  "portfolio_members": [],
+  "frozen_portfolio": null,
+  "frozen_solver": {
+    "kind": "parallel_merge_static",
+    "programs": [
+      "def score_merges(distance_matrix, demands, capacity, i_idx, j_idx):\n    return distance_matrix[0, i_idx] + distance_matrix[0, j_idx] - distance_matrix[i_idx, j_idx]\n"
+    ]
+  }
+}

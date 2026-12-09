@@ -1,0 +1,1059 @@
+{
+  "schema_version": "obp-v2-evolution/v1",
+  "status": "complete",
+  "method": "ours_v2_math_obp_oa",
+  "seed": 20261125,
+  "mode": "live",
+  "layer": "ours_v2",
+  "action_space": "open_aware",
+  "template": [
+    "obp_open_aware_dimless",
+    "v2"
+  ],
+  "guard": {},
+  "model": "DeepSeek-V4.1-Flash",
+  "dev_suite": "obp_v2_dev_32",
+  "request_cap": 60,
+  "api_calls_used": 60,
+  "live_api_calls": 60,
+  "request_ledger": {
+    "run_id": "ours_v2_math_obp_oa_s20261125",
+    "ledger_path": "C:\\Users\\24294\\Projects\\auto-algo-opt\\experiments\\quality_v2\\obp_live\\live\\ours_v2_math_obp_oa_s20261125\\requests.sqlite3",
+    "max_requests": 60,
+    "attempted_requests": 60,
+    "remaining": 0,
+    "rejected_requests": 0,
+    "reconciled_unknown_count": 0,
+    "by_state": {
+      "response": 60
+    },
+    "by_purpose": {
+      "mutation": 60
+    },
+    "input_tokens": 71316,
+    "output_tokens": 32140,
+    "total_tokens": 103456
+  },
+  "window_size": 15,
+  "windows": [
+    {
+      "api_calls": 15,
+      "best_bins": 10272,
+      "restart_next_call": false
+    },
+    {
+      "api_calls": 30,
+      "best_bins": 10272,
+      "restart_next_call": false
+    },
+    {
+      "api_calls": 45,
+      "best_bins": 10265,
+      "restart_next_call": false
+    },
+    {
+      "api_calls": 60,
+      "best_bins": 10260,
+      "restart_next_call": false
+    }
+  ],
+  "racing": null,
+  "starting_program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -rem_norm\n",
+  "incumbent": {
+    "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -after_norm + 0.78 * np.exp(-80.0 * after_norm) - 0.58 * (1.0 - np.exp(-80.0 * after_norm)) * surv_after - 0.55 * delta_comp_pot + 0.46 * match_tight_after + 0.26 * match_wide_after - 0.32 * delta_deadzone + 0.15 * (mean_seen - 0.4) - 0.1 * std_seen - 0.13 * frac_large_seen * (1.0 - surv_after) - is_new_bin * (0.68 + 0.42 * surv_after + 0.38 * frac_large_seen - 0.58 * match_tight_after - 0.34 * match_wide_after + 0.18 * (mean_seen - 0.4) + 0.1 * std_seen + 0.26 * delta_deadzone + 0.2 * delta_comp_pot)\n",
+    "request": 60,
+    "dev_total_bins": 10260,
+    "dev_bins_vector": [
+      218,
+      210,
+      213,
+      212,
+      435,
+      433,
+      446,
+      425,
+      175,
+      177,
+      177,
+      176,
+      352,
+      352,
+      351,
+      351,
+      266,
+      277,
+      270,
+      259,
+      526,
+      523,
+      514,
+      520,
+      194,
+      202,
+      200,
+      211,
+      378,
+      397,
+      431,
+      389
+    ]
+  },
+  "dev_elites": [
+    {
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -after_norm + 0.78 * np.exp(-80.0 * after_norm) - 0.58 * (1.0 - np.exp(-80.0 * after_norm)) * surv_after - 0.55 * delta_comp_pot + 0.46 * match_tight_after + 0.26 * match_wide_after - 0.32 * delta_deadzone + 0.15 * (mean_seen - 0.4) - 0.1 * std_seen - 0.13 * frac_large_seen * (1.0 - surv_after) - is_new_bin * (0.68 + 0.42 * surv_after + 0.38 * frac_large_seen - 0.58 * match_tight_after - 0.34 * match_wide_after + 0.18 * (mean_seen - 0.4) + 0.1 * std_seen + 0.26 * delta_deadzone + 0.2 * delta_comp_pot)\n",
+      "request": 60,
+      "dev_total_bins": 10260,
+      "dev_bins_vector": [
+        218,
+        210,
+        213,
+        212,
+        435,
+        433,
+        446,
+        425,
+        175,
+        177,
+        177,
+        176,
+        352,
+        352,
+        351,
+        351,
+        266,
+        277,
+        270,
+        259,
+        526,
+        523,
+        514,
+        520,
+        194,
+        202,
+        200,
+        211,
+        378,
+        397,
+        431,
+        389
+      ]
+    },
+    {
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -after_norm + 0.74 * np.exp(-80.0 * after_norm) - 0.56 * (1.0 - np.exp(-80.0 * after_norm)) * surv_after - 0.52 * delta_comp_pot + 0.44 * match_tight_after + 0.24 * match_wide_after - 0.3 * delta_deadzone + 0.14 * (mean_seen - 0.4) - 0.09 * std_seen - 0.11 * frac_large_seen * (1.0 - surv_after) - is_new_bin * (0.72 + 0.38 * surv_after + 0.32 * frac_large_seen - 0.55 * match_tight_after - 0.32 * match_wide_after + 0.16 * (mean_seen - 0.4) - 0.12 * std_seen + 0.24 * delta_deadzone + 0.18 * delta_comp_pot)\n",
+      "request": 57,
+      "dev_total_bins": 10261,
+      "dev_bins_vector": [
+        218,
+        210,
+        213,
+        213,
+        435,
+        433,
+        446,
+        425,
+        176,
+        176,
+        177,
+        178,
+        351,
+        350,
+        352,
+        353,
+        266,
+        277,
+        270,
+        259,
+        526,
+        523,
+        514,
+        520,
+        194,
+        202,
+        200,
+        211,
+        378,
+        397,
+        428,
+        390
+      ]
+    },
+    {
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -after_norm + 0.66 * np.exp(-80.0 * after_norm) - 0.5 * (1.0 - np.exp(-80.0 * after_norm)) * surv_after - 0.46 * delta_comp_pot + 0.37 * match_tight_after + 0.21 * match_wide_after - 0.27 * delta_deadzone + 0.13 * (mean_seen - 0.4) - 0.09 * std_seen - 0.1 * frac_large_seen * (1.0 - surv_after) - is_new_bin * (0.58 + 0.34 * surv_after + 0.3 * frac_large_seen - 0.42 * match_tight_after - 0.27 * match_wide_after + 0.16 * (mean_seen - 0.4) - 0.14 * std_seen)\n",
+      "request": 49,
+      "dev_total_bins": 10263,
+      "dev_bins_vector": [
+        218,
+        210,
+        213,
+        212,
+        435,
+        433,
+        447,
+        425,
+        176,
+        176,
+        177,
+        178,
+        352,
+        350,
+        352,
+        353,
+        266,
+        277,
+        270,
+        258,
+        526,
+        523,
+        514,
+        520,
+        193,
+        204,
+        200,
+        212,
+        379,
+        397,
+        428,
+        389
+      ]
+    },
+    {
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -after_norm + 0.7 * np.exp(-80.0 * after_norm) - 0.52 * (1.0 - np.exp(-80.0 * after_norm)) * surv_after - 0.48 * delta_comp_pot + 0.4 * match_tight_after + 0.22 * match_wide_after - 0.28 * delta_deadzone + 0.13 * (mean_seen - 0.4) - 0.09 * std_seen - 0.1 * frac_large_seen * (1.0 - surv_after) - is_new_bin * (0.62 + 0.35 * surv_after + 0.3 * frac_large_seen - 0.5 * match_tight_after - 0.3 * match_wide_after + 0.15 * (mean_seen - 0.4) - 0.12 * std_seen + 0.2 * delta_deadzone)\n",
+      "request": 53,
+      "dev_total_bins": 10264,
+      "dev_bins_vector": [
+        218,
+        210,
+        213,
+        213,
+        435,
+        433,
+        447,
+        425,
+        176,
+        176,
+        177,
+        178,
+        352,
+        351,
+        352,
+        353,
+        266,
+        277,
+        270,
+        259,
+        526,
+        523,
+        514,
+        520,
+        193,
+        203,
+        200,
+        211,
+        379,
+        397,
+        428,
+        389
+      ]
+    },
+    {
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -after_norm + 0.62 * np.exp(-80.0 * after_norm) - 0.5 * (1.0 - np.exp(-80.0 * after_norm)) * surv_after - 0.42 * delta_comp_pot + 0.36 * match_tight_after + 0.2 * match_wide_after - 0.26 * delta_deadzone + 0.14 * (mean_seen - 0.4) - 0.1 * std_seen - 0.1 * frac_large_seen * (1.0 - surv_after) - is_new_bin * (0.55 + 0.45 * surv_after + 0.35 * frac_large_seen - 0.3 * match_tight_after - 0.25 * match_wide_after + 0.2 * (mean_seen - 0.4) - 0.15 * std_seen)\n",
+      "request": 34,
+      "dev_total_bins": 10265,
+      "dev_bins_vector": [
+        218,
+        210,
+        213,
+        212,
+        435,
+        433,
+        447,
+        425,
+        176,
+        177,
+        176,
+        178,
+        352,
+        351,
+        352,
+        353,
+        266,
+        277,
+        270,
+        258,
+        526,
+        523,
+        514,
+        520,
+        193,
+        204,
+        200,
+        212,
+        379,
+        397,
+        429,
+        389
+      ]
+    }
+  ],
+  "events": [
+    {
+      "api_call": 1,
+      "provider_seed": 20443475126,
+      "operator": "mutation",
+      "parents": [
+        0
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.072/0.128/0.018/0.412/0.256/0.350; triplet_hard=0.513/0.084/0.148/0.020/0.333/0.101/0.040; uniform_wide=0.856/0.042/0.073/0.047/0.508/0.280/0.503; weibull_multi_shape=0.654/0.068/0.134/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "accepted",
+      "dev_total_bins": 10274
+    },
+    {
+      "api_call": 2,
+      "provider_seed": 20443475127,
+      "operator": "mutation",
+      "parents": [
+        1,
+        0
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.133/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.152/0.018/0.333/0.101/0.040; uniform_wide=0.855/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.134/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "accepted",
+      "dev_total_bins": 10272
+    },
+    {
+      "api_call": 3,
+      "provider_seed": 20443475128,
+      "operator": "mutation",
+      "parents": [
+        2,
+        0
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.153/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.135/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "accepted",
+      "dev_total_bins": 10273
+    },
+    {
+      "api_call": 4,
+      "provider_seed": 20443475129,
+      "operator": "mutation",
+      "parents": [
+        2,
+        3
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.153/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.135/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "accepted",
+      "dev_total_bins": 10274
+    },
+    {
+      "api_call": 5,
+      "provider_seed": 20443475130,
+      "operator": "mutation",
+      "parents": [
+        2,
+        1
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.153/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.135/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 6,
+      "provider_seed": 20443475131,
+      "operator": "mutation",
+      "parents": [
+        2,
+        3
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.153/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.135/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 7,
+      "provider_seed": 20443475132,
+      "operator": "mutation",
+      "parents": [
+        2,
+        0
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.153/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.135/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 8,
+      "provider_seed": 20443475133,
+      "operator": "mutation",
+      "parents": [
+        2,
+        4
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.153/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.135/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 9,
+      "provider_seed": 20443475134,
+      "operator": "mutation",
+      "parents": [
+        2,
+        4
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.153/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.135/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "duplicate",
+      "dev_total_bins": 10272
+    },
+    {
+      "api_call": 10,
+      "provider_seed": 20443475135,
+      "operator": "mutation",
+      "parents": [
+        2,
+        4
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.153/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.135/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 11,
+      "provider_seed": 20443475136,
+      "operator": "mutation",
+      "parents": [
+        2,
+        1
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.153/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.135/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "accepted",
+      "dev_total_bins": 10272
+    },
+    {
+      "api_call": 12,
+      "provider_seed": 20443475137,
+      "operator": "mutation",
+      "parents": [
+        2,
+        4
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.153/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.135/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 13,
+      "provider_seed": 20443475138,
+      "operator": "mutation",
+      "parents": [
+        2,
+        3
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.153/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.135/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "accepted",
+      "dev_total_bins": 10275
+    },
+    {
+      "api_call": 14,
+      "provider_seed": 20443475139,
+      "operator": "mutation",
+      "parents": [
+        2,
+        11
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.153/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.135/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "accepted",
+      "dev_total_bins": 10274
+    },
+    {
+      "api_call": 15,
+      "provider_seed": 20443475140,
+      "operator": "mutation",
+      "parents": [
+        2,
+        11
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.153/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.135/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "accepted",
+      "dev_total_bins": 10274
+    },
+    {
+      "api_call": 16,
+      "provider_seed": 20443475141,
+      "operator": "mutation",
+      "parents": [
+        2,
+        15
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.153/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.135/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "accepted",
+      "dev_total_bins": 10275
+    },
+    {
+      "api_call": 17,
+      "provider_seed": 20443475142,
+      "operator": "mutation",
+      "parents": [
+        2,
+        15
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.153/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.135/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 18,
+      "provider_seed": 20443475143,
+      "operator": "mutation",
+      "parents": [
+        2,
+        3
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.153/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.135/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "duplicate",
+      "dev_total_bins": 10272
+    },
+    {
+      "api_call": 19,
+      "provider_seed": 20443475144,
+      "operator": "mutation",
+      "parents": [
+        2,
+        15
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.153/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.135/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "duplicate",
+      "dev_total_bins": 10274
+    },
+    {
+      "api_call": 20,
+      "provider_seed": 20443475145,
+      "operator": "mutation",
+      "parents": [
+        2,
+        16
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.153/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.135/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "duplicate",
+      "dev_total_bins": 10274
+    },
+    {
+      "api_call": 21,
+      "provider_seed": 20443475146,
+      "operator": "mutation",
+      "parents": [
+        2,
+        13
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.153/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.135/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "accepted",
+      "dev_total_bins": 10272
+    },
+    {
+      "api_call": 22,
+      "provider_seed": 20443475147,
+      "operator": "mutation",
+      "parents": [
+        2,
+        14
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.153/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.135/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "duplicate",
+      "dev_total_bins": 10274
+    },
+    {
+      "api_call": 23,
+      "provider_seed": 20443475148,
+      "operator": "mutation",
+      "parents": [
+        2,
+        3
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.153/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.135/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "accepted",
+      "dev_total_bins": 10273
+    },
+    {
+      "api_call": 24,
+      "provider_seed": 20443475149,
+      "operator": "mutation",
+      "parents": [
+        2,
+        1
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.153/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.135/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "accepted",
+      "dev_total_bins": 10272
+    },
+    {
+      "api_call": 25,
+      "provider_seed": 20443475150,
+      "operator": "mutation",
+      "parents": [
+        2,
+        15
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.153/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.135/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 26,
+      "provider_seed": 20443475151,
+      "operator": "mutation",
+      "parents": [
+        2,
+        24
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.153/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.135/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "accepted",
+      "dev_total_bins": 10272
+    },
+    {
+      "api_call": 27,
+      "provider_seed": 20443475152,
+      "operator": "mutation",
+      "parents": [
+        2,
+        4
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.153/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.135/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "accepted",
+      "dev_total_bins": 10272
+    },
+    {
+      "api_call": 28,
+      "provider_seed": 20443475153,
+      "operator": "mutation",
+      "parents": [
+        2,
+        11
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.153/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.135/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 29,
+      "provider_seed": 20443475154,
+      "operator": "mutation",
+      "parents": [
+        2,
+        4
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.153/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.135/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "duplicate",
+      "dev_total_bins": 10272
+    },
+    {
+      "api_call": 30,
+      "provider_seed": 20443475155,
+      "operator": "mutation",
+      "parents": [
+        2,
+        4
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.153/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.135/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 31,
+      "provider_seed": 20443475156,
+      "operator": "mutation",
+      "parents": [
+        2,
+        3
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.153/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.135/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "duplicate",
+      "dev_total_bins": 10275
+    },
+    {
+      "api_call": 32,
+      "provider_seed": 20443475157,
+      "operator": "mutation",
+      "parents": [
+        2,
+        1
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.153/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.135/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "accepted",
+      "dev_total_bins": 10274
+    },
+    {
+      "api_call": 33,
+      "provider_seed": 20443475158,
+      "operator": "mutation",
+      "parents": [
+        2,
+        21
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.153/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.135/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 34,
+      "provider_seed": 20443475159,
+      "operator": "mutation",
+      "parents": [
+        2,
+        4
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.016/0.412/0.256/0.350; triplet_hard=0.510/0.087/0.153/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.069/0.135/0.019/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "accepted",
+      "dev_total_bins": 10265
+    },
+    {
+      "api_call": 35,
+      "provider_seed": 20443475160,
+      "operator": "mutation",
+      "parents": [
+        34,
+        27
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.075/0.134/0.015/0.412/0.256/0.350; triplet_hard=0.509/0.091/0.157/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.652/0.070/0.137/0.018/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "accepted",
+      "dev_total_bins": 10265
+    },
+    {
+      "api_call": 36,
+      "provider_seed": 20443475161,
+      "operator": "mutation",
+      "parents": [
+        34,
+        2
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.075/0.134/0.015/0.412/0.256/0.350; triplet_hard=0.509/0.091/0.157/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.652/0.070/0.137/0.018/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 37,
+      "provider_seed": 20443475162,
+      "operator": "mutation",
+      "parents": [
+        34,
+        21
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.075/0.134/0.015/0.412/0.256/0.350; triplet_hard=0.509/0.091/0.157/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.652/0.070/0.137/0.018/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "duplicate",
+      "dev_total_bins": 10272
+    },
+    {
+      "api_call": 38,
+      "provider_seed": 20443475163,
+      "operator": "mutation",
+      "parents": [
+        34,
+        2
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.075/0.134/0.015/0.412/0.256/0.350; triplet_hard=0.509/0.091/0.157/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.652/0.070/0.137/0.018/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 39,
+      "provider_seed": 20443475164,
+      "operator": "mutation",
+      "parents": [
+        34,
+        2
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.075/0.134/0.015/0.412/0.256/0.350; triplet_hard=0.509/0.091/0.157/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.652/0.070/0.137/0.018/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 40,
+      "provider_seed": 20443475165,
+      "operator": "mutation",
+      "parents": [
+        34,
+        24
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.075/0.134/0.015/0.412/0.256/0.350; triplet_hard=0.509/0.091/0.157/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.652/0.070/0.137/0.018/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "accepted",
+      "dev_total_bins": 10273
+    },
+    {
+      "api_call": 41,
+      "provider_seed": 20443475166,
+      "operator": "mutation",
+      "parents": [
+        34,
+        24
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.075/0.134/0.015/0.412/0.256/0.350; triplet_hard=0.509/0.091/0.157/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.652/0.070/0.137/0.018/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "accepted",
+      "dev_total_bins": 10273
+    },
+    {
+      "api_call": 42,
+      "provider_seed": 20443475167,
+      "operator": "mutation",
+      "parents": [
+        34,
+        35
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.075/0.134/0.015/0.412/0.256/0.350; triplet_hard=0.509/0.091/0.157/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.652/0.070/0.137/0.018/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "accepted",
+      "dev_total_bins": 10270
+    },
+    {
+      "api_call": 43,
+      "provider_seed": 20443475168,
+      "operator": "mutation",
+      "parents": [
+        34,
+        3
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.075/0.134/0.015/0.412/0.256/0.350; triplet_hard=0.509/0.091/0.157/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.652/0.070/0.137/0.018/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 44,
+      "provider_seed": 20443475169,
+      "operator": "mutation",
+      "parents": [
+        34,
+        35
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.075/0.134/0.015/0.412/0.256/0.350; triplet_hard=0.509/0.091/0.157/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.652/0.070/0.137/0.018/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "accepted",
+      "dev_total_bins": 10267
+    },
+    {
+      "api_call": 45,
+      "provider_seed": 20443475170,
+      "operator": "mutation",
+      "parents": [
+        34,
+        44
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.075/0.134/0.015/0.412/0.256/0.350; triplet_hard=0.509/0.091/0.157/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.652/0.070/0.137/0.018/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "accepted",
+      "dev_total_bins": 10270
+    },
+    {
+      "api_call": 46,
+      "provider_seed": 20443475171,
+      "operator": "mutation",
+      "parents": [
+        34,
+        44
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.075/0.134/0.015/0.412/0.256/0.350; triplet_hard=0.509/0.091/0.157/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.652/0.070/0.137/0.018/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "accepted",
+      "dev_total_bins": 10268
+    },
+    {
+      "api_call": 47,
+      "provider_seed": 20443475172,
+      "operator": "mutation",
+      "parents": [
+        34,
+        42
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.075/0.134/0.015/0.412/0.256/0.350; triplet_hard=0.509/0.091/0.157/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.652/0.070/0.137/0.018/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "accepted",
+      "dev_total_bins": 10269
+    },
+    {
+      "api_call": 48,
+      "provider_seed": 20443475173,
+      "operator": "mutation",
+      "parents": [
+        34,
+        11
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.075/0.134/0.015/0.412/0.256/0.350; triplet_hard=0.509/0.091/0.157/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.652/0.070/0.137/0.018/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 49,
+      "provider_seed": 20443475174,
+      "operator": "mutation",
+      "parents": [
+        34,
+        35
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.720/0.075/0.134/0.015/0.412/0.256/0.350; triplet_hard=0.509/0.091/0.157/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.652/0.070/0.137/0.018/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "accepted",
+      "dev_total_bins": 10263
+    },
+    {
+      "api_call": 50,
+      "provider_seed": 20443475175,
+      "operator": "mutation",
+      "parents": [
+        49,
+        34
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.015/0.412/0.256/0.350; triplet_hard=0.509/0.092/0.158/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.071/0.138/0.018/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 51,
+      "provider_seed": 20443475176,
+      "operator": "mutation",
+      "parents": [
+        49,
+        42
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.015/0.412/0.256/0.350; triplet_hard=0.509/0.092/0.158/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.071/0.138/0.018/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 52,
+      "provider_seed": 20443475177,
+      "operator": "mutation",
+      "parents": [
+        49,
+        11
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.015/0.412/0.256/0.350; triplet_hard=0.509/0.092/0.158/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.071/0.138/0.018/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "duplicate",
+      "dev_total_bins": 10263
+    },
+    {
+      "api_call": 53,
+      "provider_seed": 20443475178,
+      "operator": "mutation",
+      "parents": [
+        49,
+        35
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.015/0.412/0.256/0.350; triplet_hard=0.509/0.092/0.158/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.071/0.138/0.018/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "accepted",
+      "dev_total_bins": 10264
+    },
+    {
+      "api_call": 54,
+      "provider_seed": 20443475179,
+      "operator": "mutation",
+      "parents": [
+        49,
+        45
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.015/0.412/0.256/0.350; triplet_hard=0.509/0.092/0.158/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.071/0.138/0.018/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "accepted",
+      "dev_total_bins": 10267
+    },
+    {
+      "api_call": 55,
+      "provider_seed": 20443475180,
+      "operator": "mutation",
+      "parents": [
+        49,
+        42
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.015/0.412/0.256/0.350; triplet_hard=0.509/0.092/0.158/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.071/0.138/0.018/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "accepted",
+      "dev_total_bins": 10271
+    },
+    {
+      "api_call": 56,
+      "provider_seed": 20443475181,
+      "operator": "mutation",
+      "parents": [
+        49,
+        47
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.015/0.412/0.256/0.350; triplet_hard=0.509/0.092/0.158/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.071/0.138/0.018/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "accepted",
+      "dev_total_bins": 10272
+    },
+    {
+      "api_call": 57,
+      "provider_seed": 20443475182,
+      "operator": "mutation",
+      "parents": [
+        49,
+        53
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.134/0.015/0.412/0.256/0.350; triplet_hard=0.509/0.092/0.158/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.071/0.138/0.018/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "accepted",
+      "dev_total_bins": 10261
+    },
+    {
+      "api_call": 58,
+      "provider_seed": 20443475183,
+      "operator": "mutation",
+      "parents": [
+        57,
+        46
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.133/0.015/0.412/0.256/0.350; triplet_hard=0.510/0.093/0.161/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.072/0.139/0.017/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 59,
+      "provider_seed": 20443475184,
+      "operator": "mutation",
+      "parents": [
+        57,
+        49
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.133/0.015/0.412/0.256/0.350; triplet_hard=0.510/0.093/0.161/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.072/0.139/0.017/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "duplicate"
+    },
+    {
+      "api_call": 60,
+      "provider_seed": 20443475185,
+      "operator": "mutation",
+      "parents": [
+        57,
+        47
+      ],
+      "directed_restart": false,
+      "theorem_feedback": "Theorem C2(a), selected-candidate means (surv_after/match_tight_after/match_wide_after/delta_comp_pot/mean_seen/std_seen/frac_large_seen): bimodal_asymmetric=0.719/0.075/0.133/0.015/0.412/0.256/0.350; triplet_hard=0.510/0.093/0.161/0.018/0.333/0.101/0.040; uniform_wide=0.856/0.043/0.073/0.046/0.508/0.280/0.503; weibull_multi_shape=0.653/0.072/0.139/0.017/0.383/0.171/0.213. Theorem C2(a) boundary physics: (1) exact fits (after_norm == 0) have surv_after == 1.0 yet ZERO dead-zone waste, so always retain a strong Best-Fit/exact-fit anchor (e.g. -after_norm + c*np.exp(-80.0*after_norm)) and penalize survival ONLY on non-empty residuals (1 - np.exp(-80.0*after_norm))*surv_after or via -delta_deadzone; (2) delta_comp_pot = delta_deadzone - delta_match_tight is a COST (negative is better), while higher match_tight_after and match_wide_after preserve complementary pairs; (3) keep Theorem C2 adjustments bounded around -after_norm so unimodal/Weibull streams do not regress. (4) Penalize is_new_bin clearly (e.g. -0.35 to -0.80 * is_new_bin) and gate opening with mean_seen, std_seen and frac_large_seen so fresh bins open only when existing placements create a high-survival, low-match dead zone.",
+      "status": "accepted",
+      "dev_total_bins": 10260
+    }
+  ]
+}
