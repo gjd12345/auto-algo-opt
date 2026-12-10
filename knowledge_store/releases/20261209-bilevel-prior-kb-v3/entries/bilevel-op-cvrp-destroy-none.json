@@ -1,0 +1,42 @@
+{
+  "id": "bilevel-op-cvrp-destroy-none",
+  "title": "跳过移除",
+  "type": "method",
+  "category": "method",
+  "problem_family": "cvrp",
+  "tags": [
+    "bilevel_card:atomic_operator",
+    "cvrp"
+  ],
+  "summary": "保留现有客户分配，向重建阶段传递空待插集合，随后由局部搜索尝试改进。",
+  "status": "reviewed",
+  "source_refs": [
+    "src-bilevel-prior-cards-20261209"
+  ],
+  "evidence_refs": [],
+  "code_refs": [],
+  "relations": {
+    "sources": [
+      "src-bilevel-prior-cards-20261209"
+    ]
+  },
+  "attributes": {
+    "knowledge_tier": "local_implementation",
+    "problem_variant": "standard_cvrp",
+    "bilevel_meta": {
+      "card_role": "atomic_operator",
+      "problem_family": "cvrp",
+      "slot": "destroy",
+      "option_value": "none",
+      "evolvable": false,
+      "compat_rules": [
+        "重建步骤接受空集合。"
+      ],
+      "failure_symptoms": [
+        "stagnation"
+      ],
+      "prompt_guidance": "检查其余邻域能否独立改变导致停滞的分配。"
+    }
+  },
+  "content_sha256": "dbb25fdb2c8ad094483cb8cb5b57780f4dc9d4f454cf31440fb44d85144df496"
+}

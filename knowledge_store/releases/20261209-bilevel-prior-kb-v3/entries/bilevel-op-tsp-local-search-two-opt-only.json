@@ -1,0 +1,43 @@
+{
+  "id": "bilevel-op-tsp-local-search-two-opt-only",
+  "title": "仅二边交换",
+  "type": "method",
+  "category": "method",
+  "problem_family": "tsp",
+  "tags": [
+    "bilevel_card:atomic_operator",
+    "tsp"
+  ],
+  "summary": "断开巡回中的两条非相邻边，通过反转一段节点顺序形成新巡回。",
+  "status": "reviewed",
+  "source_refs": [
+    "src-bilevel-prior-cards-20261209"
+  ],
+  "evidence_refs": [],
+  "code_refs": [],
+  "relations": {
+    "sources": [
+      "src-bilevel-prior-cards-20261209"
+    ]
+  },
+  "attributes": {
+    "knowledge_tier": "local_implementation",
+    "problem_variant": "standard_tsp",
+    "bilevel_meta": {
+      "card_role": "atomic_operator",
+      "problem_family": "tsp",
+      "slot": "local_search",
+      "option_value": "two_opt_only",
+      "evolvable": false,
+      "compat_rules": [
+        "边界增量计算依赖对称边代价。"
+      ],
+      "failure_symptoms": [
+        "cycle_trap"
+      ],
+      "prompt_guidance": "在找不到改进时，区分候选裁剪与邻域本身的局限。"
+    },
+    "variant_adaptation_note": "采用对称边代价与单一闭合巡回，按需区分几何候选与有对偶信息的候选。"
+  },
+  "content_sha256": "4c61060a018b76198baf97194c3a3d26572a7bcca2a18cb84a274534359d891e"
+}

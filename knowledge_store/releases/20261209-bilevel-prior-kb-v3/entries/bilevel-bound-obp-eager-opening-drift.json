@@ -1,0 +1,44 @@
+{
+  "id": "bilevel-bound-obp-eager-opening-drift",
+  "title": "无保护主动开箱的跨分布漂移风险",
+  "type": "evidence",
+  "category": "evidence",
+  "problem_family": "online_bin_packing",
+  "tags": [
+    "bilevel_card:boundary_physics",
+    "online_bin_packing"
+  ],
+  "summary": "主动开箱用即时箱成本换取保留余量。若后续尺寸分布偏离已见前缀，预留空间可能长期无法使用。",
+  "status": "reviewed",
+  "source_refs": [
+    "src-bilevel-prior-cards-20261209"
+  ],
+  "evidence_refs": [],
+  "code_refs": [],
+  "relations": {
+    "sources": [
+      "src-bilevel-prior-cards-20261209"
+    ]
+  },
+  "attributes": {
+    "knowledge_tier": "failure_antipattern",
+    "problem_variant": "online_bp",
+    "bilevel_meta": {
+      "card_role": "boundary_physics",
+      "problem_family": "online_bin_packing",
+      "slot": null,
+      "option_value": null,
+      "evolvable": false,
+      "compat_rules": [
+        "比较候选与在线参考时沿用同一前缀，并把主动开箱和无可用箱时的开箱分开计数。"
+      ],
+      "failure_symptoms": [
+        "distribution_shift_regression",
+        "over_opening"
+      ],
+      "prompt_guidance": "用前缀开箱差、预留兑现率和同一已见前缀下的参考状态追踪漂移影响。"
+    },
+    "variant_adaptation_note": "采用同容量箱与不可撤销的逐件放置，特征只依赖当前物品与已观察前缀。"
+  },
+  "content_sha256": "68ed29a10fded2cd5553d2bab9fc440e2d7d9f186acc908c978e446a8c5f2efa"
+}

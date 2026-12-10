@@ -1,0 +1,43 @@
+{
+  "id": "bilevel-op-obp-action-space-anyfit",
+  "title": "现有箱优先动作空间",
+  "type": "method",
+  "category": "method",
+  "problem_family": "online_bin_packing",
+  "tags": [
+    "bilevel_card:atomic_operator",
+    "online_bin_packing"
+  ],
+  "summary": "存在可接纳当前物品的已开箱时，只对这些箱评分。否则开新箱。",
+  "status": "reviewed",
+  "source_refs": [
+    "src-bilevel-prior-cards-20261209"
+  ],
+  "evidence_refs": [],
+  "code_refs": [],
+  "relations": {
+    "sources": [
+      "src-bilevel-prior-cards-20261209"
+    ]
+  },
+  "attributes": {
+    "knowledge_tier": "local_implementation",
+    "problem_variant": "online_bp",
+    "bilevel_meta": {
+      "card_role": "atomic_operator",
+      "problem_family": "online_bin_packing",
+      "slot": "action_space",
+      "option_value": "anyfit",
+      "evolvable": false,
+      "compat_rules": [
+        "用精确剩余容量判定资格，并保持确定性同分规则。"
+      ],
+      "failure_symptoms": [
+        "below_best_fit"
+      ],
+      "prompt_guidance": "在候选集合固定时比较余量排序、互补匹配与紧配合边界。"
+    },
+    "variant_adaptation_note": "采用同容量箱与不可撤销的逐件放置，特征只依赖当前物品与已观察前缀。"
+  },
+  "content_sha256": "8fc260afc91818e109d8a5b4026d7a23f5e1bf0500bd6694341085a5f88c16af"
+}

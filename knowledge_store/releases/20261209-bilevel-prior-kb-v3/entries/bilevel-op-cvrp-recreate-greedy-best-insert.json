@@ -1,0 +1,42 @@
+{
+  "id": "bilevel-op-cvrp-recreate-greedy-best-insert",
+  "title": "贪心最小增量插入",
+  "type": "method",
+  "category": "method",
+  "problem_family": "cvrp",
+  "tags": [
+    "bilevel_card:atomic_operator",
+    "cvrp"
+  ],
+  "summary": "重复选取当前可接受位置中增加路线长度最少的客户与位置。",
+  "status": "reviewed",
+  "source_refs": [
+    "src-bilevel-prior-cards-20261209"
+  ],
+  "evidence_refs": [],
+  "code_refs": [],
+  "relations": {
+    "sources": [
+      "src-bilevel-prior-cards-20261209"
+    ]
+  },
+  "attributes": {
+    "knowledge_tier": "local_implementation",
+    "problem_variant": "standard_cvrp",
+    "bilevel_meta": {
+      "card_role": "atomic_operator",
+      "problem_family": "cvrp",
+      "slot": "recreate",
+      "option_value": "greedy_best_insert",
+      "evolvable": false,
+      "compat_rules": [
+        "按车队约束与当前容量策略判定插入资格。"
+      ],
+      "failure_symptoms": [
+        "tight_capacity_lockin"
+      ],
+      "prompt_guidance": "检查先插入的客户是否占用了其他客户唯一可用的位置。"
+    }
+  },
+  "content_sha256": "27491928408e7379ba7446f605aa5694a2f59d3503784d5fec882ece5c21fedf"
+}

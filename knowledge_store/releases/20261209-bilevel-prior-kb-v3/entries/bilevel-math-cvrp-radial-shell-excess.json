@@ -1,0 +1,42 @@
+{
+  "id": "bilevel-math-cvrp-radial-shell-excess",
+  "title": "无量纲半径、需求与分层径向壳层超额",
+  "type": "evidence",
+  "category": "evidence",
+  "problem_family": "cvrp",
+  "tags": [
+    "bilevel_card:math_structure",
+    "cvrp"
+  ],
+  "summary": "设正尺度 R 为最大仓库半径、Q 为容量，使用 rᵢ/R 和 qᵢ/Q。对归一化半径 z，令 D(z) 为外侧总需求，N(z) 为到达外侧的路线数。壳层超额为 2R∫₀¹[N(z) − ⌈D(z)/Q⌉] dz，可按相邻半径之间的常值层精确求和。",
+  "status": "reviewed",
+  "source_refs": [
+    "src-bilevel-prior-cards-20261209"
+  ],
+  "evidence_refs": [],
+  "code_refs": [],
+  "relations": {
+    "sources": [
+      "src-bilevel-prior-cards-20261209"
+    ]
+  },
+  "attributes": {
+    "knowledge_tier": "math_observation",
+    "problem_variant": "standard_cvrp",
+    "bilevel_meta": {
+      "card_role": "math_structure",
+      "problem_family": "cvrp",
+      "slot": null,
+      "option_value": null,
+      "evolvable": false,
+      "compat_rules": [
+        "容量可行路线给出逐层上界 N(z) ≥ ⌈D(z)/Q⌉，径向距离应与边代价满足三角界。"
+      ],
+      "failure_symptoms": [
+        "scale_invariance_violation"
+      ],
+      "prompt_guidance": "分别使用归一化壳层超额、绕行和路线余量，以区分跨层重复服务与路线内折返。"
+    }
+  },
+  "content_sha256": "4e0bd61348bc3910d9a873cfcee99458925683be9e0835cd8d60628ab7879eba"
+}

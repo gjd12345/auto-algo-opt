@@ -1,0 +1,44 @@
+{
+  "id": "bilevel-bound-tsp-low-alpha-overpenalty",
+  "title": "过度惩罚低 α 边与最优片段破坏",
+  "type": "evidence",
+  "category": "evidence",
+  "problem_family": "tsp",
+  "tags": [
+    "bilevel_card:boundary_physics",
+    "tsp"
+  ],
+  "summary": "强制纳入某条边只需很小的一树增量时，它可能是高质量巡回片段的组成部分。若对这样的边施加过强的惩罚，增广搜索可能反复拆掉有用片段。",
+  "status": "reviewed",
+  "source_refs": [
+    "src-bilevel-prior-cards-20261209"
+  ],
+  "evidence_refs": [],
+  "code_refs": [],
+  "relations": {
+    "sources": [
+      "src-bilevel-prior-cards-20261209"
+    ]
+  },
+  "attributes": {
+    "knowledge_tier": "failure_antipattern",
+    "problem_variant": "standard_tsp",
+    "bilevel_meta": {
+      "card_role": "boundary_physics",
+      "problem_family": "tsp",
+      "slot": null,
+      "option_value": null,
+      "evolvable": false,
+      "compat_rules": [
+        "检查 α 与上界间隙是否来自可比的一树证据，且仍以原始代价保留最佳巡回。"
+      ],
+      "failure_symptoms": [
+        "stagnation",
+        "high_dual_gap"
+      ],
+      "prompt_guidance": "记录被反复惩罚的低 α 边及其相邻片段，并用实际巡回质量衡量惩罚影响。"
+    },
+    "variant_adaptation_note": "采用对称边代价与单一闭合巡回，按需区分几何候选与有对偶信息的候选。"
+  },
+  "content_sha256": "8e1efd0885d35f6cdac7d85a81dab9984aa640749316048f86f9b6ef645a49a6"
+}

@@ -1,0 +1,42 @@
+{
+  "id": "bilevel-op-cvrp-recreate-regret-blink",
+  "title": "确定性后悔值插入",
+  "type": "method",
+  "category": "method",
+  "problem_family": "cvrp",
+  "tags": [
+    "bilevel_card:atomic_operator",
+    "cvrp"
+  ],
+  "summary": "逐步枚举允许的插入动作，以最佳与次佳插入成本之差表示后悔值。冻结实现按后悔值和插入增量评分，扣除新增超载惩罚后取最高分，同分取枚举顺序中的首项。",
+  "status": "reviewed",
+  "source_refs": [
+    "src-bilevel-prior-cards-20261209"
+  ],
+  "evidence_refs": [],
+  "code_refs": [],
+  "relations": {
+    "sources": [
+      "src-bilevel-prior-cards-20261209"
+    ]
+  },
+  "attributes": {
+    "knowledge_tier": "local_implementation",
+    "problem_variant": "standard_cvrp",
+    "bilevel_meta": {
+      "card_role": "atomic_operator",
+      "problem_family": "cvrp",
+      "slot": "recreate",
+      "option_value": "regret_blink",
+      "evolvable": false,
+      "compat_rules": [
+        "只有一个候选时后悔值为零；动作筛选遵循容量与车辆约束。"
+      ],
+      "failure_symptoms": [
+        "recreate_failure"
+      ],
+      "prompt_guidance": "用确定性的后悔值评分区分候选稀缺性与插入增量，并检验能否补齐所有客户。"
+    }
+  },
+  "content_sha256": "dead64015a1d2177c95ad853789ddfd97e38d8ee776317a4e51b3cf6b64fe994"
+}

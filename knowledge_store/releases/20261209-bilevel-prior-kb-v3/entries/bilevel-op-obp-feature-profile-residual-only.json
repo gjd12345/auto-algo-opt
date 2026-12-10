@@ -1,0 +1,43 @@
+{
+  "id": "bilevel-op-obp-feature-profile-residual-only",
+  "title": "仅使用归一化余量",
+  "type": "method",
+  "category": "method",
+  "problem_family": "online_bin_packing",
+  "tags": [
+    "bilevel_card:atomic_operator",
+    "online_bin_packing"
+  ],
+  "summary": "按物品大小、放置前余量及放置后余量构建局部评分，不引入分布估计。",
+  "status": "reviewed",
+  "source_refs": [
+    "src-bilevel-prior-cards-20261209"
+  ],
+  "evidence_refs": [],
+  "code_refs": [],
+  "relations": {
+    "sources": [
+      "src-bilevel-prior-cards-20261209"
+    ]
+  },
+  "attributes": {
+    "knowledge_tier": "local_implementation",
+    "problem_variant": "online_bp",
+    "bilevel_meta": {
+      "card_role": "atomic_operator",
+      "problem_family": "online_bin_packing",
+      "slot": "feature_profile",
+      "option_value": "residual_only",
+      "evolvable": false,
+      "compat_rules": [
+        "按容量归一化，并用精确数值判定可行和恰好填满。"
+      ],
+      "failure_symptoms": [
+        "below_best_fit"
+      ],
+      "prompt_guidance": "先验证剩余空间的单调性，再分析评分何时无法区分等余量状态。"
+    },
+    "variant_adaptation_note": "采用同容量箱与不可撤销的逐件放置，特征只依赖当前物品与已观察前缀。"
+  },
+  "content_sha256": "15774582401d09c8c30e7dc56f6e684f71890dcb65865cb39523fb895de26b7b"
+}

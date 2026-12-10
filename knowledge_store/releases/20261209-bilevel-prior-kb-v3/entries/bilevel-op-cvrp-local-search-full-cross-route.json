@@ -1,0 +1,42 @@
+{
+  "id": "bilevel-op-cvrp-local-search-full-cross-route",
+  "title": "跨路线局部搜索",
+  "type": "method",
+  "category": "method",
+  "problem_family": "cvrp",
+  "tags": [
+    "bilevel_card:atomic_operator",
+    "cvrp"
+  ],
+  "summary": "在路线间尝试客户移位或交换，并与路线内的顺序改进配合。",
+  "status": "reviewed",
+  "source_refs": [
+    "src-bilevel-prior-cards-20261209"
+  ],
+  "evidence_refs": [],
+  "code_refs": [],
+  "relations": {
+    "sources": [
+      "src-bilevel-prior-cards-20261209"
+    ]
+  },
+  "attributes": {
+    "knowledge_tier": "local_implementation",
+    "problem_variant": "standard_cvrp",
+    "bilevel_meta": {
+      "card_role": "atomic_operator",
+      "problem_family": "cvrp",
+      "slot": "local_search",
+      "option_value": "full_cross_route",
+      "evolvable": false,
+      "compat_rules": [
+        "增量评估同时更新受影响路线的负载和长度，并保持车队约束。"
+      ],
+      "failure_symptoms": [
+        "tight_capacity_lockin"
+      ],
+      "prompt_guidance": "比较移位与交换各自能跨越的容量约束，并记录拒绝原因。"
+    }
+  },
+  "content_sha256": "0bd7abd58959a32fc7a17f8c152403098c0dd170edf617177c57dcefb04cc4b1"
+}

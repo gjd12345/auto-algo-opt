@@ -1,0 +1,43 @@
+{
+  "id": "bilevel-op-tsp-perturbation-gls-only",
+  "title": "仅引导局部搜索惩罚",
+  "type": "method",
+  "category": "method",
+  "problem_family": "tsp",
+  "tags": [
+    "bilevel_card:atomic_operator",
+    "tsp"
+  ],
+  "summary": "通过调整边惩罚改变局部搜索的增广目标，迭代之间沿用现有巡回。",
+  "status": "reviewed",
+  "source_refs": [
+    "src-bilevel-prior-cards-20261209"
+  ],
+  "evidence_refs": [],
+  "code_refs": [],
+  "relations": {
+    "sources": [
+      "src-bilevel-prior-cards-20261209"
+    ]
+  },
+  "attributes": {
+    "knowledge_tier": "local_implementation",
+    "problem_variant": "standard_tsp",
+    "bilevel_meta": {
+      "card_role": "atomic_operator",
+      "problem_family": "tsp",
+      "slot": "perturbation",
+      "option_value": "gls_only",
+      "evolvable": false,
+      "compat_rules": [
+        "惩罚用于搜索，最佳解仍按原始巡回代价比较。"
+      ],
+      "failure_symptoms": [
+        "cycle_trap"
+      ],
+      "prompt_guidance": "用重复巡回和连续无改进次数识别惩罚驱动的循环。"
+    },
+    "variant_adaptation_note": "采用对称边代价与单一闭合巡回，按需区分几何候选与有对偶信息的候选。"
+  },
+  "content_sha256": "4b8cf58ef30de6afd379d2bc305101594bc2be49b8b449a7840a3f6b91092d7d"
+}

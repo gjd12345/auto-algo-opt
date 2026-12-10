@@ -1,0 +1,43 @@
+{
+  "id": "bilevel-op-tsp-candidate-graph-geometric-knn",
+  "title": "几何近邻候选边图",
+  "type": "method",
+  "category": "method",
+  "problem_family": "tsp",
+  "tags": [
+    "bilevel_card:atomic_operator",
+    "tsp"
+  ],
+  "summary": "按边长排序取近邻。对偶列为中性哨兵：`alpha_norm=0, dual_gap_norm=0, alpha_rank=1.0`，两端点的秩列均为 1.0。",
+  "status": "reviewed",
+  "source_refs": [
+    "src-bilevel-prior-cards-20261209"
+  ],
+  "evidence_refs": [],
+  "code_refs": [],
+  "relations": {
+    "sources": [
+      "src-bilevel-prior-cards-20261209"
+    ]
+  },
+  "attributes": {
+    "knowledge_tier": "local_implementation",
+    "problem_variant": "standard_tsp",
+    "bilevel_meta": {
+      "card_role": "atomic_operator",
+      "problem_family": "tsp",
+      "slot": "candidate_graph",
+      "option_value": "geometric_knn",
+      "evolvable": false,
+      "compat_rules": [
+        "评分对哨兵采用几何或惩罚计数语义，候选图来源由上下文明确标识。"
+      ],
+      "failure_symptoms": [
+        "stagnation"
+      ],
+      "prompt_guidance": "检查评分是否把中性哨兵误读为零对偶间隙或低 α 证据。"
+    },
+    "variant_adaptation_note": "采用对称边代价与单一闭合巡回，按需区分几何候选与有对偶信息的候选。"
+  },
+  "content_sha256": "d5e982429367902e528115c7ac81cc8b61fe2a661f496767f3c98ed8b1b5826b"
+}

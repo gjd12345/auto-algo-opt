@@ -1,0 +1,43 @@
+{
+  "id": "bilevel-op-tsp-local-search-two-or-opt",
+  "title": "二边交换与片段搬移",
+  "type": "method",
+  "category": "method",
+  "problem_family": "tsp",
+  "tags": [
+    "bilevel_card:atomic_operator",
+    "tsp"
+  ],
+  "summary": "结合二边翻转和短连续片段搬移，覆盖方向调整与局部位置调整。",
+  "status": "reviewed",
+  "source_refs": [
+    "src-bilevel-prior-cards-20261209"
+  ],
+  "evidence_refs": [],
+  "code_refs": [],
+  "relations": {
+    "sources": [
+      "src-bilevel-prior-cards-20261209"
+    ]
+  },
+  "attributes": {
+    "knowledge_tier": "local_implementation",
+    "problem_variant": "standard_tsp",
+    "bilevel_meta": {
+      "card_role": "atomic_operator",
+      "problem_family": "tsp",
+      "slot": "local_search",
+      "option_value": "two_or_opt",
+      "evolvable": false,
+      "compat_rules": [
+        "片段的插入位置要与被移除片段分离，并维持巡回闭合。"
+      ],
+      "failure_symptoms": [
+        "stagnation"
+      ],
+      "prompt_guidance": "跟踪片段长度、改善量和候选限制之间的关系。"
+    },
+    "variant_adaptation_note": "采用对称边代价与单一闭合巡回，按需区分几何候选与有对偶信息的候选。"
+  },
+  "content_sha256": "718304c6e8ca445c8e64a98e62d7c09582cad65bf5aba18bd6c7e5b173d4da91"
+}

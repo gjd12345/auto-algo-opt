@@ -1,0 +1,264 @@
+{
+  "20": {
+    "milestone": 20,
+    "counter": "total",
+    "budget": {
+      "stage": "stage2_equal_total",
+      "outer_used": 1,
+      "inner_used": 19,
+      "total_used": 20,
+      "outer_cap": 3,
+      "inner_cap": 60,
+      "total_cap": 60,
+      "outer_remaining": 2,
+      "inner_remaining": 40,
+      "total_remaining": 40
+    },
+    "best": {
+      "solver_config": {
+        "problem_family": "tsp",
+        "slots": {
+          "candidate_graph": "alpha_1tree",
+          "local_search": "two_three_or_opt",
+          "perturbation": "gls_double_bridge"
+        },
+        "evolvable": true,
+        "config_id": "tsp__candidate_graph=alpha_1tree__local_search=two_three_or_opt__perturbation=gls_double_bridge"
+      },
+      "program": "def score_penalize_edges(edge_len_norm, alpha_norm, alpha_rank_u, alpha_rank_v, dual_gap_norm, penalty_norm, iter_frac, stag_ratio):\n    a = np.tanh(alpha_norm)\n    r = np.maximum(alpha_rank_u, alpha_rank_v)\n    c = np.abs(alpha_rank_u - alpha_rank_v)\n    g = np.log1p(dual_gap_norm)\n    d = np.sqrt(1.0 + penalty_norm)\n    s = np.tanh(stag_ratio) * (1.0 + iter_frac)\n    base = edge_len_norm * (1.0 + a) * (1.0 + r)\n    return base * (1.0 + c) * (1.0 + g) / d * (1.0 + s)\n",
+      "dev_metrics": {
+        "behavioral_fingerprint": "f5f7de7f00d7929e7872370b36e096c27e3824684cc2319aef8642ac834c54c7",
+        "cycle_rate": 0.22895622895622894,
+        "instance_count": 36,
+        "mean_dual_gap_norm": 2.582889548691886,
+        "score": 2900333.3937922805,
+        "scores": [
+          64879.25898383088,
+          60085.54484682262,
+          62128.436107250425,
+          64701.49250600721,
+          55053.9026537376,
+          54398.32372085365,
+          57827.39873616861,
+          58730.225509275246,
+          62737.14662874287,
+          63592.81899655453,
+          63479.09181054734,
+          62490.690777671654,
+          82819.33183266196,
+          83209.29250941605,
+          85093.48236599045,
+          81693.2767693644,
+          68744.8389591925,
+          62506.376893339744,
+          69166.05643448229,
+          66976.8574399514,
+          83320.70292542412,
+          84049.32392938841,
+          81541.63713577145,
+          84204.83775393291,
+          117663.56057661257,
+          110988.93144034044,
+          112090.56735717195,
+          106450.33692260129,
+          83568.6579799205,
+          85219.11741002424,
+          81994.03910097222,
+          83556.36477361513,
+          115192.15837923127,
+          114071.41614893345,
+          112780.74530062551,
+          113327.1521758537
+        ]
+      },
+      "program_sha256": "d4feff5965800547d90c32dc878693dd5845e18ff208b5a086c24e872589b35a",
+      "eval_step": 5,
+      "generation_meta": {
+        "source": "inner_evolve",
+        "attempt": 9,
+        "activated_card_ids": [
+          "bilevel-math-tsp-one-tree-alpha",
+          "bilevel-math-tsp-gls-features",
+          "bilevel-bound-tsp-low-alpha-overpenalty",
+          "bilevel-bound-tsp-neighborhood-cycle"
+        ]
+      }
+    }
+  },
+  "30": {
+    "milestone": 30,
+    "counter": "total",
+    "budget": {
+      "stage": "stage2_equal_total",
+      "outer_used": 1,
+      "inner_used": 29,
+      "total_used": 30,
+      "outer_cap": 3,
+      "inner_cap": 60,
+      "total_cap": 60,
+      "outer_remaining": 2,
+      "inner_remaining": 30,
+      "total_remaining": 30
+    },
+    "best": {
+      "solver_config": {
+        "problem_family": "tsp",
+        "slots": {
+          "candidate_graph": "alpha_1tree",
+          "local_search": "two_three_or_opt",
+          "perturbation": "gls_double_bridge"
+        },
+        "evolvable": true,
+        "config_id": "tsp__candidate_graph=alpha_1tree__local_search=two_three_or_opt__perturbation=gls_double_bridge"
+      },
+      "program": "def score_penalize_edges(edge_len_norm, alpha_norm, alpha_rank_u, alpha_rank_v, dual_gap_norm, penalty_norm, iter_frac, stag_ratio):\n    a = np.tanh(alpha_norm)\n    r = np.maximum(alpha_rank_u, alpha_rank_v)\n    c = np.abs(alpha_rank_u - alpha_rank_v)\n    g = np.log1p(dual_gap_norm)\n    d = np.sqrt(1.0 + penalty_norm)\n    s = np.tanh(stag_ratio) * (1.0 + iter_frac)\n    base = edge_len_norm * (1.0 + a) * (1.0 + r)\n    return base * (1.0 + c) * (1.0 + g) / d * (1.0 + s)\n",
+      "dev_metrics": {
+        "behavioral_fingerprint": "f5f7de7f00d7929e7872370b36e096c27e3824684cc2319aef8642ac834c54c7",
+        "cycle_rate": 0.22895622895622894,
+        "instance_count": 36,
+        "mean_dual_gap_norm": 2.582889548691886,
+        "score": 2900333.3937922805,
+        "scores": [
+          64879.25898383088,
+          60085.54484682262,
+          62128.436107250425,
+          64701.49250600721,
+          55053.9026537376,
+          54398.32372085365,
+          57827.39873616861,
+          58730.225509275246,
+          62737.14662874287,
+          63592.81899655453,
+          63479.09181054734,
+          62490.690777671654,
+          82819.33183266196,
+          83209.29250941605,
+          85093.48236599045,
+          81693.2767693644,
+          68744.8389591925,
+          62506.376893339744,
+          69166.05643448229,
+          66976.8574399514,
+          83320.70292542412,
+          84049.32392938841,
+          81541.63713577145,
+          84204.83775393291,
+          117663.56057661257,
+          110988.93144034044,
+          112090.56735717195,
+          106450.33692260129,
+          83568.6579799205,
+          85219.11741002424,
+          81994.03910097222,
+          83556.36477361513,
+          115192.15837923127,
+          114071.41614893345,
+          112780.74530062551,
+          113327.1521758537
+        ]
+      },
+      "program_sha256": "d4feff5965800547d90c32dc878693dd5845e18ff208b5a086c24e872589b35a",
+      "eval_step": 5,
+      "generation_meta": {
+        "source": "inner_evolve",
+        "attempt": 9,
+        "activated_card_ids": [
+          "bilevel-math-tsp-one-tree-alpha",
+          "bilevel-math-tsp-gls-features",
+          "bilevel-bound-tsp-low-alpha-overpenalty",
+          "bilevel-bound-tsp-neighborhood-cycle"
+        ]
+      }
+    }
+  },
+  "60": {
+    "milestone": 60,
+    "counter": "total",
+    "budget": {
+      "stage": "stage2_equal_total",
+      "outer_used": 3,
+      "inner_used": 57,
+      "total_used": 60,
+      "outer_cap": 3,
+      "inner_cap": 60,
+      "total_cap": 60,
+      "outer_remaining": 0,
+      "inner_remaining": 0,
+      "total_remaining": 0
+    },
+    "best": {
+      "solver_config": {
+        "problem_family": "tsp",
+        "slots": {
+          "candidate_graph": "alpha_1tree",
+          "local_search": "two_three_or_opt",
+          "perturbation": "gls_double_bridge"
+        },
+        "evolvable": true,
+        "config_id": "tsp__candidate_graph=alpha_1tree__local_search=two_three_or_opt__perturbation=gls_double_bridge"
+      },
+      "program": "def score_penalize_edges(edge_len_norm, alpha_norm, alpha_rank_u, alpha_rank_v, dual_gap_norm, penalty_norm, iter_frac, stag_ratio):\n    a = np.tanh(alpha_norm)\n    ru = np.clip(alpha_rank_u, 0.0, 1.0)\n    rv = np.clip(alpha_rank_v, 0.0, 1.0)\n    r = np.maximum(ru, rv)\n    c = np.abs(ru - rv)\n    g = np.log1p(dual_gap_norm)\n    d = 1.0 + np.sqrt(1.0 + penalty_norm)\n    s = np.tanh(stag_ratio) * (1.0 + iter_frac)\n    return edge_len_norm * (1.0 + a) * (1.0 + r) * (1.0 + c) * (1.0 + g) / d * (1.0 + s)\n",
+      "dev_metrics": {
+        "behavioral_fingerprint": "02da529f3545f81c77d29ec00d8e94a582b91de9abc6d1ac38551c0451528061",
+        "cycle_rate": 0.2780583613916947,
+        "instance_count": 36,
+        "mean_dual_gap_norm": 2.5704686028789157,
+        "score": 2900244.689784729,
+        "scores": [
+          64879.25898383088,
+          60085.54484682262,
+          62128.436107250425,
+          64701.49250600721,
+          55053.9026537376,
+          54398.32372085365,
+          57827.39873616861,
+          58730.225509275246,
+          62737.14662874287,
+          63592.81899655453,
+          63479.09181054734,
+          62490.690777671654,
+          82819.33183266196,
+          83209.29250941605,
+          85093.48236599045,
+          81986.05029149521,
+          68744.8389591925,
+          62506.376893339744,
+          69166.05643448229,
+          66976.8574399514,
+          83320.7029254241,
+          84226.18709099828,
+          81541.63713577145,
+          84204.83775393291,
+          117663.56057661257,
+          110988.93144034044,
+          112241.57365485905,
+          106450.33692260129,
+          83568.6579799205,
+          85219.11741002424,
+          81994.03910097222,
+          83556.36477361513,
+          115192.15837923127,
+          114071.41614893345,
+          112071.39831164617,
+          113327.1521758537
+        ]
+      },
+      "program_sha256": "946c7863efec9f4e09a5be8012c806f0f4ae1b3d279bc9175df236fa0c4a6113",
+      "eval_step": 27,
+      "generation_meta": {
+        "source": "inner_evolve",
+        "attempt": 59,
+        "activated_card_ids": [
+          "bilevel-math-tsp-one-tree-alpha",
+          "bilevel-math-tsp-gls-features",
+          "bilevel-bound-tsp-low-alpha-overpenalty",
+          "bilevel-bound-tsp-neighborhood-cycle",
+          "bilevel-op-tsp-candidate-graph-geometric-knn",
+          "bilevel-op-tsp-local-search-two-or-opt",
+          "bilevel-op-tsp-local-search-two-opt-only",
+          "bilevel-op-tsp-perturbation-gls-only"
+        ]
+      }
+    }
+  }
+}

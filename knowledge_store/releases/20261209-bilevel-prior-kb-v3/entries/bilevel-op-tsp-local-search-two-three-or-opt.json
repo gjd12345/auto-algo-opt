@@ -1,0 +1,43 @@
+{
+  "id": "bilevel-op-tsp-local-search-two-three-or-opt",
+  "title": "二边、三边与片段搬移",
+  "type": "method",
+  "category": "method",
+  "problem_family": "tsp",
+  "tags": [
+    "bilevel_card:atomic_operator",
+    "tsp"
+  ],
+  "summary": "在二边交换及短片段搬移之外，考察三边重连以扩大巡回邻域。",
+  "status": "reviewed",
+  "source_refs": [
+    "src-bilevel-prior-cards-20261209"
+  ],
+  "evidence_refs": [],
+  "code_refs": [],
+  "relations": {
+    "sources": [
+      "src-bilevel-prior-cards-20261209"
+    ]
+  },
+  "attributes": {
+    "knowledge_tier": "local_implementation",
+    "problem_variant": "standard_tsp",
+    "bilevel_meta": {
+      "card_role": "atomic_operator",
+      "problem_family": "tsp",
+      "slot": "local_search",
+      "option_value": "two_three_or_opt",
+      "evolvable": false,
+      "compat_rules": [
+        "重连后每个节点仍恰好访问一次，且只有一个闭合巡回。"
+      ],
+      "failure_symptoms": [
+        "budget_overrun"
+      ],
+      "prompt_guidance": "对比各类动作的边代价增量、命中率与候选枚举成本。"
+    },
+    "variant_adaptation_note": "采用对称边代价与单一闭合巡回，按需区分几何候选与有对偶信息的候选。"
+  },
+  "content_sha256": "4ae55f143dc3dd737b0876bd4179e0172cf4414d6cf914c44278feb4df88399f"
+}

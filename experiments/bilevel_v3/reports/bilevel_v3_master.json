@@ -1,0 +1,4917 @@
+{
+  "kb_release_id": "20261209-bilevel-prior-kb-v3",
+  "kb_manifest_sha256": "759118fdec62e643bd675cdb0f4aa1795345de3a50f71c869db7fdefa3d9a9f5",
+  "stage1_exploration": {
+    "cvrp": {
+      "task": "cvrp",
+      "seeds": [
+        20261124
+      ],
+      "telemetry": [
+        {
+          "seed": 20261124,
+          "search_complete": true,
+          "select_final_parity": true,
+          "release_id": "20261209-bilevel-prior-kb-v3",
+          "manifest_sha256": "759118fdec62e643bd675cdb0f4aa1795345de3a50f71c869db7fdefa3d9a9f5",
+          "budget_sqlite": {
+            "run_id": "cvrp_s20261124",
+            "stage": "stage1_separate_outer",
+            "outer_cap": 5,
+            "inner_cap": 100,
+            "total_cap": 105,
+            "outer_used": 1,
+            "inner_used": 100,
+            "total_used": 101,
+            "inflight_count": 0,
+            "state_breakdown": {
+              "inner:response": 100,
+              "outer:response": 1
+            }
+          },
+          "budget_checkpoint": {
+            "stage": "stage1_separate_outer",
+            "outer_used": 1,
+            "inner_used": 100,
+            "total_used": 101,
+            "outer_cap": 5,
+            "inner_cap": 100,
+            "total_cap": 105,
+            "outer_remaining": 4,
+            "inner_remaining": 0,
+            "total_remaining": 4
+          },
+          "budget_exact_match": true,
+          "sh_winner_config_id": "cvrp__destroy=string_sisr__recreate=regret_blink__local_search=full_cross_route__infeasible_excursion=adaptive_penalty",
+          "active_config_id": "cvrp__destroy=string_sisr__recreate=regret_blink__local_search=full_cross_route__infeasible_excursion=adaptive_penalty",
+          "activated_card_ids": [
+            "bilevel-math-cvrp-feasibility-penalty-interval",
+            "bilevel-math-cvrp-radial-shell-excess",
+            "bilevel-bound-cvrp-heavy-demand-domain",
+            "bilevel-bound-cvrp-tight-capacity-lockin"
+          ],
+          "archive_count": 55,
+          "sh_best_dev": 46742.457899236426,
+          "final_best_dev": 46609.96173261794,
+          "milestone_dev_scores": {
+            "33": 46686.06248539829,
+            "50": 46686.06248539829,
+            "100": 46609.96173261794
+          },
+          "kb_audit": {
+            "event_count": 900,
+            "release_ids": [
+              "20261209-bilevel-prior-kb-v3"
+            ],
+            "unique_entries_read": 8,
+            "all_pins_match": true
+          }
+        }
+      ],
+      "champion_configs": [
+        "cvrp__destroy=string_sisr__recreate=regret_blink__local_search=full_cross_route__infeasible_excursion=adaptive_penalty"
+      ],
+      "suites": {
+        "cvrp_ext_cvrplib_abp_74": {
+          "label": "CVRPLIB A/B/P（74 例，固定车数）",
+          "primary_protocol": "exact_k",
+          "protocol": "exact_k",
+          "instance_count": 74,
+          "completed_counts": [
+            74
+          ],
+          "mean_total_objective": 64589.0,
+          "best_seed_total_objective": 64589.0,
+          "seed_totals": [
+            64589.0
+          ],
+          "scale_invariance": null,
+          "comparisons": {
+            "cw_ls": {
+              "baseline_mean_total": 68428.0,
+              "mean_gain_pct": 5.6103,
+              "seed_gains_pct": [
+                5.6103
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "native_eoh": {
+              "baseline_mean_total": 69078.0,
+              "mean_gain_pct": 6.4985,
+              "seed_gains_pct": [
+                6.4985
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "native_eohs": {
+              "baseline_mean_total": 68548.0,
+              "mean_gain_pct": 5.7755,
+              "seed_gains_pct": [
+                5.7755
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "native_reevo": {
+              "baseline_mean_total": 68837.0,
+              "mean_gain_pct": 6.1711,
+              "seed_gains_pct": [
+                6.1711
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "classic_sisr": {
+              "baseline_mean_total": 64539.0,
+              "mean_gain_pct": -0.0775,
+              "seed_gains_pct": [
+                -0.0775
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 0,
+              "negative_seeds": 1,
+              "n_seeds": 1
+            },
+            "theorem_a2": {
+              "baseline_mean_total": 64577.0,
+              "mean_gain_pct": -0.0186,
+              "seed_gains_pct": [
+                -0.0186
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 0,
+              "negative_seeds": 1,
+              "n_seeds": 1
+            },
+            "prev_bilevel": {
+              "baseline_mean_total": 64599.0,
+              "mean_gain_pct": 0.0155,
+              "seed_gains_pct": [
+                0.0155
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            }
+          },
+          "secondary_protocols": {
+            "free_fleet": {
+              "protocol": "free_fleet",
+              "instance_count": 74,
+              "completed_counts": [
+                74
+              ],
+              "mean_total_objective": 64404.0,
+              "best_seed_total_objective": 64404.0,
+              "seed_totals": [
+                64404.0
+              ],
+              "scale_invariance": null,
+              "comparisons": {
+                "cw_ls_raw": {
+                  "baseline_mean_total": 67285.0,
+                  "mean_gain_pct": 4.2818,
+                  "seed_gains_pct": [
+                    4.2818
+                  ],
+                  "seed_holm_p": [
+                    0.0
+                  ],
+                  "holm_sig_wins": 1,
+                  "holm_sig_losses": 0,
+                  "positive_seeds": 1,
+                  "negative_seeds": 0,
+                  "n_seeds": 1
+                }
+              }
+            }
+          }
+        },
+        "cvrp_ext_cvrplib_x_100": {
+          "label": "CVRPLIB Set X（100 例，自由车数）",
+          "primary_protocol": "free_fleet",
+          "protocol": "free_fleet",
+          "instance_count": 100,
+          "completed_counts": [
+            100
+          ],
+          "mean_total_objective": 6401874.0,
+          "best_seed_total_objective": 6401874.0,
+          "seed_totals": [
+            6401874.0
+          ],
+          "scale_invariance": null,
+          "comparisons": {
+            "cw_ls": {
+              "baseline_mean_total": 6613843.0,
+              "mean_gain_pct": 3.2049,
+              "seed_gains_pct": [
+                3.2049
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "native_eoh": {
+              "baseline_mean_total": 6633907.0,
+              "mean_gain_pct": 3.4977,
+              "seed_gains_pct": [
+                3.4977
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "native_eohs": {
+              "baseline_mean_total": 6625223.0,
+              "mean_gain_pct": 3.3712,
+              "seed_gains_pct": [
+                3.3712
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "native_reevo": {
+              "baseline_mean_total": 6635222.0,
+              "mean_gain_pct": 3.5168,
+              "seed_gains_pct": [
+                3.5168
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "classic_sisr": {
+              "baseline_mean_total": 6401613.0,
+              "mean_gain_pct": -0.0041,
+              "seed_gains_pct": [
+                -0.0041
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 0,
+              "negative_seeds": 1,
+              "n_seeds": 1
+            },
+            "theorem_a2": {
+              "baseline_mean_total": 6404178.0,
+              "mean_gain_pct": 0.036,
+              "seed_gains_pct": [
+                0.036
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "prev_bilevel": {
+              "baseline_mean_total": 6400735.0,
+              "mean_gain_pct": -0.0178,
+              "seed_gains_pct": [
+                -0.0178
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 0,
+              "negative_seeds": 1,
+              "n_seeds": 1
+            }
+          },
+          "secondary_protocols": {}
+        },
+        "cvrp_ext_eohs_256": {
+          "label": "公开合成集（256 例，自由车数）",
+          "primary_protocol": "free_fleet",
+          "protocol": "free_fleet",
+          "instance_count": 256,
+          "completed_counts": [
+            256
+          ],
+          "mean_total_objective": 3893.4265,
+          "best_seed_total_objective": 3893.4265,
+          "seed_totals": [
+            3893.4265
+          ],
+          "scale_invariance": null,
+          "comparisons": {
+            "cw_ls": {
+              "baseline_mean_total": 4101.9081,
+              "mean_gain_pct": 5.0826,
+              "seed_gains_pct": [
+                5.0826
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "native_eoh": {
+              "baseline_mean_total": 4917.7412,
+              "mean_gain_pct": 20.829,
+              "seed_gains_pct": [
+                20.829
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "native_eohs": {
+              "baseline_mean_total": 4158.084,
+              "mean_gain_pct": 6.3649,
+              "seed_gains_pct": [
+                6.3649
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "native_reevo": {
+              "baseline_mean_total": 4153.0235,
+              "mean_gain_pct": 6.2508,
+              "seed_gains_pct": [
+                6.2508
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "classic_sisr": {
+              "baseline_mean_total": 3901.7717,
+              "mean_gain_pct": 0.2139,
+              "seed_gains_pct": [
+                0.2139
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "theorem_a2": {
+              "baseline_mean_total": 3903.5759,
+              "mean_gain_pct": 0.26,
+              "seed_gains_pct": [
+                0.26
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "prev_bilevel": {
+              "baseline_mean_total": 3901.9762,
+              "mean_gain_pct": 0.2191,
+              "seed_gains_pct": [
+                0.2191
+              ],
+              "seed_holm_p": [
+                3e-06
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            }
+          },
+          "secondary_protocols": {}
+        },
+        "cvrp_final_accept_120": {
+          "label": "本地独立留出集（120 例，自由车数）",
+          "primary_protocol": "free_fleet",
+          "protocol": "free_fleet",
+          "instance_count": 120,
+          "completed_counts": [
+            120
+          ],
+          "mean_total_objective": 2817.5579,
+          "best_seed_total_objective": 2817.5579,
+          "seed_totals": [
+            2817.5579
+          ],
+          "scale_invariance": null,
+          "comparisons": {
+            "cw_ls": {
+              "baseline_mean_total": 2910.2646,
+              "mean_gain_pct": 3.1855,
+              "seed_gains_pct": [
+                3.1855
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "native_eoh": {
+              "baseline_mean_total": 3402.9141,
+              "mean_gain_pct": 17.2016,
+              "seed_gains_pct": [
+                17.2016
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "native_eohs": {
+              "baseline_mean_total": 2922.5767,
+              "mean_gain_pct": 3.5934,
+              "seed_gains_pct": [
+                3.5934
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "native_reevo": {
+              "baseline_mean_total": 2920.5946,
+              "mean_gain_pct": 3.5279,
+              "seed_gains_pct": [
+                3.5279
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "classic_sisr": {
+              "baseline_mean_total": 2814.3436,
+              "mean_gain_pct": -0.1142,
+              "seed_gains_pct": [
+                -0.1142
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 0,
+              "negative_seeds": 1,
+              "n_seeds": 1
+            },
+            "theorem_a2": {
+              "baseline_mean_total": 2817.2781,
+              "mean_gain_pct": -0.0099,
+              "seed_gains_pct": [
+                -0.0099
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 0,
+              "negative_seeds": 1,
+              "n_seeds": 1
+            },
+            "prev_bilevel": {
+              "baseline_mean_total": 2814.3243,
+              "mean_gain_pct": -0.1149,
+              "seed_gains_pct": [
+                -0.1149
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 0,
+              "negative_seeds": 1,
+              "n_seeds": 1
+            }
+          },
+          "secondary_protocols": {}
+        },
+        "cvrp_hard_large_60": {
+          "label": "大规模难算例集（60 例，200–600 节点）",
+          "primary_protocol": "free_fleet",
+          "protocol": "free_fleet",
+          "instance_count": 60,
+          "completed_counts": [
+            60
+          ],
+          "mean_total_objective": 286605.0551,
+          "best_seed_total_objective": 286605.0551,
+          "seed_totals": [
+            286605.0551
+          ],
+          "scale_invariance": null,
+          "comparisons": {
+            "cw_ls": {
+              "baseline_mean_total": 292967.4802,
+              "mean_gain_pct": 2.1717,
+              "seed_gains_pct": [
+                2.1717
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "native_eoh": {
+              "baseline_mean_total": 295630.401,
+              "mean_gain_pct": 3.0529,
+              "seed_gains_pct": [
+                3.0529
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "native_eohs": {
+              "baseline_mean_total": 293950.8586,
+              "mean_gain_pct": 2.499,
+              "seed_gains_pct": [
+                2.499
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "native_reevo": {
+              "baseline_mean_total": 294002.3238,
+              "mean_gain_pct": 2.5161,
+              "seed_gains_pct": [
+                2.5161
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "classic_sisr": {
+              "baseline_mean_total": 286555.8888,
+              "mean_gain_pct": -0.0172,
+              "seed_gains_pct": [
+                -0.0172
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 0,
+              "negative_seeds": 1,
+              "n_seeds": 1
+            },
+            "theorem_a2": {
+              "baseline_mean_total": 286819.3915,
+              "mean_gain_pct": 0.0747,
+              "seed_gains_pct": [
+                0.0747
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "prev_bilevel": {
+              "baseline_mean_total": 286343.8202,
+              "mean_gain_pct": -0.0912,
+              "seed_gains_pct": [
+                -0.0912
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 0,
+              "negative_seeds": 1,
+              "n_seeds": 1
+            }
+          },
+          "secondary_protocols": {}
+        }
+      }
+    },
+    "tsp": {
+      "task": "tsp",
+      "seeds": [
+        20261124
+      ],
+      "telemetry": [
+        {
+          "seed": 20261124,
+          "search_complete": true,
+          "select_final_parity": true,
+          "release_id": "20261209-bilevel-prior-kb-v3",
+          "manifest_sha256": "759118fdec62e643bd675cdb0f4aa1795345de3a50f71c869db7fdefa3d9a9f5",
+          "budget_sqlite": {
+            "run_id": "tsp_s20261124",
+            "stage": "stage1_separate_outer",
+            "outer_cap": 5,
+            "inner_cap": 60,
+            "total_cap": 65,
+            "outer_used": 4,
+            "inner_used": 60,
+            "total_used": 64,
+            "inflight_count": 0,
+            "state_breakdown": {
+              "inner:response": 60,
+              "outer:response": 4
+            }
+          },
+          "budget_checkpoint": {
+            "stage": "stage1_separate_outer",
+            "outer_used": 4,
+            "inner_used": 60,
+            "total_used": 64,
+            "outer_cap": 5,
+            "inner_cap": 60,
+            "total_cap": 65,
+            "outer_remaining": 1,
+            "inner_remaining": 0,
+            "total_remaining": 1
+          },
+          "budget_exact_match": true,
+          "sh_winner_config_id": "tsp__candidate_graph=alpha_1tree__local_search=two_three_or_opt__perturbation=gls_double_bridge",
+          "active_config_id": "tsp__candidate_graph=alpha_1tree__local_search=two_three_or_opt__perturbation=gls_double_bridge",
+          "activated_card_ids": [
+            "bilevel-math-tsp-gls-features",
+            "bilevel-math-tsp-one-tree-alpha",
+            "bilevel-bound-tsp-low-alpha-overpenalty",
+            "bilevel-bound-tsp-neighborhood-cycle",
+            "bilevel-op-tsp-candidate-graph-geometric-knn",
+            "bilevel-op-tsp-local-search-two-or-opt",
+            "bilevel-op-tsp-perturbation-gls-only",
+            "bilevel-op-tsp-local-search-two-opt-only",
+            "bilevel-op-tsp-candidate-graph-alpha-1tree",
+            "bilevel-op-tsp-local-search-two-three-or-opt",
+            "bilevel-op-tsp-perturbation-gls-double-bridge"
+          ],
+          "archive_count": 30,
+          "sh_best_dev": 2899445.4096762976,
+          "final_best_dev": 2896945.8481533676,
+          "milestone_dev_scores": {
+            "20": 2898070.5452338676,
+            "30": 2898070.5452338676,
+            "60": 2896945.8481533676
+          },
+          "kb_audit": {
+            "event_count": 614,
+            "release_ids": [
+              "20261209-bilevel-prior-kb-v3"
+            ],
+            "unique_entries_read": 11,
+            "all_pins_match": true
+          }
+        }
+      ],
+      "champion_configs": [
+        "tsp__candidate_graph=alpha_1tree__local_search=two_three_or_opt__perturbation=gls_double_bridge"
+      ],
+      "suites": {
+        "tsp_ext_tsplib_euc2d": {
+          "label": "TSPLIB 欧氏基准（18 例，含 2,392 节点）",
+          "primary_protocol": "registered",
+          "protocol": "registered",
+          "instance_count": 18,
+          "completed_counts": [
+            18
+          ],
+          "mean_total_objective": 927744.0,
+          "best_seed_total_objective": 927744.0,
+          "seed_totals": [
+            927744.0
+          ],
+          "scale_invariance": null,
+          "comparisons": {
+            "nn_2opt": {
+              "baseline_mean_total": 986953.0,
+              "mean_gain_pct": 5.9992,
+              "seed_gains_pct": [
+                5.9992
+              ],
+              "seed_holm_p": [
+                0.009617
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "repo_best_knn": {
+              "baseline_mean_total": 948866.0,
+              "mean_gain_pct": 2.226,
+              "seed_gains_pct": [
+                2.226
+              ],
+              "seed_holm_p": [
+                0.101053
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "native_eoh": {
+              "baseline_mean_total": 972365.0,
+              "mean_gain_pct": 4.5889,
+              "seed_gains_pct": [
+                4.5889
+              ],
+              "seed_holm_p": [
+                0.009617
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "native_eohs": {
+              "baseline_mean_total": 974692.0,
+              "mean_gain_pct": 4.8167,
+              "seed_gains_pct": [
+                4.8167
+              ],
+              "seed_holm_p": [
+                0.009617
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "native_reevo": {
+              "baseline_mean_total": 972365.0,
+              "mean_gain_pct": 4.5889,
+              "seed_gains_pct": [
+                4.5889
+              ],
+              "seed_holm_p": [
+                0.009617
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "classic_tsp": {
+              "baseline_mean_total": 930050.0,
+              "mean_gain_pct": 0.2479,
+              "seed_gains_pct": [
+                0.2479
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "theorem_b2": {
+              "baseline_mean_total": 928815.0,
+              "mean_gain_pct": 0.1153,
+              "seed_gains_pct": [
+                0.1153
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "prev_bilevel": {
+              "baseline_mean_total": 929504.0,
+              "mean_gain_pct": 0.1893,
+              "seed_gains_pct": [
+                0.1893
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            }
+          },
+          "secondary_protocols": {}
+        },
+        "tsp_ext_eohs_128": {
+          "label": "公开合成集（128 例）",
+          "primary_protocol": "registered",
+          "protocol": "registered",
+          "instance_count": 128,
+          "completed_counts": [
+            128
+          ],
+          "mean_total_objective": 450.5767,
+          "best_seed_total_objective": 450.5767,
+          "seed_totals": [
+            450.5767
+          ],
+          "scale_invariance": null,
+          "comparisons": {
+            "nn_2opt": {
+              "baseline_mean_total": 479.0875,
+              "mean_gain_pct": 5.9511,
+              "seed_gains_pct": [
+                5.9511
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "repo_best_knn": {
+              "baseline_mean_total": 471.3737,
+              "mean_gain_pct": 4.412,
+              "seed_gains_pct": [
+                4.412
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "native_eoh": {
+              "baseline_mean_total": 468.1065,
+              "mean_gain_pct": 3.7448,
+              "seed_gains_pct": [
+                3.7448
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "native_eohs": {
+              "baseline_mean_total": 470.2126,
+              "mean_gain_pct": 4.176,
+              "seed_gains_pct": [
+                4.176
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "native_reevo": {
+              "baseline_mean_total": 468.1065,
+              "mean_gain_pct": 3.7448,
+              "seed_gains_pct": [
+                3.7448
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "classic_tsp": {
+              "baseline_mean_total": 450.6775,
+              "mean_gain_pct": 0.0224,
+              "seed_gains_pct": [
+                0.0224
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "theorem_b2": {
+              "baseline_mean_total": 450.6194,
+              "mean_gain_pct": 0.0095,
+              "seed_gains_pct": [
+                0.0095
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "prev_bilevel": {
+              "baseline_mean_total": 450.7736,
+              "mean_gain_pct": 0.0437,
+              "seed_gains_pct": [
+                0.0437
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            }
+          },
+          "secondary_protocols": {}
+        },
+        "tsp_quality_independent_72": {
+          "label": "独立多尺度测试集（72 例）",
+          "primary_protocol": "registered",
+          "protocol": "registered",
+          "instance_count": 72,
+          "completed_counts": [
+            72
+          ],
+          "mean_total_objective": 710.0233,
+          "best_seed_total_objective": 710.0233,
+          "seed_totals": [
+            710.0233
+          ],
+          "scale_invariance": null,
+          "comparisons": {
+            "nn_2opt": {
+              "baseline_mean_total": 749.153,
+              "mean_gain_pct": 5.2232,
+              "seed_gains_pct": [
+                5.2232
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "repo_best_knn": {
+              "baseline_mean_total": 749.2363,
+              "mean_gain_pct": 5.2337,
+              "seed_gains_pct": [
+                5.2337
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "native_eoh": {
+              "baseline_mean_total": 733.6037,
+              "mean_gain_pct": 3.2143,
+              "seed_gains_pct": [
+                3.2143
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "native_eohs": {
+              "baseline_mean_total": 737.4953,
+              "mean_gain_pct": 3.725,
+              "seed_gains_pct": [
+                3.725
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "native_reevo": {
+              "baseline_mean_total": 733.6037,
+              "mean_gain_pct": 3.2143,
+              "seed_gains_pct": [
+                3.2143
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "classic_tsp": {
+              "baseline_mean_total": 710.1804,
+              "mean_gain_pct": 0.0221,
+              "seed_gains_pct": [
+                0.0221
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "theorem_b2": {
+              "baseline_mean_total": 710.3075,
+              "mean_gain_pct": 0.04,
+              "seed_gains_pct": [
+                0.04
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "prev_bilevel": {
+              "baseline_mean_total": 709.6464,
+              "mean_gain_pct": -0.0531,
+              "seed_gains_pct": [
+                -0.0531
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 0,
+              "negative_seeds": 1,
+              "n_seeds": 1
+            }
+          },
+          "secondary_protocols": {}
+        }
+      }
+    },
+    "obp": {
+      "task": "obp",
+      "seeds": [
+        20261124
+      ],
+      "telemetry": [
+        {
+          "seed": 20261124,
+          "search_complete": true,
+          "select_final_parity": true,
+          "release_id": "20261209-bilevel-prior-kb-v3",
+          "manifest_sha256": "759118fdec62e643bd675cdb0f4aa1795345de3a50f71c869db7fdefa3d9a9f5",
+          "budget_sqlite": {
+            "run_id": "obp_s20261124",
+            "stage": "stage1_separate_outer",
+            "outer_cap": 5,
+            "inner_cap": 60,
+            "total_cap": 65,
+            "outer_used": 5,
+            "inner_used": 60,
+            "total_used": 65,
+            "inflight_count": 0,
+            "state_breakdown": {
+              "inner:response": 60,
+              "outer:response": 5
+            }
+          },
+          "budget_checkpoint": {
+            "stage": "stage1_separate_outer",
+            "outer_used": 5,
+            "inner_used": 60,
+            "total_used": 65,
+            "outer_cap": 5,
+            "inner_cap": 60,
+            "total_cap": 65,
+            "outer_remaining": 0,
+            "inner_remaining": 0,
+            "total_remaining": 0
+          },
+          "budget_exact_match": true,
+          "sh_winner_config_id": "online_bin_packing__action_space=anyfit__guard_mode=none__feature_profile=full_complementary",
+          "active_config_id": "online_bin_packing__action_space=open_aware__guard_mode=tight_guard__feature_profile=full_complementary",
+          "activated_card_ids": [
+            "bilevel-math-obp-complementary-potential",
+            "bilevel-math-obp-prefix-dyadic-invariance",
+            "bilevel-bound-obp-absolute-threshold",
+            "bilevel-bound-obp-eager-opening-drift",
+            "bilevel-bound-obp-exact-fit",
+            "bilevel-op-obp-action-space-open-aware",
+            "bilevel-op-obp-guard-mode-tight-guard",
+            "bilevel-op-obp-feature-profile-residual-only",
+            "bilevel-op-obp-action-space-anyfit",
+            "bilevel-op-obp-feature-profile-full-complementary",
+            "bilevel-op-obp-guard-mode-relaxed-guard",
+            "bilevel-op-obp-guard-mode-none"
+          ],
+          "archive_count": 35,
+          "sh_best_dev": 10293.0,
+          "final_best_dev": 10293.0,
+          "milestone_dev_scores": {
+            "20": 10293.0,
+            "30": 10293.0,
+            "60": 10293.0
+          },
+          "kb_audit": {
+            "event_count": 707,
+            "release_ids": [
+              "20261209-bilevel-prior-kb-v3"
+            ],
+            "unique_entries_read": 12,
+            "all_pins_match": true
+          }
+        }
+      ],
+      "champion_configs": [
+        "online_bin_packing__action_space=anyfit__guard_mode=none__feature_profile=full_complementary"
+      ],
+      "suites": {
+        "obp_stream_independent_60": {
+          "label": "多分布独立在线流（60 组）",
+          "primary_protocol": "registered",
+          "protocol": "registered",
+          "instance_count": 60,
+          "completed_counts": [
+            60
+          ],
+          "mean_total_objective": 29893.0,
+          "best_seed_total_objective": 29893.0,
+          "seed_totals": [
+            29893.0
+          ],
+          "scale_invariance": null,
+          "comparisons": {
+            "best_fit": {
+              "baseline_mean_total": 29895.0,
+              "mean_gain_pct": 0.0067,
+              "seed_gains_pct": [
+                0.0067
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "first_fit": {
+              "baseline_mean_total": 30084.0,
+              "mean_gain_pct": 0.6349,
+              "seed_gains_pct": [
+                0.6349
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "harmonic": {
+              "baseline_mean_total": 36665.0,
+              "mean_gain_pct": 18.4699,
+              "seed_gains_pct": [
+                18.4699
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "pub_eoh": {
+              "baseline_mean_total": 30712.0,
+              "mean_gain_pct": 2.6667,
+              "seed_gains_pct": [
+                2.6667
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "pub_eohs": {
+              "baseline_mean_total": 29938.0,
+              "mean_gain_pct": 0.1503,
+              "seed_gains_pct": [
+                0.1503
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "pub_reevo": {
+              "baseline_mean_total": 30728.0,
+              "mean_gain_pct": 2.7174,
+              "seed_gains_pct": [
+                2.7174
+              ],
+              "seed_holm_p": [
+                1.6e-05
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "pub_funsearch": {
+              "baseline_mean_total": 30896.0,
+              "mean_gain_pct": 3.2464,
+              "seed_gains_pct": [
+                3.2464
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "native_eoh": {
+              "baseline_mean_total": 29895.0,
+              "mean_gain_pct": 0.0067,
+              "seed_gains_pct": [
+                0.0067
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "native_reevo": {
+              "baseline_mean_total": 29895.0,
+              "mean_gain_pct": 0.0067,
+              "seed_gains_pct": [
+                0.0067
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "analytical_af": {
+              "baseline_mean_total": 30305.0,
+              "mean_gain_pct": 1.3595,
+              "seed_gains_pct": [
+                1.3595
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "analytical_oa": {
+              "baseline_mean_total": 30007.0,
+              "mean_gain_pct": 0.3799,
+              "seed_gains_pct": [
+                0.3799
+              ],
+              "seed_holm_p": [
+                1e-06
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "prev_no_math_af": {
+              "baseline_mean_total": 29874.0,
+              "mean_gain_pct": -0.0636,
+              "seed_gains_pct": [
+                -0.0636
+              ],
+              "seed_holm_p": [
+                0.839558
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 0,
+              "negative_seeds": 1,
+              "n_seeds": 1
+            },
+            "prev_math_af": {
+              "baseline_mean_total": 29795.0,
+              "mean_gain_pct": -0.3289,
+              "seed_gains_pct": [
+                -0.3289
+              ],
+              "seed_holm_p": [
+                0.016561
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 1,
+              "positive_seeds": 0,
+              "negative_seeds": 1,
+              "n_seeds": 1
+            },
+            "prev_math_oa": {
+              "baseline_mean_total": 29717.0,
+              "mean_gain_pct": -0.5923,
+              "seed_gains_pct": [
+                -0.5923
+              ],
+              "seed_holm_p": [
+                0.000124
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 1,
+              "positive_seeds": 0,
+              "negative_seeds": 1,
+              "n_seeds": 1
+            },
+            "prev_bilevel": {
+              "baseline_mean_total": 29830.0,
+              "mean_gain_pct": -0.2112,
+              "seed_gains_pct": [
+                -0.2112
+              ],
+              "seed_holm_p": [
+                0.003357
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 1,
+              "positive_seeds": 0,
+              "negative_seeds": 1,
+              "n_seeds": 1
+            }
+          },
+          "secondary_protocols": {}
+        },
+        "obp_ext_eoh_weibull": {
+          "label": "Weibull 公开流基准（173 组）",
+          "primary_protocol": "registered",
+          "protocol": "registered",
+          "instance_count": 173,
+          "completed_counts": [
+            173
+          ],
+          "mean_total_objective": 98090.0,
+          "best_seed_total_objective": 98090.0,
+          "seed_totals": [
+            98090.0
+          ],
+          "scale_invariance": null,
+          "comparisons": {
+            "best_fit": {
+              "baseline_mean_total": 98091.0,
+              "mean_gain_pct": 0.001,
+              "seed_gains_pct": [
+                0.001
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "first_fit": {
+              "baseline_mean_total": 98305.0,
+              "mean_gain_pct": 0.2187,
+              "seed_gains_pct": [
+                0.2187
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "harmonic": {
+              "baseline_mean_total": 116277.0,
+              "mean_gain_pct": 15.6411,
+              "seed_gains_pct": [
+                15.6411
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "pub_eoh": {
+              "baseline_mean_total": 97975.0,
+              "mean_gain_pct": -0.1174,
+              "seed_gains_pct": [
+                -0.1174
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 0,
+              "negative_seeds": 1,
+              "n_seeds": 1
+            },
+            "pub_eohs": {
+              "baseline_mean_total": 98056.0,
+              "mean_gain_pct": -0.0347,
+              "seed_gains_pct": [
+                -0.0347
+              ],
+              "seed_holm_p": [
+                0.901771
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 0,
+              "negative_seeds": 1,
+              "n_seeds": 1
+            },
+            "pub_reevo": {
+              "baseline_mean_total": 97782.0,
+              "mean_gain_pct": -0.315,
+              "seed_gains_pct": [
+                -0.315
+              ],
+              "seed_holm_p": [
+                0.000763
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 1,
+              "positive_seeds": 0,
+              "negative_seeds": 1,
+              "n_seeds": 1
+            },
+            "pub_funsearch": {
+              "baseline_mean_total": 98175.0,
+              "mean_gain_pct": 0.0866,
+              "seed_gains_pct": [
+                0.0866
+              ],
+              "seed_holm_p": [
+                0.065267
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "native_eoh": {
+              "baseline_mean_total": 98091.0,
+              "mean_gain_pct": 0.001,
+              "seed_gains_pct": [
+                0.001
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "native_reevo": {
+              "baseline_mean_total": 98091.0,
+              "mean_gain_pct": 0.001,
+              "seed_gains_pct": [
+                0.001
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "analytical_af": {
+              "baseline_mean_total": 98764.0,
+              "mean_gain_pct": 0.6824,
+              "seed_gains_pct": [
+                0.6824
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "analytical_oa": {
+              "baseline_mean_total": 98487.0,
+              "mean_gain_pct": 0.4031,
+              "seed_gains_pct": [
+                0.4031
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "prev_no_math_af": {
+              "baseline_mean_total": 98475.0,
+              "mean_gain_pct": 0.391,
+              "seed_gains_pct": [
+                0.391
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "prev_math_af": {
+              "baseline_mean_total": 97935.0,
+              "mean_gain_pct": -0.1583,
+              "seed_gains_pct": [
+                -0.1583
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 0,
+              "negative_seeds": 1,
+              "n_seeds": 1
+            },
+            "prev_math_oa": {
+              "baseline_mean_total": 97935.0,
+              "mean_gain_pct": -0.1583,
+              "seed_gains_pct": [
+                -0.1583
+              ],
+              "seed_holm_p": [
+                8e-06
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 1,
+              "positive_seeds": 0,
+              "negative_seeds": 1,
+              "n_seeds": 1
+            },
+            "prev_bilevel": {
+              "baseline_mean_total": 98060.0,
+              "mean_gain_pct": -0.0306,
+              "seed_gains_pct": [
+                -0.0306
+              ],
+              "seed_holm_p": [
+                0.227758
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 0,
+              "negative_seeds": 1,
+              "n_seeds": 1
+            }
+          },
+          "secondary_protocols": {}
+        },
+        "obp_ext_bpplib": {
+          "label": "BPPLIB 公开基准（70 组，含 8 倍缩放校验）",
+          "primary_protocol": "registered",
+          "protocol": "registered",
+          "instance_count": 70,
+          "completed_counts": [
+            70
+          ],
+          "mean_total_objective": 5104.0,
+          "best_seed_total_objective": 5104.0,
+          "seed_totals": [
+            5104.0
+          ],
+          "scale_invariance": [
+            {
+              "seed": 20261124,
+              "passed": 70,
+              "total": 70
+            }
+          ],
+          "comparisons": {
+            "best_fit": {
+              "baseline_mean_total": 5104.0,
+              "mean_gain_pct": 0.0,
+              "seed_gains_pct": [
+                0.0
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 0,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "first_fit": {
+              "baseline_mean_total": 5155.0,
+              "mean_gain_pct": 0.9893,
+              "seed_gains_pct": [
+                0.9893
+              ],
+              "seed_holm_p": [
+                0.00016
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "harmonic": {
+              "baseline_mean_total": 6593.0,
+              "mean_gain_pct": 22.5846,
+              "seed_gains_pct": [
+                22.5846
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "pub_eoh": {
+              "baseline_mean_total": 5239.0,
+              "mean_gain_pct": 2.5768,
+              "seed_gains_pct": [
+                2.5768
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "pub_eohs": {
+              "baseline_mean_total": 5146.0,
+              "mean_gain_pct": 0.8162,
+              "seed_gains_pct": [
+                0.8162
+              ],
+              "seed_holm_p": [
+                6.1e-05
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "pub_reevo": {
+              "baseline_mean_total": 5259.0,
+              "mean_gain_pct": 2.9473,
+              "seed_gains_pct": [
+                2.9473
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "pub_funsearch": {
+              "baseline_mean_total": 5292.0,
+              "mean_gain_pct": 3.5525,
+              "seed_gains_pct": [
+                3.5525
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "native_eoh": {
+              "baseline_mean_total": 5104.0,
+              "mean_gain_pct": 0.0,
+              "seed_gains_pct": [
+                0.0
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 0,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "native_reevo": {
+              "baseline_mean_total": 5104.0,
+              "mean_gain_pct": 0.0,
+              "seed_gains_pct": [
+                0.0
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 0,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "analytical_af": {
+              "baseline_mean_total": 5217.0,
+              "mean_gain_pct": 2.166,
+              "seed_gains_pct": [
+                2.166
+              ],
+              "seed_holm_p": [
+                9e-06
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "analytical_oa": {
+              "baseline_mean_total": 5170.0,
+              "mean_gain_pct": 1.2766,
+              "seed_gains_pct": [
+                1.2766
+              ],
+              "seed_holm_p": [
+                0.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "prev_no_math_af": {
+              "baseline_mean_total": 5127.0,
+              "mean_gain_pct": 0.4486,
+              "seed_gains_pct": [
+                0.4486
+              ],
+              "seed_holm_p": [
+                0.03948
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "prev_math_af": {
+              "baseline_mean_total": 5131.0,
+              "mean_gain_pct": 0.5262,
+              "seed_gains_pct": [
+                0.5262
+              ],
+              "seed_holm_p": [
+                0.011246
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "prev_math_oa": {
+              "baseline_mean_total": 5113.0,
+              "mean_gain_pct": 0.176,
+              "seed_gains_pct": [
+                0.176
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            },
+            "prev_bilevel": {
+              "baseline_mean_total": 5112.0,
+              "mean_gain_pct": 0.1565,
+              "seed_gains_pct": [
+                0.1565
+              ],
+              "seed_holm_p": [
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 0,
+              "n_seeds": 1
+            }
+          },
+          "secondary_protocols": {}
+        }
+      }
+    }
+  },
+  "stage2_equal_budget": {
+    "cvrp": {
+      "task": "cvrp",
+      "seeds": [
+        20261124,
+        20261125,
+        20261126
+      ],
+      "telemetry": [
+        {
+          "seed": 20261124,
+          "search_complete": true,
+          "select_final_parity": true,
+          "release_id": "20261209-bilevel-prior-kb-v3",
+          "manifest_sha256": "759118fdec62e643bd675cdb0f4aa1795345de3a50f71c869db7fdefa3d9a9f5",
+          "budget_sqlite": {
+            "run_id": "cvrp_s20261124",
+            "stage": "stage2_equal_total",
+            "outer_cap": 3,
+            "inner_cap": 100,
+            "total_cap": 100,
+            "outer_used": 3,
+            "inner_used": 97,
+            "total_used": 100,
+            "inflight_count": 0,
+            "state_breakdown": {
+              "inner:response": 97,
+              "outer:response": 3
+            }
+          },
+          "budget_checkpoint": {
+            "stage": "stage2_equal_total",
+            "outer_used": 3,
+            "inner_used": 97,
+            "total_used": 100,
+            "outer_cap": 3,
+            "inner_cap": 100,
+            "total_cap": 100,
+            "outer_remaining": 0,
+            "inner_remaining": 0,
+            "total_remaining": 0
+          },
+          "budget_exact_match": true,
+          "sh_winner_config_id": "cvrp__destroy=string_sisr__recreate=regret_blink__local_search=full_cross_route__infeasible_excursion=adaptive_penalty",
+          "active_config_id": "cvrp__destroy=string_sisr__recreate=regret_blink__local_search=full_cross_route__infeasible_excursion=adaptive_penalty",
+          "activated_card_ids": [
+            "bilevel-math-cvrp-feasibility-penalty-interval",
+            "bilevel-math-cvrp-radial-shell-excess",
+            "bilevel-bound-cvrp-heavy-demand-domain",
+            "bilevel-bound-cvrp-tight-capacity-lockin",
+            "bilevel-op-cvrp-destroy-radial-random",
+            "bilevel-op-cvrp-destroy-none",
+            "bilevel-op-cvrp-local-search-intra-2opt-only"
+          ],
+          "archive_count": 58,
+          "sh_best_dev": 46742.457899236426,
+          "final_best_dev": 46583.52317065716,
+          "milestone_dev_scores": {
+            "33": 46586.6276829986,
+            "50": 46583.52317065716,
+            "100": 46583.52317065716
+          },
+          "kb_audit": {
+            "event_count": 905,
+            "release_ids": [
+              "20261209-bilevel-prior-kb-v3"
+            ],
+            "unique_entries_read": 11,
+            "all_pins_match": true
+          }
+        },
+        {
+          "seed": 20261125,
+          "search_complete": true,
+          "select_final_parity": true,
+          "release_id": "20261209-bilevel-prior-kb-v3",
+          "manifest_sha256": "759118fdec62e643bd675cdb0f4aa1795345de3a50f71c869db7fdefa3d9a9f5",
+          "budget_sqlite": {
+            "run_id": "cvrp_s20261125",
+            "stage": "stage2_equal_total",
+            "outer_cap": 3,
+            "inner_cap": 100,
+            "total_cap": 100,
+            "outer_used": 3,
+            "inner_used": 97,
+            "total_used": 100,
+            "inflight_count": 0,
+            "state_breakdown": {
+              "inner:response": 97,
+              "outer:response": 3
+            }
+          },
+          "budget_checkpoint": {
+            "stage": "stage2_equal_total",
+            "outer_used": 3,
+            "inner_used": 97,
+            "total_used": 100,
+            "outer_cap": 3,
+            "inner_cap": 100,
+            "total_cap": 100,
+            "outer_remaining": 0,
+            "inner_remaining": 0,
+            "total_remaining": 0
+          },
+          "budget_exact_match": true,
+          "sh_winner_config_id": "cvrp__destroy=string_sisr__recreate=regret_blink__local_search=full_cross_route__infeasible_excursion=adaptive_penalty",
+          "active_config_id": "cvrp__destroy=string_sisr__recreate=regret_blink__local_search=full_cross_route__infeasible_excursion=adaptive_penalty",
+          "activated_card_ids": [
+            "bilevel-math-cvrp-feasibility-penalty-interval",
+            "bilevel-math-cvrp-radial-shell-excess",
+            "bilevel-bound-cvrp-heavy-demand-domain",
+            "bilevel-bound-cvrp-tight-capacity-lockin",
+            "bilevel-op-cvrp-local-search-intra-2opt-only",
+            "bilevel-op-cvrp-destroy-radial-random"
+          ],
+          "archive_count": 51,
+          "sh_best_dev": 46760.667476013856,
+          "final_best_dev": 46705.11088058698,
+          "milestone_dev_scores": {
+            "33": 46705.11088058698,
+            "50": 46705.11088058698,
+            "100": 46705.11088058698
+          },
+          "kb_audit": {
+            "event_count": 988,
+            "release_ids": [
+              "20261209-bilevel-prior-kb-v3"
+            ],
+            "unique_entries_read": 10,
+            "all_pins_match": true
+          }
+        },
+        {
+          "seed": 20261126,
+          "search_complete": true,
+          "select_final_parity": true,
+          "release_id": "20261209-bilevel-prior-kb-v3",
+          "manifest_sha256": "759118fdec62e643bd675cdb0f4aa1795345de3a50f71c869db7fdefa3d9a9f5",
+          "budget_sqlite": {
+            "run_id": "cvrp_s20261126",
+            "stage": "stage2_equal_total",
+            "outer_cap": 3,
+            "inner_cap": 100,
+            "total_cap": 100,
+            "outer_used": 3,
+            "inner_used": 97,
+            "total_used": 100,
+            "inflight_count": 0,
+            "state_breakdown": {
+              "inner:response": 97,
+              "outer:response": 3
+            }
+          },
+          "budget_checkpoint": {
+            "stage": "stage2_equal_total",
+            "outer_used": 3,
+            "inner_used": 97,
+            "total_used": 100,
+            "outer_cap": 3,
+            "inner_cap": 100,
+            "total_cap": 100,
+            "outer_remaining": 0,
+            "inner_remaining": 0,
+            "total_remaining": 0
+          },
+          "budget_exact_match": true,
+          "sh_winner_config_id": "cvrp__destroy=string_sisr__recreate=regret_blink__local_search=full_cross_route__infeasible_excursion=adaptive_penalty",
+          "active_config_id": "cvrp__destroy=string_sisr__recreate=regret_blink__local_search=full_cross_route__infeasible_excursion=adaptive_penalty",
+          "activated_card_ids": [
+            "bilevel-math-cvrp-feasibility-penalty-interval",
+            "bilevel-math-cvrp-radial-shell-excess",
+            "bilevel-bound-cvrp-heavy-demand-domain",
+            "bilevel-bound-cvrp-tight-capacity-lockin",
+            "bilevel-op-cvrp-destroy-radial-random",
+            "bilevel-op-cvrp-local-search-intra-2opt-only",
+            "bilevel-op-cvrp-recreate-greedy-best-insert",
+            "bilevel-op-cvrp-infeasible-excursion-strict-feasible"
+          ],
+          "archive_count": 58,
+          "sh_best_dev": 46844.30064930991,
+          "final_best_dev": 46601.40906931535,
+          "milestone_dev_scores": {
+            "33": 46646.35014786064,
+            "50": 46620.97929882721,
+            "100": 46601.40906931535
+          },
+          "kb_audit": {
+            "event_count": 999,
+            "release_ids": [
+              "20261209-bilevel-prior-kb-v3"
+            ],
+            "unique_entries_read": 12,
+            "all_pins_match": true
+          }
+        }
+      ],
+      "champion_configs": [
+        "cvrp__destroy=string_sisr__recreate=regret_blink__local_search=full_cross_route__infeasible_excursion=adaptive_penalty",
+        "cvrp__destroy=string_sisr__recreate=regret_blink__local_search=full_cross_route__infeasible_excursion=adaptive_penalty",
+        "cvrp__destroy=string_sisr__recreate=regret_blink__local_search=full_cross_route__infeasible_excursion=adaptive_penalty"
+      ],
+      "suites": {
+        "cvrp_ext_cvrplib_abp_74": {
+          "label": "CVRPLIB A/B/P（74 例，固定车数）",
+          "primary_protocol": "exact_k",
+          "protocol": "exact_k",
+          "instance_count": 74,
+          "completed_counts": [
+            74,
+            74,
+            74
+          ],
+          "mean_total_objective": 64556.3333,
+          "best_seed_total_objective": 64535.0,
+          "seed_totals": [
+            64535.0,
+            64551.0,
+            64583.0
+          ],
+          "scale_invariance": null,
+          "comparisons": {
+            "cw_ls": {
+              "baseline_mean_total": 68428.0,
+              "mean_gain_pct": 5.658,
+              "seed_gains_pct": [
+                5.6892,
+                5.6658,
+                5.619
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "native_eoh": {
+              "baseline_mean_total": 68922.3333,
+              "mean_gain_pct": 6.3344,
+              "seed_gains_pct": [
+                6.5766,
+                6.2263,
+                6.2003
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "native_eohs": {
+              "baseline_mean_total": 68250.6667,
+              "mean_gain_pct": 5.4118,
+              "seed_gains_pct": [
+                5.8543,
+                5.093,
+                5.2882
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "native_reevo": {
+              "baseline_mean_total": 68837.0,
+              "mean_gain_pct": 6.2185,
+              "seed_gains_pct": [
+                6.2495,
+                6.2263,
+                6.1798
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "classic_sisr": {
+              "baseline_mean_total": 64539.0,
+              "mean_gain_pct": -0.0269,
+              "seed_gains_pct": [
+                0.0062,
+                -0.0186,
+                -0.0682
+              ],
+              "seed_holm_p": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 2,
+              "n_seeds": 3
+            },
+            "theorem_a2": {
+              "baseline_mean_total": 64577.0,
+              "mean_gain_pct": 0.032,
+              "seed_gains_pct": [
+                0.065,
+                0.0403,
+                -0.0093
+              ],
+              "seed_holm_p": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 2,
+              "negative_seeds": 1,
+              "n_seeds": 3
+            },
+            "prev_bilevel": {
+              "baseline_mean_total": 64559.6667,
+              "mean_gain_pct": 0.0051,
+              "seed_gains_pct": [
+                0.0991,
+                -0.0124,
+                -0.0713
+              ],
+              "seed_holm_p": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 2,
+              "n_seeds": 3
+            }
+          },
+          "secondary_protocols": {
+            "free_fleet": {
+              "protocol": "free_fleet",
+              "instance_count": 74,
+              "completed_counts": [
+                74,
+                74,
+                74
+              ],
+              "mean_total_objective": 64401.6667,
+              "best_seed_total_objective": 64336.0,
+              "seed_totals": [
+                64336.0,
+                64450.0,
+                64419.0
+              ],
+              "scale_invariance": null,
+              "comparisons": {
+                "cw_ls_raw": {
+                  "baseline_mean_total": 67285.0,
+                  "mean_gain_pct": 4.2852,
+                  "seed_gains_pct": [
+                    4.3828,
+                    4.2134,
+                    4.2595
+                  ],
+                  "seed_holm_p": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "holm_sig_wins": 3,
+                  "holm_sig_losses": 0,
+                  "positive_seeds": 3,
+                  "negative_seeds": 0,
+                  "n_seeds": 3
+                }
+              }
+            }
+          }
+        },
+        "cvrp_ext_cvrplib_x_100": {
+          "label": "CVRPLIB Set X（100 例，自由车数）",
+          "primary_protocol": "free_fleet",
+          "protocol": "free_fleet",
+          "instance_count": 100,
+          "completed_counts": [
+            100,
+            100,
+            100
+          ],
+          "mean_total_objective": 6402060.0,
+          "best_seed_total_objective": 6395793.0,
+          "seed_totals": [
+            6408312.0,
+            6402075.0,
+            6395793.0
+          ],
+          "scale_invariance": null,
+          "comparisons": {
+            "cw_ls": {
+              "baseline_mean_total": 6613843.0,
+              "mean_gain_pct": 3.2021,
+              "seed_gains_pct": [
+                3.1076,
+                3.2019,
+                3.2969
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "native_eoh": {
+              "baseline_mean_total": 6634718.0,
+              "mean_gain_pct": 3.5067,
+              "seed_gains_pct": [
+                3.4006,
+                3.5138,
+                3.6056
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "native_eohs": {
+              "baseline_mean_total": 6621368.3333,
+              "mean_gain_pct": 3.312,
+              "seed_gains_pct": [
+                3.274,
+                3.1651,
+                3.4969
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "native_reevo": {
+              "baseline_mean_total": 6635222.0,
+              "mean_gain_pct": 3.514,
+              "seed_gains_pct": [
+                3.4198,
+                3.5138,
+                3.6085
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "classic_sisr": {
+              "baseline_mean_total": 6401613.0,
+              "mean_gain_pct": -0.007,
+              "seed_gains_pct": [
+                -0.1046,
+                -0.0072,
+                0.0909
+              ],
+              "seed_holm_p": [
+                1.0,
+                0.421566,
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 2,
+              "n_seeds": 3
+            },
+            "theorem_a2": {
+              "baseline_mean_total": 6404178.0,
+              "mean_gain_pct": 0.033,
+              "seed_gains_pct": [
+                -0.0646,
+                0.0328,
+                0.1309
+              ],
+              "seed_holm_p": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 2,
+              "negative_seeds": 1,
+              "n_seeds": 3
+            },
+            "prev_bilevel": {
+              "baseline_mean_total": 6398379.3333,
+              "mean_gain_pct": -0.0576,
+              "seed_gains_pct": [
+                -0.1184,
+                0.0515,
+                -0.1058
+              ],
+              "seed_holm_p": [
+                1.0,
+                0.980106,
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 2,
+              "n_seeds": 3
+            }
+          },
+          "secondary_protocols": {}
+        },
+        "cvrp_ext_eohs_256": {
+          "label": "公开合成集（256 例，自由车数）",
+          "primary_protocol": "free_fleet",
+          "protocol": "free_fleet",
+          "instance_count": 256,
+          "completed_counts": [
+            256,
+            256,
+            256
+          ],
+          "mean_total_objective": 3895.0155,
+          "best_seed_total_objective": 3890.3408,
+          "seed_totals": [
+            3890.3408,
+            3899.3842,
+            3895.3215
+          ],
+          "scale_invariance": null,
+          "comparisons": {
+            "cw_ls": {
+              "baseline_mean_total": 4101.9081,
+              "mean_gain_pct": 5.0438,
+              "seed_gains_pct": [
+                5.1578,
+                4.9373,
+                5.0364
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "native_eoh": {
+              "baseline_mean_total": 4409.8334,
+              "mean_gain_pct": 11.111,
+              "seed_gains_pct": [
+                20.8917,
+                6.1073,
+                6.334
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "native_eohs": {
+              "baseline_mean_total": 4196.4046,
+              "mean_gain_pct": 7.1597,
+              "seed_gains_pct": [
+                6.4391,
+                9.1181,
+                5.922
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "native_reevo": {
+              "baseline_mean_total": 4153.0235,
+              "mean_gain_pct": 6.2125,
+              "seed_gains_pct": [
+                6.3251,
+                6.1073,
+                6.2052
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "classic_sisr": {
+              "baseline_mean_total": 3901.7717,
+              "mean_gain_pct": 0.1732,
+              "seed_gains_pct": [
+                0.293,
+                0.0612,
+                0.1653
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.980106,
+                1.1e-05
+              ],
+              "holm_sig_wins": 2,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "theorem_a2": {
+              "baseline_mean_total": 3903.5759,
+              "mean_gain_pct": 0.2193,
+              "seed_gains_pct": [
+                0.339,
+                0.1074,
+                0.2115
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.980106,
+                1.8e-05
+              ],
+              "holm_sig_wins": 2,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "prev_bilevel": {
+              "baseline_mean_total": 3901.1761,
+              "mean_gain_pct": 0.1579,
+              "seed_gains_pct": [
+                0.2982,
+                0.0467,
+                0.1289
+              ],
+              "seed_holm_p": [
+                0.0,
+                1.0,
+                0.01444
+              ],
+              "holm_sig_wins": 2,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            }
+          },
+          "secondary_protocols": {}
+        },
+        "cvrp_final_accept_120": {
+          "label": "本地独立留出集（120 例，自由车数）",
+          "primary_protocol": "free_fleet",
+          "protocol": "free_fleet",
+          "instance_count": 120,
+          "completed_counts": [
+            120,
+            120,
+            120
+          ],
+          "mean_total_objective": 2816.4371,
+          "best_seed_total_objective": 2815.6664,
+          "seed_totals": [
+            2817.2017,
+            2815.6664,
+            2816.4433
+          ],
+          "scale_invariance": null,
+          "comparisons": {
+            "cw_ls": {
+              "baseline_mean_total": 2910.2646,
+              "mean_gain_pct": 3.224,
+              "seed_gains_pct": [
+                3.1977,
+                3.2505,
+                3.2238
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "native_eoh": {
+              "baseline_mean_total": 3082.8425,
+              "mean_gain_pct": 8.1723,
+              "seed_gains_pct": [
+                17.2121,
+                3.5927,
+                3.712
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "native_eohs": {
+              "baseline_mean_total": 2970.2586,
+              "mean_gain_pct": 5.126,
+              "seed_gains_pct": [
+                3.6055,
+                8.2745,
+                3.498
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "native_reevo": {
+              "baseline_mean_total": 2920.5946,
+              "mean_gain_pct": 3.5663,
+              "seed_gains_pct": [
+                3.5401,
+                3.5927,
+                3.5661
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "classic_sisr": {
+              "baseline_mean_total": 2814.3436,
+              "mean_gain_pct": -0.0744,
+              "seed_gains_pct": [
+                -0.1016,
+                -0.047,
+                -0.0746
+              ],
+              "seed_holm_p": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 0,
+              "negative_seeds": 3,
+              "n_seeds": 3
+            },
+            "theorem_a2": {
+              "baseline_mean_total": 2817.2781,
+              "mean_gain_pct": 0.0298,
+              "seed_gains_pct": [
+                0.0027,
+                0.0572,
+                0.0296
+              ],
+              "seed_holm_p": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "prev_bilevel": {
+              "baseline_mean_total": 2816.1188,
+              "mean_gain_pct": -0.0113,
+              "seed_gains_pct": [
+                -0.1022,
+                0.0442,
+                0.024
+              ],
+              "seed_holm_p": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 2,
+              "negative_seeds": 1,
+              "n_seeds": 3
+            }
+          },
+          "secondary_protocols": {}
+        },
+        "cvrp_hard_large_60": {
+          "label": "大规模难算例集（60 例，200–600 节点）",
+          "primary_protocol": "free_fleet",
+          "protocol": "free_fleet",
+          "instance_count": 60,
+          "completed_counts": [
+            60,
+            60,
+            60
+          ],
+          "mean_total_objective": 286917.7598,
+          "best_seed_total_objective": 286573.8402,
+          "seed_totals": [
+            287012.1476,
+            287167.2917,
+            286573.8402
+          ],
+          "scale_invariance": null,
+          "comparisons": {
+            "cw_ls": {
+              "baseline_mean_total": 292967.4802,
+              "mean_gain_pct": 2.065,
+              "seed_gains_pct": [
+                2.0328,
+                1.9798,
+                2.1824
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "native_eoh": {
+              "baseline_mean_total": 294506.2023,
+              "mean_gain_pct": 2.576,
+              "seed_gains_pct": [
+                2.9152,
+                2.3248,
+                2.4881
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "native_eohs": {
+              "baseline_mean_total": 293770.7467,
+              "mean_gain_pct": 2.3326,
+              "seed_gains_pct": [
+                2.3605,
+                2.1034,
+                2.5338
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "native_reevo": {
+              "baseline_mean_total": 294002.3238,
+              "mean_gain_pct": 2.4097,
+              "seed_gains_pct": [
+                2.3776,
+                2.3248,
+                2.5267
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "classic_sisr": {
+              "baseline_mean_total": 286555.8888,
+              "mean_gain_pct": -0.1263,
+              "seed_gains_pct": [
+                -0.1592,
+                -0.2134,
+                -0.0063
+              ],
+              "seed_holm_p": [
+                0.171939,
+                0.400283,
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 0,
+              "negative_seeds": 3,
+              "n_seeds": 3
+            },
+            "theorem_a2": {
+              "baseline_mean_total": 286819.3915,
+              "mean_gain_pct": -0.0343,
+              "seed_gains_pct": [
+                -0.0672,
+                -0.1213,
+                0.0856
+              ],
+              "seed_holm_p": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 2,
+              "n_seeds": 3
+            },
+            "prev_bilevel": {
+              "baseline_mean_total": 286428.3997,
+              "mean_gain_pct": -0.1708,
+              "seed_gains_pct": [
+                -0.2334,
+                -0.2189,
+                -0.0602
+              ],
+              "seed_holm_p": [
+                0.000694,
+                1.0,
+                0.579554
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 1,
+              "positive_seeds": 0,
+              "negative_seeds": 3,
+              "n_seeds": 3
+            }
+          },
+          "secondary_protocols": {}
+        }
+      }
+    },
+    "tsp": {
+      "task": "tsp",
+      "seeds": [
+        20261124,
+        20261125,
+        20261126
+      ],
+      "telemetry": [
+        {
+          "seed": 20261124,
+          "search_complete": true,
+          "select_final_parity": true,
+          "release_id": "20261209-bilevel-prior-kb-v3",
+          "manifest_sha256": "759118fdec62e643bd675cdb0f4aa1795345de3a50f71c869db7fdefa3d9a9f5",
+          "budget_sqlite": {
+            "run_id": "tsp_s20261124",
+            "stage": "stage2_equal_total",
+            "outer_cap": 3,
+            "inner_cap": 60,
+            "total_cap": 60,
+            "outer_used": 1,
+            "inner_used": 59,
+            "total_used": 60,
+            "inflight_count": 0,
+            "state_breakdown": {
+              "inner:response": 59,
+              "outer:response": 1
+            }
+          },
+          "budget_checkpoint": {
+            "stage": "stage2_equal_total",
+            "outer_used": 1,
+            "inner_used": 59,
+            "total_used": 60,
+            "outer_cap": 3,
+            "inner_cap": 60,
+            "total_cap": 60,
+            "outer_remaining": 0,
+            "inner_remaining": 0,
+            "total_remaining": 0
+          },
+          "budget_exact_match": true,
+          "sh_winner_config_id": "tsp__candidate_graph=alpha_1tree__local_search=two_three_or_opt__perturbation=gls_double_bridge",
+          "active_config_id": "tsp__candidate_graph=alpha_1tree__local_search=two_three_or_opt__perturbation=gls_double_bridge",
+          "activated_card_ids": [
+            "bilevel-math-tsp-gls-features",
+            "bilevel-math-tsp-one-tree-alpha",
+            "bilevel-bound-tsp-low-alpha-overpenalty",
+            "bilevel-bound-tsp-neighborhood-cycle"
+          ],
+          "archive_count": 22,
+          "sh_best_dev": 2899445.4096762976,
+          "final_best_dev": 2898061.0372838126,
+          "milestone_dev_scores": {
+            "20": 2898274.222596007,
+            "30": 2898274.222596007,
+            "60": 2898061.0372838126
+          },
+          "kb_audit": {
+            "event_count": 472,
+            "release_ids": [
+              "20261209-bilevel-prior-kb-v3"
+            ],
+            "unique_entries_read": 7,
+            "all_pins_match": true
+          }
+        },
+        {
+          "seed": 20261125,
+          "search_complete": true,
+          "select_final_parity": true,
+          "release_id": "20261209-bilevel-prior-kb-v3",
+          "manifest_sha256": "759118fdec62e643bd675cdb0f4aa1795345de3a50f71c869db7fdefa3d9a9f5",
+          "budget_sqlite": {
+            "run_id": "tsp_s20261125",
+            "stage": "stage2_equal_total",
+            "outer_cap": 3,
+            "inner_cap": 60,
+            "total_cap": 60,
+            "outer_used": 3,
+            "inner_used": 57,
+            "total_used": 60,
+            "inflight_count": 0,
+            "state_breakdown": {
+              "inner:response": 57,
+              "outer:response": 3
+            }
+          },
+          "budget_checkpoint": {
+            "stage": "stage2_equal_total",
+            "outer_used": 3,
+            "inner_used": 57,
+            "total_used": 60,
+            "outer_cap": 3,
+            "inner_cap": 60,
+            "total_cap": 60,
+            "outer_remaining": 0,
+            "inner_remaining": 0,
+            "total_remaining": 0
+          },
+          "budget_exact_match": true,
+          "sh_winner_config_id": "tsp__candidate_graph=alpha_1tree__local_search=two_three_or_opt__perturbation=gls_double_bridge",
+          "active_config_id": "tsp__candidate_graph=alpha_1tree__local_search=two_three_or_opt__perturbation=gls_double_bridge",
+          "activated_card_ids": [
+            "bilevel-math-tsp-one-tree-alpha",
+            "bilevel-math-tsp-gls-features",
+            "bilevel-bound-tsp-low-alpha-overpenalty",
+            "bilevel-bound-tsp-neighborhood-cycle",
+            "bilevel-op-tsp-candidate-graph-geometric-knn",
+            "bilevel-op-tsp-local-search-two-or-opt",
+            "bilevel-op-tsp-local-search-two-opt-only",
+            "bilevel-op-tsp-perturbation-gls-only"
+          ],
+          "archive_count": 30,
+          "sh_best_dev": 2902669.432477641,
+          "final_best_dev": 2900244.689784729,
+          "milestone_dev_scores": {
+            "20": 2900333.3937922805,
+            "30": 2900333.3937922805,
+            "60": 2900244.689784729
+          },
+          "kb_audit": {
+            "event_count": 564,
+            "release_ids": [
+              "20261209-bilevel-prior-kb-v3"
+            ],
+            "unique_entries_read": 11,
+            "all_pins_match": true
+          }
+        },
+        {
+          "seed": 20261126,
+          "search_complete": true,
+          "select_final_parity": true,
+          "release_id": "20261209-bilevel-prior-kb-v3",
+          "manifest_sha256": "759118fdec62e643bd675cdb0f4aa1795345de3a50f71c869db7fdefa3d9a9f5",
+          "budget_sqlite": {
+            "run_id": "tsp_s20261126",
+            "stage": "stage2_equal_total",
+            "outer_cap": 3,
+            "inner_cap": 60,
+            "total_cap": 60,
+            "outer_used": 2,
+            "inner_used": 58,
+            "total_used": 60,
+            "inflight_count": 0,
+            "state_breakdown": {
+              "inner:response": 58,
+              "outer:response": 2
+            }
+          },
+          "budget_checkpoint": {
+            "stage": "stage2_equal_total",
+            "outer_used": 2,
+            "inner_used": 58,
+            "total_used": 60,
+            "outer_cap": 3,
+            "inner_cap": 60,
+            "total_cap": 60,
+            "outer_remaining": 0,
+            "inner_remaining": 0,
+            "total_remaining": 0
+          },
+          "budget_exact_match": true,
+          "sh_winner_config_id": "tsp__candidate_graph=alpha_1tree__local_search=two_three_or_opt__perturbation=gls_double_bridge",
+          "active_config_id": "tsp__candidate_graph=alpha_1tree__local_search=two_three_or_opt__perturbation=gls_double_bridge",
+          "activated_card_ids": [
+            "bilevel-math-tsp-one-tree-alpha",
+            "bilevel-math-tsp-gls-features",
+            "bilevel-bound-tsp-low-alpha-overpenalty",
+            "bilevel-bound-tsp-neighborhood-cycle",
+            "bilevel-op-tsp-candidate-graph-geometric-knn",
+            "bilevel-op-tsp-local-search-two-or-opt",
+            "bilevel-op-tsp-perturbation-gls-only"
+          ],
+          "archive_count": 21,
+          "sh_best_dev": 2899989.5139085343,
+          "final_best_dev": 2899335.5204836437,
+          "milestone_dev_scores": {
+            "20": 2899989.5139085343,
+            "30": 2899989.5139085343,
+            "60": 2899335.5204836437
+          },
+          "kb_audit": {
+            "event_count": 507,
+            "release_ids": [
+              "20261209-bilevel-prior-kb-v3"
+            ],
+            "unique_entries_read": 10,
+            "all_pins_match": true
+          }
+        }
+      ],
+      "champion_configs": [
+        "tsp__candidate_graph=alpha_1tree__local_search=two_three_or_opt__perturbation=gls_double_bridge",
+        "tsp__candidate_graph=alpha_1tree__local_search=two_three_or_opt__perturbation=gls_double_bridge",
+        "tsp__candidate_graph=alpha_1tree__local_search=two_three_or_opt__perturbation=gls_double_bridge"
+      ],
+      "suites": {
+        "tsp_ext_tsplib_euc2d": {
+          "label": "TSPLIB 欧氏基准（18 例，含 2,392 节点）",
+          "primary_protocol": "registered",
+          "protocol": "registered",
+          "instance_count": 18,
+          "completed_counts": [
+            18,
+            18,
+            18
+          ],
+          "mean_total_objective": 929075.3333,
+          "best_seed_total_objective": 927682.0,
+          "seed_totals": [
+            928985.0,
+            930559.0,
+            927682.0
+          ],
+          "scale_invariance": null,
+          "comparisons": {
+            "nn_2opt": {
+              "baseline_mean_total": 986953.0,
+              "mean_gain_pct": 5.8643,
+              "seed_gains_pct": [
+                5.8734,
+                5.7139,
+                6.0055
+              ],
+              "seed_holm_p": [
+                0.009634,
+                0.009617,
+                0.009634
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "repo_best_knn": {
+              "baseline_mean_total": 948866.0,
+              "mean_gain_pct": 2.0857,
+              "seed_gains_pct": [
+                2.0952,
+                1.9294,
+                2.2326
+              ],
+              "seed_holm_p": [
+                0.103996,
+                0.104115,
+                0.104115
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "native_eoh": {
+              "baseline_mean_total": 969756.3333,
+              "mean_gain_pct": 4.194,
+              "seed_gains_pct": [
+                4.4613,
+                4.2994,
+                3.8212
+              ],
+              "seed_holm_p": [
+                0.013138,
+                0.009617,
+                0.010412
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "native_eohs": {
+              "baseline_mean_total": 974536.6667,
+              "mean_gain_pct": 4.6649,
+              "seed_gains_pct": [
+                4.6894,
+                4.4928,
+                4.8125
+              ],
+              "seed_holm_p": [
+                0.009634,
+                0.009617,
+                0.009634
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "native_reevo": {
+              "baseline_mean_total": 972365.0,
+              "mean_gain_pct": 4.452,
+              "seed_gains_pct": [
+                4.4613,
+                4.2994,
+                4.5953
+              ],
+              "seed_holm_p": [
+                0.013138,
+                0.009617,
+                0.010412
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "classic_tsp": {
+              "baseline_mean_total": 930050.0,
+              "mean_gain_pct": 0.1048,
+              "seed_gains_pct": [
+                0.1145,
+                -0.0547,
+                0.2546
+              ],
+              "seed_holm_p": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 2,
+              "negative_seeds": 1,
+              "n_seeds": 3
+            },
+            "theorem_b2": {
+              "baseline_mean_total": 928815.0,
+              "mean_gain_pct": -0.028,
+              "seed_gains_pct": [
+                -0.0183,
+                -0.1878,
+                0.122
+              ],
+              "seed_holm_p": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 2,
+              "n_seeds": 3
+            },
+            "prev_bilevel": {
+              "baseline_mean_total": 929597.3333,
+              "mean_gain_pct": 0.0561,
+              "seed_gains_pct": [
+                0.0558,
+                -0.115,
+                0.2276
+              ],
+              "seed_holm_p": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 2,
+              "negative_seeds": 1,
+              "n_seeds": 3
+            }
+          },
+          "secondary_protocols": {}
+        },
+        "tsp_ext_eohs_128": {
+          "label": "公开合成集（128 例）",
+          "primary_protocol": "registered",
+          "protocol": "registered",
+          "instance_count": 128,
+          "completed_counts": [
+            128,
+            128,
+            128
+          ],
+          "mean_total_objective": 450.61,
+          "best_seed_total_objective": 450.5043,
+          "seed_totals": [
+            450.6373,
+            450.5043,
+            450.6885
+          ],
+          "scale_invariance": null,
+          "comparisons": {
+            "nn_2opt": {
+              "baseline_mean_total": 479.0875,
+              "mean_gain_pct": 5.9441,
+              "seed_gains_pct": [
+                5.9384,
+                5.9662,
+                5.9277
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "repo_best_knn": {
+              "baseline_mean_total": 471.3737,
+              "mean_gain_pct": 4.4049,
+              "seed_gains_pct": [
+                4.3991,
+                4.4273,
+                4.3883
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "native_eoh": {
+              "baseline_mean_total": 467.3872,
+              "mean_gain_pct": 3.5891,
+              "seed_gains_pct": [
+                3.7319,
+                3.7603,
+                3.2751
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "native_eohs": {
+              "baseline_mean_total": 470.6514,
+              "mean_gain_pct": 4.2582,
+              "seed_gains_pct": [
+                4.1631,
+                4.2866,
+                4.3249
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "native_reevo": {
+              "baseline_mean_total": 468.1065,
+              "mean_gain_pct": 3.7377,
+              "seed_gains_pct": [
+                3.7319,
+                3.7603,
+                3.721
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "classic_tsp": {
+              "baseline_mean_total": 450.6775,
+              "mean_gain_pct": 0.015,
+              "seed_gains_pct": [
+                0.0089,
+                0.0384,
+                -0.0024
+              ],
+              "seed_holm_p": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 2,
+              "negative_seeds": 1,
+              "n_seeds": 3
+            },
+            "theorem_b2": {
+              "baseline_mean_total": 450.6194,
+              "mean_gain_pct": 0.0021,
+              "seed_gains_pct": [
+                -0.004,
+                0.0255,
+                -0.0153
+              ],
+              "seed_holm_p": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 2,
+              "n_seeds": 3
+            },
+            "prev_bilevel": {
+              "baseline_mean_total": 450.5825,
+              "mean_gain_pct": -0.0061,
+              "seed_gains_pct": [
+                0.0302,
+                0.0048,
+                -0.0534
+              ],
+              "seed_holm_p": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 2,
+              "negative_seeds": 1,
+              "n_seeds": 3
+            }
+          },
+          "secondary_protocols": {}
+        },
+        "tsp_quality_independent_72": {
+          "label": "独立多尺度测试集（72 例）",
+          "primary_protocol": "registered",
+          "protocol": "registered",
+          "instance_count": 72,
+          "completed_counts": [
+            72,
+            72,
+            72
+          ],
+          "mean_total_objective": 710.0436,
+          "best_seed_total_objective": 709.8844,
+          "seed_totals": [
+            710.2282,
+            709.8844,
+            710.0181
+          ],
+          "scale_invariance": null,
+          "comparisons": {
+            "nn_2opt": {
+              "baseline_mean_total": 749.153,
+              "mean_gain_pct": 5.2205,
+              "seed_gains_pct": [
+                5.1958,
+                5.2417,
+                5.2239
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "repo_best_knn": {
+              "baseline_mean_total": 749.2363,
+              "mean_gain_pct": 5.231,
+              "seed_gains_pct": [
+                5.2064,
+                5.2523,
+                5.2344
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "native_eoh": {
+              "baseline_mean_total": 732.9694,
+              "mean_gain_pct": 3.1277,
+              "seed_gains_pct": [
+                3.1864,
+                3.2333,
+                2.9633
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "native_eohs": {
+              "baseline_mean_total": 737.3505,
+              "mean_gain_pct": 3.7034,
+              "seed_gains_pct": [
+                3.6973,
+                3.7204,
+                3.6924
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "native_reevo": {
+              "baseline_mean_total": 733.6037,
+              "mean_gain_pct": 3.2116,
+              "seed_gains_pct": [
+                3.1864,
+                3.2333,
+                3.215
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "classic_tsp": {
+              "baseline_mean_total": 710.1804,
+              "mean_gain_pct": 0.0193,
+              "seed_gains_pct": [
+                -0.0067,
+                0.0417,
+                0.0229
+              ],
+              "seed_holm_p": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 2,
+              "negative_seeds": 1,
+              "n_seeds": 3
+            },
+            "theorem_b2": {
+              "baseline_mean_total": 710.3075,
+              "mean_gain_pct": 0.0372,
+              "seed_gains_pct": [
+                0.0112,
+                0.0596,
+                0.0407
+              ],
+              "seed_holm_p": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "prev_bilevel": {
+              "baseline_mean_total": 709.6265,
+              "mean_gain_pct": -0.0588,
+              "seed_gains_pct": [
+                -0.082,
+                -0.037,
+                -0.0574
+              ],
+              "seed_holm_p": [
+                0.709964,
+                1.0,
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 0,
+              "negative_seeds": 3,
+              "n_seeds": 3
+            }
+          },
+          "secondary_protocols": {}
+        }
+      }
+    },
+    "obp": {
+      "task": "obp",
+      "seeds": [
+        20261124,
+        20261125,
+        20261126
+      ],
+      "telemetry": [
+        {
+          "seed": 20261124,
+          "search_complete": true,
+          "select_final_parity": true,
+          "release_id": "20261209-bilevel-prior-kb-v3",
+          "manifest_sha256": "759118fdec62e643bd675cdb0f4aa1795345de3a50f71c869db7fdefa3d9a9f5",
+          "budget_sqlite": {
+            "run_id": "obp_s20261124",
+            "stage": "stage2_equal_total",
+            "outer_cap": 3,
+            "inner_cap": 60,
+            "total_cap": 60,
+            "outer_used": 3,
+            "inner_used": 57,
+            "total_used": 60,
+            "inflight_count": 0,
+            "state_breakdown": {
+              "inner:response": 57,
+              "outer:response": 3
+            }
+          },
+          "budget_checkpoint": {
+            "stage": "stage2_equal_total",
+            "outer_used": 3,
+            "inner_used": 57,
+            "total_used": 60,
+            "outer_cap": 3,
+            "inner_cap": 60,
+            "total_cap": 60,
+            "outer_remaining": 0,
+            "inner_remaining": 0,
+            "total_remaining": 0
+          },
+          "budget_exact_match": true,
+          "sh_winner_config_id": "online_bin_packing__action_space=anyfit__guard_mode=none__feature_profile=full_complementary",
+          "active_config_id": "online_bin_packing__action_space=anyfit__guard_mode=none__feature_profile=full_complementary",
+          "activated_card_ids": [
+            "bilevel-math-obp-complementary-potential",
+            "bilevel-math-obp-prefix-dyadic-invariance",
+            "bilevel-bound-obp-absolute-threshold",
+            "bilevel-bound-obp-eager-opening-drift",
+            "bilevel-bound-obp-exact-fit",
+            "bilevel-op-obp-action-space-open-aware",
+            "bilevel-op-obp-guard-mode-tight-guard",
+            "bilevel-op-obp-feature-profile-residual-only",
+            "bilevel-op-obp-guard-mode-relaxed-guard"
+          ],
+          "archive_count": 30,
+          "sh_best_dev": 10277.0,
+          "final_best_dev": 10277.0,
+          "milestone_dev_scores": {
+            "20": 10277.0,
+            "30": 10277.0,
+            "60": 10277.0
+          },
+          "kb_audit": {
+            "event_count": 589,
+            "release_ids": [
+              "20261209-bilevel-prior-kb-v3"
+            ],
+            "unique_entries_read": 12,
+            "all_pins_match": true
+          }
+        },
+        {
+          "seed": 20261125,
+          "search_complete": true,
+          "select_final_parity": true,
+          "release_id": "20261209-bilevel-prior-kb-v3",
+          "manifest_sha256": "759118fdec62e643bd675cdb0f4aa1795345de3a50f71c869db7fdefa3d9a9f5",
+          "budget_sqlite": {
+            "run_id": "obp_s20261125",
+            "stage": "stage2_equal_total",
+            "outer_cap": 3,
+            "inner_cap": 60,
+            "total_cap": 60,
+            "outer_used": 1,
+            "inner_used": 59,
+            "total_used": 60,
+            "inflight_count": 0,
+            "state_breakdown": {
+              "inner:response": 59,
+              "outer:response": 1
+            }
+          },
+          "budget_checkpoint": {
+            "stage": "stage2_equal_total",
+            "outer_used": 1,
+            "inner_used": 59,
+            "total_used": 60,
+            "outer_cap": 3,
+            "inner_cap": 60,
+            "total_cap": 60,
+            "outer_remaining": 0,
+            "inner_remaining": 0,
+            "total_remaining": 0
+          },
+          "budget_exact_match": true,
+          "sh_winner_config_id": "online_bin_packing__action_space=anyfit__guard_mode=none__feature_profile=full_complementary",
+          "active_config_id": "online_bin_packing__action_space=anyfit__guard_mode=none__feature_profile=full_complementary",
+          "activated_card_ids": [
+            "bilevel-math-obp-complementary-potential",
+            "bilevel-math-obp-prefix-dyadic-invariance",
+            "bilevel-bound-obp-absolute-threshold",
+            "bilevel-bound-obp-eager-opening-drift",
+            "bilevel-bound-obp-exact-fit"
+          ],
+          "archive_count": 32,
+          "sh_best_dev": 10277.0,
+          "final_best_dev": 10269.0,
+          "milestone_dev_scores": {
+            "20": 10276.0,
+            "30": 10270.0,
+            "60": 10269.0
+          },
+          "kb_audit": {
+            "event_count": 531,
+            "release_ids": [
+              "20261209-bilevel-prior-kb-v3"
+            ],
+            "unique_entries_read": 8,
+            "all_pins_match": true
+          }
+        },
+        {
+          "seed": 20261126,
+          "search_complete": true,
+          "select_final_parity": true,
+          "release_id": "20261209-bilevel-prior-kb-v3",
+          "manifest_sha256": "759118fdec62e643bd675cdb0f4aa1795345de3a50f71c869db7fdefa3d9a9f5",
+          "budget_sqlite": {
+            "run_id": "obp_s20261126",
+            "stage": "stage2_equal_total",
+            "outer_cap": 3,
+            "inner_cap": 60,
+            "total_cap": 60,
+            "outer_used": 3,
+            "inner_used": 57,
+            "total_used": 60,
+            "inflight_count": 0,
+            "state_breakdown": {
+              "inner:response": 57,
+              "outer:response": 3
+            }
+          },
+          "budget_checkpoint": {
+            "stage": "stage2_equal_total",
+            "outer_used": 3,
+            "inner_used": 57,
+            "total_used": 60,
+            "outer_cap": 3,
+            "inner_cap": 60,
+            "total_cap": 60,
+            "outer_remaining": 0,
+            "inner_remaining": 0,
+            "total_remaining": 0
+          },
+          "budget_exact_match": true,
+          "sh_winner_config_id": "online_bin_packing__action_space=anyfit__guard_mode=none__feature_profile=full_complementary",
+          "active_config_id": "online_bin_packing__action_space=anyfit__guard_mode=none__feature_profile=full_complementary",
+          "activated_card_ids": [
+            "bilevel-math-obp-complementary-potential",
+            "bilevel-math-obp-prefix-dyadic-invariance",
+            "bilevel-bound-obp-absolute-threshold",
+            "bilevel-bound-obp-eager-opening-drift",
+            "bilevel-bound-obp-exact-fit",
+            "bilevel-op-obp-guard-mode-relaxed-guard",
+            "bilevel-op-obp-guard-mode-tight-guard",
+            "bilevel-op-obp-action-space-open-aware",
+            "bilevel-op-obp-feature-profile-residual-only",
+            "bilevel-op-obp-guard-mode-none"
+          ],
+          "archive_count": 29,
+          "sh_best_dev": 10277.0,
+          "final_best_dev": 10277.0,
+          "milestone_dev_scores": {
+            "20": 10277.0,
+            "30": 10277.0,
+            "60": 10277.0
+          },
+          "kb_audit": {
+            "event_count": 633,
+            "release_ids": [
+              "20261209-bilevel-prior-kb-v3"
+            ],
+            "unique_entries_read": 12,
+            "all_pins_match": true
+          }
+        }
+      ],
+      "champion_configs": [
+        "online_bin_packing__action_space=anyfit__guard_mode=none__feature_profile=full_complementary",
+        "online_bin_packing__action_space=anyfit__guard_mode=none__feature_profile=full_complementary",
+        "online_bin_packing__action_space=anyfit__guard_mode=none__feature_profile=full_complementary"
+      ],
+      "suites": {
+        "obp_stream_independent_60": {
+          "label": "多分布独立在线流（60 组）",
+          "primary_protocol": "registered",
+          "protocol": "registered",
+          "instance_count": 60,
+          "completed_counts": [
+            60,
+            60,
+            60
+          ],
+          "mean_total_objective": 29831.6667,
+          "best_seed_total_objective": 29782.0,
+          "seed_totals": [
+            29857.0,
+            29782.0,
+            29856.0
+          ],
+          "scale_invariance": null,
+          "comparisons": {
+            "best_fit": {
+              "baseline_mean_total": 29895.0,
+              "mean_gain_pct": 0.2119,
+              "seed_gains_pct": [
+                0.1271,
+                0.378,
+                0.1305
+              ],
+              "seed_holm_p": [
+                0.357167,
+                1.2e-05,
+                0.039716
+              ],
+              "holm_sig_wins": 2,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "first_fit": {
+              "baseline_mean_total": 30084.0,
+              "mean_gain_pct": 0.8388,
+              "seed_gains_pct": [
+                0.7546,
+                1.0039,
+                0.7579
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "harmonic": {
+              "baseline_mean_total": 36665.0,
+              "mean_gain_pct": 18.6372,
+              "seed_gains_pct": [
+                18.5681,
+                18.7727,
+                18.5708
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "pub_eoh": {
+              "baseline_mean_total": 30712.0,
+              "mean_gain_pct": 2.8664,
+              "seed_gains_pct": [
+                2.7839,
+                3.0281,
+                2.7872
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "pub_eohs": {
+              "baseline_mean_total": 29938.0,
+              "mean_gain_pct": 0.3552,
+              "seed_gains_pct": [
+                0.2706,
+                0.5211,
+                0.2739
+              ],
+              "seed_holm_p": [
+                0.010931,
+                0.0,
+                0.018977
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "pub_reevo": {
+              "baseline_mean_total": 30728.0,
+              "mean_gain_pct": 2.917,
+              "seed_gains_pct": [
+                2.8345,
+                3.0786,
+                2.8378
+              ],
+              "seed_holm_p": [
+                1e-06,
+                0.0,
+                1e-06
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "pub_funsearch": {
+              "baseline_mean_total": 30896.0,
+              "mean_gain_pct": 3.4449,
+              "seed_gains_pct": [
+                3.3629,
+                3.6056,
+                3.3661
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "native_eoh": {
+              "baseline_mean_total": 29876.0,
+              "mean_gain_pct": 0.1483,
+              "seed_gains_pct": [
+                0.1271,
+                0.378,
+                -0.0603
+              ],
+              "seed_holm_p": [
+                0.357167,
+                1.2e-05,
+                1.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 2,
+              "negative_seeds": 1,
+              "n_seeds": 3
+            },
+            "native_reevo": {
+              "baseline_mean_total": 29895.0,
+              "mean_gain_pct": 0.2119,
+              "seed_gains_pct": [
+                0.1271,
+                0.378,
+                0.1305
+              ],
+              "seed_holm_p": [
+                0.357167,
+                1.2e-05,
+                0.039716
+              ],
+              "holm_sig_wins": 2,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "analytical_af": {
+              "baseline_mean_total": 30305.0,
+              "mean_gain_pct": 1.5619,
+              "seed_gains_pct": [
+                1.4783,
+                1.7258,
+                1.4816
+              ],
+              "seed_holm_p": [
+                1.0,
+                5.8e-05,
+                1.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "analytical_oa": {
+              "baseline_mean_total": 30007.0,
+              "mean_gain_pct": 0.5843,
+              "seed_gains_pct": [
+                0.4999,
+                0.7498,
+                0.5032
+              ],
+              "seed_holm_p": [
+                1.3e-05,
+                0.0,
+                3e-06
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "prev_no_math_af": {
+              "baseline_mean_total": 29872.6667,
+              "mean_gain_pct": 0.1373,
+              "seed_gains_pct": [
+                0.0569,
+                0.2044,
+                0.1505
+              ],
+              "seed_holm_p": [
+                1.0,
+                0.000356,
+                0.011333
+              ],
+              "holm_sig_wins": 2,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "prev_math_af": {
+              "baseline_mean_total": 29805.0,
+              "mean_gain_pct": -0.0895,
+              "seed_gains_pct": [
+                -0.2081,
+                0.0134,
+                -0.0737
+              ],
+              "seed_holm_p": [
+                0.141961,
+                1.0,
+                0.107641
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 2,
+              "n_seeds": 3
+            },
+            "prev_math_oa": {
+              "baseline_mean_total": 29748.6667,
+              "mean_gain_pct": -0.2793,
+              "seed_gains_pct": [
+                -0.4711,
+                0.0436,
+                -0.4103
+              ],
+              "seed_holm_p": [
+                0.0001,
+                1.0,
+                0.001469
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 2,
+              "positive_seeds": 1,
+              "negative_seeds": 2,
+              "n_seeds": 3
+            },
+            "prev_bilevel": {
+              "baseline_mean_total": 29787.6667,
+              "mean_gain_pct": -0.1478,
+              "seed_gains_pct": [
+                -0.0905,
+                -0.1951,
+                -0.1577
+              ],
+              "seed_holm_p": [
+                0.063458,
+                1.0,
+                0.011466
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 1,
+              "positive_seeds": 0,
+              "negative_seeds": 3,
+              "n_seeds": 3
+            }
+          },
+          "secondary_protocols": {}
+        },
+        "obp_ext_eoh_weibull": {
+          "label": "Weibull 公开流基准（173 组）",
+          "primary_protocol": "registered",
+          "protocol": "registered",
+          "instance_count": 173,
+          "completed_counts": [
+            173,
+            173,
+            173
+          ],
+          "mean_total_objective": 98023.0,
+          "best_seed_total_objective": 97892.0,
+          "seed_totals": [
+            98093.0,
+            97892.0,
+            98084.0
+          ],
+          "scale_invariance": null,
+          "comparisons": {
+            "best_fit": {
+              "baseline_mean_total": 98091.0,
+              "mean_gain_pct": 0.0693,
+              "seed_gains_pct": [
+                -0.002,
+                0.2029,
+                0.0071
+              ],
+              "seed_holm_p": [
+                1.0,
+                1e-06,
+                1.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 2,
+              "negative_seeds": 1,
+              "n_seeds": 3
+            },
+            "first_fit": {
+              "baseline_mean_total": 98305.0,
+              "mean_gain_pct": 0.2869,
+              "seed_gains_pct": [
+                0.2157,
+                0.4201,
+                0.2248
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "harmonic": {
+              "baseline_mean_total": 116277.0,
+              "mean_gain_pct": 15.6987,
+              "seed_gains_pct": [
+                15.6385,
+                15.8114,
+                15.6463
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "pub_eoh": {
+              "baseline_mean_total": 97975.0,
+              "mean_gain_pct": -0.049,
+              "seed_gains_pct": [
+                -0.1204,
+                0.0847,
+                -0.1113
+              ],
+              "seed_holm_p": [
+                0.357167,
+                0.016377,
+                0.405569
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 2,
+              "n_seeds": 3
+            },
+            "pub_eohs": {
+              "baseline_mean_total": 98056.0,
+              "mean_gain_pct": 0.0337,
+              "seed_gains_pct": [
+                -0.0377,
+                0.1673,
+                -0.0286
+              ],
+              "seed_holm_p": [
+                1.0,
+                0.000378,
+                1.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 1,
+              "negative_seeds": 2,
+              "n_seeds": 3
+            },
+            "pub_reevo": {
+              "baseline_mean_total": 97782.0,
+              "mean_gain_pct": -0.2465,
+              "seed_gains_pct": [
+                -0.3181,
+                -0.1125,
+                -0.3089
+              ],
+              "seed_holm_p": [
+                4e-06,
+                0.53695,
+                7e-06
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 2,
+              "positive_seeds": 0,
+              "negative_seeds": 3,
+              "n_seeds": 3
+            },
+            "pub_funsearch": {
+              "baseline_mean_total": 98175.0,
+              "mean_gain_pct": 0.1548,
+              "seed_gains_pct": [
+                0.0835,
+                0.2883,
+                0.0927
+              ],
+              "seed_holm_p": [
+                0.411025,
+                7.1e-05,
+                0.301585
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "native_eoh": {
+              "baseline_mean_total": 98022.3333,
+              "mean_gain_pct": -0.0008,
+              "seed_gains_pct": [
+                -0.002,
+                0.2029,
+                -0.2033
+              ],
+              "seed_holm_p": [
+                1.0,
+                1e-06,
+                0.000363
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 1,
+              "positive_seeds": 1,
+              "negative_seeds": 2,
+              "n_seeds": 3
+            },
+            "native_reevo": {
+              "baseline_mean_total": 98091.0,
+              "mean_gain_pct": 0.0693,
+              "seed_gains_pct": [
+                -0.002,
+                0.2029,
+                0.0071
+              ],
+              "seed_holm_p": [
+                1.0,
+                1e-06,
+                1.0
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 2,
+              "negative_seeds": 1,
+              "n_seeds": 3
+            },
+            "analytical_af": {
+              "baseline_mean_total": 98764.0,
+              "mean_gain_pct": 0.7503,
+              "seed_gains_pct": [
+                0.6794,
+                0.8829,
+                0.6885
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "analytical_oa": {
+              "baseline_mean_total": 98487.0,
+              "mean_gain_pct": 0.4711,
+              "seed_gains_pct": [
+                0.4001,
+                0.6041,
+                0.4092
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "prev_no_math_af": {
+              "baseline_mean_total": 98199.3333,
+              "mean_gain_pct": 0.1793,
+              "seed_gains_pct": [
+                0.3879,
+                0.1082,
+                0.0418
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.104966
+              ],
+              "holm_sig_wins": 2,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "prev_math_af": {
+              "baseline_mean_total": 97960.3333,
+              "mean_gain_pct": -0.064,
+              "seed_gains_pct": [
+                -0.1613,
+                -0.0112,
+                -0.0194
+              ],
+              "seed_holm_p": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 0,
+              "negative_seeds": 3,
+              "n_seeds": 3
+            },
+            "prev_math_oa": {
+              "baseline_mean_total": 97942.3333,
+              "mean_gain_pct": -0.0824,
+              "seed_gains_pct": [
+                -0.1613,
+                0.1173,
+                -0.2033
+              ],
+              "seed_holm_p": [
+                0.0,
+                1.0,
+                1.5e-05
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 2,
+              "positive_seeds": 1,
+              "negative_seeds": 2,
+              "n_seeds": 3
+            },
+            "prev_bilevel": {
+              "baseline_mean_total": 97989.3333,
+              "mean_gain_pct": -0.0344,
+              "seed_gains_pct": [
+                -0.0337,
+                0.0143,
+                -0.0837
+              ],
+              "seed_holm_p": [
+                0.969603,
+                1.0,
+                3.9e-05
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 1,
+              "positive_seeds": 1,
+              "negative_seeds": 2,
+              "n_seeds": 3
+            }
+          },
+          "secondary_protocols": {}
+        },
+        "obp_ext_bpplib": {
+          "label": "BPPLIB 公开基准（70 组，含 8 倍缩放校验）",
+          "primary_protocol": "registered",
+          "protocol": "registered",
+          "instance_count": 70,
+          "completed_counts": [
+            70,
+            70,
+            70
+          ],
+          "mean_total_objective": 5118.6667,
+          "best_seed_total_objective": 5110.0,
+          "seed_totals": [
+            5123.0,
+            5110.0,
+            5123.0
+          ],
+          "scale_invariance": [
+            {
+              "seed": 20261124,
+              "passed": 70,
+              "total": 70
+            },
+            {
+              "seed": 20261125,
+              "passed": 70,
+              "total": 70
+            },
+            {
+              "seed": 20261126,
+              "passed": 70,
+              "total": 70
+            }
+          ],
+          "comparisons": {
+            "best_fit": {
+              "baseline_mean_total": 5104.0,
+              "mean_gain_pct": -0.2874,
+              "seed_gains_pct": [
+                -0.3723,
+                -0.1176,
+                -0.3723
+              ],
+              "seed_holm_p": [
+                0.155874,
+                1.0,
+                0.104966
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 0,
+              "negative_seeds": 3,
+              "n_seeds": 3
+            },
+            "first_fit": {
+              "baseline_mean_total": 5155.0,
+              "mean_gain_pct": 0.7048,
+              "seed_gains_pct": [
+                0.6208,
+                0.8729,
+                0.6208
+              ],
+              "seed_holm_p": [
+                0.137907,
+                0.001908,
+                0.085388
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "harmonic": {
+              "baseline_mean_total": 6593.0,
+              "mean_gain_pct": 22.3621,
+              "seed_gains_pct": [
+                22.2964,
+                22.4936,
+                22.2964
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "pub_eoh": {
+              "baseline_mean_total": 5239.0,
+              "mean_gain_pct": 2.2969,
+              "seed_gains_pct": [
+                2.2142,
+                2.4623,
+                2.2142
+              ],
+              "seed_holm_p": [
+                1e-06,
+                0.0,
+                1e-06
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "pub_eohs": {
+              "baseline_mean_total": 5146.0,
+              "mean_gain_pct": 0.5311,
+              "seed_gains_pct": [
+                0.4469,
+                0.6996,
+                0.4469
+              ],
+              "seed_holm_p": [
+                0.016044,
+                7.1e-05,
+                0.004404
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "pub_reevo": {
+              "baseline_mean_total": 5259.0,
+              "mean_gain_pct": 2.6684,
+              "seed_gains_pct": [
+                2.586,
+                2.8332,
+                2.586
+              ],
+              "seed_holm_p": [
+                1e-06,
+                0.0,
+                1e-06
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "pub_funsearch": {
+              "baseline_mean_total": 5292.0,
+              "mean_gain_pct": 3.2754,
+              "seed_gains_pct": [
+                3.1935,
+                3.4392,
+                3.1935
+              ],
+              "seed_holm_p": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "native_eoh": {
+              "baseline_mean_total": 5108.0,
+              "mean_gain_pct": -0.2089,
+              "seed_gains_pct": [
+                -0.3723,
+                -0.1176,
+                -0.1368
+              ],
+              "seed_holm_p": [
+                0.155874,
+                1.0,
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 0,
+              "negative_seeds": 3,
+              "n_seeds": 3
+            },
+            "native_reevo": {
+              "baseline_mean_total": 5104.0,
+              "mean_gain_pct": -0.2874,
+              "seed_gains_pct": [
+                -0.3723,
+                -0.1176,
+                -0.3723
+              ],
+              "seed_holm_p": [
+                0.155874,
+                1.0,
+                0.104966
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 0,
+              "negative_seeds": 3,
+              "n_seeds": 3
+            },
+            "analytical_af": {
+              "baseline_mean_total": 5217.0,
+              "mean_gain_pct": 1.8849,
+              "seed_gains_pct": [
+                1.8018,
+                2.051,
+                1.8018
+              ],
+              "seed_holm_p": [
+                2.3e-05,
+                6e-06,
+                2.1e-05
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "analytical_oa": {
+              "baseline_mean_total": 5170.0,
+              "mean_gain_pct": 0.9929,
+              "seed_gains_pct": [
+                0.9091,
+                1.1605,
+                0.9091
+              ],
+              "seed_holm_p": [
+                0.003043,
+                2.1e-05,
+                0.003145
+              ],
+              "holm_sig_wins": 3,
+              "holm_sig_losses": 0,
+              "positive_seeds": 3,
+              "negative_seeds": 0,
+              "n_seeds": 3
+            },
+            "prev_no_math_af": {
+              "baseline_mean_total": 5115.3333,
+              "mean_gain_pct": -0.0654,
+              "seed_gains_pct": [
+                0.078,
+                0.0196,
+                -0.2937
+              ],
+              "seed_holm_p": [
+                1.0,
+                1.0,
+                0.56274
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 2,
+              "negative_seeds": 1,
+              "n_seeds": 3
+            },
+            "prev_math_af": {
+              "baseline_mean_total": 5123.6667,
+              "mean_gain_pct": 0.0967,
+              "seed_gains_pct": [
+                0.1559,
+                0.4869,
+                -0.3526
+              ],
+              "seed_holm_p": [
+                1.0,
+                0.019384,
+                0.085299
+              ],
+              "holm_sig_wins": 1,
+              "holm_sig_losses": 0,
+              "positive_seeds": 2,
+              "negative_seeds": 1,
+              "n_seeds": 3
+            },
+            "prev_math_oa": {
+              "baseline_mean_total": 5108.3333,
+              "mean_gain_pct": -0.2024,
+              "seed_gains_pct": [
+                -0.1956,
+                0.0,
+                -0.4116
+              ],
+              "seed_holm_p": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 0,
+              "negative_seeds": 2,
+              "n_seeds": 3
+            },
+            "prev_bilevel": {
+              "baseline_mean_total": 5110.3333,
+              "mean_gain_pct": -0.1631,
+              "seed_gains_pct": [
+                -0.2152,
+                -0.1372,
+                -0.1368
+              ],
+              "seed_holm_p": [
+                0.787907,
+                1.0,
+                1.0
+              ],
+              "holm_sig_wins": 0,
+              "holm_sig_losses": 0,
+              "positive_seeds": 0,
+              "negative_seeds": 3,
+              "n_seeds": 3
+            }
+          },
+          "secondary_protocols": {}
+        }
+      }
+    }
+  }
+}

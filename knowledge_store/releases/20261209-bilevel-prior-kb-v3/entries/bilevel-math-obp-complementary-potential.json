@@ -1,0 +1,44 @@
+{
+  "id": "bilevel-math-obp-complementary-potential",
+  "title": "互补匹配潜势、生存单调性与前缀统计矩",
+  "type": "evidence",
+  "category": "evidence",
+  "problem_family": "online_bin_packing",
+  "tags": [
+    "bilevel_card:math_structure",
+    "online_bin_packing"
+  ],
+  "summary": "以已观察的无量纲尺寸 X 定义生存比例 S(r)=P(X>r) 和近匹配比例 M(r;ε)=P(r−ε≤X≤r)。S 随 r 增大而不增。可用 Φ(r)=rS(r)−ηM(r;ε) 比较放入前后的潜势差，并以均值、标准差与大件比例描述前缀。",
+  "status": "reviewed",
+  "source_refs": [
+    "src-bilevel-prior-cards-20261209"
+  ],
+  "evidence_refs": [],
+  "code_refs": [],
+  "relations": {
+    "sources": [
+      "src-bilevel-prior-cards-20261209"
+    ]
+  },
+  "attributes": {
+    "knowledge_tier": "math_observation",
+    "problem_variant": "online_bp",
+    "bilevel_meta": {
+      "card_role": "math_structure",
+      "problem_family": "online_bin_packing",
+      "slot": null,
+      "option_value": null,
+      "evolvable": false,
+      "compat_rules": [
+        "两个候选余量上的 S、M 与统计矩使用同一个因果前缀，匹配窗宽度按容量归一化。"
+      ],
+      "failure_symptoms": [
+        "distribution_shift_regression",
+        "below_best_fit"
+      ],
+      "prompt_guidance": "同时关注余量大小与可被近似填满的频率，分别分析分布漂移和小样本波动。"
+    },
+    "variant_adaptation_note": "采用同容量箱与不可撤销的逐件放置，特征只依赖当前物品与已观察前缀。"
+  },
+  "content_sha256": "8e84baf3ca92df302c14cbe6bc03f122d7f20b1001b1b5a7b0b13c0830ab3e11"
+}

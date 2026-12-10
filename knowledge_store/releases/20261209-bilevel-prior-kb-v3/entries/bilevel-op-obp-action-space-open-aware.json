@@ -1,0 +1,43 @@
+{
+  "id": "bilevel-op-obp-action-space-open-aware",
+  "title": "允许主动开箱的动作空间",
+  "type": "method",
+  "category": "method",
+  "problem_family": "online_bin_packing",
+  "tags": [
+    "bilevel_card:atomic_operator",
+    "online_bin_packing"
+  ],
+  "summary": "把开新箱与可行已开箱放在同一次动作比较中，显式表示开箱的即时成本。",
+  "status": "reviewed",
+  "source_refs": [
+    "src-bilevel-prior-cards-20261209"
+  ],
+  "evidence_refs": [],
+  "code_refs": [],
+  "relations": {
+    "sources": [
+      "src-bilevel-prior-cards-20261209"
+    ]
+  },
+  "attributes": {
+    "knowledge_tier": "local_implementation",
+    "problem_variant": "online_bp",
+    "bilevel_meta": {
+      "card_role": "atomic_operator",
+      "problem_family": "online_bin_packing",
+      "slot": "action_space",
+      "option_value": "open_aware",
+      "evolvable": false,
+      "compat_rules": [
+        "开箱与放入现有箱均须满足容量要求，决策只观察当前前缀。"
+      ],
+      "failure_symptoms": [
+        "over_opening"
+      ],
+      "prompt_guidance": "记录主动开箱率，并对照相同前缀下的参考放置轨迹。"
+    },
+    "variant_adaptation_note": "采用同容量箱与不可撤销的逐件放置，特征只依赖当前物品与已观察前缀。"
+  },
+  "content_sha256": "d440ad1bbd4175cff6b3e2303ce9e9e38b0f454acad1a43d46b0c8f0b640da51"
+}

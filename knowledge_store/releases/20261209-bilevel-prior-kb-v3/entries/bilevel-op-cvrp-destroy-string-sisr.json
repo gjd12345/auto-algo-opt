@@ -1,0 +1,42 @@
+{
+  "id": "bilevel-op-cvrp-destroy-string-sisr",
+  "title": "连续客户串移除",
+  "type": "method",
+  "category": "method",
+  "problem_family": "cvrp",
+  "tags": [
+    "bilevel_card:atomic_operator",
+    "cvrp"
+  ],
+  "summary": "从种子客户附近移除一个或多个现有路线上的连续客户串，为重新连接释放成组位置。",
+  "status": "reviewed",
+  "source_refs": [
+    "src-bilevel-prior-cards-20261209"
+  ],
+  "evidence_refs": [],
+  "code_refs": [],
+  "relations": {
+    "sources": [
+      "src-bilevel-prior-cards-20261209"
+    ]
+  },
+  "attributes": {
+    "knowledge_tier": "local_implementation",
+    "problem_variant": "standard_cvrp",
+    "bilevel_meta": {
+      "card_role": "atomic_operator",
+      "problem_family": "cvrp",
+      "slot": "destroy",
+      "option_value": "string_sisr",
+      "evolvable": true,
+      "compat_rules": [
+        "移除后将客户交给容量感知的重建步骤，并记录原有分配。"
+      ],
+      "failure_symptoms": [
+        "stagnation"
+      ],
+      "prompt_guidance": "让移除评分同时反映绕行节省、径向位置和可重插空间。"
+    }
+  },
+  "content_sha256": "9a13d2a4408f126e14cf9d0998e6a62920e50b64e380c482e69a84b229bbbdf9"
+}

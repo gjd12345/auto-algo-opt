@@ -1,0 +1,43 @@
+{
+  "id": "bilevel-bound-obp-absolute-threshold",
+  "title": "绝对容量阈值破坏尺度不变性",
+  "type": "evidence",
+  "category": "evidence",
+  "problem_family": "online_bin_packing",
+  "tags": [
+    "bilevel_card:boundary_physics",
+    "online_bin_packing"
+  ],
+  "summary": "当容量、物品和余量同时乘正因子时，写死的有单位余量阈值会改变分支，即使所有可行放置关系保持一致。",
+  "status": "reviewed",
+  "source_refs": [
+    "src-bilevel-prior-cards-20261209"
+  ],
+  "evidence_refs": [],
+  "code_refs": [],
+  "relations": {
+    "sources": [
+      "src-bilevel-prior-cards-20261209"
+    ]
+  },
+  "attributes": {
+    "knowledge_tier": "failure_antipattern",
+    "problem_variant": "online_bp",
+    "bilevel_meta": {
+      "card_role": "boundary_physics",
+      "problem_family": "online_bin_packing",
+      "slot": null,
+      "option_value": null,
+      "evolvable": false,
+      "compat_rules": [
+        "按容量表达余量阈值并保持相同的比较边界、精确可行性和同分规则。"
+      ],
+      "failure_symptoms": [
+        "scale_invariance_violation"
+      ],
+      "prompt_guidance": "在精确可缩放的前缀上比较动作，并逐一检查可行性、阈值分支和同分次序。"
+    },
+    "variant_adaptation_note": "采用同容量箱与不可撤销的逐件放置，特征只依赖当前物品与已观察前缀。"
+  },
+  "content_sha256": "b88106f11dcddf2d8e3b18cf8668b89200c9b4e657966fb5025b9f8e788b2f1b"
+}

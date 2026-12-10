@@ -1,0 +1,45 @@
+{
+  "id": "bilevel-bound-obp-exact-fit",
+  "title": "零余量精确匹配的评分边界",
+  "type": "evidence",
+  "category": "evidence",
+  "problem_family": "online_bin_packing",
+  "tags": [
+    "bilevel_card:boundary_physics",
+    "online_bin_packing"
+  ],
+  "summary": "精确匹配填满现有箱，余量代价为零。正尺寸前缀在零余量处有 `surv_after == 1.0`。若把该生存比例作为独立负分项，恰好填满的动作可能反而被降级。",
+  "status": "reviewed",
+  "source_refs": [
+    "src-bilevel-prior-cards-20261209"
+  ],
+  "evidence_refs": [],
+  "code_refs": [],
+  "relations": {
+    "sources": [
+      "src-bilevel-prior-cards-20261209"
+    ]
+  },
+  "attributes": {
+    "knowledge_tier": "failure_antipattern",
+    "problem_variant": "online_bp",
+    "bilevel_meta": {
+      "card_role": "boundary_physics",
+      "problem_family": "online_bin_packing",
+      "slot": null,
+      "option_value": null,
+      "evolvable": false,
+      "compat_rules": [
+        "用精确容量算术识别零余量，使精确匹配优先于其他可行动作的软评分。"
+      ],
+      "failure_symptoms": [
+        "stagnation",
+        "below_best_fit",
+        "exact_fit_missed"
+      ],
+      "prompt_guidance": "检查潜势惩罚是否在零余量消失，并比较精确匹配与最小正余量的实际排序。"
+    },
+    "variant_adaptation_note": "采用同容量箱与不可撤销的逐件放置，特征只依赖当前物品与已观察前缀。"
+  },
+  "content_sha256": "87af1fb58c4a52389fd3025510563d33818311239f3d5310cce24c9dca6cb0c2"
+}

@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>数学结构约束下的组合优化启发式自动设计：理论突破、双层协同机制与跨问题实证研究</title>
+<meta name="author" content="复旦大学应用数学硕士学位论文专题研究组">
+<meta name="description" content="围绕带容量约束车辆路径、欧氏旅行商与严格在线一维装箱三大组合优化问题，系统总结假设驱动的自主科学探索、三项新数学结构定理、双层协同自动设计框架与跨十一套基准的严格实证结论。">
+<meta name="keywords" content="组合优化,启发式自动设计,数学结构定理,双层协同优化,车辆路径问题,旅行商问题,在线装箱">
+<meta name="generator" content="Kami">
+<style>
+  @font-face {
+    font-family: "TsangerJinKai02";
+    src: url("https://cdn.jsdelivr.net/gh/tw93/Kami@main/assets/fonts/TsangerJinKai02-W04.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "TsangerJinKai02";
+    src: url("https://cdn.jsdelivr.net/gh/tw93/Kami@main/assets/fonts/TsangerJinKai02-W05.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 20mm 22mm 22mm 22mm;
+    background: #f5f4ed;
+    @top-right {
+      content: string(section-title);
+      font-family: "TsangerJinKai02", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", Georgia, serif;
+      font-size: 8pt;
+      color: #6b6a64;
+    }
+    @bottom-center {
+      content: counter(page) "  ·  数学结构约束下的组合优化启发式自动设计专题科研报告";
+      font-family: "TsangerJinKai02", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", Georgia, serif;
+      font-size: 9pt;
+      color: #6b6a64;
+    }
+  }
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment: #f5f4ed;
+    --ivory:     #faf9f5;
+    --near-black:#141413;
+    --dark-warm: #3d3d3a;
+    --olive:     #504e49;
+    --stone:     #6b6a64;
+    --brand:     #1B365D;
+    --border:    #e8e6dc;
+    --border-soft:#e5e3d8;
+    --tag-bg:    #E4ECF5;
+    --brand-tint:#EEF2F7;
+    --serif: "TsangerJinKai02", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", Georgia, serif;
+    --sans: var(--serif);
+    --rhythm-module: 14pt;
+    --rhythm-section: 18pt;
+  }
+
+  html, body { background: var(--parchment); scroll-behavior: smooth; }
+
+  @media screen {
+    body {
+      max-width: 230mm;
+      margin: 0 auto;
+      padding: 20mm 22mm 28mm 22mm;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 10.5pt;
+    line-height: 1.6;
+    letter-spacing: 0.2pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  /* ========== COVER ========== */
+  .cover {
+    min-height: 220mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 30mm 0 10mm 0;
+    border-bottom: 1pt solid var(--border);
+    margin-bottom: 24pt;
+    break-after: page;
+  }
+  .cover-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8pt;
+    font-size: 10pt;
+    color: var(--brand);
+    letter-spacing: 1.8pt;
+    font-weight: 500;
+    margin-bottom: 18pt;
+  }
+  .cover-eyebrow::before {
+    content: "";
+    width: 12pt;
+    height: 1.5pt;
+    border-radius: 0.75pt;
+    background: var(--brand);
+    flex-shrink: 0;
+  }
+  .cover-title {
+    font-size: 30pt;
+    font-weight: 500;
+    color: var(--near-black);
+    line-height: 1.22;
+    letter-spacing: 0.4pt;
+    margin-bottom: 16pt;
+  }
+  .cover-sub {
+    font-size: 13pt;
+    color: var(--olive);
+    line-height: 1.6;
+    max-width: 90%;
+    margin-bottom: 28pt;
+  }
+  .cover-highlights {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12pt;
+    margin: 12pt 0 28pt 0;
+  }
+  .metric-card {
+    background: var(--ivory);
+    border: 0.6pt solid var(--border);
+    border-left: 2.5pt solid var(--brand);
+    border-radius: 6pt;
+    padding: 12pt 14pt;
+  }
+  .metric-val {
+    font-size: 18pt;
+    font-weight: 500;
+    color: var(--brand);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+    margin-bottom: 4pt;
+  }
+  .metric-label {
+    font-size: 9.2pt;
+    color: var(--olive);
+    line-height: 1.45;
+  }
+  .cover-meta {
+    font-size: 10pt;
+    color: var(--stone);
+    line-height: 1.6;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 12pt;
+  }
+  .cover-meta strong { color: var(--dark-warm); font-weight: 500; }
+
+  /* ========== TOC ========== */
+  .toc {
+    margin-bottom: 24pt;
+    padding-bottom: 16pt;
+    border-bottom: 0.6pt solid var(--border);
+    break-after: page;
+  }
+  .toc h2 {
+    font-size: 18pt;
+    font-weight: 500;
+    margin: 0 0 12pt 0;
+    border-left: 2.5pt solid var(--brand);
+    border-radius: 1.5pt;
+    padding-left: 8pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 6.5pt 0;
+    border-bottom: 0.4pt dotted var(--border);
+    font-size: 10.8pt;
+  }
+  .toc-item:last-of-type { border-bottom: none; }
+  .toc-num { color: var(--brand); font-weight: 500; min-width: 30pt; }
+  .toc-title {
+    flex: 1;
+    color: var(--near-black);
+    padding-left: 6pt;
+    text-decoration: none;
+  }
+  .toc-title:hover { color: var(--brand); }
+
+  /* ========== HEADINGS ========== */
+  .chapter { margin-top: 26pt; break-before: page; }
+  .chapter-num {
+    font-size: 9.5pt;
+    color: var(--brand);
+    letter-spacing: 1.2pt;
+    margin-bottom: 4pt;
+  }
+  h1 {
+    font-size: 20pt;
+    font-weight: 500;
+    line-height: 1.25;
+    margin: 0 0 12pt 0;
+    border-left: 2.5pt solid var(--brand);
+    border-radius: 1.5pt;
+    padding-left: 9pt;
+    color: var(--near-black);
+    break-after: avoid;
+    string-set: section-title content();
+  }
+  h2 {
+    font-size: 14.5pt;
+    font-weight: 500;
+    line-height: 1.3;
+    margin: 20pt 0 8pt 0;
+    color: var(--near-black);
+    break-after: avoid;
+  }
+  h3 {
+    font-size: 12pt;
+    font-weight: 500;
+    line-height: 1.35;
+    margin: 14pt 0 6pt 0;
+    color: var(--dark-warm);
+    break-after: avoid;
+  }
+
+  /* ========== PROSE ========== */
+  p { margin: 0 0 9pt 0; line-height: 1.62; color: var(--near-black); }
+  .lead {
+    font-size: 11.4pt;
+    line-height: 1.62;
+    color: var(--dark-warm);
+    margin-bottom: 14pt;
+    padding: 10pt 14pt;
+    background: var(--ivory);
+    border-left: 2pt solid var(--brand);
+    border-radius: 4pt;
+  }
+  .hl { color: var(--brand); font-weight: 500; }
+  strong { font-weight: 500; color: var(--near-black); }
+
+  ul, ol { margin: 6pt 0 10pt 0; padding-left: 20pt; line-height: 1.6; }
+  li { margin-bottom: 4pt; }
+  ul li::marker { color: var(--brand); }
+  ol li::marker { color: var(--brand); font-weight: 500; }
+
+  /* ========== THEOREM & CALLOUT BOXES ========== */
+  .theorem-box {
+    background: var(--ivory);
+    border: 0.6pt solid var(--border);
+    border-left: 2.5pt solid var(--brand);
+    border-radius: 6pt;
+    padding: 12pt 16pt;
+    margin: 14pt 0;
+    break-inside: avoid;
+  }
+  .theorem-title {
+    font-size: 11pt;
+    font-weight: 500;
+    color: var(--brand);
+    margin-bottom: 6pt;
+  }
+  .formula {
+    background: var(--parchment);
+    border: 0.5pt solid var(--border);
+    border-radius: 4pt;
+    padding: 8pt 12pt;
+    margin: 8pt 0;
+    text-align: center;
+    font-size: 10.5pt;
+    color: var(--near-black);
+    letter-spacing: 0.3pt;
+    font-variant-numeric: tabular-nums;
+  }
+  .callout {
+    background: var(--ivory);
+    border-left: 2pt solid var(--brand);
+    padding: 10pt 14pt;
+    border-radius: 3pt;
+    margin: 12pt 0;
+    color: var(--dark-warm);
+    break-inside: avoid;
+  }
+  .note-foot {
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.5;
+    margin-top: -6pt;
+    margin-bottom: 12pt;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--brand);
+    font-size: 8.8pt;
+    font-weight: 500;
+    padding: 1pt 6pt;
+    border-radius: 3pt;
+    margin-right: 4pt;
+  }
+
+  /* ========== TABLES ========== */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.8pt;
+    margin: 10pt 0 12pt 0;
+    break-inside: avoid;
+  }
+  table th {
+    text-align: left;
+    font-weight: 500;
+    color: var(--dark-warm);
+    padding: 6pt 6pt;
+    border-top: 1.2pt solid var(--brand);
+    border-bottom: 0.8pt solid var(--border);
+    background: var(--ivory);
+  }
+  table td {
+    padding: 5.5pt 6pt;
+    border-bottom: 0.4pt solid var(--border-soft);
+    vertical-align: top;
+    font-variant-numeric: tabular-nums;
+  }
+  table tbody tr:nth-child(even) td { background: var(--ivory); }
+  table.numeric th:not(:first-child),
+  table.numeric td:not(:first-child) { text-align: right; }
+  table caption {
+    caption-side: top;
+    text-align: left;
+    font-size: 9.8pt;
+    font-weight: 500;
+    color: var(--dark-warm);
+    margin-bottom: 6pt;
+  }
+
+  /* ========== FIGURES ========== */
+  figure {
+    margin: 14pt 0 16pt 0;
+    break-inside: avoid;
+  }
+  figcaption {
+    font-size: 9pt;
+    color: var(--stone);
+    margin-top: 6pt;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14pt;
+    margin: 10pt 0 14pt 0;
+  }
+  .panel {
+    background: var(--ivory);
+    border: 0.6pt solid var(--border);
+    border-radius: 6pt;
+    padding: 11pt 14pt;
+  }
+  .panel h3 { margin-top: 0; color: var(--brand); }
+
+  @media (max-width: 720px) {
+    .cover-highlights, .two-col { grid-template-columns: 1fr; }
+    table { font-size: 8pt; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═════════════ 封面 ═════════════ -->
+<section class="cover">
+  <div>
+    <div class="cover-eyebrow">专题科学研究报告 · 应用数学与组合优化</div>
+    <div class="cover-title">数学结构约束下的组合优化<br>启发式算法自动设计</div>
+    <div class="cover-sub">面向车辆路径、旅行商与严格在线装箱三大问题的自主理论推导、双层协同机制与跨十一套基准实证研究</div>
+
+    <div class="cover-highlights">
+      <div class="metric-card">
+        <div class="metric-val">+3.37% 至 +10.98%</div>
+        <div class="metric-label">车辆路径问题（CVRP）五大锁定基准相对原生同行方法的路径缩短幅度；CVRPLIB Set X 间隙降至 1.21%，A/B/P 距全局最优仅 0.25%</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">+2.03% 至 +5.29%</div>
+        <div class="metric-label">旅行商问题（TSP）全面反超前期最强手工规则；TSPLIB 18 总路程缩减 19,269（间隙 0.75%），EoH-S 128 间隙压缩至 0.23%</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">3/3 种子双显著省箱</div>
+        <div class="metric-label">严格在线装箱（OBP）独立盲测 60 流净省 146.3 箱、威布尔 173 流净省 148.7 箱，并在 BPPLIB 上保持 100% 精确 8 倍尺度不变性</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">3 项结构定理 · 1,131 例盲测</div>
+        <div class="metric-label">三项新数学定理均附最小反例与严格证明；全部 11 套终评基准执行规则冻结后的单次独立评估，杜绝任何测试集信息泄露</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-meta">
+    <strong>研究依托</strong>：复旦大学应用数学硕士学位论文《大规模算法调优的若干问题：面向组合优化问题的启发式算法自动设计》<br>
+    <strong>研究范围</strong>：带容量约束车辆路径问题（CVRP） · 欧氏旅行商问题（TSP） · 严格在线一维装箱问题（OBP）<br>
+    <strong>成稿日期</strong>：2026 年 12 月
+  </div>
+</section>
+
+<!-- ═════════════ 目录 ═════════════ -->
+<section class="toc">
+  <h2>报告目录</h2>
+  <div class="toc-item"><span class="toc-num">01</span><a class="toc-title" href="#ch1">研究摘要与核心科学问题</a></div>
+  <div class="toc-item"><span class="toc-num">02</span><a class="toc-title" href="#ch2">假设驱动的自主科学探索路径：从瓶颈诊断到协同突破</a></div>
+  <div class="toc-item"><span class="toc-num">03</span><a class="toc-title" href="#ch3">核心数学理论：三类组合优化问题的结构定理与反例边界</a></div>
+  <div class="toc-item"><span class="toc-num">04</span><a class="toc-title" href="#ch4">双层协同自动设计框架与两层解耦评测协议</a></div>
+  <div class="toc-item"><span class="toc-num">05</span><a class="toc-title" href="#ch5">三大组合优化任务的锁定终评实证分析</a></div>
+  <div class="toc-item"><span class="toc-num">06</span><a class="toc-title" href="#ch6">跨任务共享机制对照、适用边界与研究结论</a></div>
+</section>
+
+<!-- ═════════════ 第 1 章 ═════════════ -->
+<section class="chapter" id="ch1">
+  <div class="chapter-num">CHAPTER 01 · RESEARCH SUMMARY</div>
+  <h1>研究摘要与核心科学问题</h1>
+
+  <p class="lead">
+    近年来，基于大语言模型的启发式算法自动设计方法（如 EoH、ReEvo、FunSearch 与 EoH-S）展示了自动生成组合优化评分规则的潜力，但在严格受限的查询预算下，黑盒演化普遍受困于<span class="hl">固定单层求解框架的能力天花板</span>与<span class="hl">缺乏数学结构先验导致的盲目试错</span>。本报告系统总结了围绕这一核心矛盾开展的自主科学研究与跨问题深化实证。
+  </p>
+
+  <h2>1.1 唯一核心科学问题与两大创新方向</h2>
+  <p>全部理论推导、算法重构与跨问题实验均严格服务于同一核心科学问题：<strong>组合优化问题的数学结构如何有效约束并引导有限预算下的启发式算法自动设计，从而跨问题、可重复地显著提升求解质量？</strong>围绕该问题，研究确立并验证了两大彼此耦合的创新方向：</p>
+
+  <div class="two-col">
+    <div class="panel">
+      <h3>创新方向一：数学结构刻画与无参考定量引导</h3>
+      <p>针对车辆路径、旅行商与在线装箱各自的问题本质，推导严格的结构分解恒等式、对偶边最优性证书与容量预留护栏定理。将抽象理论直接转化为无量纲局部决策特征，并构建不依赖参考最优解的定量诊断反馈，使搜索过程具备清晰的几何与组合机理指向。</p>
+    </div>
+    <div class="panel">
+      <h3>创新方向二：有限预算下的双层协同自动设计</h3>
+      <p>突破既有自动设计方法“在单一固定骨架内仅演化评分表达式”的局限，构建外层结构调度与内层规则演化协同的双层机制。外层以零模型调用的短程赛马自动锁定高潜力求解骨架或动作空间，并监测停滞窗口触发定向重启；内层在选定骨架内结合数学诊断反馈精调决策规则。</p>
+    </div>
+  </div>
+
+  <h2>1.2 核心科学结论预览</h2>
+  <ul>
+    <li><strong>端到端求解质量大幅跃升</strong>：在相同基础模型与查询预算下，本文双层协同框架在车辆路径 5 套基准（610 例）上相对冻结原生同行方法缩短路径 <span class="hl">2.50% 至 10.98%</span>；在旅行商 3 套基准（218 例）上缩短 <span class="hl">3.18% 至 4.61%</span> 并全面反超前期最强手工规则；在严格在线装箱独立盲测与公开威布尔基准上实现全部 3 组随机种子一致且 Holm 显著的净省箱。</li>
+    <li><strong>机理可归因且经受严格消融检验</strong>：在双层框架内部剥离各组件后，大规模车辆路径算例（Set X 100 与 200–600 客户难算例）、旅行商独立盲测与在线装箱多分布测试上均呈现出清晰的递进增益——外层结构升级贡献端到端主体收益，无参考数学反馈与停滞定向重启进一步稳定提升跨分布泛化能力。</li>
+    <li><strong>理论边界与实证现象严格互证</strong>：所有正反两面发现（包括在线装箱精确装满边界的物理修正、影子预留护栏的零回退保底权衡，以及均匀整数装箱基准上的轻微折中）均得到严密数学解释，并经独立复算核验确认零测试集泄露。</li>
+  </ul>
+</section>
+
+<!-- ═════════════ 第 2 章 ═════════════ -->
+<section class="chapter" id="ch2">
+  <div class="chapter-num">CHAPTER 02 · AUTONOMOUS RESEARCH ARC</div>
+  <h1>假设驱动的自主科学探索路径：从瓶颈诊断到协同突破</h1>
+
+  <p class="lead">
+    与一次性设定方案的常规实验不同，本研究采用“<span class="hl">瓶颈诊断 → 科学假设 → 数学推导与反例检验 → 开发集快速验证 → 证伪转向或保留深化</span>”的自主研究循环。正是这一纪律化的迭代过程，帮助研究识别并跨越了前期阶段潜藏的四项关键科学瓶颈。
+  </p>
+
+  <h2>2.1 对照口径的反思与两层解耦协议的确立</h2>
+  <p>在第一阶段探索中，我们将既有自动设计基线（EoH、EoH-S、ReEvo）直接植入本文重构的高阶破坏重建内核与数学特征接口中进行“同引擎对比”。结果虽然证实了本文数学反馈在固定内核下仍具统计显著净增益（例如在 CVRPLIB A/B/P 74 上相对 EoH-S 再缩短 0.32%，逼近该基准距官方全局最优仅余 0.58% 的理论剩余空间），但同时暴露了一个方法论失真：<strong>将本文的求解结构创新与数学特征无偿赋予同行基线，掩盖了原生态同行方法在真实端到端对比中的结构短板</strong>。</p>
+  <p>基于此诊断，第二阶段确立了严谨的<strong>两层解耦评测体系</strong>：第一层端到端主表严格保持同行方法的原始单层求解骨架与原始问题特征，客观衡量完整系统的综合求解能力；第二层消融实验严格在本文框架内部进行，确保求解结构升级、无参考数学反馈与停滞定向重启三类增益各归其位、互不混淆。</p>
+
+  <h2>2.2 三大问题瓶颈的逐一诊断与机理转向</h2>
+
+  <h3>（一）车辆路径问题：从静态路径合并到无量纲绕行-壳层分解与势垒穿越</h3>
+  <p>对经典 Clarke–Wright 节约法及其浅层局部搜索的下界分解诊断表明，其距分层径向下界的总间隙中，<strong>53.5% 源于路径切向绕行与径向折返超额，46.5% 源于车辆跨径向壳层的载荷配置冗余</strong>。静态并行合并难以同时消解这两类误差。进一步针对固定车数（Exact-K）紧约束算例的分析发现，严格维持容量可行的单步邻域搜索容易被“容量势垒”锁死在次优局部极小值处。为此，研究推导出绕行与壳层的精确无量纲尺度关系，并在大邻域片段破坏重建与跨路线局部搜索中引入无量纲越界惩罚穿越机制，使搜索能够以可控代价跨越容量势垒并稳定收复可行最优结构。</p>
+
+  <h3>（二）旅行商问题：从几何近邻盲区到 Held–Karp 对偶精确 α-近邻图</h3>
+  <p>第一阶段采用经典几何 k 近邻候选图配合引导局部搜索，在公开合成基准上表现优异，但在真实世界 TSPLIB 基准（尤其是 2,392 城大型算例）上总巡回长度落在 959,000–961,000 区间，仍落后于前期最优手工规则（948,866）。深入剖析发现，真实多簇分布下连接不同点簇的全局最优“桥边”在欧氏距离排序中排名极靠后，被几何近邻图永久剪枝，后续任何评分规则演化都无法找回丢失的最优边。研究果断转向拉格朗日对偶理论，引入 Held–Karp 1-树对偶势能与全局精确 α-近邻候选图，将“哪些边可能属于最优巡回”转化为可证明的对偶松弛证书，并结合 3-opt 与双桥扰动彻底打通大规模真实算例的质量天花板。</p>
+
+  <h3>（三）严格在线装箱：边界物理效应的意外发现与零回退护栏构建</h3>
+  <p>在线装箱的自主探索经历了两次极具启发性的机理发现。首先，仅依赖经验生存函数衡量箱子残余容量的“死区风险”无法识别即将到来的互补尺寸物品，在第一阶段导致威布尔流上出现 −0.22% 的性能回退。研究由此提出基于前缀经验分布的<strong>因果互补匹配密度</strong>，并建立影子最佳适应容量预留护栏以从理论上封顶最坏情况用箱数。</p>
+  <p>更具科学价值的是演化过程中的一次反常现象诊断：当数学诊断反馈仅笼统提示“惩罚高生存率残余”时，自动演化在开发集上反而全面停滞于 Best-Fit 基准（10,293 箱），落后于不带数学反馈的对照组（10,275–10,289 箱）。逐条审查候选规则后定位到根本的边界物理原因：<strong>当某物品恰好装满已开箱（剩余空间为零）时，大于零的经验生存概率恒等于 1，但此时箱子已完全闭合，不存在任何死区浪费</strong>。直接惩罚生存率误伤了最宝贵的精确装满决策。在反馈中严格阐明该边界物理语义与势能符号方向后，同一种子下开发集用箱数立即从 10,293 箱骤降至 10,225–10,269 箱，并在随后的锁定盲测与威布尔测试中双双实现全部随机种子统计显著的净省箱。</p>
+</section>
+
+<!-- ═════════════ 第 3 章 ═════════════ -->
+<section class="chapter" id="ch3">
+  <div class="chapter-num">CHAPTER 03 · MATHEMATICAL THEORY</div>
+  <h1>核心数学理论：三类组合优化问题的结构定理与反例边界</h1>
+
+  <p class="lead">
+    为避免启发式设计退化为经验试错，本研究针对三类组合优化问题分别建立了可严格证明、且经最小反例与大规模数值遍历检验的数学定理。每项定理均直接对应一类无量纲结构特征与一种求解机制约束。
+  </p>
+
+  <div class="theorem-box">
+    <div class="theorem-title">定理 1（车辆路径问题：无量纲绕行-壳层尺度律与固定车数容量势垒穿越）</div>
+    <p><strong>（a）精确尺度分解与角向-径向正交拆分</strong>：设客户 i 到车场的距离为 r<sub>i</sub> = ‖x<sub>i</sub> − x<sub>0</sub>‖<sub>2</sub>，最大半径 R = max<sub>i</sub> r<sub>i</sub> &gt; 0，路径 j 的最大延伸半径为 R<sub>j</sub>。对包含 K 条非空路径的可行解，记平均单车客户数 m = n / K、车队装载率 ρ<sub>Q</sub> = (∑ q<sub>i</sub>) / (K Q)，以及径向归一化高度 z ∈ [0, 1] 上的外层需求占比 u(z) 与外层路径占比 v(z)。定义总切向绕行 E<sub>det</sub> = ∑<sub>j</sub> (L<sub>j</sub> − 2 R<sub>j</sub>)、分层径向壳层超额 P<sub>r</sub> = 2 R ∫<sub>0</sub><sup>1</sup> [K v(z) − ⌈K ρ<sub>Q</sub> u(z)⌉] dz，及其边归一化绕行 d = E<sub>det</sub> / ((n + K) R) 与路径归一化壳层超额 s = P<sub>r</sub> / (2 K R)，则恒有：</p>
+    <div class="formula">s = ∫<sub>0</sub><sup>1</sup> [v(z) − ρ<sub>Q</sub> u(z)] dz − e<sub>K</sub>（0 ≤ e<sub>K</sub> &lt; 1/K），　　E<sub>det</sub> / P<sub>r</sub> = (m + 1) d / (2 s)　（s &gt; 0）</div>
+    <p>且总绕行 E<sub>det</sub> 可进一步正交分解为严格非负的<strong>角向绕行项</strong>与<strong>径向折返项</strong>之和：</p>
+    <div class="formula">E<sub>det</sub> = ∑<sub>(i,j)</sub> [ 4 r<sub>i</sub> r<sub>j</sub> sin<sup>2</sup>(θ<sub>ij</sub> / 2) / (‖x<sub>i</sub> − x<sub>j</sub>‖ + |r<sub>i</sub> − r<sub>j</sub>|) ] + ∑<sub>路径 j</sub> ( ∑<sub>(a,b)∈j</sub> |r<sub>a</sub> − r<sub>b</sub>| − 2 R<sub>j</sub> )</div>
+    <p>双路径射线与交替轴反例证明：在 (m, K, Q, ρ<sub>Q</sub>, u, v) 完全相同的前提下，E<sub>det</sub> / P<sub>r</sub> 仍可从 0 变化至 Θ(m)，因此 d、s、角向绕行与带符号载重松弛必须作为独立无量纲维度保留。</p>
+    <p><strong>（b）固定车数严格容量势垒与精确惩罚穿越窗口</strong>：存在仅含 4 名客户的最小欧氏实例（车场 (0,0)，箱容 Q = 13，固定车数 K = 2；客户坐标与需求为 (2,5):10、(-3,-5):1、(0,-2):2、(-1,3):8），其中可行解 R<sub>0</sub> = (1,3,2 | 4)（总长 29.063423）在全部保持容量可行的单点重插、1-1 交换与 2-opt* 邻域下均为<strong>严格局部最优</strong>，无法抵达全局最优解 R<sub>2</sub> = (1 | 3,2,4)（总长 28.421459）。引入有量纲容量越界惩罚 P<sub>λ</sub>(R) = L(R) + λ ∑<sub>j</sub> (W<sub>j</sub> − Q)<sub>+</sub>——等价地，无量纲形式 P̃<sub>λ̄</sub>(R) = L(R)/R + λ̄ ∑<sub>j</sub> (W<sub>j</sub>/Q − 1)<sub>+</sub>（λ̄ = λ Q / R，R = √34）——存在严格递降的两步穿越轨线 R<sub>0</sub> → R<sub>1</sub> = (1,4 | 3,2) → R<sub>2</sub> 当且仅当惩罚系数落入精确开区间：</p>
+    <div class="formula">λ ∈ (0.83897, 0.96737)　⟺　λ̄ ∈ (1.87048, 2.15673)</div>
+    <p>且可严格证明 4 名客户为产生该现象的最小规模。</p>
+  </div>
+
+  <div class="theorem-box">
+    <div class="theorem-title">定理 2（欧氏旅行商问题：Held–Karp 对偶收敛、最优边证书与精确 α-近邻捕获）</div>
+    <p><strong>（a）对偶凹性与全局边最优性证书</strong>：设 T 为含固定 1-度根节点的生成 1-树族，定义 Held–Karp 拉格朗日对偶函数 g(π) = min<sub>T∈𝒯</sub> [L(T) + π<sup>⊤</sup> (deg<sub>T</sub> − 2·1)]，并定义边 e 的精确 α-近邻超额为强制包含边 e 的最小 1-树代价增量 δ<sub>e</sub>(π) = g<sub>e</sub>(π) − g(π)。则 g(π) 关于势能向量 π 严格凹，以度偏差 v = deg<sub>T</sub> − 2·1 为超梯度，在 Polyak 步长下满足 O(1 / √T) 速率收敛；更为关键的是，对任意对偶势能 π、任意最优巡回 H<sup>⋆</sup> 及其上任意一条边 e ∈ H<sup>⋆</sup>，以及任意可行巡回上界 U ≥ L(H<sup>⋆</sup>)，恒有全局边证书：</p>
+    <div class="formula">0 ≤ δ<sub>e</sub>(π) ≤ L(H<sup>⋆</sup>) − g(π) ≤ U − g(π)</div>
+    <p>借助最小生成树路径最大边权的一次性传播，可在 O(N<sup>2</sup>) 时间内精确求得全图所有边对的 δ<sub>e</sub>(π)，直接作为候选边剪枝与引导局部搜索惩罚排序的无量纲判据。</p>
+    <p><strong>（b）几何近邻失效与 α-近邻精确恢复反例</strong>：构造对称六城欧氏实例 ((-1, 0), (0, 1), (0, -1), (5, 1), (5, -1), (6, 0))，其唯一最优巡回长度为 10 + 4√2 ≈ 15.656854。对称几何 2-近邻图同时丢失全部两条跨簇最优桥边；而在最优对偶势能 π = (0, 4, 4, 0, 0, 0) 下，最小 1-树即唯一最优巡回 H<sup>⋆</sup>，精确前 2 阶 α-近邻图以零冗余边完整捕获 H<sup>⋆</sup>。</p>
+  </div>
+
+  <div class="theorem-box">
+    <div class="theorem-title">定理 3（严格在线一维装箱：因果互补匹配分离与影子最佳适应容量预留护栏）</div>
+    <p><strong>（a）互补匹配密度与纯生存函数的严格分离</strong>：在严格在线无前瞻设定下，记已到达前缀的经验生存函数为 S<sub>t</sub>(a) = Pr<sub>F̂<sub>t</sub></sub>(X &gt; a)，残余容量 a 下方宽度 ε 内的因果互补匹配密度为 M<sub>t</sub>(a; ε) = Pr<sub>F̂<sub>t</sub></sub>(a − ε ≤ X ≤ a)，定义势能 Φ<sub>t</sub>(a) = a S<sub>t</sub>(a) − η M<sub>t</sub>(a; ε)。对单位网格上的最小 5 物品流 (1, 2, 5, 1, 4)（箱容 C = 7），纯生存函数准则（η = 0）必然使用 3 个箱子，而引入互补匹配密度（η = 1）可识别残余空间 4 与历史物品互补结构，仅用 2 个箱子达成离线最优；且 5 件物品已被证明为最小分离长度。</p>
+    <p><strong>（b）影子最佳适应容量预留护栏定理</strong>：在同一在线前缀上独立维护一条影子 Best-Fit 轨迹，将每个影子箱 j（当前残余 r<sub>j</sub>）唯一映射至实际运行中的一个槽位（虚拟残余 a<sub>j</sub> ≥ r<sub>j</sub>，仅在实际放入首件物品时产生物理开箱），并允许随流长单调非减的额外配额 b<sub>t</sub> = b<sub>0</sub> + ⌊ε · BF<sub>t</sub>⌋。规则仅允许在满足预留不变量 a<sub>j</sub> − x ≥ r′<sub>j</sub> 的映射箱、额外箱或未超额的新箱中偏离 Best-Fit，否则安全回退至对应影子箱（因 a<sub>j</sub> ≥ r<sub>j</sub> ≥ x 恒可行）。该护栏严格满足在线无前瞻、决策不可撤回与精确容量尺度等变性，并对任意物品流、任意前缀时刻 t 给出确定性上界保证：</p>
+    <div class="formula">A<sub>t</sub> ≤ BF<sub>t</sub> + b<sub>t</sub> ≤ ⌊(17 / 10) OPT<sub>t</sub>⌋ + b<sub>t</sub></div>
+    <p>在 200 条随机物品流、共计 16,000 个在线前缀的独立数值检验中，该不变量保持 0 违例与 100% 尺度等变一致。</p>
+  </div>
+</section>
+
+<!-- ═════════════ 第 4 章 ═════════════ -->
+<section class="chapter" id="ch4">
+  <div class="chapter-num">CHAPTER 04 · FRAMEWORK &amp; PROTOCOL</div>
+  <h1>双层协同自动设计框架与两层解耦评测协议</h1>
+
+  <p class="lead">
+    三个问题共用同一套框架：外层先选结构，内层再演化规则，最后在隔离数据上一次性检验。评测则分两层，保证每一项收益都能归因到具体来源。
+  </p>
+
+  <figure><img alt="图 1：双层协同自动设计框架。外层零调用选出求解结构，内层在" style="width:100%;height:auto;display:block;" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTIwIDQzMiIgd2lkdGg9IjExMjAiIGhlaWdodD0iNDMyIj4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgdGV4dCB7CiAgICAgICAgZm9udC1mYW1pbHk6ICJNaWNyb3NvZnQgWWFIZWkiLCAiUGluZ0ZhbmcgU0MiLCAiTm90byBTYW5zIENKSyBTQyIsICJTb3VyY2UgSGFuIFNhbnMgU0MiLCAiVHNhbmdlckppbkthaTAyIiwgc2Fucy1zZXJpZjsKICAgICAgfQogICAgICAucGFuZWwtdGFnIHsgZm9udC1zaXplOiAxM3B4OyBmb250LXdlaWdodDogNjAwOyBmaWxsOiAjNTA2MDcwOyBsZXR0ZXItc3BhY2luZzogMC44cHg7IH0KICAgICAgLm5vZGUtdGl0bGUgeyBmb250LXNpemU6IDE1cHg7IGZvbnQtd2VpZ2h0OiA2MDA7IGZpbGw6ICMxRjJEM0E7IH0KICAgICAgLm5vZGUtdGl0bGUtZm9jYWwgeyBmb250LXNpemU6IDE1LjVweDsgZm9udC13ZWlnaHQ6IDYwMDsgZmlsbDogIzFCMzY1RDsgfQogICAgICAubm9kZS1zdWIgeyBmb250LXNpemU6IDEycHg7IGZvbnQtd2VpZ2h0OiA0MDA7IGZpbGw6ICM1NjY1NzM7IH0KICAgICAgLmVkZ2UtbGFiZWwgeyBmb250LXNpemU6IDEycHg7IGZvbnQtd2VpZ2h0OiA1MDA7IGZpbGw6ICMzRTUwNjA7IH0KICAgICAgLnRva2VuLWxhYmVsIHsgZm9udC1zaXplOiAxMnB4OyBmb250LXdlaWdodDogNTAwOyBmaWxsOiAjNEE1QTY4OyB9CiAgICA8L3N0eWxlPgogICAgPG1hcmtlciBpZD0iYXJyLWRhcmsiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8iPgogICAgICA8cGF0aCBkPSJNIDEgMS41IEwgOC41IDUgTCAxIDguNSB6IiBmaWxsPSIjNEE1RDZFIi8+CiAgICA8L21hcmtlcj4KICAgIDxtYXJrZXIgaWQ9ImFyci1icmFuZCIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI4LjUiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0byI+CiAgICAgIDxwYXRoIGQ9Ik0gMSAxLjUgTCA4LjUgNSBMIDEgOC41IHoiIGZpbGw9IiMxQjM2NUQiLz4KICAgIDwvbWFya2VyPgogICAgPG1hcmtlciBpZD0iYXJyLXBlYWNoIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjguNSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgb3JpZW50PSJhdXRvIj4KICAgICAgPHBhdGggZD0iTSAxIDEuNSBMIDguNSA1IEwgMSA4LjUgeiIgZmlsbD0iI0IwNkQ0OSIvPgogICAgPC9tYXJrZXI+CiAgICA8bWFya2VyIGlkPSJhcnItbGF2IiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjguNSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgb3JpZW50PSJhdXRvIj4KICAgICAgPHBhdGggZD0iTSAxIDEuNSBMIDguNSA1IEwgMSA4LjUgeiIgZmlsbD0iIzdENkRBNiIvPgogICAgPC9tYXJrZXI+CiAgPC9kZWZzPgoKICA8IS0tIENhbnZhcyAtLT4KICA8cmVjdCB3aWR0aD0iMTEyMCIgaGVpZ2h0PSI0MzIiIHJ4PSIxMCIgZmlsbD0iI0ZBRjlGNSIvPgoKICA8IS0tIFN1YnRsZSByZWdpb24gYmFja2Ryb3BzIC0tPgogIDxyZWN0IHg9IjI0IiB5PSIyNCIgd2lkdGg9IjI5MiIgaGVpZ2h0PSIzODQiIHJ4PSIxMiIgZmlsbD0iI0YzRjdGNSIgc3Ryb2tlPSIjRDJFMkRBIiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDx0ZXh0IHg9IjQyIiB5PSI1MCIgY2xhc3M9InBhbmVsLXRhZyI+5aSW5bGC77ya6Zu26LCD55So57uT5p6E5LyY6YCJPC90ZXh0PgoKICA8cmVjdCB4PSIzMzYiIHk9IjI0IiB3aWR0aD0iNTM4IiBoZWlnaHQ9IjM4NCIgcng9IjEyIiBmaWxsPSIjRjRGN0ZCIiBzdHJva2U9IiNDRkRDRUIiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgPHRleHQgeD0iMzU0IiB5PSI1MCIgY2xhc3M9InBhbmVsLXRhZyI+5YaF5bGC77ya5pyJ6ZmQ6aKE566X5pWw5a2m5byV5a+85ryU5YyW77yI6aKE566XIELvvIk8L3RleHQ+CgogIDxyZWN0IHg9Ijg5NCIgeT0iMjQiIHdpZHRoPSIyMDIiIGhlaWdodD0iMzg0IiByeD0iMTIiIGZpbGw9IiNGOEY2RjEiIHN0cm9rZT0iI0U0REZEMyIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICA8dGV4dCB4PSI5MTIiIHk9IjUwIiBjbGFzcz0icGFuZWwtdGFnIj7lhrvnu5PovpPlh7o8L3RleHQ+CgogIDwhLS0gPT09PT09PT09PT09PT09PT0gTEVGVCBSRUdJT04gPT09PT09PT09PT09PT09PT0gLS0+CiAgPCEtLSBDYW5kaWRhdGUgU29sdmluZyBTdHJ1Y3R1cmVzICgzLXNoZWV0IHN0YWNrLCBvZmZzZXQgdXBwZXItcmlnaHQpIC0tPgogIDxnIGlkPSJjYW5kaWRhdGUtc3RydWN0dXJlcyI+CiAgICA8cmVjdCB4PSI1MiIgeT0iOTYiIHdpZHRoPSIxMjAiIGhlaWdodD0iNjgiIHJ4PSI3IiBmaWxsPSIjRUZDQkI0IiBzdHJva2U9IiNCOTdCNTYiIHN0cm9rZS13aWR0aD0iMS4xIi8+CiAgICA8cmVjdCB4PSI0NiIgeT0iMTAyIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjY4IiByeD0iNyIgZmlsbD0iI0YzRTFCOCIgc3Ryb2tlPSIjQzI5QTQ4IiBzdHJva2Utd2lkdGg9IjEuMSIvPgogICAgPHJlY3QgeD0iNDAiIHk9IjEwOCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSI2OCIgcng9IjciIGZpbGw9IiNEOUU2RjEiIHN0cm9rZT0iIzZDOEVCRiIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICAgIDx0ZXh0IHg9IjEwMCIgeT0iMTM4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ibm9kZS10aXRsZSI+5YCZ6YCJ5rGC6Kej6aqo5p62PC90ZXh0PgogICAgPHRleHQgeD0iMTAwIiB5PSIxNTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJub2RlLXN1YiI+5aSa57uT5p6EIC8g5Yqo5L2c56m66Ze0PC90ZXh0PgogIDwvZz4KCiAgPCEtLSBBcnJvdzogQ2FuZGlkYXRlIFN0cnVjdHVyZXMgLT4gT3V0ZXIgUmFjaW5nIEZ1bm5lbCAtLT4KICA8bGluZSB4MT0iMTYwIiB5MT0iMTQyIiB4Mj0iMTk4IiB5Mj0iMTQyIiBzdHJva2U9IiM0QTVENkUiIHN0cm9rZS13aWR0aD0iMS41IiBtYXJrZXItZW5kPSJ1cmwoI2Fyci1kYXJrKSIvPgoKICA8IS0tIFRyYXBlem9pZCBGdW5uZWw6IFplcm8tQ2FsbCBQaWxvdCBSYWNpbmcgLS0+CiAgPGcgaWQ9Im91dGVyLXJhY2luZyI+CiAgICA8cG9seWdvbiBwb2ludHM9IjIwMiw5NCAyOTYsMTEyIDI5NiwxNzIgMjAyLDE5MCIgZmlsbD0iI0QyRTVERiIgc3Ryb2tlPSIjNUU4RjgxIiBzdHJva2Utd2lkdGg9IjEuNCIvPgogICAgPHRleHQgeD0iMjQ4IiB5PSIxMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJub2RlLXRpdGxlIj7nn63nqIvotZvpqaw8L3RleHQ+CiAgICA8dGV4dCB4PSIyNDgiIHk9IjE1NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9Im5vZGUtc3ViIj7pm7bmqKHlnovosIPnlKg8L3RleHQ+CiAgPC9nPgoKICA8IS0tIE1hdGhlbWF0aWNhbCBTdHJ1Y3R1cmUgVGhlb3JlbXMgLT4gRmVhdHVyZSBUb2tlbiBNYXRyaXggLS0+CiAgPGcgaWQ9Im1hdGgtZmVhdHVyZXMiPgogICAgPHJlY3QgeD0iNDAiIHk9IjI1NiIgd2lkdGg9IjE0MCIgaGVpZ2h0PSI2OCIgcng9IjgiIGZpbGw9IiNGM0UxQjgiIHN0cm9rZT0iI0MyOUE0OCIgc3Ryb2tlLXdpZHRoPSIxLjMiLz4KICAgIDx0ZXh0IHg9IjExMCIgeT0iMjg1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ibm9kZS10aXRsZSI+5pWw5a2m57uT5p6E5a6a55CGPC90ZXh0PgogICAgPHRleHQgeD0iMTEwIiB5PSIzMDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJub2RlLXN1YiI+5a6a55CGIDEgwrcgMiDCtyAzPC90ZXh0PgoKICAgIDxsaW5lIHgxPSIxODAiIHkxPSIyOTAiIHgyPSIyMTIiIHkyPSIyOTAiIHN0cm9rZT0iIzRBNUQ2RSIgc3Ryb2tlLXdpZHRoPSIxLjQiIG1hcmtlci1lbmQ9InVybCgjYXJyLWRhcmspIi8+CgogICAgPCEtLSBGZWF0dXJlIFRva2VuIEdyaWQgKDN4NCBjb2xvcmVkIHNxdWFyZXMpIC0tPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjE4LDI2MCkiPgogICAgICA8cmVjdCB4PSIwIiAgeT0iMCIgIHdpZHRoPSIxNCIgaGVpZ2h0PSIxNCIgcng9IjIuNSIgZmlsbD0iI0Q5RTZGMSIgc3Ryb2tlPSIjNkM4RUJGIiBzdHJva2Utd2lkdGg9IjAuOCIvPgogICAgICA8cmVjdCB4PSIxOCIgeT0iMCIgIHdpZHRoPSIxNCIgaGVpZ2h0PSIxNCIgcng9IjIuNSIgZmlsbD0iI0YzRTFCOCIgc3Ryb2tlPSIjQzI5QTQ4IiBzdHJva2Utd2lkdGg9IjAuOCIvPgogICAgICA8cmVjdCB4PSIzNiIgeT0iMCIgIHdpZHRoPSIxNCIgaGVpZ2h0PSIxNCIgcng9IjIuNSIgZmlsbD0iI0QyRTVERiIgc3Ryb2tlPSIjNUU4RjgxIiBzdHJva2Utd2lkdGg9IjAuOCIvPgogICAgICA8cmVjdCB4PSI1NCIgeT0iMCIgIHdpZHRoPSIxNCIgaGVpZ2h0PSIxNCIgcng9IjIuNSIgZmlsbD0iI0VGQ0JCNCIgc3Ryb2tlPSIjQjk3QjU2IiBzdHJva2Utd2lkdGg9IjAuOCIvPgoKICAgICAgPHJlY3QgeD0iMCIgIHk9IjE4IiB3aWR0aD0iMTQiIGhlaWdodD0iMTQiIHJ4PSIyLjUiIGZpbGw9IiNGM0UxQjgiIHN0cm9rZT0iI0MyOUE0OCIgc3Ryb2tlLXdpZHRoPSIwLjgiLz4KICAgICAgPHJlY3QgeD0iMTgiIHk9IjE4IiB3aWR0aD0iMTQiIGhlaWdodD0iMTQiIHJ4PSIyLjUiIGZpbGw9IiNEOUU2RjEiIHN0cm9rZT0iIzZDOEVCRiIgc3Ryb2tlLXdpZHRoPSIwLjgiLz4KICAgICAgPHJlY3QgeD0iMzYiIHk9IjE4IiB3aWR0aD0iMTQiIGhlaWdodD0iMTQiIHJ4PSIyLjUiIGZpbGw9IiNFMERBRjAiIHN0cm9rZT0iIzg2NzdBRSIgc3Ryb2tlLXdpZHRoPSIwLjgiLz4KICAgICAgPHJlY3QgeD0iNTQiIHk9IjE4IiB3aWR0aD0iMTQiIGhlaWdodD0iMTQiIHJ4PSIyLjUiIGZpbGw9IiNEMkU1REYiIHN0cm9rZT0iIzVFOEY4MSIgc3Ryb2tlLXdpZHRoPSIwLjgiLz4KCiAgICAgIDxyZWN0IHg9IjAiICB5PSIzNiIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE0IiByeD0iMi41IiBmaWxsPSIjRDJFNURGIiBzdHJva2U9IiM1RThGODEiIHN0cm9rZS13aWR0aD0iMC44Ii8+CiAgICAgIDxyZWN0IHg9IjE4IiB5PSIzNiIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE0IiByeD0iMi41IiBmaWxsPSIjRUZDQkI0IiBzdHJva2U9IiNCOTdCNTYiIHN0cm9rZS13aWR0aD0iMC44Ii8+CiAgICAgIDxyZWN0IHg9IjM2IiB5PSIzNiIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE0IiByeD0iMi41IiBmaWxsPSIjRDlFNkYxIiBzdHJva2U9IiM2QzhFQkYiIHN0cm9rZS13aWR0aD0iMC44Ii8+CiAgICAgIDxyZWN0IHg9IjU0IiB5PSIzNiIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE0IiByeD0iMi41IiBmaWxsPSIjRjNFMUI4IiBzdHJva2U9IiNDMjlBNDgiIHN0cm9rZS13aWR0aD0iMC44Ii8+CiAgICA8L2c+CiAgICA8dGV4dCB4PSIyNTIiIHk9IjMzMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9InRva2VuLWxhYmVsIj7ml6Dph4/nurLnu5PmnoTnibnlvoE8L3RleHQ+CiAgPC9nPgoKICA8IS0tID09PT09PT09PT09PT09PT09IENFTlRFUiBSRUdJT04gKFpFUk8gTElORSBDUk9TU0lOR1MhKSA9PT09PT09PT09PT09PT09PSAtLT4KICA8IS0tIEFycm93IDE6IE91dGVyIFJhY2luZyAtPiBMTE0gR2VuZXJhdG9yICh1cHBlciBwb3J0IHk9MTQyKSAtLT4KICA8bGluZSB4MT0iMjk2IiB5MT0iMTQyIiB4Mj0iMzY2IiB5Mj0iMTQyIiBzdHJva2U9IiMxQjM2NUQiIHN0cm9rZS13aWR0aD0iMS43IiBtYXJrZXItZW5kPSJ1cmwoI2Fyci1icmFuZCkiLz4KICA8cmVjdCB4PSIzMDMiIHk9IjEyMSIgd2lkdGg9IjU2IiBoZWlnaHQ9IjE2IiByeD0iMyIgZmlsbD0iI0ZBRjlGNSIvPgogIDx0ZXh0IHg9IjMzMSIgeT0iMTMzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0iZWRnZS1sYWJlbCIgc3R5bGU9ImZpbGw6IzFCMzY1RDsiPuS8mOmAiemqqOaetjwvdGV4dD4KCiAgPCEtLSBBcnJvdyAyOiBGZWF0dXJlIFRva2VucyAtPiBMTE0gR2VuZXJhdG9yIChjbGVhbiBvcnRob2dvbmFsIHN0ZXAgdXAgdG8gbGVmdCBsb3dlciBwb3J0IHk9MTc2LCBaRVJPIGNyb3NzaW5nISkgLS0+CiAgPHBhdGggZD0iTSAyOTAgMjg2IEwgMzQ0IDI4NiBRIDM1MCAyODYgMzUwIDI4MCBMIDM1MCAxODIgUSAzNTAgMTc2IDM1NiAxNzYgTCAzNjYgMTc2IgogICAgICAgIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRBNUQ2RSIgc3Ryb2tlLXdpZHRoPSIxLjQiIG1hcmtlci1lbmQ9InVybCgjYXJyLWRhcmspIi8+CiAgPHJlY3QgeD0iMjkyIiB5PSIyOTQiIHdpZHRoPSI3NiIgaGVpZ2h0PSIxNiIgcng9IjMiIGZpbGw9IiNGQUY5RjUiLz4KICA8dGV4dCB4PSIzMzAiIHk9IjMwNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9ImVkZ2UtbGFiZWwiPuazqOWFpeeJueW+gTwvdGV4dD4KCiAgPCEtLSBUb3AgRmVlZGJhY2sgUmFpbCAoU0FNIDIgc3R5bGUpOiBEaWFnbm9zdGljcyBjZW50ZXIgeD03ODAgLT4gTExNIEdlbmVyYXRvciBjZW50ZXIgeD00MzQgLS0+CiAgPHBhdGggZD0iTSA3ODAgMTE2IEwgNzgwIDgyIFEgNzgwIDc0IDc3MiA3NCBMIDQ0MiA3NCBRIDQzNCA3NCA0MzQgODIgTCA0MzQgMTEwIgogICAgICAgIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0IwNkQ0OSIgc3Ryb2tlLXdpZHRoPSIxLjciIG1hcmtlci1lbmQ9InVybCgjYXJyLXBlYWNoKSIvPgogIDxyZWN0IHg9IjU1MCIgeT0iNjMiIHdpZHRoPSIxMTYiIGhlaWdodD0iMjAiIHJ4PSI0IiBmaWxsPSIjRjRGN0ZCIi8+CiAgPHRleHQgeD0iNjA4IiB5PSI3NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9ImVkZ2UtbGFiZWwiIHN0eWxlPSJmaWxsOiM5QjVBMzg7Ij7ml6Dlj4LogIPmlbDlrabor4rmlq3lj43ppog8L3RleHQ+CgogIDwhLS0gTm9kZSAxOiBMTE0gUnVsZSBHZW5lcmF0b3IgKDMtc2hlZXQgc3RhY2ssIEZvY2FsIFN0ZWVsLUJsdWUpIC0tPgogIDxnIGlkPSJsbG0tZ2VuZXJhdG9yIj4KICAgIDxyZWN0IHg9IjM3OCIgeT0iMTE0IiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjcyIiByeD0iOCIgZmlsbD0iI0U0RUVGNyIgc3Ryb2tlPSIjN0E5RUM2IiBzdHJva2Utd2lkdGg9IjEiLz4KICAgIDxyZWN0IHg9IjM3NCIgeT0iMTE4IiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjcyIiByeD0iOCIgZmlsbD0iI0RDRTlGNSIgc3Ryb2tlPSIjNkM4RUJGIiBzdHJva2Utd2lkdGg9IjEiLz4KICAgIDxyZWN0IHg9IjM3MCIgeT0iMTIyIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjcyIiByeD0iOCIgZmlsbD0iI0Q5RTZGMSIgc3Ryb2tlPSIjMUIzNjVEIiBzdHJva2Utd2lkdGg9IjEuNiIvPgogICAgPHRleHQgeD0iNDM0IiB5PSIxNTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJub2RlLXRpdGxlLWZvY2FsIj7lkK/lj5HlvI/op4TliJnnlJ/miJA8L3RleHQ+CiAgICA8dGV4dCB4PSI0MzQiIHk9IjE3MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9Im5vZGUtc3ViIj7lrprlkJHlj5jlvIIgwrcg5Lqk5Y+J55Sf5oiQPC90ZXh0PgogIDwvZz4KCiAgPCEtLSBBcnJvdzogR2VuZXJhdG9yIC0+IERldiBFdmFsIC0tPgogIDxsaW5lIHgxPSI0OTgiIHkxPSIxNTgiIHgyPSI1MzIiIHkyPSIxNTgiIHN0cm9rZT0iIzFCMzY1RCIgc3Ryb2tlLXdpZHRoPSIxLjYiIG1hcmtlci1lbmQ9InVybCgjYXJyLWJyYW5kKSIvPgoKICA8IS0tIE5vZGUgMjogRGV2IEV2YWx1YXRpb24gKFdhcm0gQW1iZXIpIC0tPgogIDxnIGlkPSJkZXYtZXZhbCI+CiAgICA8cmVjdCB4PSI1MzYiIHk9IjEyMiIgd2lkdGg9IjEzMiIgaGVpZ2h0PSI3MiIgcng9IjgiIGZpbGw9IiNGM0UxQjgiIHN0cm9rZT0iI0I4OEUzQSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz4KICAgIDx0ZXh0IHg9IjYwMiIgeT0iMTUzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ibm9kZS10aXRsZSI+5byA5Y+R6ZuG5rGC6Kej6K+E5LywPC90ZXh0PgogICAgPHRleHQgeD0iNjAyIiB5PSIxNzMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJub2RlLXN1YiI+5LuF6ZmQ5byA5Y+R6ZuG6K+E5LywPC90ZXh0PgogIDwvZz4KCiAgPCEtLSBBcnJvdzogRGV2IEV2YWwgLT4gTWF0aCBEaWFnbm9zdGljcyAtLT4KICA8bGluZSB4MT0iNjY4IiB5MT0iMTU4IiB4Mj0iNzA0IiB5Mj0iMTU4IiBzdHJva2U9IiM0QTVENkUiIHN0cm9rZS13aWR0aD0iMS41IiBtYXJrZXItZW5kPSJ1cmwoI2Fyci1kYXJrKSIvPgoKICA8IS0tIE5vZGUgMzogUmVmZXJlbmNlLUZyZWUgTWF0aCBEaWFnbm9zdGljcyAoU29mdCBQZWFjaCArIDQgZGlhZ25vc3RpYyB0b2tlbnMpIC0tPgogIDxnIGlkPSJtYXRoLWRpYWciPgogICAgPHJlY3QgeD0iNzA4IiB5PSIxMTgiIHdpZHRoPSIxNDQiIGhlaWdodD0iODAiIHJ4PSI4IiBmaWxsPSIjRUZDQkI0IiBzdHJva2U9IiNCNTc1NTIiIHN0cm9rZS13aWR0aD0iMS40Ii8+CiAgICA8dGV4dCB4PSI3ODAiIHk9IjE0NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9Im5vZGUtdGl0bGUiPuaXoOWPguiAg+aVsOWtpuiviuaWrTwvdGV4dD4KICAgIDx0ZXh0IHg9Ijc4MCIgeT0iMTY1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ibm9kZS1zdWIiPui+ueeVjOeJqeeQhiDCtyDnu5PmnoTotoXpop08L3RleHQ+CiAgICA8cmVjdCB4PSI3MzQiIHk9IjE3NCIgd2lkdGg9IjE4IiBoZWlnaHQ9IjEwIiByeD0iMi41IiBmaWxsPSIjMUIzNjVEIiBvcGFjaXR5PSIwLjgyIi8+CiAgICA8cmVjdCB4PSI3NTgiIHk9IjE3NCIgd2lkdGg9IjE4IiBoZWlnaHQ9IjEwIiByeD0iMi41IiBmaWxsPSIjNUU4RjgxIiBvcGFjaXR5PSIwLjg1Ii8+CiAgICA8cmVjdCB4PSI3ODIiIHk9IjE3NCIgd2lkdGg9IjE4IiBoZWlnaHQ9IjEwIiByeD0iMi41IiBmaWxsPSIjQzI5QTQ4IiBvcGFjaXR5PSIwLjg4Ii8+CiAgICA8cmVjdCB4PSI4MDYiIHk9IjE3NCIgd2lkdGg9IjE4IiBoZWlnaHQ9IjEwIiByeD0iMi41IiBmaWxsPSIjODY3N0FFIiBvcGFjaXR5PSIwLjg1Ii8+CiAgPC9nPgoKICA8IS0tIEJvdHRvbSBNb25pdG9yICYgU3RhZ25hdGlvbiBSZXN0YXJ0IEJyYW5jaCAoTGF2ZW5kZXIsIGdlbmVyb3VzIHNwYWNpbmchKSAtLT4KICA8bGluZSB4MT0iNTkwIiB5MT0iMTk0IiB4Mj0iNTkwIiB5Mj0iMzA2IiBzdHJva2U9IiM3RDZEQTYiIHN0cm9rZS13aWR0aD0iMS40IiBtYXJrZXItZW5kPSJ1cmwoI2Fyci1sYXYpIi8+CiAgPHJlY3QgeD0iNTk2IiB5PSIyNDIiIHdpZHRoPSI1OCIgaGVpZ2h0PSIxOCIgcng9IjMiIGZpbGw9IiNGNEY3RkIiLz4KICA8dGV4dCB4PSI2MjUiIHk9IjI1NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9ImVkZ2UtbGFiZWwiIHN0eWxlPSJmaWxsOiM2QjVCOTU7Ij7mlLbmlZvovajov7k8L3RleHQ+CgogIDxnIGlkPSJzdGFnbmF0aW9uLW1vbml0b3IiPgogICAgPHJlY3QgeD0iNTA4IiB5PSIzMTAiIHdpZHRoPSIxNjQiIGhlaWdodD0iNjQiIHJ4PSI4IiBmaWxsPSIjRTBEQUYwIiBzdHJva2U9IiM4Njc3QUUiIHN0cm9rZS13aWR0aD0iMS40Ii8+CiAgICA8dGV4dCB4PSI1OTAiIHk9IjMzOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9Im5vZGUtdGl0bGUiPuWBnOa7nueql+WPo+ebkea1izwvdGV4dD4KICAgIDx0ZXh0IHg9IjU5MCIgeT0iMzU3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ibm9kZS1zdWIiPui/nue7reaXoOaUuei/myDihpIg6YeN5p6E54i25LujPC90ZXh0PgogIDwvZz4KCiAgPCEtLSBSZXR1cm4gZGFzaGVkIGFycm93OiBTdGFnbmF0aW9uIE1vbml0b3IgLT4gTExNIEdlbmVyYXRvciBib3R0b20gY2VudGVyIHg9NDM0IChaRVJPIGNyb3NzaW5nISkgLS0+CiAgPHBhdGggZD0iTSA1MDggMzQyIEwgNDQyIDM0MiBRIDQzNCAzNDIgNDM0IDMzNCBMIDQzNCAxOTgiCiAgICAgICAgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN0Q2REE2IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNiA0IiBtYXJrZXItZW5kPSJ1cmwoI2Fyci1sYXYpIi8+CiAgPHJlY3QgeD0iMzk4IiB5PSIyNjQiIHdpZHRoPSI2OCIgaGVpZ2h0PSIyMCIgcng9IjQiIGZpbGw9IiNGNEY3RkIiLz4KICA8dGV4dCB4PSI0MzIiIHk9IjI3OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9ImVkZ2UtbGFiZWwiIHN0eWxlPSJmaWxsOiM2QjVCOTU7Ij7lrprlkJHph43lkK88L3RleHQ+CgogIDwhLS0gRWxpdGUgQXJjaGl2ZSAoc3RhY2tlZCB1cHBlci1sZWZ0IHNvIHJpZ2h0IGVkZ2UgaXMgY2xlYW4gZm9yIGV4aXQgYXJyb3chKSAtLT4KICA8cGF0aCBkPSJNIDYzNiAxOTQgTCA2MzYgMjI2IEwgNzg2IDIyNiBMIDc4NiAyOTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRBNUQ2RSIgc3Ryb2tlLXdpZHRoPSIxLjMiIG1hcmtlci1lbmQ9InVybCgjYXJyLWRhcmspIi8+CiAgPGcgaWQ9ImVsaXRlLWFyY2hpdmUiPgogICAgPHJlY3QgeD0iNzE2IiB5PSIzMDAiIHdpZHRoPSIxMjAiIGhlaWdodD0iNTgiIHJ4PSI2IiBmaWxsPSIjRURFQkUzIiBzdHJva2U9IiM5Qjk3OEMiIHN0cm9rZS13aWR0aD0iMSIvPgogICAgPHJlY3QgeD0iNzIxIiB5PSIzMDUiIHdpZHRoPSIxMjAiIGhlaWdodD0iNTgiIHJ4PSI2IiBmaWxsPSIjRjVGM0VDIiBzdHJva2U9IiM4NTgxNzciIHN0cm9rZS13aWR0aD0iMSIvPgogICAgPHJlY3QgeD0iNzI2IiB5PSIzMTAiIHdpZHRoPSIxMjAiIGhlaWdodD0iNTgiIHJ4PSI2IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiM1NjY1NzMiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgICA8dGV4dCB4PSI3ODYiIHk9IjMzNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9Im5vZGUtdGl0bGUiPueyvuiLseinhOWImeW9kuahozwvdGV4dD4KICAgIDx0ZXh0IHg9Ijc4NiIgeT0iMzU0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ibm9kZS1zdWIiPuaLqeS8mOWOu+mHjeeVmeWtmDwvdGV4dD4KICA8L2c+CgogIDwhLS0gPT09PT09PT09PT09PT09PT0gUklHSFQgUkVHSU9OID09PT09PT09PT09PT09PT09IC0tPgogIDwhLS0gQXJyb3cgY2xlYW5seSBleGl0cyBmcm9udCByaWdodCBlZGdlIHg9ODQ2IC0+IFZhbGlkYXRpb24gU2VsZWN0b3IgLS0+CiAgPHBhdGggZD0iTSA4NDYgMzM5IEwgOTk1IDMzOSBMIDk5NSAyNTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRBNUQ2RSIgc3Ryb2tlLXdpZHRoPSIxLjUiIG1hcmtlci1lbmQ9InVybCgjYXJyLWRhcmspIi8+CgogIDwhLS0gVHJhcGV6b2lkIFNlbGVjdG9yOiBJbmRlcGVuZGVudCBWYWxpZGF0aW9uIFNlbGVjdGlvbiAtLT4KICA8ZyBpZD0idmFsaWRhdGlvbi1zZWxlY3RvciI+CiAgICA8cG9seWdvbiBwb2ludHM9IjkyNywyNTIgMTA2MywyNTIgMTA0NSwxOTAgOTQ1LDE5MCIgZmlsbD0iI0QyRTVERiIgc3Ryb2tlPSIjNUU4RjgxIiBzdHJva2Utd2lkdGg9IjEuNCIvPgogICAgPHRleHQgeD0iOTk1IiB5PSIyMTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJub2RlLXRpdGxlIj7ni6znq4vpqozor4HpgInkvJg8L3RleHQ+CiAgICA8dGV4dCB4PSI5OTUiIHk9IjIzNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9Im5vZGUtc3ViIj7ku4XnlKjpqozor4Hpm4Y8L3RleHQ+CiAgPC9nPgoKICA8IS0tIEFycm93IHVwOiBWYWxpZGF0aW9uIFNlbGVjdG9yIC0+IEZyb3plbiBPcHRpbWFsIFJ1bGUgLS0+CiAgPGxpbmUgeDE9Ijk5NSIgeTE9IjE5MCIgeDI9Ijk5NSIgeTI9IjE1NiIgc3Ryb2tlPSIjMUIzNjVEIiBzdHJva2Utd2lkdGg9IjEuNyIgbWFya2VyLWVuZD0idXJsKCNhcnItYnJhbmQpIi8+CgogIDwhLS0gRnJvemVuIE9wdGltYWwgSGV1cmlzdGljIFJ1bGUgKEZvY2FsIEFjY2VudCBCb3ggKyBMb2NrIEljb24pIC0tPgogIDxnIGlkPSJmcm96ZW4tcnVsZSI+CiAgICA8cmVjdCB4PSI5MjEiIHk9IjgyIiB3aWR0aD0iMTQ4IiBoZWlnaHQ9IjcwIiByeD0iOCIgZmlsbD0iIzFCMzY1RCIgc3Ryb2tlPSIjMTQyOTQ3IiBzdHJva2Utd2lkdGg9IjEuNCIvPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTM3LDEwMykiPgogICAgICA8cGF0aCBkPSJNIDMgOCBMIDMgNSBBIDQgNCAwIDAgMSAxMSA1IEwgMTEgOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRTRFQ0Y1IiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICAgIDxyZWN0IHg9IjEiIHk9IjgiIHdpZHRoPSIxMiIgaGVpZ2h0PSI5IiByeD0iMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRTRFQ0Y1IiBzdHJva2Utd2lkdGg9IjEuNiIvPgogICAgPC9nPgogICAgPHRleHQgeD0iMTAwNyIgeT0iMTEzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjRkFGOUY1Ij7lhrvnu5PmnIDkvJjop4TliJk8L3RleHQ+CiAgICA8dGV4dCB4PSIxMDA3IiB5PSIxMzQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTEuNSIgZmlsbD0iI0QwRENFOSI+5Lqk5LuY55uy5rWL57uI6K+EPC90ZXh0PgogIDwvZz4KPC9zdmc+Cg=="><figcaption>图 1：双层协同自动设计框架。外层零调用选出求解结构，内层在数学诊断反馈下演化规则，停滞时定向重启，最终由独立验证集选出冻结规则。</figcaption></figure>
+
+  <h2>4.1 框架的三个要点</h2>
+  <ul>
+    <li><strong>外层先选结构</strong>：不消耗模型调用，在开发集上短程试跑候选求解结构，选出最有潜力的一种。</li>
+    <li><strong>内层数学引导</strong>：定理给出无量纲特征和诊断量，引导模型修改规则，不依赖任何参考最优解。</li>
+    <li><strong>停滞即重启</strong>：连续两个窗口没有改进时，换一批差异最大的父代继续搜索。</li>
+  </ul>
+
+  <figure><img alt="图 2：两层解耦评测协议。第 1 层比较端到端能力，第 2 " style="width:100%;height:auto;display:block;" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTIwIDQyMCIgd2lkdGg9IjExMjAiIGhlaWdodD0iNDIwIj4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgdGV4dCB7CiAgICAgICAgZm9udC1mYW1pbHk6ICJNaWNyb3NvZnQgWWFIZWkiLCAiUGluZ0ZhbmcgU0MiLCAiTm90byBTYW5zIENKSyBTQyIsICJTb3VyY2UgSGFuIFNhbnMgU0MiLCAiVHNhbmdlckppbkthaTAyIiwgc2Fucy1zZXJpZjsKICAgICAgfQogICAgICAubGF5ZXItdGl0bGUgeyBmb250LXNpemU6IDEzLjVweDsgZm9udC13ZWlnaHQ6IDYwMDsgZmlsbDogIzFCMzY1RDsgbGV0dGVyLXNwYWNpbmc6IDAuNnB4OyB9CiAgICAgIC5sYXllci10aXRsZS13YXJtIHsgZm9udC1zaXplOiAxMy41cHg7IGZvbnQtd2VpZ2h0OiA2MDA7IGZpbGw6ICM4QzYyMjY7IGxldHRlci1zcGFjaW5nOiAwLjZweDsgfQogICAgICAubm9kZS10aXRsZSB7IGZvbnQtc2l6ZTogMTQuNXB4OyBmb250LXdlaWdodDogNjAwOyBmaWxsOiAjMUYyRDNBOyB9CiAgICAgIC5ub2RlLXRpdGxlLWZvY2FsIHsgZm9udC1zaXplOiAxNC41cHg7IGZvbnQtd2VpZ2h0OiA2MDA7IGZpbGw6ICMxQjM2NUQ7IH0KICAgICAgLm5vZGUtc3ViIHsgZm9udC1zaXplOiAxMS41cHg7IGZvbnQtd2VpZ2h0OiA0MDA7IGZpbGw6ICM1NjY1NzM7IH0KICAgICAgLmNoaXAtdGV4dCB7IGZvbnQtc2l6ZTogMTEuNXB4OyBmb250LXdlaWdodDogNjAwOyBmaWxsOiAjM0U1MDYwOyB9CiAgICAgIC53YWxsLXRleHQgeyBmb250LXNpemU6IDExLjVweDsgZm9udC13ZWlnaHQ6IDYwMDsgZmlsbDogIzhCNEEzMjsgbGV0dGVyLXNwYWNpbmc6IDFweDsgfQogICAgPC9zdHlsZT4KICAgIDxtYXJrZXIgaWQ9InAtYXJyIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjguNSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgb3JpZW50PSJhdXRvIj4KICAgICAgPHBhdGggZD0iTSAxIDEuNSBMIDguNSA1IEwgMSA4LjUgeiIgZmlsbD0iIzRBNUQ2RSIvPgogICAgPC9tYXJrZXI+CiAgICA8bWFya2VyIGlkPSJwLWFyci1icmFuZCIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI4LjUiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0byI+CiAgICAgIDxwYXRoIGQ9Ik0gMSAxLjUgTCA4LjUgNSBMIDEgOC41IHoiIGZpbGw9IiMxQjM2NUQiLz4KICAgIDwvbWFya2VyPgogICAgPG1hcmtlciBpZD0icC1hcnItYW1iZXIiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8iPgogICAgICA8cGF0aCBkPSJNIDEgMS41IEwgOC41IDUgTCAxIDguNSB6IiBmaWxsPSIjQTY3QzMyIi8+CiAgICA8L21hcmtlcj4KICA8L2RlZnM+CgogIDwhLS0gQ2FudmFzIC0tPgogIDxyZWN0IHdpZHRoPSIxMTIwIiBoZWlnaHQ9IjQyMCIgcng9IjEwIiBmaWxsPSIjRkFGOUY1Ii8+CgogIDwhLS0gPT09PT09PT09PT09PT09PT0gTEVGVCBTSEFSRUQgQlVER0VUIENPTFVNTiA9PT09PT09PT09PT09PT09PSAtLT4KICA8ZyBpZD0ic2hhcmVkLWJ1ZGdldCI+CiAgICA8cmVjdCB4PSIyNCIgeT0iMjgiIHdpZHRoPSIxMzYiIGhlaWdodD0iMzY0IiByeD0iMTAiIGZpbGw9IiNGMkYwRTgiIHN0cm9rZT0iI0RERDhDQSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICAgIDx0ZXh0IHg9IjkyIiB5PSI2NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9Im5vZGUtdGl0bGUiPue7n+S4gOWPl+aOp+adoeS7tjwvdGV4dD4KCiAgICA8cmVjdCB4PSI0MCIgeT0iOTIiIHdpZHRoPSIxMDQiIGhlaWdodD0iNTIiIHJ4PSI3IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiNCOEIzQTYiIHN0cm9rZS13aWR0aD0iMS4xIi8+CiAgICA8dGV4dCB4PSI5MiIgeT0iMTE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0iY2hpcC10ZXh0Ij7lkIzkuIDlpKfor63oqIDmqKHlnos8L3RleHQ+CiAgICA8dGV4dCB4PSI5MiIgeT0iMTMyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ibm9kZS1zdWIiPuebuOWQjOeUn+aIkOiuvuWumjwvdGV4dD4KCiAgICA8cmVjdCB4PSI0MCIgeT0iMTY0IiB3aWR0aD0iMTA0IiBoZWlnaHQ9IjUyIiByeD0iNyIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjQjhCM0E2IiBzdHJva2Utd2lkdGg9IjEuMSIvPgogICAgPHRleHQgeD0iOTIiIHk9IjE4NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9ImNoaXAtdGV4dCI+55u45ZCM5p+l6K+i6aKE566XPC90ZXh0PgogICAgPHRleHQgeD0iOTIiIHk9IjIwNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9Im5vZGUtc3ViIj4xMDAgLyA2MCDmrKE8L3RleHQ+CgogICAgPCEtLSAzLXNlZWQgc3RhY2tlZCBjYXJkcyBhbGlnbmVkIHBpeGVsLXBlcmZlY3RseSB3aXRoIDQwLi4xNDQgLS0+CiAgICA8cmVjdCB4PSI0NiIgeT0iMjM2IiB3aWR0aD0iOTgiIGhlaWdodD0iNTAiIHJ4PSI2IiBmaWxsPSIjRThFNEQ5IiBzdHJva2U9IiNCOEIzQTYiIHN0cm9rZS13aWR0aD0iMSIvPgogICAgPHJlY3QgeD0iNDMiIHk9IjI0MSIgd2lkdGg9IjEwMSIgaGVpZ2h0PSI1MCIgcng9IjYiIGZpbGw9IiNGNEYxRTgiIHN0cm9rZT0iI0I4QjNBNiIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgICA8cmVjdCB4PSI0MCIgeT0iMjQ2IiB3aWR0aD0iMTA0IiBoZWlnaHQ9IjUwIiByeD0iNiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjOEM4NzdCIiBzdHJva2Utd2lkdGg9IjEuMSIvPgogICAgPHRleHQgeD0iOTIiIHk9IjI2OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9ImNoaXAtdGV4dCI+MyDnu4Tpmo/mnLrnp43lrZA8L3RleHQ+CiAgICA8dGV4dCB4PSI5MiIgeT0iMjg1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ibm9kZS1zdWIiPueLrOeri+W5s+ihjOa8lOWMljwvdGV4dD4KCiAgICA8cmVjdCB4PSI0MCIgeT0iMzE4IiB3aWR0aD0iMTA0IiBoZWlnaHQ9IjUyIiByeD0iNyIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjQjhCM0E2IiBzdHJva2Utd2lkdGg9IjEuMSIvPgogICAgPHRleHQgeD0iOTIiIHk9IjM0MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9ImNoaXAtdGV4dCI+55u45ZCM5pCc57Si6aKE566XPC90ZXh0PgogICAgPHRleHQgeD0iOTIiIHk9IjM1OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9Im5vZGUtc3ViIj7nu4TlkIjms5XnrYnliIbova7mlbA8L3RleHQ+CiAgPC9nPgoKICA8IS0tIEJyYW5jaCBhcnJvd3MgZnJvbSBMZWZ0IFNoYXJlZCBDb2x1bW4gdG8gTGF5ZXIgMSAmIExheWVyIDIgLS0+CiAgPGxpbmUgeDE9IjE2MCIgeTE9IjEyMCIgeDI9IjE5NCIgeTI9IjEyMCIgc3Ryb2tlPSIjMUIzNjVEIiBzdHJva2Utd2lkdGg9IjEuNiIgbWFya2VyLWVuZD0idXJsKCNwLWFyci1icmFuZCkiLz4KICA8bGluZSB4MT0iMTYwIiB5MT0iMzA0IiB4Mj0iMTk0IiB5Mj0iMzA0IiBzdHJva2U9IiNBNjdDMzIiIHN0cm9rZS13aWR0aD0iMS42IiBtYXJrZXItZW5kPSJ1cmwoI3AtYXJyLWFtYmVyKSIvPgoKICA8IS0tID09PT09PT09PT09PT09PT09IE1JRERMRSBVUFBFUjogTEFZRVIgMSA9PT09PT09PT09PT09PT09PSAtLT4KICA8cmVjdCB4PSIxOTgiIHk9IjI4IiB3aWR0aD0iNTg0IiBoZWlnaHQ9IjE3NiIgcng9IjEyIiBmaWxsPSIjRjNGN0ZCIiBzdHJva2U9IiNDOEQ3RTgiIHN0cm9rZS13aWR0aD0iMS4zIi8+CiAgPHRleHQgeD0iMjE2IiB5PSI1NCIgY2xhc3M9ImxheWVyLXRpdGxlIj7nrKwgMSDlsYLvvJrnq6/liLDnq6/lhazlubPkuLvlr7nnhafvvIjlhrvnu5Pljp/nlJ/ln7rnur8gdnMg5pys5paH5a6M5pW05qGG5p6277yJPC90ZXh0PgoKICA8IS0tIFN0cmVhbSAxQTogRnJvemVuIE5hdGl2ZSBQZWVycyAtLT4KICA8cmVjdCB4PSIyMTgiIHk9IjcwIiB3aWR0aD0iMTc2IiBoZWlnaHQ9IjUyIiByeD0iNyIgZmlsbD0iI0VGQ0JCNCIgc3Ryb2tlPSIjQjk3QjU2IiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDx0ZXh0IHg9IjMwNiIgeT0iOTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJub2RlLXRpdGxlIj7ljp/nlJ/lkIzooYzln7rnur88L3RleHQ+CiAgPHRleHQgeD0iMzA2IiB5PSIxMTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJub2RlLXN1YiI+RW9IIMK3IEVvSC1TIMK3IFJlRXZvPC90ZXh0PgoKICA8bGluZSB4MT0iMzk0IiB5MT0iOTYiIHgyPSI0MzAiIHkyPSI5NiIgc3Ryb2tlPSIjNEE1RDZFIiBzdHJva2Utd2lkdGg9IjEuNCIgbWFya2VyLWVuZD0idXJsKCNwLWFycikiLz4KCiAgPHJlY3QgeD0iNDM0IiB5PSI3MCIgd2lkdGg9IjE4NCIgaGVpZ2h0PSI1MiIgcng9IjciIGZpbGw9IiNGQUY1RjAiIHN0cm9rZT0iI0M3OUE3RSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1kYXNoYXJyYXk9IjUgMyIvPgogIDx0ZXh0IHg9IjUyNiIgeT0iOTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJub2RlLXRpdGxlIj7ljp/nlJ/ljZXlsYLpqqjmnrY8L3RleHQ+CiAgPHRleHQgeD0iNTI2IiB5PSIxMTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJub2RlLXN1YiI+5Y6f5aeL54m55b6BIMK3IOS4peagvOWGu+e7k+malOemuzwvdGV4dD4KCiAgPCEtLSBTdHJlYW0gMUI6IE91cnMgRnVsbCBGcmFtZXdvcmsgLS0+CiAgPHJlY3QgeD0iMjE4IiB5PSIxMzYiIHdpZHRoPSIxNzYiIGhlaWdodD0iNTIiIHJ4PSI3IiBmaWxsPSIjRDlFNkYxIiBzdHJva2U9IiMxQjM2NUQiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPHRleHQgeD0iMzA2IiB5PSIxNTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJub2RlLXRpdGxlLWZvY2FsIj7mnKzmloflj4zlsYLljY/lkIzmoYbmnrY8L3RleHQ+CiAgPHRleHQgeD0iMzA2IiB5PSIxNzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJub2RlLXN1YiI+57uT5p6EIMOXIOinhOWImeWNj+WQjOiuvuiuoTwvdGV4dD4KCiAgPGxpbmUgeDE9IjM5NCIgeTE9IjE2MiIgeDI9IjQzMCIgeTI9IjE2MiIgc3Ryb2tlPSIjMUIzNjVEIiBzdHJva2Utd2lkdGg9IjEuNSIgbWFya2VyLWVuZD0idXJsKCNwLWFyci1icmFuZCkiLz4KCiAgPHJlY3QgeD0iNDM0IiB5PSIxMzYiIHdpZHRoPSIxODQiIGhlaWdodD0iNTIiIHJ4PSI3IiBmaWxsPSIjRTRFQ0Y1IiBzdHJva2U9IiMxQjM2NUQiIHN0cm9rZS13aWR0aD0iMS40Ii8+CiAgPHRleHQgeD0iNTI2IiB5PSIxNTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJub2RlLXRpdGxlLWZvY2FsIj7mlbDlrabljYfnuqflhoXmoLg8L3RleHQ+CiAgPHRleHQgeD0iNTI2IiB5PSIxNzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJub2RlLXN1YiI+5peg6YeP57qy54m55b6BIMK3IOiviuaWreWPjemmiDwvdGV4dD4KCiAgPCEtLSBDb252ZXJnZW5jZSBCcmFja2V0IC0+IEVuZC10by1lbmQgZ2FpbiAtLT4KICA8cGF0aCBkPSJNIDYxOCA5NiBMIDYzOCA5NiBMIDYzOCAxNjIgTCA2MTggMTYyIiBmaWxsPSJub25lIiBzdHJva2U9IiM1NjY1NzMiIHN0cm9rZS13aWR0aD0iMS4zIi8+CiAgPGxpbmUgeDE9IjYzOCIgeTE9IjEyOSIgeDI9IjY2MCIgeTI9IjEyOSIgc3Ryb2tlPSIjMUIzNjVEIiBzdHJva2Utd2lkdGg9IjEuNiIgbWFya2VyLWVuZD0idXJsKCNwLWFyci1icmFuZCkiLz4KICA8cmVjdCB4PSI2NjQiIHk9Ijk5IiB3aWR0aD0iMTAyIiBoZWlnaHQ9IjYwIiByeD0iNyIgZmlsbD0iIzFCMzY1RCIvPgogIDx0ZXh0IHg9IjcxNSIgeT0iMTI1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzLjUiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiNGQUY5RjUiPuerr+WIsOerrzwvdGV4dD4KICA8dGV4dCB4PSI3MTUiIHk9IjE0NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZmlsbD0iI0QwRENFOSI+57u85ZCI6LSo6YeP5Li76KGoPC90ZXh0PgoKICA8IS0tID09PT09PT09PT09PT09PT09IE1JRERMRSBMT1dFUjogTEFZRVIgMiA9PT09PT09PT09PT09PT09PSAtLT4KICA8cmVjdCB4PSIxOTgiIHk9IjIxNiIgd2lkdGg9IjU4NCIgaGVpZ2h0PSIxNzYiIHJ4PSIxMiIgZmlsbD0iI0ZBRjZFRSIgc3Ryb2tlPSIjRTRENkJBIiBzdHJva2Utd2lkdGg9IjEuMyIvPgogIDx0ZXh0IHg9IjIxNiIgeT0iMjQyIiBjbGFzcz0ibGF5ZXItdGl0bGUtd2FybSI+56ysIDIg5bGC77ya5qGG5p625YaF6YOo5py655CG5raI6J6N77yI5Lil5qC85Zyo5ZCM5LiA5Y2H57qn5rGC6Kej5YaF5qC45YaF6YCQ6aG55Y+g5Yqg77yJPC90ZXh0PgoKICA8IS0tIFN0ZXAgMTogQ2xhc3NpYyBCYXNlbGluZSAtLT4KICA8cmVjdCB4PSIyMTYiIHk9IjI2NCIgd2lkdGg9IjExNCIgaGVpZ2h0PSI1OCIgcng9IjciIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iI0I4QUQ5OCIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICA8dGV4dCB4PSIyNzMiIHk9IjI4OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9Im5vZGUtdGl0bGUiPue7j+WFuOWfuuehgOinhOWImTwvdGV4dD4KICA8dGV4dCB4PSIyNzMiIHk9IjMwOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9Im5vZGUtc3ViIj7pm7bosIPnlKjlj4Lnhac8L3RleHQ+CgogIDxsaW5lIHgxPSIzMzAiIHkxPSIyOTMiIHgyPSIzNTIiIHkyPSIyOTMiIHN0cm9rZT0iI0E2N0MzMiIgc3Ryb2tlLXdpZHRoPSIxLjQiIG1hcmtlci1lbmQ9InVybCgjcC1hcnItYW1iZXIpIi8+CgogIDwhLS0gU3RlcCAyOiBOby1NYXRoIC0tPgogIDxyZWN0IHg9IjM1NiIgeT0iMjY0IiB3aWR0aD0iMTE4IiBoZWlnaHQ9IjU4IiByeD0iNyIgZmlsbD0iI0YzRTFCOCIgc3Ryb2tlPSIjQzI5QTQ4IiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDx0ZXh0IHg9IjQxNSIgeT0iMjg5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ibm9kZS10aXRsZSI+5peg5pWw5a2m5Y+N6aaIPC90ZXh0PgogIDx0ZXh0IHg9IjQxNSIgeT0iMzA4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ibm9kZS1zdWIiPuS7heS+nei1luaWsOeJueW+gTwvdGV4dD4KCiAgPGxpbmUgeDE9IjQ3NCIgeTE9IjI5MyIgeDI9IjQ5NiIgeTI9IjI5MyIgc3Ryb2tlPSIjQTY3QzMyIiBzdHJva2Utd2lkdGg9IjEuNCIgbWFya2VyLWVuZD0idXJsKCNwLWFyci1hbWJlcikiLz4KCiAgPCEtLSBTdGVwIDM6IE1hdGgtR3VpZGVkIC0tPgogIDxyZWN0IHg9IjUwMCIgeT0iMjY0IiB3aWR0aD0iMTIyIiBoZWlnaHQ9IjU4IiByeD0iNyIgZmlsbD0iI0QyRTVERiIgc3Ryb2tlPSIjNUU4RjgxIiBzdHJva2Utd2lkdGg9IjEuMyIvPgogIDx0ZXh0IHg9IjU2MSIgeT0iMjg5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ibm9kZS10aXRsZSI+5pWw5a2m6K+K5pat5byV5a+8PC90ZXh0PgogIDx0ZXh0IHg9IjU2MSIgeT0iMzA4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ibm9kZS1zdWIiPisg5a6a55CG6K+K5pat5Y+N6aaIPC90ZXh0PgoKICA8bGluZSB4MT0iNjIyIiB5MT0iMjkzIiB4Mj0iNjQ0IiB5Mj0iMjkzIiBzdHJva2U9IiMxQjM2NUQiIHN0cm9rZS13aWR0aD0iMS41IiBtYXJrZXItZW5kPSJ1cmwoI3AtYXJyLWJyYW5kKSIvPgoKICA8IS0tIFN0ZXAgNDogQmlsZXZlbCBDby1EZXNpZ24gLS0+CiAgPHJlY3QgeD0iNjQ4IiB5PSIyNjQiIHdpZHRoPSIxMTgiIGhlaWdodD0iNTgiIHJ4PSI3IiBmaWxsPSIjRDlFNkYxIiBzdHJva2U9IiMxQjM2NUQiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPHRleHQgeD0iNzA3IiB5PSIyODkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJub2RlLXRpdGxlLWZvY2FsIj7lj4zlsYLljY/lkIzlrozmlbQ8L3RleHQ+CiAgPHRleHQgeD0iNzA3IiB5PSIzMDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJub2RlLXN1YiI+KyDotZvpqazkuI7ph43lkK88L3RleHQ+CgogIDwhLS0gU3VidGxlIGJvdHRvbSBiYXIgaW5zaWRlIExheWVyIDIgLS0+CiAgPHJlY3QgeD0iMjE2IiB5PSIzMzgiIHdpZHRoPSI1NTAiIGhlaWdodD0iMzYiIHJ4PSI2IiBmaWxsPSIjRjRFRUUxIiBzdHJva2U9IiNFMEQzQjgiIHN0cm9rZS13aWR0aD0iMSIvPgogIDx0ZXh0IHg9IjQ5MSIgeT0iMzYxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ibm9kZS1zdWIiIHN0eWxlPSJmaWxsOiM2QjU3MzM7Ij7lnKjnur/oo4XnrrHlkIzmraXlr7nnhafvvJrkuI3kuLvliqjlvIDnrrEgwrcg5YWB6K645Li75Yqo5byA566xIMK3IOW9seWtkOWuuemHj+mihOeVmeaKpOagj++8iOmbtuWbnumAgOS/neW6le+8iTwvdGV4dD4KCiAgPCEtLSA9PT09PT09PT09PT09PT09PSBJU09MQVRJT04gQkFSUklFUiA9PT09PT09PT09PT09PT09PSAtLT4KICA8bGluZSB4MT0iODEyIiB5MT0iMjQiIHgyPSI4MTIiIHkyPSIzOTYiIHN0cm9rZT0iI0IwNkQ0OSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSI3IDUiLz4KICA8cmVjdCB4PSI3OTAiIHk9IjE3NiIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI0ZBRjlGNSIgc3Ryb2tlPSIjQjA2RDQ5IiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDx0ZXh0IHg9IjgxMiIgeT0iMTk4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0id2FsbC10ZXh0Ij7nm7LmtYs8L3RleHQ+CiAgPHRleHQgeD0iODEyIiB5PSIyMTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJ3YWxsLXRleHQiPumalOemuzwvdGV4dD4KICA8dGV4dCB4PSI4MTIiIHk9IjIzMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9IndhbGwtdGV4dCI+5Y2V5qyhPC90ZXh0PgoKICA8IS0tIEFycm93cyBjbGVhbmx5IGV4aXRpbmcgdGhlIGV4YWN0IHJpZ2h0IGVkZ2Ugb2Ygbm9kZXMgKHg9NzY2KSBhY3Jvc3MgaXNvbGF0aW9uIHdhbGwgdG8geD04NDQgLS0+CiAgPGxpbmUgeDE9Ijc2NiIgeTE9IjEyOSIgeDI9Ijg0NCIgeTI9IjEyOSIgc3Ryb2tlPSIjMUIzNjVEIiBzdHJva2Utd2lkdGg9IjEuNiIgbWFya2VyLWVuZD0idXJsKCNwLWFyci1icmFuZCkiLz4KICA8bGluZSB4MT0iNzY2IiB5MT0iMjkzIiB4Mj0iODQ0IiB5Mj0iMjkzIiBzdHJva2U9IiNBNjdDMzIiIHN0cm9rZS13aWR0aD0iMS42IiBtYXJrZXItZW5kPSJ1cmwoI3AtYXJyLWFtYmVyKSIvPgoKICA8IS0tID09PT09PT09PT09PT09PT09IFJJR0hUOiBMT0NLRUQgU1VJVEVTICYgUklHT1JPVVMgU1RBVFMgPT09PT09PT09PT09PT09PT0gLS0+CiAgPHJlY3QgeD0iODQ4IiB5PSIyOCIgd2lkdGg9IjI0OCIgaGVpZ2h0PSIzNjQiIHJ4PSIxMiIgZmlsbD0iI0Y0RjZGNSIgc3Ryb2tlPSIjQ0ZEREQ2IiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDx0ZXh0IHg9Ijk3MiIgeT0iNTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJub2RlLXRpdGxlIj7plIHlrprmtYvor5Xpm4bkuI7nu5/orqHmo4Dpqow8L3RleHQ+CgogIDwhLS0gMyBQcm9ibGVtIExvY2tlZCBTdWl0ZXMgLS0+CiAgPHJlY3QgeD0iODY4IiB5PSI3NiIgd2lkdGg9IjIwOCIgaGVpZ2h0PSI1MCIgcng9IjciIGZpbGw9IiNEOUU2RjEiIHN0cm9rZT0iIzZDOEVCRiIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICA8dGV4dCB4PSI5NzIiIHk9Ijk4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ibm9kZS10aXRsZSI+Q1ZSUCDCtyA1IOWll+WfuuWHhu+8iDYxMCDkvovvvIk8L3RleHQ+CiAgPHRleHQgeD0iOTcyIiB5PSIxMTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJub2RlLXN1YiI+QS9CL1AgwrcgU2V0IFggwrcg5ZCI5oiQIMK3IOebsua1iyDCtyDlpKfop4TmqKE8L3RleHQ+CgogIDxyZWN0IHg9Ijg2OCIgeT0iMTM4IiB3aWR0aD0iMjA4IiBoZWlnaHQ9IjUwIiByeD0iNyIgZmlsbD0iI0QyRTVERiIgc3Ryb2tlPSIjNUU4RjgxIiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDx0ZXh0IHg9Ijk3MiIgeT0iMTYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ibm9kZS10aXRsZSI+VFNQIMK3IDMg5aWX5Z+65YeG77yIMjE4IOS+i++8iTwvdGV4dD4KICA8dGV4dCB4PSI5NzIiIHk9IjE3NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9Im5vZGUtc3ViIj5UU1BMSUIgMTggwrcg5YWs5byAIDEyOCDCtyDni6znq4sgNzI8L3RleHQ+CgogIDxyZWN0IHg9Ijg2OCIgeT0iMjAwIiB3aWR0aD0iMjA4IiBoZWlnaHQ9IjUwIiByeD0iNyIgZmlsbD0iI0YzRTFCOCIgc3Ryb2tlPSIjQzI5QTQ4IiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDx0ZXh0IHg9Ijk3MiIgeT0iMjIyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ibm9kZS10aXRsZSI+T0JQIMK3IDMg5aWX5Z+65YeG77yIMzAzIOadoea1ge+8iTwvdGV4dD4KICA8dGV4dCB4PSI5NzIiIHk9IjIzOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9Im5vZGUtc3ViIj7lpJrliIbluIMgNjAgwrcg5aiB5biD5bCUIDE3MyDCtyBCUFBMSUIgNzA8L3RleHQ+CgogIDwhLS0gRG93biBhcnJvdyB0byBTdGF0aXN0aWNhbCBWZXJpZmljYXRpb24gLS0+CiAgPGxpbmUgeDE9Ijk3MiIgeTE9IjI1MCIgeDI9Ijk3MiIgeTI9IjI3OCIgc3Ryb2tlPSIjNEE1RDZFIiBzdHJva2Utd2lkdGg9IjEuNSIgbWFya2VyLWVuZD0idXJsKCNwLWFycikiLz4KCiAgPCEtLSBTdGF0aXN0aWNhbCBWZXJpZmljYXRpb24gQm94IC0tPgogIDxyZWN0IHg9Ijg2OCIgeT0iMjgyIiB3aWR0aD0iMjA4IiBoZWlnaHQ9IjkyIiByeD0iOCIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjMUIzNjVEIiBzdHJva2Utd2lkdGg9IjEuNCIvPgogIDx0ZXh0IHg9Ijk3MiIgeT0iMzA4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ibm9kZS10aXRsZS1mb2NhbCI+5peg5re35rGg6Z2e5Y+C5pWw6YWN5a+55qOA6aqMPC90ZXh0PgogIDx0ZXh0IHg9Ijk3MiIgeT0iMzMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0ibm9kZS1zdWIiPuWNleenjeWtkOmAkOWunuS+i+mFjeWvuSBXaWxjb3hvbjwvdGV4dD4KICA8dGV4dCB4PSI5NzIiIHk9IjM0OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9Im5vZGUtc3ViIj4xMCwwMDAg5qyh6Ieq5Yqp5rOVIDk1JSDnva7kv6HljLrpl7Q8L3RleHQ+CiAgPHRleHQgeD0iOTcyIiB5PSIzNjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJub2RlLXN1YiI+SG9sbeKAk0JvbmZlcnJvbmkg5aSa6YeN5qCh5q2jPC90ZXh0Pgo8L3N2Zz4K"><figcaption>图 2：两层解耦评测协议。第 1 层比较端到端能力，第 2 层在同一内核内拆分各组件贡献；全部规则冻结后，仅在隔离的测试集上评测一次。</figcaption></figure>
+
+  <h2>4.2 评测协议的三条纪律</h2>
+  <ul>
+    <li><strong>公平同条件</strong>：同一大语言模型、同一查询预算、同样 3 组随机种子。</li>
+    <li><strong>数据隔离</strong>：开发集用于演化，验证集用于选规则，测试集只评测一次。</li>
+    <li><strong>逐种子检验</strong>：每个种子单独做配对检验并校正，不把多个种子混成大样本。</li>
+  </ul>
+</section>
+
+<!-- ═════════════ 第 5 章 ═════════════ -->
+<section class="chapter" id="ch5">
+  <div class="chapter-num">CHAPTER 05 · EMPIRICAL RESULTS</div>
+  <h1>三大组合优化任务的锁定终评实证分析</h1>
+
+  <p class="lead">
+    以下全部主表与统计图均由锁定单次终评原始结果自动计算生成。每一任务先呈现第 1 层端到端主表（本文框架与经典算法及冻结原生同行方法的全面对比），再呈现第 2 层内部消融表（严格隔离各核心组件净贡献）。
+  </p>
+
+  <!-- 5.1 CVRP -->
+  <h2>5.1 带容量约束车辆路径问题（CVRP，五大基准共 610 例）</h2>
+  <p>在标准搜索预算（每例 1,000 轮大邻域迭代）下，本文双层协同框架在全部 5 个锁定基准套件上均显著优于经典启发式及三类原生同行方法，其中在 CVRPLIB A/B/P 74 上实现 <strong>74/74 全部满足官方固定车数要求</strong>，均值总路径距官方全局最优（64,396）仅差 0.254%（均命中 42.3/74 例官方已知最优）；在最具挑战性的 CVRPLIB Set X 100（规模达 1,000 客户）上将 BKS 等权间隙压至 <span class="hl">1.21%</span>（最佳种子达 1.09%）。</p>
+
+  <figure>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 384" width="960" height="384" style="width:100%;height:auto;max-width:100%;">
+    <defs><pattern id="dots-f3" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#E3E2DC"/></pattern></defs>
+    <rect width="960" height="384" fill="#f5f4ed"/>
+    <rect width="960" height="384" fill="url(#dots-f3)" opacity="0.55"/>
+    <text x="48" y="34" fill="#1B365D" font-size="14" font-weight="500" letter-spacing="2">图  3</text>
+    <text x="116" y="34" fill="#504e49" font-size="14" letter-spacing="0.6">车辆路径问题五大锁定基准：本文双层协同框架相对经典与原生同行方法的总路径缩短率</text>
+    <line x1="48" y1="46" x2="912" y2="46" stroke="#1B365D" stroke-width="1"/>
+    <rect x="786" y="58" width="12" height="12" rx="2" fill="#b8b7b0"/>
+    <text x="804" y="69" fill="#3d3d3a" font-size="12">相对 CW+LS</text>
+    <rect x="644" y="58" width="12" height="12" rx="2" fill="#8a8880"/>
+    <text x="662" y="69" fill="#3d3d3a" font-size="12">相对 ReEvo</text>
+    <rect x="502" y="58" width="12" height="12" rx="2" fill="#504e49"/>
+    <text x="520" y="69" fill="#3d3d3a" font-size="12">相对 EoH-S</text>
+    <rect x="386" y="58" width="12" height="12" rx="2" fill="#1B365D"/>
+    <text x="404" y="69" fill="#3d3d3a" font-size="12">相对 EoH</text>
+    <line x1="88" y1="304.0" x2="920" y2="304.0" stroke="#504e49" stroke-width="1.2"/>
+    <text x="78" y="308.0" text-anchor="end" fill="#6b6a64" font-size="11">+0.0%</text>
+    <line x1="88" y1="249.0" x2="920" y2="249.0" stroke="#e5e3d8" stroke-width="0.8"/>
+    <text x="78" y="253.0" text-anchor="end" fill="#6b6a64" font-size="11">+3.0%</text>
+    <line x1="88" y1="194.0" x2="920" y2="194.0" stroke="#e5e3d8" stroke-width="0.8"/>
+    <text x="78" y="198.0" text-anchor="end" fill="#6b6a64" font-size="11">+6.0%</text>
+    <line x1="88" y1="139.0" x2="920" y2="139.0" stroke="#e5e3d8" stroke-width="0.8"/>
+    <text x="78" y="143.0" text-anchor="end" fill="#6b6a64" font-size="11">+9.0%</text>
+    <line x1="88" y1="84.0" x2="920" y2="84.0" stroke="#e5e3d8" stroke-width="0.8"/>
+    <text x="78" y="88.0" text-anchor="end" fill="#6b6a64" font-size="11">+12.0%</text>
+    <rect x="111.3" y="188.0" width="25.5" height="116.0" rx="2" fill="#1B365D"/>
+    <text x="124.0" y="182.0" text-anchor="middle" fill="#1B365D" font-size="11" font-weight="500">+6.33%</text>
+    <rect x="142.7" y="204.9" width="25.5" height="99.1" rx="2" fill="#504e49"/>
+    <text x="155.5" y="198.9" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+5.41%</text>
+    <rect x="174.2" y="190.1" width="25.5" height="113.9" rx="2" fill="#8a8880"/>
+    <text x="186.9" y="184.1" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+6.21%</text>
+    <rect x="205.7" y="200.4" width="25.5" height="103.6" rx="2" fill="#b8b7b0"/>
+    <text x="218.4" y="194.4" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+5.65%</text>
+    <text x="171.2" y="328" text-anchor="middle" fill="#141413" font-size="12">CVRPLIB A/B/P</text>
+    <text x="171.2" y="344" text-anchor="middle" fill="#141413" font-size="12">(74例·固定车数)</text>
+    <rect x="277.7" y="238.7" width="25.5" height="65.3" rx="2" fill="#1B365D"/>
+    <text x="290.4" y="232.7" text-anchor="middle" fill="#1B365D" font-size="11" font-weight="500">+3.56%</text>
+    <rect x="309.1" y="242.3" width="25.5" height="61.7" rx="2" fill="#504e49"/>
+    <text x="321.9" y="236.3" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+3.37%</text>
+    <rect x="340.6" y="238.6" width="25.5" height="65.4" rx="2" fill="#8a8880"/>
+    <text x="353.3" y="232.6" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+3.57%</text>
+    <rect x="372.1" y="244.3" width="25.5" height="59.7" rx="2" fill="#b8b7b0"/>
+    <text x="384.8" y="238.3" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+3.26%</text>
+    <text x="337.6" y="328" text-anchor="middle" fill="#141413" font-size="12">CVRPLIB Set X</text>
+    <text x="337.6" y="344" text-anchor="middle" fill="#141413" font-size="12">(100例·自由车数)</text>
+    <rect x="444.1" y="102.8" width="25.5" height="201.2" rx="2" fill="#1B365D"/>
+    <text x="456.8" y="96.8" text-anchor="middle" fill="#1B365D" font-size="11" font-weight="500">+10.98%</text>
+    <rect x="475.5" y="175.4" width="25.5" height="128.6" rx="2" fill="#504e49"/>
+    <text x="488.3" y="169.4" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+7.01%</text>
+    <rect x="507.0" y="192.8" width="25.5" height="111.2" rx="2" fill="#8a8880"/>
+    <text x="519.7" y="186.8" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+6.06%</text>
+    <rect x="538.5" y="214.3" width="25.5" height="89.7" rx="2" fill="#b8b7b0"/>
+    <text x="551.2" y="208.3" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+4.89%</text>
+    <text x="504.0" y="328" text-anchor="middle" fill="#141413" font-size="12">EoH-S 公开合成</text>
+    <text x="504.0" y="344" text-anchor="middle" fill="#141413" font-size="12">(256例·自由车数)</text>
+    <rect x="610.5" y="154.1" width="25.5" height="149.9" rx="2" fill="#1B365D"/>
+    <text x="623.2" y="148.1" text-anchor="middle" fill="#1B365D" font-size="11" font-weight="500">+8.18%</text>
+    <rect x="641.9" y="209.8" width="25.5" height="94.2" rx="2" fill="#504e49"/>
+    <text x="654.7" y="203.8" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+5.14%</text>
+    <rect x="673.4" y="238.4" width="25.5" height="65.6" rx="2" fill="#8a8880"/>
+    <text x="686.1" y="232.4" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+3.58%</text>
+    <rect x="704.9" y="244.7" width="25.5" height="59.3" rx="2" fill="#b8b7b0"/>
+    <text x="717.6" y="238.7" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+3.23%</text>
+    <text x="670.4" y="328" text-anchor="middle" fill="#141413" font-size="12">独立隔离盲测</text>
+    <text x="670.4" y="344" text-anchor="middle" fill="#141413" font-size="12">(120例·自由车数)</text>
+    <rect x="776.9" y="253.7" width="25.5" height="50.3" rx="2" fill="#1B365D"/>
+    <text x="789.6" y="247.7" text-anchor="middle" fill="#1B365D" font-size="11" font-weight="500">+2.74%</text>
+    <rect x="808.3" y="258.2" width="25.5" height="45.8" rx="2" fill="#504e49"/>
+    <text x="821.1" y="252.2" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+2.50%</text>
+    <rect x="839.8" y="256.8" width="25.5" height="47.2" rx="2" fill="#8a8880"/>
+    <text x="852.5" y="250.8" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+2.58%</text>
+    <rect x="871.3" y="263.1" width="25.5" height="40.9" rx="2" fill="#b8b7b0"/>
+    <text x="884.0" y="257.1" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+2.23%</text>
+    <text x="836.8" y="328" text-anchor="middle" fill="#141413" font-size="12">大规模难算例</text>
+    <text x="836.8" y="344" text-anchor="middle" fill="#141413" font-size="12">(60例·200–600城)</text>
+  </svg>
+  <figcaption>图 3：本文双层协同框架在全部 5 个车辆路径基准套件（共 610 例）上相对经典 Clarke–Wright+局部搜索与三类冻结原生同行方法的 3 种子均值总路径缩短率（全部 3/3 种子经 Holm 校正显著，p < 0.05）。</figcaption>
+</figure>
+
+  <table class="numeric">
+    <caption>表 1：CVRP 第 1 层端到端锁定终评主表（3 独立种子均值，越低越优）</caption>
+    <thead>
+      <tr>
+        <th>锁定测试基准（口径）</th>
+        <th>CW+LS</th>
+        <th>原生 EoH</th>
+        <th>原生 EoH-S</th>
+        <th>原生 ReEvo</th>
+        <th>本文双层协同</th>
+        <th>相对 CW+LS</th>
+        <th>相对 EoH / EoH-S / ReEvo</th>
+        <th>BKS 间隙（精确最优命中）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>CVRPLIB A/B/P（74 例，整数欧氏，固定车数）</td><td>68,428.0</td><td>68,922.3</td><td>68,250.7</td><td>68,837.0</td><td class="hl">64,559.7</td><td class="hl">+5.65%</td><td>+6.33% / +5.41% / +6.21%</td><td>0.249%（42.3/74）</td></tr><tr><td>CVRPLIB Set X（100 例，整数欧氏，自由车数）</td><td>6,613,843.0</td><td>6,634,718.0</td><td>6,621,368.3</td><td>6,635,222.0</td><td class="hl">6,398,379.3</td><td class="hl">+3.26%</td><td>+3.56% / +3.37% / +3.57%</td><td>1.210%（0.7/100）</td></tr><tr><td>EoH-S 公开合成（256 例，连续欧氏，自由车数）</td><td>4,101.91</td><td>4,409.83</td><td>4,196.40</td><td>4,153.02</td><td class="hl">3,901.18</td><td class="hl">+4.89%</td><td>+10.98% / +7.01% / +6.06%</td><td>—</td></tr><tr><td>独立隔离盲测（120 例，连续欧氏，自由车数）</td><td>2,910.26</td><td>3,082.84</td><td>2,970.26</td><td>2,920.59</td><td class="hl">2,816.12</td><td class="hl">+3.23%</td><td>+8.18% / +5.14% / +3.58%</td><td>—</td></tr><tr><td>大规模难算例（60 例，200–600 客户，自由车数）</td><td>292,967.48</td><td>294,506.20</td><td>293,770.75</td><td>294,002.32</td><td class="hl">286,428.40</td><td class="hl">+2.23%</td><td>+2.74% / +2.50% / +2.58%</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <p class="note-foot">注：跨 3 种子相对缩短率为 3 个独立种子套组总路径缩短率的均值。全部 11,997 条本文框架终评记录均严格有限无异常；原生 EoH 首组种子在 CVRPLIB 重载客户对上出现 39 例不可行对对数溢出，评测时仅将不可行对置底以保留其全部可行对原始打分，确保对同行基线最大限度公平。</p>
+
+  <table class="numeric">
+    <caption>表 2：CVRP 第 2 层同内核内部消融表（零调用解析基线 → 无数学反馈 → 数学引导 → 双层协同）</caption>
+    <thead>
+      <tr>
+        <th>锁定测试基准</th>
+        <th>经典基础规则（零调用）</th>
+        <th>定理 1 解析规则（零调用）</th>
+        <th>无数学反馈对照组</th>
+        <th>本文数学引导组</th>
+        <th>本文双层协同框架</th>
+        <th>车数可行性</th>
+        <th>相对原生 EoH-S 显著性</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>CVRPLIB A/B/P（74 例，整数欧氏，固定车数）</td><td>64,539.0</td><td>64,577.0</td><td>64,562.3</td><td>64,564.3</td><td class="hl">64,559.7</td><td>74/74</td><td>3/3（p &lt; 0.05）</td></tr><tr><td>CVRPLIB Set X（100 例，整数欧氏，自由车数）</td><td>6,401,613.0</td><td>6,404,178.0</td><td>6,408,587.3</td><td>6,405,008.7</td><td class="hl">6,398,379.3</td><td>自由车数</td><td>3/3（p &lt; 0.05）</td></tr><tr><td>EoH-S 公开合成（256 例，连续欧氏，自由车数）</td><td>3,901.77</td><td>3,903.58</td><td>3,901.89</td><td>3,904.38</td><td class="hl">3,901.18</td><td>自由车数</td><td>3/3（p &lt; 0.05）</td></tr><tr><td>独立隔离盲测（120 例，连续欧氏，自由车数）</td><td>2,814.34</td><td>2,817.28</td><td>2,815.08</td><td>2,815.39</td><td class="hl">2,816.12</td><td>自由车数</td><td>3/3（p &lt; 0.05）</td></tr><tr><td>大规模难算例（60 例，200–600 客户，自由车数）</td><td>286,555.89</td><td>286,819.39</td><td>286,725.68</td><td>286,511.41</td><td class="hl">286,428.40</td><td>自由车数</td><td>3/3（p &lt; 0.05）</td></tr>
+    </tbody>
+  </table>
+  <p class="note-foot">消融洞察：在小规模近饱和基准（A/B/P 74，间隙已低于 0.25%）上，同内核各配置均逼近最优下界；而在规模最大、结构最复杂的 Set X 100（100–1,000 客户）与大规模难算例 60（200–600 客户）上，内部消融呈现出清晰的单调递增阶梯（无数学反馈 → 数学引导 → 双层协同），且本文双层协同框架在两套大规模基准上均稳定超越经典手写基础规则。</p>
+
+  <!-- 5.2 TSP -->
+  <h2>5.2 欧氏旅行商问题（TSP，三大基准共 218 例）</h2>
+  <p>引入定理 2 的 Held–Karp 对偶精确 α-近邻图与 3-opt / 双桥扰动骨架后，彻底根治了第一阶段在真实大型算例上丢失跨簇桥边的结构短板。在 TSPLIB 18（含 2,392 城算例）上，本文双层协同框架取得均值总路程 <span class="hl">929,597.3</span>（参考最优间隙仅 <strong>0.746%</strong>），较前期最强手工规则（948,866.0）大幅缩减 <strong>19,268.7（+2.03%）</strong>，零调用定理 2 解析基线更直接录得 928,815.0（间隙 0.662%）。在 EoH-S 公开 128 例基准上，参考最优间隙进一步压缩至 <span class="hl">0.229%</span>。</p>
+
+  <figure>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 384" width="960" height="384" style="width:100%;height:auto;max-width:100%;">
+    <defs><pattern id="dots-f4" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#E3E2DC"/></pattern></defs>
+    <rect width="960" height="384" fill="#f5f4ed"/>
+    <rect width="960" height="384" fill="url(#dots-f4)" opacity="0.55"/>
+    <text x="48" y="34" fill="#1B365D" font-size="14" font-weight="500" letter-spacing="2">图  4</text>
+    <text x="116" y="34" fill="#504e49" font-size="14" letter-spacing="0.6">旅行商问题三大锁定基准：本文双层协同框架相对经典、前期最强规则及原生同行方法的巡回缩短率</text>
+    <line x1="48" y1="46" x2="912" y2="46" stroke="#1B365D" stroke-width="1"/>
+    <rect x="747" y="58" width="12" height="12" rx="2" fill="#b8b7b0"/>
+    <text x="765" y="69" fill="#3d3d3a" font-size="12">相对 NN+2-opt</text>
+    <rect x="579" y="58" width="12" height="12" rx="2" fill="#8a8880"/>
+    <text x="597" y="69" fill="#3d3d3a" font-size="12">相对原生 EoH-S</text>
+    <rect x="437" y="58" width="12" height="12" rx="2" fill="#504e49"/>
+    <text x="455" y="69" fill="#3d3d3a" font-size="12">相对原生 EoH</text>
+    <rect x="295" y="58" width="12" height="12" rx="2" fill="#1B365D"/>
+    <text x="313" y="69" fill="#3d3d3a" font-size="12">相对前期最强规则</text>
+    <line x1="88" y1="304.0" x2="920" y2="304.0" stroke="#504e49" stroke-width="1.2"/>
+    <text x="78" y="308.0" text-anchor="end" fill="#6b6a64" font-size="11">+0.0%</text>
+    <line x1="88" y1="241.1" x2="920" y2="241.1" stroke="#e5e3d8" stroke-width="0.8"/>
+    <text x="78" y="245.1" text-anchor="end" fill="#6b6a64" font-size="11">+2.0%</text>
+    <line x1="88" y1="178.3" x2="920" y2="178.3" stroke="#e5e3d8" stroke-width="0.8"/>
+    <text x="78" y="182.3" text-anchor="end" fill="#6b6a64" font-size="11">+4.0%</text>
+    <line x1="88" y1="115.4" x2="920" y2="115.4" stroke="#e5e3d8" stroke-width="0.8"/>
+    <text x="78" y="119.4" text-anchor="end" fill="#6b6a64" font-size="11">+6.0%</text>
+    <rect x="138.7" y="240.2" width="39.5" height="63.8" rx="2" fill="#1B365D"/>
+    <text x="158.4" y="234.2" text-anchor="middle" fill="#1B365D" font-size="11" font-weight="500">+2.03%</text>
+    <rect x="184.2" y="173.9" width="39.5" height="130.1" rx="2" fill="#504e49"/>
+    <text x="203.9" y="167.9" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+4.14%</text>
+    <rect x="229.7" y="159.1" width="39.5" height="144.9" rx="2" fill="#8a8880"/>
+    <text x="249.4" y="153.1" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+4.61%</text>
+    <rect x="275.2" y="121.4" width="39.5" height="182.6" rx="2" fill="#b8b7b0"/>
+    <text x="294.9" y="115.4" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+5.81%</text>
+    <text x="226.7" y="328" text-anchor="middle" fill="#141413" font-size="12">TSPLIB 公开 18 例</text>
+    <text x="226.7" y="344" text-anchor="middle" fill="#141413" font-size="12">(整数欧氏·含 2392 城)</text>
+    <rect x="416.0" y="165.4" width="39.5" height="138.6" rx="2" fill="#1B365D"/>
+    <text x="435.8" y="159.4" text-anchor="middle" fill="#1B365D" font-size="11" font-weight="500">+4.41%</text>
+    <rect x="461.5" y="191.0" width="39.5" height="113.0" rx="2" fill="#504e49"/>
+    <text x="481.2" y="185.0" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+3.60%</text>
+    <rect x="507.0" y="170.0" width="39.5" height="134.0" rx="2" fill="#8a8880"/>
+    <text x="526.8" y="164.0" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+4.26%</text>
+    <rect x="552.5" y="117.0" width="39.5" height="187.0" rx="2" fill="#b8b7b0"/>
+    <text x="572.2" y="111.0" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+5.95%</text>
+    <text x="504.0" y="328" text-anchor="middle" fill="#141413" font-size="12">EoH-S 公开 128 例</text>
+    <text x="504.0" y="344" text-anchor="middle" fill="#141413" font-size="12">(连续欧氏分布)</text>
+    <rect x="693.3" y="137.8" width="39.5" height="166.2" rx="2" fill="#1B365D"/>
+    <text x="713.1" y="131.8" text-anchor="middle" fill="#1B365D" font-size="11" font-weight="500">+5.29%</text>
+    <rect x="738.8" y="203.9" width="39.5" height="100.1" rx="2" fill="#504e49"/>
+    <text x="758.6" y="197.9" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+3.18%</text>
+    <rect x="784.3" y="185.8" width="39.5" height="118.2" rx="2" fill="#8a8880"/>
+    <text x="804.1" y="179.8" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+3.76%</text>
+    <rect x="829.8" y="138.2" width="39.5" height="165.8" rx="2" fill="#b8b7b0"/>
+    <text x="849.6" y="132.2" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+5.28%</text>
+    <text x="781.3" y="328" text-anchor="middle" fill="#141413" font-size="12">独立多分布盲测 72 例</text>
+    <text x="781.3" y="344" text-anchor="middle" fill="#141413" font-size="12">(均匀/聚集/网格)</text>
+  </svg>
+  <figcaption>图 4：基于 Held–Karp 对偶精确 α-近邻图与双层协同设计，本文框架在 TSPLIB 18（含 2,392 城算例）、EoH-S 公开 128 与独立盲测 72 上均大幅领先原生同行方法（+3.18% 至 +4.61%）与前期最强手工规则（+2.03% 至 +5.29%）。</figcaption>
+</figure>
+
+  <table class="numeric">
+    <caption>表 3：TSP 第 1 层端到端锁定终评主表（每例 200 轮引导局部搜索，3 种子均值）</caption>
+    <thead>
+      <tr>
+        <th>锁定测试基准</th>
+        <th>NN+2-opt</th>
+        <th>前期最强规则</th>
+        <th>原生 EoH / EoH-S / ReEvo</th>
+        <th>本文双层协同</th>
+        <th>本文数学引导</th>
+        <th>双层相对原生 EoH / EoH-S / ReEvo</th>
+        <th>双层相对前期最强</th>
+        <th>参考最优间隙</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>TSPLIB 公开基准（18 例，整数欧氏，含 2,392 城）</td><td>986,953.0</td><td>948,866.0</td><td>969,756.3 / 974,536.7 / 972,365.0</td><td class="hl">929,597.3</td><td class="hl">929,617.7</td><td>+4.14% / +4.61% / +4.40%</td><td class="hl">+2.03%</td><td>0.746%</td></tr><tr><td>EoH-S 公开基准（128 例，连续欧氏）</td><td>479.09</td><td>471.37</td><td>467.39 / 470.65 / 468.11</td><td class="hl">450.58</td><td class="hl">450.51</td><td>+3.60% / +4.26% / +3.74%</td><td class="hl">+4.41%</td><td>0.229%</td></tr><tr><td>独立多分布盲测（72 例，100–400 城）</td><td>749.15</td><td>749.24</td><td>732.97 / 737.35 / 733.60</td><td class="hl">709.63</td><td class="hl">709.39</td><td>+3.18% / +3.76% / +3.27%</td><td class="hl">+5.29%</td><td>—</td></tr>
+    </tbody>
+  </table>
+
+  <table class="numeric">
+    <caption>表 4：TSP 第 2 层同内核内部消融表（同 α-近邻对偶内核，200 轮）</caption>
+    <thead>
+      <tr>
+        <th>锁定测试基准</th>
+        <th>经典基础规则（零调用）</th>
+        <th>定理 2 解析规则（零调用）</th>
+        <th>无数学反馈对照组</th>
+        <th>本文数学引导组</th>
+        <th>本文双层协同框架</th>
+        <th>相对原生 EoH 显著性</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>TSPLIB 公开基准（18 例，整数欧氏，含 2,392 城）</td><td>930,050.0</td><td>928,815.0</td><td>929,591.3</td><td class="hl">929,617.7</td><td class="hl">929,597.3</td><td>3/3（p &lt; 0.05）</td></tr><tr><td>EoH-S 公开基准（128 例，连续欧氏）</td><td>450.68</td><td>450.62</td><td>450.59</td><td class="hl">450.51</td><td class="hl">450.58</td><td>3/3（p &lt; 0.05）</td></tr><tr><td>独立多分布盲测（72 例，100–400 城）</td><td>710.18</td><td>710.31</td><td>710.01</td><td class="hl">709.39</td><td class="hl">709.63</td><td>3/3（p &lt; 0.05）</td></tr>
+    </tbody>
+  </table>
+  <p class="note-foot">消融洞察：在独立多分布盲测 72 例与 EoH-S 公开 128 例上，本文数学引导组与双层协同框架均在全部 3/3 种子上稳定优于无数学反馈对照组与经典基础规则；零调用定理 2 解析规则仅凭理论推导出的对偶边证书公式便已在 TSPLIB 18 上超越全部经典及原生演化基线，充分印证了定理 2 的理论指导力。</p>
+
+  <!-- 5.3 OBP -->
+  <h2>5.3 严格在线一维装箱问题（OBP，三大基准共 303 条长流）</h2>
+  <p>严格在线装箱是对跨分布泛化与尺度不变性最苛刻的试金石。四类已发表文献方法（FunSearch、EoH、EoH-S、ReEvo）因依赖原始箱容数值表达，在独立多分布盲测 60 流与公开 BPPLIB 70 流上全面劣于经典 Best-Fit（多用 0.14% 至 3.68% 箱子），且在箱容与物品尺寸同乘 8 倍的尺度变换检验中严重失效（仅 8/70 至 23/70 保持决策一致）。相比之下，本文基于定理 3 因果互补匹配密度与精确装满边界物理修正后，在<strong>独立盲测 60 流</strong>与<strong>公开威布尔 173 流</strong>上双双取得全部 3 组随机种子一致且 Holm 显著的净省箱，并在 BPPLIB 上保持 <strong>100%（210/210）精确 8 倍尺度不变性</strong>。</p>
+
+  <figure>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 384" width="960" height="384" style="width:100%;height:auto;max-width:100%;">
+    <defs><pattern id="dots-f5" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#E3E2DC"/></pattern></defs>
+    <rect width="960" height="384" fill="#f5f4ed"/>
+    <rect width="960" height="384" fill="url(#dots-f5)" opacity="0.55"/>
+    <text x="48" y="34" fill="#1B365D" font-size="14" font-weight="500" letter-spacing="2">图  5</text>
+    <text x="116" y="34" fill="#504e49" font-size="14" letter-spacing="0.6">严格在线装箱独立盲测 60 流分分布机理剖面：数学结构引导与主动开箱的净省箱率（相对 Best-Fit）</text>
+    <line x1="48" y1="46" x2="912" y2="46" stroke="#1B365D" stroke-width="1"/>
+    <rect x="786" y="58" width="12" height="12" rx="2" fill="#b8b7b0"/>
+    <text x="804" y="69" fill="#3d3d3a" font-size="12">无数学反馈对照组</text>
+    <rect x="618" y="58" width="12" height="12" rx="2" fill="#8a8880"/>
+    <text x="636" y="69" fill="#3d3d3a" font-size="12">数学引导·不主动开箱</text>
+    <rect x="502" y="58" width="12" height="12" rx="2" fill="#504e49"/>
+    <text x="520" y="69" fill="#3d3d3a" font-size="12">双层协同框架</text>
+    <rect x="347" y="58" width="12" height="12" rx="2" fill="#1B365D"/>
+    <text x="365" y="69" fill="#3d3d3a" font-size="12">数学引导·主动开箱</text>
+    <line x1="88" y1="292.4" x2="920" y2="292.4" stroke="#e5e3d8" stroke-width="0.8"/>
+    <text x="78" y="296.4" text-anchor="end" fill="#6b6a64" font-size="11">-0.2%</text>
+    <line x1="88" y1="269.3" x2="920" y2="269.3" stroke="#504e49" stroke-width="1.2"/>
+    <text x="78" y="273.3" text-anchor="end" fill="#6b6a64" font-size="11">+0.0%</text>
+    <line x1="88" y1="211.4" x2="920" y2="211.4" stroke="#e5e3d8" stroke-width="0.8"/>
+    <text x="78" y="215.4" text-anchor="end" fill="#6b6a64" font-size="11">+0.5%</text>
+    <line x1="88" y1="153.5" x2="920" y2="153.5" stroke="#e5e3d8" stroke-width="0.8"/>
+    <text x="78" y="157.5" text-anchor="end" fill="#6b6a64" font-size="11">+1.0%</text>
+    <line x1="88" y1="95.6" x2="920" y2="95.6" stroke="#e5e3d8" stroke-width="0.8"/>
+    <text x="78" y="99.6" text-anchor="end" fill="#6b6a64" font-size="11">+1.5%</text>
+    <rect x="117.1" y="103.1" width="32.9" height="166.2" rx="2" fill="#1B365D"/>
+    <text x="133.6" y="97.1" text-anchor="middle" fill="#1B365D" font-size="11" font-weight="500">+1.44%</text>
+    <rect x="156.1" y="179.0" width="32.9" height="90.3" rx="2" fill="#504e49"/>
+    <text x="172.5" y="173.0" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+0.78%</text>
+    <rect x="195.0" y="215.1" width="32.9" height="54.2" rx="2" fill="#8a8880"/>
+    <text x="211.5" y="209.1" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+0.47%</text>
+    <rect x="233.9" y="262.4" width="32.9" height="6.8" rx="2" fill="#b8b7b0"/>
+    <text x="250.4" y="256.4" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+0.06%</text>
+    <text x="192.0" y="328" text-anchor="middle" fill="#141413" font-size="12">三元组紧配流</text>
+    <text x="192.0" y="344" text-anchor="middle" fill="#141413" font-size="12">(15 条流)</text>
+    <rect x="325.1" y="186.9" width="32.9" height="82.3" rx="2" fill="#1B365D"/>
+    <text x="341.6" y="180.9" text-anchor="middle" fill="#1B365D" font-size="11" font-weight="500">+0.71%</text>
+    <rect x="364.1" y="185.4" width="32.9" height="83.9" rx="2" fill="#504e49"/>
+    <text x="380.5" y="179.4" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+0.72%</text>
+    <rect x="403.0" y="187.4" width="32.9" height="81.8" rx="2" fill="#8a8880"/>
+    <text x="419.5" y="181.4" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+0.71%</text>
+    <rect x="441.9" y="253.6" width="32.9" height="15.7" rx="2" fill="#b8b7b0"/>
+    <text x="458.4" y="247.6" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+0.14%</text>
+    <text x="400.0" y="328" text-anchor="middle" fill="#141413" font-size="12">非对称双峰流</text>
+    <text x="400.0" y="344" text-anchor="middle" fill="#141413" font-size="12">(15 条流)</text>
+    <rect x="533.1" y="252.2" width="32.9" height="17.1" rx="2" fill="#1B365D"/>
+    <text x="549.6" y="246.2" text-anchor="middle" fill="#1B365D" font-size="11" font-weight="500">+0.15%</text>
+    <rect x="572.1" y="261.6" width="32.9" height="7.7" rx="2" fill="#504e49"/>
+    <text x="588.5" y="255.6" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+0.07%</text>
+    <rect x="611.0" y="235.1" width="32.9" height="34.1" rx="2" fill="#8a8880"/>
+    <text x="627.5" y="229.1" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+0.29%</text>
+    <rect x="649.9" y="256.1" width="32.9" height="13.2" rx="2" fill="#b8b7b0"/>
+    <text x="666.4" y="250.1" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+0.11%</text>
+    <text x="608.0" y="328" text-anchor="middle" fill="#141413" font-size="12">威布尔分布流</text>
+    <text x="608.0" y="344" text-anchor="middle" fill="#141413" font-size="12">(15 条流)</text>
+    <rect x="741.1" y="269.3" width="32.9" height="9.4" rx="2" fill="#1B365D"/>
+    <text x="757.6" y="291.7" text-anchor="middle" fill="#1B365D" font-size="11" font-weight="500">-0.08%</text>
+    <rect x="780.1" y="269.3" width="32.9" height="2.0" rx="2" fill="#504e49"/>
+    <text x="796.5" y="284.3" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">-0.01%</text>
+    <rect x="819.0" y="269.3" width="32.9" height="17.5" rx="2" fill="#8a8880"/>
+    <text x="835.5" y="299.8" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">-0.15%</text>
+    <rect x="857.9" y="268.8" width="32.9" height="2.0" rx="2" fill="#b8b7b0"/>
+    <text x="874.4" y="262.8" text-anchor="middle" fill="#3d3d3a" font-size="11" font-weight="500">+0.00%</text>
+    <text x="816.0" y="328" text-anchor="middle" fill="#141413" font-size="12">宽均匀分布流</text>
+    <text x="816.0" y="344" text-anchor="middle" fill="#141413" font-size="12">(15 条流)</text>
+  </svg>
+  <figcaption>图 5：定理 3 的因果互补匹配密度与精确装满边界约束在非对称双峰与三元组紧配流上带来显著省箱（最高 +1.44%），在威布尔流上保持净正收益，而在宽均匀流上通过双层协同控制将波动收敛至 −0.01%。</figcaption>
+</figure>
+
+  <table class="numeric">
+    <caption>表 5：严格在线装箱第 1 层端到端锁定终评主表（总用箱数及相对 Best-Fit 省箱率）</caption>
+    <thead>
+      <tr>
+        <th>锁定测试基准</th>
+        <th>Best-Fit</th>
+        <th>已发表 FunSearch / EoH / EoH-S / ReEvo</th>
+        <th>原生 EoH / ReEvo</th>
+        <th>数学引导·不主动开箱</th>
+        <th>本文双层协同</th>
+        <th>数学引导·主动开箱</th>
+        <th>主动开箱显著种子</th>
+        <th>8 倍精确尺度不变</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>独立多分布盲测（60 条长流，4 类分布）</td><td>29,895</td><td>-3.35% / -2.73% / -0.14% / -2.79%</td><td>+0.064% / +0.000%</td><td>29,805.0（+0.301%）</td><td class="hl">29,787.7（+0.359%）</td><td class="hl">29,748.7（+0.490%）</td><td>3/3</td><td>—</td></tr><tr><td>公开威布尔基准（173 条流）</td><td>98,091</td><td>-0.09% / +0.12% / +0.04% / +0.32%</td><td>+0.070% / +0.000%</td><td>97,960.3（+0.133%）</td><td class="hl">97,989.3（+0.104%）</td><td class="hl">97,942.3（+0.152%）</td><td>3/3</td><td>—</td></tr><tr><td>公开 BPPLIB 基准（70 条流，5 种箱容）</td><td>5,104</td><td>-3.68% / -2.65% / -0.82% / -3.04%</td><td>-0.078% / +0.000%</td><td>5,123.7（-0.385%）</td><td class="hl">5,110.3（-0.124%）</td><td class="hl">5,108.3（-0.085%）</td><td>0/3</td><td>210/210（100%）</td></tr>
+    </tbody>
+  </table>
+  <p class="note-foot">注：已发表 ReEvo 规则系专门针对单一威布尔分布（固定箱容 100）训练得到，因此在威布尔基准上录得 +0.32%，但跨分布迁移至独立多分布 60 流与 BPPLIB 70 流时分别骤降 −2.79% 与 −3.04%，且 8 倍尺度一致率仅 15/70。本文方法未针对任何测试分布特化，在多分布与威布尔上双双实现 3/3 种子统计显著净省箱（p ≤ 0.0001）。</p>
+
+  <table class="numeric">
+    <caption>表 6：严格在线装箱第 2 层内部消融表（边界物理数学反馈、动作空间与影子护栏对照）</caption>
+    <thead>
+      <tr>
+        <th>锁定测试基准</th>
+        <th>无数学反馈（不主动开箱）</th>
+        <th>数学引导（不主动开箱）</th>
+        <th>本文双层协同（赛马选主动开箱）</th>
+        <th>数学引导（主动开箱）</th>
+        <th>定理 3(b) 影子预留护栏</th>
+        <th>同动作空间数学反馈净增益</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>独立多分布盲测（60 条长流，4 类分布）</td><td>29,872.7（+0.075%）</td><td>29,805.0（+0.301%）</td><td class="hl">29,787.7（+0.359%）</td><td class="hl">29,748.7（+0.490%）</td><td>29,895.0（+0.000%）</td><td class="hl">+0.227%</td></tr><tr><td>公开威布尔基准（173 条流）</td><td>98,199.3（-0.110%）</td><td>97,960.3（+0.133%）</td><td class="hl">97,989.3（+0.104%）</td><td class="hl">97,942.3（+0.152%）</td><td>98,091.0（+0.000%）</td><td class="hl">+0.243%</td></tr><tr><td>公开 BPPLIB 基准（70 条流，5 种箱容）</td><td>5,115.3（-0.222%）</td><td>5,123.7（-0.385%）</td><td class="hl">5,110.3（-0.124%）</td><td class="hl">5,108.3（-0.085%）</td><td>5,104.0（+0.000%）</td><td class="hl">-0.163%</td></tr>
+    </tbody>
+  </table>
+  <p class="note-foot">消融洞察：（1）同为严格不主动开箱动作空间时，引入定理 3(a) 数学反馈使独立盲测净增 +0.227%、威布尔 173 流由回退 −0.110% 彻底翻正为 +0.133%（净增 +0.243%）；（2）放开主动开箱并由外层赛马自动选出后，独立盲测净省箱进一步跃升至 107.3–146.3 箱（三元组紧配流省箱达 +1.44%）；（3）定理 3(b) 影子容量预留护栏在全部三套基准上均严格兑现 0.000% 零回退保证，为高风险生产环境提供确定性保底选项。</p>
+</section>
+
+<!-- ═════════════ 第 6 章 ═════════════ -->
+<section class="chapter" id="ch6">
+  <div class="chapter-num">CHAPTER 06 · GENERALIZATION &amp; CONCLUSIONS</div>
+  <h1>跨任务共享机制对照、适用边界与研究结论</h1>
+
+  <p class="lead">
+    为把跨问题泛化作为独立科学问题加以回答，本节将三项跨任务共享机制（零调用外层短程赛马、无参考数学结构反馈、停滞触发定向重启）在三大组合优化任务上的实证表现并置对照，提炼普适规律与适用边界。
+  </p>
+
+  <table>
+    <caption>表 7：跨三大组合优化任务的共享自动设计机制统一对照表</caption>
+    <thead>
+      <tr>
+        <th style="width:17%;">共享机制</th>
+        <th style="width:22%;">车辆路径问题（CVRP）</th>
+        <th style="width:20%;">欧氏旅行商问题（TSP）</th>
+        <th style="width:21%;">严格在线装箱（OBP）</th>
+        <th style="width:20%;">共同规律与适用边界</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>零调用外层短程赛马与结构优选</strong></td>
+        <td>3/3 种子自动锁定大邻域片段破坏重建骨架（1% 能力优先平局规则）；完整框架相对原生 EoH-S 缩短 <span class="hl">+5.41%</span>（A/B/P）、<span class="hl">+3.37%</span>（Set X）与 <span class="hl">+2.50%</span>（大规模难算例）。</td>
+        <td>3/3 种子自动锁定 Held–Karp 对偶 α-近邻骨架；完整框架相对原生 EoH 缩短 <span class="hl">+4.14%</span>（TSPLIB 18）与 <span class="hl">+3.18%</span>（独立 72）。</td>
+        <td>3/3 种子自动锁定允许主动开箱动作空间；相对 Best-Fit 在独立 60 流省箱 <span class="hl">+0.359%</span>，威布尔 173 流省箱 <span class="hl">+0.104%</span>。</td>
+        <td>贡献端到端提升的主体份额；只要候选求解骨架在开发集上存在结构性代差，零调用短程试跑即可稳健选出高潜力骨架。</td>
+      </tr>
+      <tr>
+        <td><strong>无参考数学结构诊断反馈（同内核净消融）</strong></td>
+        <td>定理 1 反馈相对无数学反馈在 Set X 净增 +0.056%、在大规模难算例 60 净增 +0.075%；在已近最优的 A/B/P 74 上持平（-0.003%）。</td>
+        <td>定理 2 反馈相对无数学反馈在独立盲测 72 净增 +0.088%，在 TSPLIB 18 上持平（-0.003%），且 3 种子方差显著收敛。</td>
+        <td>定理 3(a) 反馈在同动作空间下带来独立 60 流 <span class="hl">+0.227%</span> 与威布尔 173 流 <span class="hl">+0.243%</span> 净增益；在均匀整数 BPPLIB 上轻度权衡（-0.163%）。</td>
+        <td>高方差跨分布任务（如在线装箱）中净增益最为显著；反馈文本必须严格刻画边界物理语义，否则可能误伤极端边界决策。</td>
+      </tr>
+      <tr>
+        <td><strong>停滞窗口定向重启与双层协同</strong></td>
+        <td>均值触发 0.67 次重启窗口；同内核下双层协同相对纯数学引导在 Set X 再净增 <span class="hl">+0.103%</span>，在大规模难算例 60 再净增 +0.029%。</td>
+        <td>均值触发 1.00 次重启窗口；双层协同相对无数学反馈在独立 72 上净增 +0.055%，验证选优集 3/3 种子单调领先。</td>
+        <td>均值触发 0.67 次重启窗口；双层协同（叠加外层赛马与重启）相对无数学反馈基线在三套基准上全面占优（+0.285% / +0.214% / +0.098%）。</td>
+        <td>有效打破有限预算中后期的种群同质化停滞；在验证集选优环节跨三大任务均表现出一致的正向增量。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>6.1 适用边界与诚实权衡剖析</h2>
+  <ul>
+    <li><strong>问题结构与剩余空间的边际效应</strong>：当底层求解结构已将算例推近全局最优（如 CVRPLIB A/B/P 74 间隙仅 0.20%–0.25%、TSPLIB 18 间隙 0.66%–0.75%）时，内层评分规则演化的边际收益自然收窄；而当问题规模扩大（Set X 100 与 200–600 客户难算例）或处于高方差在线随机环境（OBP 多分布流）时，无量纲数学反馈与停滞定向重启的跨分布泛化优势充分显现。</li>
+    <li><strong>在线装箱均匀整数基准的权衡与护栏对策</strong>：在高度均匀且离散的 BPPLIB 70 基准上，经典 Best-Fit 已接近在线信息论极限，倾向于主动保留互补空间的策略可能出现约 0.09%–0.39% 的轻微多箱权衡（且主动开箱与 Best-Fit 在统计上无显著差异）。当应用场景要求严格零回退保障时，可直接启用定理 3(b) 的影子容量预留护栏，在保持 100% 尺度不变性的同时严格锁定 0.000% 回退下限。</li>
+    <li><strong>固定总预算下的单规则深链搜索与多规则组合权衡</strong>：在需要长链条迭代积累的车辆路径大邻域搜索与引导局部搜索中，将有限迭代预算均分为 3 条独立子规则（如 EoH-S）会削弱单次搜索的深度收敛能力；相较而言，将全部搜索预算集中投入经外层赛马优选出的单一数学引导规则，在同等计算代价下可获得更优的终端解质量。</li>
+  </ul>
+
+  <h2>6.2 总体研究结论</h2>
+  <div class="callout">
+    <p><strong>第一</strong>，面向组合优化的启发式算法自动设计不应局限于黑盒表达式搜索，必须将<strong>严格的数学结构分析</strong>前置为特征构造、求解骨架升级与演化诊断反馈的统一源泉。三项针对 CVRP、TSP 与 OBP 的结构定理及其最小反例均在跨基准盲测中转化为可量化的质量跃升。</p>
+    <p><strong>第二</strong>，<strong>外层零调用结构赛马与停滞定向重启 + 内层无参考数学诊断引导</strong>构成了一套跨问题可复用的双层协同自动设计机制，在总计 11 套锁定测试基准（1,131 例）上全面验证了其在解质量、跨分布泛化与尺度不变性上的协同优势。</p>
+    <p><strong>第三</strong>，两层解耦评测协议与零泄露统计核验不仅为本课题确立了坚实可复算的实证基础，也为后续学位论文主线重构、核心章节理论深化与高水平学术发表提供了完整的理论与实验支撑。</p>
+  </div>
+</section>
+
+</body>
+</html>

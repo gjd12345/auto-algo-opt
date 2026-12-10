@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" width="1120" height="420">
+  <defs>
+    <style>
+      text {
+        font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", "TsangerJinKai02", sans-serif;
+      }
+      .layer-title { font-size: 13.5px; font-weight: 600; fill: #1B365D; letter-spacing: 0.6px; }
+      .layer-title-warm { font-size: 13.5px; font-weight: 600; fill: #8C6226; letter-spacing: 0.6px; }
+      .node-title { font-size: 14.5px; font-weight: 600; fill: #1F2D3A; }
+      .node-title-focal { font-size: 14.5px; font-weight: 600; fill: #1B365D; }
+      .node-sub { font-size: 11.5px; font-weight: 400; fill: #566573; }
+      .chip-text { font-size: 11.5px; font-weight: 600; fill: #3E5060; }
+      .wall-text { font-size: 11.5px; font-weight: 600; fill: #8B4A32; letter-spacing: 1px; }
+    </style>
+    <marker id="p-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4A5D6E"/>
+    </marker>
+    <marker id="p-arr-brand" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1B365D"/>
+    </marker>
+    <marker id="p-arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#A67C32"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1120" height="420" rx="10" fill="#FAF9F5"/>
+
+  <!-- ================= LEFT SHARED BUDGET COLUMN ================= -->
+  <g id="shared-budget">
+    <rect x="24" y="28" width="136" height="364" rx="10" fill="#F2F0E8" stroke="#DDD8CA" stroke-width="1.2"/>
+    <text x="92" y="64" text-anchor="middle" class="node-title">统一受控条件</text>
+
+    <rect x="40" y="92" width="104" height="52" rx="7" fill="#FFFFFF" stroke="#B8B3A6" stroke-width="1.1"/>
+    <text x="92" y="114" text-anchor="middle" class="chip-text">同一大语言模型</text>
+    <text x="92" y="132" text-anchor="middle" class="node-sub">相同生成设定</text>
+
+    <rect x="40" y="164" width="104" height="52" rx="7" fill="#FFFFFF" stroke="#B8B3A6" stroke-width="1.1"/>
+    <text x="92" y="186" text-anchor="middle" class="chip-text">相同查询预算</text>
+    <text x="92" y="204" text-anchor="middle" class="node-sub">100 / 60 次</text>
+
+    <!-- 3-seed stacked cards aligned pixel-perfectly with 40..144 -->
+    <rect x="46" y="236" width="98" height="50" rx="6" fill="#E8E4D9" stroke="#B8B3A6" stroke-width="1"/>
+    <rect x="43" y="241" width="101" height="50" rx="6" fill="#F4F1E8" stroke="#B8B3A6" stroke-width="1"/>
+    <rect x="40" y="246" width="104" height="50" rx="6" fill="#FFFFFF" stroke="#8C877B" stroke-width="1.1"/>
+    <text x="92" y="268" text-anchor="middle" class="chip-text">3 组随机种子</text>
+    <text x="92" y="285" text-anchor="middle" class="node-sub">独立平行演化</text>
+
+    <rect x="40" y="318" width="104" height="52" rx="7" fill="#FFFFFF" stroke="#B8B3A6" stroke-width="1.1"/>
+    <text x="92" y="340" text-anchor="middle" class="chip-text">相同搜索预算</text>
+    <text x="92" y="358" text-anchor="middle" class="node-sub">组合法等分轮数</text>
+  </g>
+
+  <!-- Branch arrows from Left Shared Column to Layer 1 & Layer 2 -->
+  <line x1="160" y1="120" x2="194" y2="120" stroke="#1B365D" stroke-width="1.6" marker-end="url(#p-arr-brand)"/>
+  <line x1="160" y1="304" x2="194" y2="304" stroke="#A67C32" stroke-width="1.6" marker-end="url(#p-arr-amber)"/>
+
+  <!-- ================= MIDDLE UPPER: LAYER 1 ================= -->
+  <rect x="198" y="28" width="584" height="176" rx="12" fill="#F3F7FB" stroke="#C8D7E8" stroke-width="1.3"/>
+  <text x="216" y="54" class="layer-title">第 1 层：端到端公平主对照（冻结原生基线 vs 本文完整框架）</text>
+
+  <!-- Stream 1A: Frozen Native Peers -->
+  <rect x="218" y="70" width="176" height="52" rx="7" fill="#EFCBB4" stroke="#B97B56" stroke-width="1.2"/>
+  <text x="306" y="92" text-anchor="middle" class="node-title">原生同行基线</text>
+  <text x="306" y="110" text-anchor="middle" class="node-sub">EoH · EoH-S · ReEvo</text>
+
+  <line x1="394" y1="96" x2="430" y2="96" stroke="#4A5D6E" stroke-width="1.4" marker-end="url(#p-arr)"/>
+
+  <rect x="434" y="70" width="184" height="52" rx="7" fill="#FAF5F0" stroke="#C79A7E" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <text x="526" y="92" text-anchor="middle" class="node-title">原生单层骨架</text>
+  <text x="526" y="110" text-anchor="middle" class="node-sub">原始特征 · 严格冻结隔离</text>
+
+  <!-- Stream 1B: Ours Full Framework -->
+  <rect x="218" y="136" width="176" height="52" rx="7" fill="#D9E6F1" stroke="#1B365D" stroke-width="1.5"/>
+  <text x="306" y="158" text-anchor="middle" class="node-title-focal">本文双层协同框架</text>
+  <text x="306" y="176" text-anchor="middle" class="node-sub">结构 × 规则协同设计</text>
+
+  <line x1="394" y1="162" x2="430" y2="162" stroke="#1B365D" stroke-width="1.5" marker-end="url(#p-arr-brand)"/>
+
+  <rect x="434" y="136" width="184" height="52" rx="7" fill="#E4ECF5" stroke="#1B365D" stroke-width="1.4"/>
+  <text x="526" y="158" text-anchor="middle" class="node-title-focal">数学升级内核</text>
+  <text x="526" y="176" text-anchor="middle" class="node-sub">无量纲特征 · 诊断反馈</text>
+
+  <!-- Convergence Bracket -> End-to-end gain -->
+  <path d="M 618 96 L 638 96 L 638 162 L 618 162" fill="none" stroke="#566573" stroke-width="1.3"/>
+  <line x1="638" y1="129" x2="660" y2="129" stroke="#1B365D" stroke-width="1.6" marker-end="url(#p-arr-brand)"/>
+  <rect x="664" y="99" width="102" height="60" rx="7" fill="#1B365D"/>
+  <text x="715" y="125" text-anchor="middle" font-size="13.5" font-weight="600" fill="#FAF9F5">端到端</text>
+  <text x="715" y="145" text-anchor="middle" font-size="12" fill="#D0DCE9">综合质量主表</text>
+
+  <!-- ================= MIDDLE LOWER: LAYER 2 ================= -->
+  <rect x="198" y="216" width="584" height="176" rx="12" fill="#FAF6EE" stroke="#E4D6BA" stroke-width="1.3"/>
+  <text x="216" y="242" class="layer-title-warm">第 2 层：框架内部机理消融（严格在同一升级求解内核内逐项叠加）</text>
+
+  <!-- Step 1: Classic Baseline -->
+  <rect x="216" y="264" width="114" height="58" rx="7" fill="#FFFFFF" stroke="#B8AD98" stroke-width="1.2"/>
+  <text x="273" y="289" text-anchor="middle" class="node-title">经典基础规则</text>
+  <text x="273" y="308" text-anchor="middle" class="node-sub">零调用参照</text>
+
+  <line x1="330" y1="293" x2="352" y2="293" stroke="#A67C32" stroke-width="1.4" marker-end="url(#p-arr-amber)"/>
+
+  <!-- Step 2: No-Math -->
+  <rect x="356" y="264" width="118" height="58" rx="7" fill="#F3E1B8" stroke="#C29A48" stroke-width="1.2"/>
+  <text x="415" y="289" text-anchor="middle" class="node-title">无数学反馈</text>
+  <text x="415" y="308" text-anchor="middle" class="node-sub">仅依赖新特征</text>
+
+  <line x1="474" y1="293" x2="496" y2="293" stroke="#A67C32" stroke-width="1.4" marker-end="url(#p-arr-amber)"/>
+
+  <!-- Step 3: Math-Guided -->
+  <rect x="500" y="264" width="122" height="58" rx="7" fill="#D2E5DF" stroke="#5E8F81" stroke-width="1.3"/>
+  <text x="561" y="289" text-anchor="middle" class="node-title">数学诊断引导</text>
+  <text x="561" y="308" text-anchor="middle" class="node-sub">+ 定理诊断反馈</text>
+
+  <line x1="622" y1="293" x2="644" y2="293" stroke="#1B365D" stroke-width="1.5" marker-end="url(#p-arr-brand)"/>
+
+  <!-- Step 4: Bilevel Co-Design -->
+  <rect x="648" y="264" width="118" height="58" rx="7" fill="#D9E6F1" stroke="#1B365D" stroke-width="1.5"/>
+  <text x="707" y="289" text-anchor="middle" class="node-title-focal">双层协同完整</text>
+  <text x="707" y="308" text-anchor="middle" class="node-sub">+ 赛马与重启</text>
+
+  <!-- Subtle bottom bar inside Layer 2 -->
+  <rect x="216" y="338" width="550" height="36" rx="6" fill="#F4EEE1" stroke="#E0D3B8" stroke-width="1"/>
+  <text x="491" y="361" text-anchor="middle" class="node-sub" style="fill:#6B5733;">在线装箱同步对照：不主动开箱 · 允许主动开箱 · 影子容量预留护栏（零回退保底）</text>
+
+  <!-- ================= ISOLATION BARRIER ================= -->
+  <line x1="812" y1="24" x2="812" y2="396" stroke="#B06D49" stroke-width="2" stroke-dasharray="7 5"/>
+  <rect x="790" y="176" width="44" height="68" rx="6" fill="#FAF9F5" stroke="#B06D49" stroke-width="1.2"/>
+  <text x="812" y="198" text-anchor="middle" class="wall-text">盲测</text>
+  <text x="812" y="214" text-anchor="middle" class="wall-text">隔离</text>
+  <text x="812" y="230" text-anchor="middle" class="wall-text">单次</text>
+
+  <!-- Arrows cleanly exiting the exact right edge of nodes (x=766) across isolation wall to x=844 -->
+  <line x1="766" y1="129" x2="844" y2="129" stroke="#1B365D" stroke-width="1.6" marker-end="url(#p-arr-brand)"/>
+  <line x1="766" y1="293" x2="844" y2="293" stroke="#A67C32" stroke-width="1.6" marker-end="url(#p-arr-amber)"/>
+
+  <!-- ================= RIGHT: LOCKED SUITES & RIGOROUS STATS ================= -->
+  <rect x="848" y="28" width="248" height="364" rx="12" fill="#F4F6F5" stroke="#CFDDD6" stroke-width="1.2"/>
+  <text x="972" y="58" text-anchor="middle" class="node-title">锁定测试集与统计检验</text>
+
+  <!-- 3 Problem Locked Suites -->
+  <rect x="868" y="76" width="208" height="50" rx="7" fill="#D9E6F1" stroke="#6C8EBF" stroke-width="1.2"/>
+  <text x="972" y="98" text-anchor="middle" class="node-title">CVRP · 5 套基准（610 例）</text>
+  <text x="972" y="115" text-anchor="middle" class="node-sub">A/B/P · Set X · 合成 · 盲测 · 大规模</text>
+
+  <rect x="868" y="138" width="208" height="50" rx="7" fill="#D2E5DF" stroke="#5E8F81" stroke-width="1.2"/>
+  <text x="972" y="160" text-anchor="middle" class="node-title">TSP · 3 套基准（218 例）</text>
+  <text x="972" y="177" text-anchor="middle" class="node-sub">TSPLIB 18 · 公开 128 · 独立 72</text>
+
+  <rect x="868" y="200" width="208" height="50" rx="7" fill="#F3E1B8" stroke="#C29A48" stroke-width="1.2"/>
+  <text x="972" y="222" text-anchor="middle" class="node-title">OBP · 3 套基准（303 条流）</text>
+  <text x="972" y="239" text-anchor="middle" class="node-sub">多分布 60 · 威布尔 173 · BPPLIB 70</text>
+
+  <!-- Down arrow to Statistical Verification -->
+  <line x1="972" y1="250" x2="972" y2="278" stroke="#4A5D6E" stroke-width="1.5" marker-end="url(#p-arr)"/>
+
+  <!-- Statistical Verification Box -->
+  <rect x="868" y="282" width="208" height="92" rx="8" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.4"/>
+  <text x="972" y="308" text-anchor="middle" class="node-title-focal">无混池非参数配对检验</text>
+  <text x="972" y="330" text-anchor="middle" class="node-sub">单种子逐实例配对 Wilcoxon</text>
+  <text x="972" y="348" text-anchor="middle" class="node-sub">10,000 次自助法 95% 置信区间</text>
+  <text x="972" y="366" text-anchor="middle" class="node-sub">Holm–Bonferroni 多重校正</text>
+</svg>

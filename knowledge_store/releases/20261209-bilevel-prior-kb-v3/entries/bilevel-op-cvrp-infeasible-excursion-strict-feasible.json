@@ -1,0 +1,42 @@
+{
+  "id": "bilevel-op-cvrp-infeasible-excursion-strict-feasible",
+  "title": "严格容量可行搜索",
+  "type": "method",
+  "category": "method",
+  "problem_family": "cvrp",
+  "tags": [
+    "bilevel_card:atomic_operator",
+    "cvrp"
+  ],
+  "summary": "在接纳搜索动作之前拒绝超载方案，求解过程始终保留容量可行状态。",
+  "status": "reviewed",
+  "source_refs": [
+    "src-bilevel-prior-cards-20261209"
+  ],
+  "evidence_refs": [],
+  "code_refs": [],
+  "relations": {
+    "sources": [
+      "src-bilevel-prior-cards-20261209"
+    ]
+  },
+  "attributes": {
+    "knowledge_tier": "local_implementation",
+    "problem_variant": "standard_cvrp",
+    "bilevel_meta": {
+      "card_role": "atomic_operator",
+      "problem_family": "cvrp",
+      "slot": "infeasible_excursion",
+      "option_value": "strict_feasible",
+      "evolvable": false,
+      "compat_rules": [
+        "从可行解出发，并为重建失败保留回滚路径。"
+      ],
+      "failure_symptoms": [
+        "tight_capacity_lockin"
+      ],
+      "prompt_guidance": "检查停滞阶段能否通过可行的组合交换改变客户分配。"
+    }
+  },
+  "content_sha256": "39895bac0d28c79773944068bb1c7dd9a24527a1829bef0a3b3dd1527da28667"
+}

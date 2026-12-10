@@ -1,0 +1,44 @@
+{
+  "id": "bilevel-bound-tsp-neighborhood-cycle",
+  "title": "弱邻域与无扰动引导搜索的循环停滞",
+  "type": "evidence",
+  "category": "evidence",
+  "problem_family": "tsp",
+  "tags": [
+    "bilevel_card:boundary_physics",
+    "tsp"
+  ],
+  "summary": "在候选边覆盖有限且重连动作很少时，惩罚变化可能把搜索带回相同巡回或局部极小。",
+  "status": "reviewed",
+  "source_refs": [
+    "src-bilevel-prior-cards-20261209"
+  ],
+  "evidence_refs": [],
+  "code_refs": [],
+  "relations": {
+    "sources": [
+      "src-bilevel-prior-cards-20261209"
+    ]
+  },
+  "attributes": {
+    "knowledge_tier": "failure_antipattern",
+    "problem_variant": "standard_tsp",
+    "bilevel_meta": {
+      "card_role": "boundary_physics",
+      "problem_family": "tsp",
+      "slot": null,
+      "option_value": null,
+      "evolvable": false,
+      "compat_rules": [
+        "检测环时将同一对称巡回的循环平移和反向归为同一状态，并记录惩罚状态。"
+      ],
+      "failure_symptoms": [
+        "stagnation",
+        "cycle_trap"
+      ],
+      "prompt_guidance": "结合重复巡回和连续无改进长度判断是否需要补充邻域或独立扰动。"
+    },
+    "variant_adaptation_note": "采用对称边代价与单一闭合巡回，按需区分几何候选与有对偶信息的候选。"
+  },
+  "content_sha256": "955ce409066d896c5b9d4f2d1a0f71baf7100951c97dbceb6e045114b923f6d3"
+}

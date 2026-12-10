@@ -1,0 +1,43 @@
+{
+  "id": "bilevel-bound-cvrp-heavy-demand-domain",
+  "title": "重需求组合在对数和平方根处的定义域陷阱",
+  "type": "evidence",
+  "category": "evidence",
+  "problem_family": "cvrp",
+  "tags": [
+    "bilevel_card:boundary_physics",
+    "cvrp"
+  ],
+  "summary": "两个客户各自满足容量约束时，其合并需求仍可能超过容量，使归一化组合余量变负。对负余量取平方根，或对非正余量取对数，可得到非有限评分或执行错误。",
+  "status": "reviewed",
+  "source_refs": [
+    "src-bilevel-prior-cards-20261209"
+  ],
+  "evidence_refs": [],
+  "code_refs": [],
+  "relations": {
+    "sources": [
+      "src-bilevel-prior-cards-20261209"
+    ]
+  },
+  "attributes": {
+    "knowledge_tier": "failure_antipattern",
+    "problem_variant": "standard_cvrp",
+    "bilevel_meta": {
+      "card_role": "boundary_physics",
+      "problem_family": "cvrp",
+      "slot": null,
+      "option_value": null,
+      "evolvable": false,
+      "compat_rules": [
+        "先判断可行性与函数定义域。若允许暂态超载，使用在有符号余量上保持有限的变换。"
+      ],
+      "failure_symptoms": [
+        "nonfinite_score",
+        "compile_or_runtime_error"
+      ],
+      "prompt_guidance": "检查负、零、正余量的边界，分别观察评分函数编译和批量执行是否有效。"
+    }
+  },
+  "content_sha256": "a680e6f510719865ada42bed6a49118dcc6529d72540945a457d43b1abf3a887"
+}

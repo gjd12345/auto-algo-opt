@@ -1,0 +1,271 @@
+{
+  "20": {
+    "milestone": 20,
+    "counter": "total",
+    "budget": {
+      "stage": "stage2_equal_total",
+      "outer_used": 1,
+      "inner_used": 19,
+      "total_used": 20,
+      "outer_cap": 3,
+      "inner_cap": 60,
+      "total_cap": 60,
+      "outer_remaining": 2,
+      "inner_remaining": 40,
+      "total_remaining": 40
+    },
+    "best": {
+      "solver_config": {
+        "problem_family": "online_bin_packing",
+        "slots": {
+          "action_space": "anyfit",
+          "guard_mode": "none",
+          "feature_profile": "full_complementary"
+        },
+        "evolvable": true,
+        "config_id": "online_bin_packing__action_space=anyfit__guard_mode=none__feature_profile=full_complementary"
+      },
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    exact = after_norm <= 1e-12\n    surv_pen = np.where(exact, 0.0, surv_after)\n    match_gain = match_tight_after + match_wide_after\n    tight_bonus = np.where(exact, 0.0, match_tight_before)\n    stat_scale = std_seen + 0.1\n    score = -after_norm - 0.12 * delta_comp_pot - 0.08 * surv_pen + 0.18 * match_gain + 0.06 * tight_bonus - 0.04 * delta_deadzone + 0.08 * frac_large_seen / stat_scale\n    return np.where(exact, 1.0, score)\n",
+      "dev_metrics": {
+        "behavioral_fingerprint": "3dbb45d4b46641c9a21f6a34b440ec885352e549a37de29e8090dbfad7c68362",
+        "best_fit_score": 10293,
+        "instance_count": 32,
+        "max_over_bf_deficit": 1,
+        "narrow_std_delta_vs_bf": -1.0,
+        "over_opening_rate": 0.09375,
+        "scale_invariance_violations": 0,
+        "score": 10286.0,
+        "scores": [
+          219,
+          209,
+          212,
+          214,
+          436,
+          436,
+          447,
+          425,
+          177,
+          178,
+          177,
+          178,
+          353,
+          353,
+          353,
+          355,
+          266,
+          278,
+          270,
+          259,
+          526,
+          523,
+          513,
+          520,
+          193,
+          203,
+          201,
+          214,
+          379,
+          397,
+          433,
+          389
+        ],
+        "shift_safety_regression": 0.125,
+        "wide_std_delta_vs_bf": -6.0
+      },
+      "program_sha256": "e67b52d9de45c442778e45de7e1fd21b611622b4dc2a824e41bd80a791b43c0a",
+      "eval_step": 2,
+      "generation_meta": {
+        "source": "inner_evolve",
+        "attempt": 3,
+        "activated_card_ids": [
+          "bilevel-math-obp-complementary-potential",
+          "bilevel-math-obp-prefix-dyadic-invariance",
+          "bilevel-bound-obp-absolute-threshold",
+          "bilevel-bound-obp-eager-opening-drift",
+          "bilevel-bound-obp-exact-fit"
+        ]
+      }
+    }
+  },
+  "30": {
+    "milestone": 30,
+    "counter": "total",
+    "budget": {
+      "stage": "stage2_equal_total",
+      "outer_used": 2,
+      "inner_used": 28,
+      "total_used": 30,
+      "outer_cap": 3,
+      "inner_cap": 60,
+      "total_cap": 60,
+      "outer_remaining": 1,
+      "inner_remaining": 30,
+      "total_remaining": 30
+    },
+    "best": {
+      "solver_config": {
+        "problem_family": "online_bin_packing",
+        "slots": {
+          "action_space": "anyfit",
+          "guard_mode": "none",
+          "feature_profile": "full_complementary"
+        },
+        "evolvable": true,
+        "config_id": "online_bin_packing__action_space=anyfit__guard_mode=none__feature_profile=full_complementary"
+      },
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    exact = after_norm <= 1e-12\n    surv_pen = np.where(exact, 0.0, surv_after)\n    match_gain = match_tight_after + match_wide_after\n    tight_bonus = np.where(exact, 0.0, match_tight_before)\n    stat_scale = std_seen + 0.1\n    score = -after_norm - 0.12 * delta_comp_pot - 0.08 * surv_pen + 0.18 * match_gain + 0.06 * tight_bonus - 0.04 * delta_deadzone + 0.08 * frac_large_seen / stat_scale\n    return np.where(exact, 1.0, score)\n",
+      "dev_metrics": {
+        "behavioral_fingerprint": "3dbb45d4b46641c9a21f6a34b440ec885352e549a37de29e8090dbfad7c68362",
+        "best_fit_score": 10293,
+        "instance_count": 32,
+        "max_over_bf_deficit": 1,
+        "narrow_std_delta_vs_bf": -1.0,
+        "over_opening_rate": 0.09375,
+        "scale_invariance_violations": 0,
+        "score": 10286.0,
+        "scores": [
+          219,
+          209,
+          212,
+          214,
+          436,
+          436,
+          447,
+          425,
+          177,
+          178,
+          177,
+          178,
+          353,
+          353,
+          353,
+          355,
+          266,
+          278,
+          270,
+          259,
+          526,
+          523,
+          513,
+          520,
+          193,
+          203,
+          201,
+          214,
+          379,
+          397,
+          433,
+          389
+        ],
+        "shift_safety_regression": 0.125,
+        "wide_std_delta_vs_bf": -6.0
+      },
+      "program_sha256": "e67b52d9de45c442778e45de7e1fd21b611622b4dc2a824e41bd80a791b43c0a",
+      "eval_step": 2,
+      "generation_meta": {
+        "source": "inner_evolve",
+        "attempt": 3,
+        "activated_card_ids": [
+          "bilevel-math-obp-complementary-potential",
+          "bilevel-math-obp-prefix-dyadic-invariance",
+          "bilevel-bound-obp-absolute-threshold",
+          "bilevel-bound-obp-eager-opening-drift",
+          "bilevel-bound-obp-exact-fit"
+        ]
+      }
+    }
+  },
+  "60": {
+    "milestone": 60,
+    "counter": "total",
+    "budget": {
+      "stage": "stage2_equal_total",
+      "outer_used": 3,
+      "inner_used": 57,
+      "total_used": 60,
+      "outer_cap": 3,
+      "inner_cap": 60,
+      "total_cap": 60,
+      "outer_remaining": 0,
+      "inner_remaining": 0,
+      "total_remaining": 0
+    },
+    "best": {
+      "solver_config": {
+        "problem_family": "online_bin_packing",
+        "slots": {
+          "action_space": "anyfit",
+          "guard_mode": "none",
+          "feature_profile": "full_complementary"
+        },
+        "evolvable": true,
+        "config_id": "online_bin_packing__action_space=anyfit__guard_mode=none__feature_profile=full_complementary"
+      },
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    exact = after_norm <= 1e-12\n    surv_pen = np.where(exact, 0.0, surv_after)\n    match_gain = match_tight_after + match_wide_after\n    dead_pen = np.tanh(delta_deadzone)\n    comp_pen = np.tanh(delta_comp_pot)\n    scale = np.sqrt(std_seen + 0.25)\n    stat_term = frac_large_seen / scale\n    base = -after_norm - 0.11 * comp_pen - 0.09 * surv_pen + 0.2 * match_gain - 0.05 * dead_pen + 0.07 * stat_term\n    return np.where(exact, 1.0, base)\n",
+      "dev_metrics": {
+        "behavioral_fingerprint": "f5759778296b56388cdb4b5b0209e05f26d46fb1eb2badce2d1499de31e91961",
+        "best_fit_score": 10293,
+        "instance_count": 32,
+        "max_over_bf_deficit": 1,
+        "narrow_std_delta_vs_bf": -2.0,
+        "over_opening_rate": 0.09375,
+        "scale_invariance_violations": 0,
+        "score": 10285.0,
+        "scores": [
+          219,
+          209,
+          212,
+          213,
+          436,
+          435,
+          448,
+          425,
+          177,
+          178,
+          177,
+          178,
+          353,
+          352,
+          353,
+          354,
+          266,
+          278,
+          270,
+          259,
+          526,
+          523,
+          513,
+          520,
+          194,
+          203,
+          201,
+          214,
+          379,
+          397,
+          433,
+          390
+        ],
+        "shift_safety_regression": 0.25,
+        "wide_std_delta_vs_bf": -6.0
+      },
+      "program_sha256": "17e406eaee9a7b30e7cc28f5ae1570bc99ba6d798586e495c317391bb0dacfd8",
+      "eval_step": 29,
+      "generation_meta": {
+        "source": "inner_evolve",
+        "attempt": 59,
+        "activated_card_ids": [
+          "bilevel-math-obp-complementary-potential",
+          "bilevel-math-obp-prefix-dyadic-invariance",
+          "bilevel-bound-obp-absolute-threshold",
+          "bilevel-bound-obp-eager-opening-drift",
+          "bilevel-bound-obp-exact-fit",
+          "bilevel-op-obp-guard-mode-tight-guard",
+          "bilevel-op-obp-action-space-open-aware",
+          "bilevel-op-obp-guard-mode-relaxed-guard",
+          "bilevel-op-obp-feature-profile-residual-only",
+          "bilevel-op-obp-action-space-anyfit"
+        ]
+      }
+    }
+  }
+}

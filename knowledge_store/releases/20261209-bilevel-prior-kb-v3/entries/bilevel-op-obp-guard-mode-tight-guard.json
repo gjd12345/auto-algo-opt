@@ -1,0 +1,43 @@
+{
+  "id": "bilevel-op-obp-guard-mode-tight-guard",
+  "title": "严格余量预留保护",
+  "type": "method",
+  "category": "method",
+  "problem_family": "online_bin_packing",
+  "tags": [
+    "bilevel_card:atomic_operator",
+    "online_bin_packing"
+  ],
+  "summary": "沿在线参考分配轨迹保留可用箱及其所需余量，仅在预留仍可兑现时允许偏离。",
+  "status": "reviewed",
+  "source_refs": [
+    "src-bilevel-prior-cards-20261209"
+  ],
+  "evidence_refs": [],
+  "code_refs": [],
+  "relations": {
+    "sources": [
+      "src-bilevel-prior-cards-20261209"
+    ]
+  },
+  "attributes": {
+    "knowledge_tier": "local_implementation",
+    "problem_variant": "online_bp",
+    "bilevel_meta": {
+      "card_role": "atomic_operator",
+      "problem_family": "online_bin_packing",
+      "slot": "guard_mode",
+      "option_value": "tight_guard",
+      "evolvable": false,
+      "compat_rules": [
+        "参考轨迹与实际轨迹均从同一已观察前缀更新。"
+      ],
+      "failure_symptoms": [
+        "stagnation"
+      ],
+      "prompt_guidance": "记录每次被保护层挡住的偏离，判断限制来自开箱额度还是预留余量。"
+    },
+    "variant_adaptation_note": "采用同容量箱与不可撤销的逐件放置，特征只依赖当前物品与已观察前缀。"
+  },
+  "content_sha256": "f3618558b117fcede422733edf881579afe2c6d12c7676375e2b5ae136b56400"
+}

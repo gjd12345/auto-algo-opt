@@ -1,0 +1,43 @@
+{
+  "id": "bilevel-op-tsp-candidate-graph-alpha-1tree",
+  "title": "一树 α 候选边图",
+  "type": "method",
+  "category": "method",
+  "problem_family": "tsp",
+  "tags": [
+    "bilevel_card:atomic_operator",
+    "tsp"
+  ],
+  "summary": "在节点势修正后的最小一树上计算强制边的代价增量，并按 α 值排列候选边。",
+  "status": "reviewed",
+  "source_refs": [
+    "src-bilevel-prior-cards-20261209"
+  ],
+  "evidence_refs": [],
+  "code_refs": [],
+  "relations": {
+    "sources": [
+      "src-bilevel-prior-cards-20261209"
+    ]
+  },
+  "attributes": {
+    "knowledge_tier": "local_implementation",
+    "problem_variant": "standard_tsp",
+    "bilevel_meta": {
+      "card_role": "atomic_operator",
+      "problem_family": "tsp",
+      "slot": "candidate_graph",
+      "option_value": "alpha_1tree",
+      "evolvable": false,
+      "compat_rules": [
+        "在同一节点势、根节点与边代价下比较强制一树和最小一树。"
+      ],
+      "failure_symptoms": [
+        "high_dual_gap"
+      ],
+      "prompt_guidance": "结合上下界间隙检查低 α 候选的可信度，并在同分时保持确定顺序。"
+    },
+    "variant_adaptation_note": "采用对称边代价与单一闭合巡回，按需区分几何候选与有对偶信息的候选。"
+  },
+  "content_sha256": "62d2a0162a81b657c7d33f0cc8940dfbeaddfe21e8972be2769d1d27a202c787"
+}

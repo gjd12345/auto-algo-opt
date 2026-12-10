@@ -1,0 +1,43 @@
+{
+  "id": "bilevel-op-obp-guard-mode-relaxed-guard",
+  "title": "宽松余量预留保护",
+  "type": "method",
+  "category": "method",
+  "problem_family": "online_bin_packing",
+  "tags": [
+    "bilevel_card:atomic_operator",
+    "online_bin_packing"
+  ],
+  "summary": "以在线参考轨迹为基准，在显式定义的余量或开箱额度内放宽允许的偏离。",
+  "status": "reviewed",
+  "source_refs": [
+    "src-bilevel-prior-cards-20261209"
+  ],
+  "evidence_refs": [],
+  "code_refs": [],
+  "relations": {
+    "sources": [
+      "src-bilevel-prior-cards-20261209"
+    ]
+  },
+  "attributes": {
+    "knowledge_tier": "local_implementation",
+    "problem_variant": "online_bp",
+    "bilevel_meta": {
+      "card_role": "atomic_operator",
+      "problem_family": "online_bin_packing",
+      "slot": "guard_mode",
+      "option_value": "relaxed_guard",
+      "evolvable": false,
+      "compat_rules": [
+        "用无量纲容差和可核算的裕量，并保留参考状态更新。"
+      ],
+      "failure_symptoms": [
+        "over_opening"
+      ],
+      "prompt_guidance": "在相同前缀上比较放宽前后的预留缺口及主动开箱次数。"
+    },
+    "variant_adaptation_note": "采用同容量箱与不可撤销的逐件放置，特征只依赖当前物品与已观察前缀。"
+  },
+  "content_sha256": "1c23865f2e8f76e27662678d157319228651f181de18ae8574a963667f756d78"
+}

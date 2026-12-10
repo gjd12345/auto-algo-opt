@@ -1,0 +1,4431 @@
+{
+  "phase": "final",
+  "task": "tsp",
+  "seed": 20261124,
+  "identity": {
+    "version": 1,
+    "task": "tsp",
+    "run_id": "tsp_s20261124",
+    "seed": 20261124,
+    "mock": false,
+    "release_id": "20261209-bilevel-prior-kb-v3",
+    "manifest_sha256": "759118fdec62e643bd675cdb0f4aa1795345de3a50f71c869db7fdefa3d9a9f5",
+    "dev_suite_sha256": "f25c1ae4edfcbdf11ad418b1d33d13597afbf229300992dafa77e2249c76b565"
+  },
+  "champion": {
+    "solver_config": {
+      "problem_family": "tsp",
+      "slots": {
+        "candidate_graph": "alpha_1tree",
+        "local_search": "two_three_or_opt",
+        "perturbation": "gls_double_bridge"
+      },
+      "evolvable": true,
+      "config_id": "tsp__candidate_graph=alpha_1tree__local_search=two_three_or_opt__perturbation=gls_double_bridge"
+    },
+    "program": "def score_penalize_edges(edge_len_norm, alpha_norm, alpha_rank_u, alpha_rank_v, dual_gap_norm, penalty_norm, iter_frac, stag_ratio):\n    rank_mean = (alpha_rank_u + alpha_rank_v) * 0.5\n    alpha_weak = np.tanh(alpha_norm)\n    gap_soft = np.exp(-dual_gap_norm)\n    stag_soft = np.tanh(stag_ratio)\n    pen_pressure = np.log1p(penalty_norm)\n    len_drag = np.tanh(edge_len_norm)\n    protect = alpha_weak * (1.0 - rank_mean) * (0.5 + gap_soft) * (1.0 + stag_soft)\n    return protect - len_drag * (1.0 - iter_frac) - pen_pressure * (1.0 - iter_frac)\n",
+    "dev_metrics": {
+      "behavioral_fingerprint": "4e2f0cf5f516baba043ef379ebc8d8bd9e8b0071bf486f2a301abee4f0315bd0",
+      "cycle_rate": 0.03507295173961841,
+      "instance_count": 36,
+      "mean_dual_gap_norm": 2.3741243038955875,
+      "score": 2896945.8481533676,
+      "scores": [
+        64879.258983830885,
+        60085.54484682262,
+        62128.436107250425,
+        64701.49250600723,
+        55053.90265373759,
+        54398.32372085367,
+        57827.39873616861,
+        58730.225509275246,
+        62737.146628742885,
+        63592.81899655453,
+        63479.09181054735,
+        62490.69077767164,
+        82819.33183266199,
+        82754.41987497188,
+        85093.48236599045,
+        81693.2767693644,
+        68504.40457573657,
+        62282.00385636628,
+        69166.0564344823,
+        66928.63024340427,
+        84867.78820932808,
+        84080.23393653252,
+        81541.63713577145,
+        84261.17071491986,
+        116492.92402774049,
+        111214.99701616615,
+        112635.13123423757,
+        106302.04834549315,
+        82723.592225867,
+        85017.49224906517,
+        81822.49443927586,
+        83562.2985106251,
+        115243.85452341169,
+        112377.20570022998,
+        111965.36297531262,
+        113491.67967895031
+      ]
+    },
+    "program_sha256": "1bd89f52185ce4c7404494a9a34e2095bd905977e762fe1b6da945cbd94b758c",
+    "eval_step": 28,
+    "generation_meta": {
+      "source": "inner_evolve",
+      "attempt": 61,
+      "activated_card_ids": [
+        "bilevel-math-tsp-gls-features",
+        "bilevel-math-tsp-one-tree-alpha",
+        "bilevel-bound-tsp-low-alpha-overpenalty",
+        "bilevel-bound-tsp-neighborhood-cycle",
+        "bilevel-op-tsp-candidate-graph-geometric-knn",
+        "bilevel-op-tsp-local-search-two-or-opt",
+        "bilevel-op-tsp-perturbation-gls-only",
+        "bilevel-op-tsp-local-search-two-opt-only",
+        "bilevel-op-tsp-candidate-graph-alpha-1tree",
+        "bilevel-op-tsp-local-search-two-three-or-opt",
+        "bilevel-op-tsp-perturbation-gls-double-bridge"
+      ]
+    },
+    "select_metrics": {
+      "instance_count": 36,
+      "completed_count": 36,
+      "total_objective": 2895544.0080384887,
+      "completion_rate": 1.0,
+      "score": 2895544.0080384887,
+      "rows": [
+        {
+          "instance_id": "tsp_m31_select_36_n50_uniform_low-00",
+          "objective": 61881.0615580353,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n50_uniform_low-01",
+          "objective": 64387.97465661726,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n50_uniform_high-00",
+          "objective": 62622.58273550962,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n50_uniform_high-01",
+          "objective": 62774.873188891346,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n50_clustered_low-00",
+          "objective": 58597.25006644023,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n50_clustered_low-01",
+          "objective": 54911.798541138545,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n50_clustered_high-00",
+          "objective": 54797.50557414531,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n50_clustered_high-01",
+          "objective": 56991.4413209238,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n50_grid_low-00",
+          "objective": 63186.76751955102,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n50_grid_low-01",
+          "objective": 60895.540224718025,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n50_grid_high-00",
+          "objective": 61888.26538642406,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n50_grid_high-01",
+          "objective": 63948.68970393814,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n100_uniform_low-00",
+          "objective": 84345.3300257112,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n100_uniform_low-01",
+          "objective": 85051.81293735343,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n100_uniform_high-00",
+          "objective": 80448.265594248,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n100_uniform_high-01",
+          "objective": 80610.6653265116,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n100_clustered_low-00",
+          "objective": 60861.86830902332,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n100_clustered_low-01",
+          "objective": 69546.08523822391,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n100_clustered_high-00",
+          "objective": 72028.48515119136,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n100_clustered_high-01",
+          "objective": 69183.99757978802,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n100_grid_low-00",
+          "objective": 79837.54168411098,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n100_grid_low-01",
+          "objective": 81004.83908555942,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n100_grid_high-00",
+          "objective": 85402.91698347402,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n100_grid_high-01",
+          "objective": 81965.35569276052,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n200_uniform_low-00",
+          "objective": 108642.19873113433,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n200_uniform_low-01",
+          "objective": 113654.56637341797,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n200_uniform_high-00",
+          "objective": 112359.00183793851,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n200_uniform_high-01",
+          "objective": 110473.13708133654,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n200_clustered_low-00",
+          "objective": 87454.71796882967,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n200_clustered_low-01",
+          "objective": 83052.74221086758,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n200_clustered_high-00",
+          "objective": 83038.17989981674,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n200_clustered_high-01",
+          "objective": 83598.42873182408,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n200_grid_low-00",
+          "objective": 113379.04398993455,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n200_grid_low-01",
+          "objective": 112973.35006777453,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n200_grid_high-00",
+          "objective": 113548.477763103,
+          "status": "completed"
+        },
+        {
+          "instance_id": "tsp_m31_select_36_n200_grid_high-01",
+          "objective": 116199.24929822261,
+          "status": "completed"
+        }
+      ]
+    },
+    "rank": 1
+  },
+  "bootstrap_resamples": 10000,
+  "holm_family": "All final suite, protocol, and frozen baseline contrasts within this run seed",
+  "holm_comparison_count": 69,
+  "suites": {
+    "tsp_ext_tsplib_euc2d": {
+      "split": "heldout",
+      "role": "external_evaluation",
+      "distance_convention": "euc_2d_nint",
+      "iterations": 200,
+      "frozen_baseline": {
+        "path": "experiments/quality_v2/tsp_v2_final_eval.json",
+        "sha256": "522810cad9b4a3a68f5c545300df501e649649e8c0a794cc25017175d6a8b29c",
+        "evaluator_seed": 20261124
+      },
+      "primary_protocol": "registered",
+      "protocols": {
+        "registered": {
+          "fleet_mode": null,
+          "metrics": {
+            "instance_count": 18,
+            "completed_count": 18,
+            "total_objective": 927744.0,
+            "completion_rate": 1.0,
+            "score": 927744.0,
+            "rows": [
+              {
+                "instance_id": "eil51",
+                "objective": 426.0,
+                "status": "completed"
+              },
+              {
+                "instance_id": "berlin52",
+                "objective": 7542.0,
+                "status": "completed"
+              },
+              {
+                "instance_id": "st70",
+                "objective": 675.0,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eil76",
+                "objective": 538.0,
+                "status": "completed"
+              },
+              {
+                "instance_id": "pr76",
+                "objective": 108159.0,
+                "status": "completed"
+              },
+              {
+                "instance_id": "kroA100",
+                "objective": 21282.0,
+                "status": "completed"
+              },
+              {
+                "instance_id": "kroC100",
+                "objective": 20852.0,
+                "status": "completed"
+              },
+              {
+                "instance_id": "kroD100",
+                "objective": 21309.0,
+                "status": "completed"
+              },
+              {
+                "instance_id": "rd100",
+                "objective": 7910.0,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eil101",
+                "objective": 636.0,
+                "status": "completed"
+              },
+              {
+                "instance_id": "lin105",
+                "objective": 14379.0,
+                "status": "completed"
+              },
+              {
+                "instance_id": "ch130",
+                "objective": 6124.0,
+                "status": "completed"
+              },
+              {
+                "instance_id": "ch150",
+                "objective": 6574.0,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp225",
+                "objective": 3959.0,
+                "status": "completed"
+              },
+              {
+                "instance_id": "a280",
+                "objective": 2644.0,
+                "status": "completed"
+              },
+              {
+                "instance_id": "pcb442",
+                "objective": 51021.0,
+                "status": "completed"
+              },
+              {
+                "instance_id": "pr1002",
+                "objective": 264491.0,
+                "status": "completed"
+              },
+              {
+                "instance_id": "pr2392",
+                "objective": 389223.0,
+                "status": "completed"
+              }
+            ]
+          },
+          "comparisons": {
+            "classic_tsp_v2": {
+              "n_instances": 18,
+              "candidate_mean": 51541.3333,
+              "baseline_mean": 51669.4444,
+              "candidate_total": 927744.0,
+              "baseline_total": 930050.0,
+              "mean_diff_cand_minus_base": -128.1111,
+              "rel_gain_vs_baseline_pct": 0.2479,
+              "per_instance_mean_rel_gain_pct": -0.018,
+              "rel_gain_ci95_pct": [
+                -0.0727,
+                0.5581
+              ],
+              "p_boot_one_sided": 0.0809,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 18,
+                "n_nonzero": 9,
+                "w_plus": 18.0,
+                "w_minus": 27.0,
+                "z_stat": 0.4739,
+                "p_two_sided": 0.6355861222787667
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 5,
+                "ties": 9,
+                "losses": 4
+              },
+              "seed": 20261124,
+              "baseline_run_seed": null,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 930050.0
+              },
+              "overall": {
+                "candidate_completed": 18,
+                "baseline_completed": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 930050.0
+              },
+              "p_holm_wilcoxon": 1.0
+            },
+            "native_eoh_tsp_s20261124": {
+              "n_instances": 18,
+              "candidate_mean": 51541.3333,
+              "baseline_mean": 54020.2778,
+              "candidate_total": 927744.0,
+              "baseline_total": 972365.0,
+              "mean_diff_cand_minus_base": -2478.9444,
+              "rel_gain_vs_baseline_pct": 4.5889,
+              "per_instance_mean_rel_gain_pct": 3.4362,
+              "rel_gain_ci95_pct": [
+                2.4199,
+                6.0605
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 18,
+                "n_nonzero": 18,
+                "w_plus": 0.0,
+                "w_minus": 171.0,
+                "z_stat": 3.7022,
+                "p_two_sided": 0.00021372191522501475
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261124,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 972365.0
+              },
+              "overall": {
+                "candidate_completed": 18,
+                "baseline_completed": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 972365.0
+              },
+              "p_holm_wilcoxon": 0.00961749
+            },
+            "native_eoh_tsp_s20261125": {
+              "n_instances": 18,
+              "candidate_mean": 51541.3333,
+              "baseline_mean": 54020.2778,
+              "candidate_total": 927744.0,
+              "baseline_total": 972365.0,
+              "mean_diff_cand_minus_base": -2478.9444,
+              "rel_gain_vs_baseline_pct": 4.5889,
+              "per_instance_mean_rel_gain_pct": 3.4362,
+              "rel_gain_ci95_pct": [
+                2.4199,
+                6.0605
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 18,
+                "n_nonzero": 18,
+                "w_plus": 0.0,
+                "w_minus": 171.0,
+                "z_stat": 3.7022,
+                "p_two_sided": 0.00021372191522501475
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261125,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 972365.0
+              },
+              "overall": {
+                "candidate_completed": 18,
+                "baseline_completed": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 972365.0
+              },
+              "p_holm_wilcoxon": 0.00961749
+            },
+            "native_eoh_tsp_s20261126": {
+              "n_instances": 18,
+              "candidate_mean": 51541.3333,
+              "baseline_mean": 53585.5,
+              "candidate_total": 927744.0,
+              "baseline_total": 964539.0,
+              "mean_diff_cand_minus_base": -2044.1667,
+              "rel_gain_vs_baseline_pct": 3.8148,
+              "per_instance_mean_rel_gain_pct": 2.782,
+              "rel_gain_ci95_pct": [
+                1.7626,
+                4.4329
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 18,
+                "n_nonzero": 18,
+                "w_plus": 0.0,
+                "w_minus": 171.0,
+                "z_stat": 3.7018,
+                "p_two_sided": 0.00021409202584601856
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261126,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 964539.0
+              },
+              "overall": {
+                "candidate_completed": 18,
+                "baseline_completed": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 964539.0
+              },
+              "p_holm_wilcoxon": 0.00961749
+            },
+            "native_eohs_tsp_s20261124": {
+              "n_instances": 18,
+              "candidate_mean": 51541.3333,
+              "baseline_mean": 54149.5556,
+              "candidate_total": 927744.0,
+              "baseline_total": 974692.0,
+              "mean_diff_cand_minus_base": -2608.2222,
+              "rel_gain_vs_baseline_pct": 4.8167,
+              "per_instance_mean_rel_gain_pct": 4.0659,
+              "rel_gain_ci95_pct": [
+                2.7142,
+                6.2264
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 18,
+                "n_nonzero": 18,
+                "w_plus": 0.0,
+                "w_minus": 171.0,
+                "z_stat": 3.7018,
+                "p_two_sided": 0.00021409202584601856
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261124,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 974692.0
+              },
+              "overall": {
+                "candidate_completed": 18,
+                "baseline_completed": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 974692.0
+              },
+              "p_holm_wilcoxon": 0.00961749
+            },
+            "native_eohs_tsp_s20261125": {
+              "n_instances": 18,
+              "candidate_mean": 51541.3333,
+              "baseline_mean": 54129.6667,
+              "candidate_total": 927744.0,
+              "baseline_total": 974334.0,
+              "mean_diff_cand_minus_base": -2588.3333,
+              "rel_gain_vs_baseline_pct": 4.7817,
+              "per_instance_mean_rel_gain_pct": 4.0822,
+              "rel_gain_ci95_pct": [
+                2.6273,
+                6.3266
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 18,
+                "n_nonzero": 18,
+                "w_plus": 0.0,
+                "w_minus": 171.0,
+                "z_stat": 3.7018,
+                "p_two_sided": 0.00021409202584601856
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261125,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 974334.0
+              },
+              "overall": {
+                "candidate_completed": 18,
+                "baseline_completed": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 974334.0
+              },
+              "p_holm_wilcoxon": 0.00961749
+            },
+            "native_eohs_tsp_s20261126": {
+              "n_instances": 18,
+              "candidate_mean": 51541.3333,
+              "baseline_mean": 54143.5556,
+              "candidate_total": 927744.0,
+              "baseline_total": 974584.0,
+              "mean_diff_cand_minus_base": -2602.2222,
+              "rel_gain_vs_baseline_pct": 4.8062,
+              "per_instance_mean_rel_gain_pct": 4.1989,
+              "rel_gain_ci95_pct": [
+                2.7311,
+                6.4181
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 18,
+                "n_nonzero": 18,
+                "w_plus": 0.0,
+                "w_minus": 171.0,
+                "z_stat": 3.7018,
+                "p_two_sided": 0.00021409202584601856
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261126,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 974584.0
+              },
+              "overall": {
+                "candidate_completed": 18,
+                "baseline_completed": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 974584.0
+              },
+              "p_holm_wilcoxon": 0.00961749
+            },
+            "native_raw_gls": {
+              "n_instances": 18,
+              "candidate_mean": 51541.3333,
+              "baseline_mean": 54020.2778,
+              "candidate_total": 927744.0,
+              "baseline_total": 972365.0,
+              "mean_diff_cand_minus_base": -2478.9444,
+              "rel_gain_vs_baseline_pct": 4.5889,
+              "per_instance_mean_rel_gain_pct": 3.4362,
+              "rel_gain_ci95_pct": [
+                2.4199,
+                6.0605
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 18,
+                "n_nonzero": 18,
+                "w_plus": 0.0,
+                "w_minus": 171.0,
+                "z_stat": 3.7022,
+                "p_two_sided": 0.00021372191522501475
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "seed": 20261124,
+              "baseline_run_seed": null,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 972365.0
+              },
+              "overall": {
+                "candidate_completed": 18,
+                "baseline_completed": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 972365.0
+              },
+              "p_holm_wilcoxon": 0.00961749
+            },
+            "native_reevo_tsp_s20261124": {
+              "n_instances": 18,
+              "candidate_mean": 51541.3333,
+              "baseline_mean": 54020.2778,
+              "candidate_total": 927744.0,
+              "baseline_total": 972365.0,
+              "mean_diff_cand_minus_base": -2478.9444,
+              "rel_gain_vs_baseline_pct": 4.5889,
+              "per_instance_mean_rel_gain_pct": 3.4362,
+              "rel_gain_ci95_pct": [
+                2.4199,
+                6.0605
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 18,
+                "n_nonzero": 18,
+                "w_plus": 0.0,
+                "w_minus": 171.0,
+                "z_stat": 3.7022,
+                "p_two_sided": 0.00021372191522501475
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261124,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 972365.0
+              },
+              "overall": {
+                "candidate_completed": 18,
+                "baseline_completed": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 972365.0
+              },
+              "p_holm_wilcoxon": 0.00961749
+            },
+            "native_reevo_tsp_s20261125": {
+              "n_instances": 18,
+              "candidate_mean": 51541.3333,
+              "baseline_mean": 54020.2778,
+              "candidate_total": 927744.0,
+              "baseline_total": 972365.0,
+              "mean_diff_cand_minus_base": -2478.9444,
+              "rel_gain_vs_baseline_pct": 4.5889,
+              "per_instance_mean_rel_gain_pct": 3.4362,
+              "rel_gain_ci95_pct": [
+                2.4199,
+                6.0605
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 18,
+                "n_nonzero": 18,
+                "w_plus": 0.0,
+                "w_minus": 171.0,
+                "z_stat": 3.7022,
+                "p_two_sided": 0.00021372191522501475
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261125,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 972365.0
+              },
+              "overall": {
+                "candidate_completed": 18,
+                "baseline_completed": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 972365.0
+              },
+              "p_holm_wilcoxon": 0.00961749
+            },
+            "native_reevo_tsp_s20261126": {
+              "n_instances": 18,
+              "candidate_mean": 51541.3333,
+              "baseline_mean": 54020.2778,
+              "candidate_total": 927744.0,
+              "baseline_total": 972365.0,
+              "mean_diff_cand_minus_base": -2478.9444,
+              "rel_gain_vs_baseline_pct": 4.5889,
+              "per_instance_mean_rel_gain_pct": 3.4362,
+              "rel_gain_ci95_pct": [
+                2.4199,
+                6.0605
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 18,
+                "n_nonzero": 18,
+                "w_plus": 0.0,
+                "w_minus": 171.0,
+                "z_stat": 3.7022,
+                "p_two_sided": 0.00021372191522501475
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261126,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 972365.0
+              },
+              "overall": {
+                "candidate_completed": 18,
+                "baseline_completed": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 972365.0
+              },
+              "p_holm_wilcoxon": 0.00961749
+            },
+            "ours_v2_bilevel_racing_tsp_s20261124": {
+              "n_instances": 18,
+              "candidate_mean": 51541.3333,
+              "baseline_mean": 51639.1111,
+              "candidate_total": 927744.0,
+              "baseline_total": 929504.0,
+              "mean_diff_cand_minus_base": -97.7778,
+              "rel_gain_vs_baseline_pct": 0.1893,
+              "per_instance_mean_rel_gain_pct": 0.074,
+              "rel_gain_ci95_pct": [
+                -0.0918,
+                0.5888
+              ],
+              "p_boot_one_sided": 0.2292,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 18,
+                "n_nonzero": 9,
+                "w_plus": 19.0,
+                "w_minus": 26.0,
+                "z_stat": 0.3554,
+                "p_two_sided": 0.7222829627161923
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 5,
+                "ties": 9,
+                "losses": 4
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261124,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 929504.0
+              },
+              "overall": {
+                "candidate_completed": 18,
+                "baseline_completed": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 929504.0
+              },
+              "p_holm_wilcoxon": 1.0
+            },
+            "ours_v2_bilevel_racing_tsp_s20261125": {
+              "n_instances": 18,
+              "candidate_mean": 51541.3333,
+              "baseline_mean": 51638.3333,
+              "candidate_total": 927744.0,
+              "baseline_total": 929490.0,
+              "mean_diff_cand_minus_base": -97.0,
+              "rel_gain_vs_baseline_pct": 0.1878,
+              "per_instance_mean_rel_gain_pct": 0.0786,
+              "rel_gain_ci95_pct": [
+                -0.0921,
+                0.587
+              ],
+              "p_boot_one_sided": 0.2322,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 18,
+                "n_nonzero": 11,
+                "w_plus": 28.0,
+                "w_minus": 38.0,
+                "z_stat": 0.4009,
+                "p_two_sided": 0.6884997410966343
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 6,
+                "ties": 7,
+                "losses": 5
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261125,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 929490.0
+              },
+              "overall": {
+                "candidate_completed": 18,
+                "baseline_completed": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 929490.0
+              },
+              "p_holm_wilcoxon": 1.0
+            },
+            "ours_v2_bilevel_racing_tsp_s20261126": {
+              "n_instances": 18,
+              "candidate_mean": 51541.3333,
+              "baseline_mean": 51655.4444,
+              "candidate_total": 927744.0,
+              "baseline_total": 929798.0,
+              "mean_diff_cand_minus_base": -114.1111,
+              "rel_gain_vs_baseline_pct": 0.2209,
+              "per_instance_mean_rel_gain_pct": 0.1174,
+              "rel_gain_ci95_pct": [
+                -0.0046,
+                0.4714
+              ],
+              "p_boot_one_sided": 0.0274,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 18,
+                "n_nonzero": 9,
+                "w_plus": 11.0,
+                "w_minus": 34.0,
+                "z_stat": 1.3032,
+                "p_two_sided": 0.19251757243647138
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 6,
+                "ties": 9,
+                "losses": 3
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261126,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 929798.0
+              },
+              "overall": {
+                "candidate_completed": 18,
+                "baseline_completed": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 929798.0
+              },
+              "p_holm_wilcoxon": 1.0
+            },
+            "ours_v2_math_tsp_s20261124": {
+              "n_instances": 18,
+              "candidate_mean": 51541.3333,
+              "baseline_mean": 51638.6111,
+              "candidate_total": 927744.0,
+              "baseline_total": 929495.0,
+              "mean_diff_cand_minus_base": -97.2778,
+              "rel_gain_vs_baseline_pct": 0.1884,
+              "per_instance_mean_rel_gain_pct": 0.0614,
+              "rel_gain_ci95_pct": [
+                -0.0146,
+                0.3471
+              ],
+              "p_boot_one_sided": 0.0341,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 18,
+                "n_nonzero": 9,
+                "w_plus": 11.0,
+                "w_minus": 34.0,
+                "z_stat": 1.3032,
+                "p_two_sided": 0.19251757243647138
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 6,
+                "ties": 9,
+                "losses": 3
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261124,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 929495.0
+              },
+              "overall": {
+                "candidate_completed": 18,
+                "baseline_completed": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 929495.0
+              },
+              "p_holm_wilcoxon": 1.0
+            },
+            "ours_v2_math_tsp_s20261125": {
+              "n_instances": 18,
+              "candidate_mean": 51541.3333,
+              "baseline_mean": 51635.6667,
+              "candidate_total": 927744.0,
+              "baseline_total": 929442.0,
+              "mean_diff_cand_minus_base": -94.3333,
+              "rel_gain_vs_baseline_pct": 0.1827,
+              "per_instance_mean_rel_gain_pct": 0.121,
+              "rel_gain_ci95_pct": [
+                -0.0185,
+                0.4396
+              ],
+              "p_boot_one_sided": 0.0483,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 18,
+                "n_nonzero": 10,
+                "w_plus": 13.0,
+                "w_minus": 42.0,
+                "z_stat": 1.4279,
+                "p_two_sided": 0.15330922384913978
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 7,
+                "ties": 8,
+                "losses": 3
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261125,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 929442.0
+              },
+              "overall": {
+                "candidate_completed": 18,
+                "baseline_completed": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 929442.0
+              },
+              "p_holm_wilcoxon": 1.0
+            },
+            "ours_v2_math_tsp_s20261126": {
+              "n_instances": 18,
+              "candidate_mean": 51541.3333,
+              "baseline_mean": 51662.0,
+              "candidate_total": 927744.0,
+              "baseline_total": 929916.0,
+              "mean_diff_cand_minus_base": -120.6667,
+              "rel_gain_vs_baseline_pct": 0.2336,
+              "per_instance_mean_rel_gain_pct": 0.1324,
+              "rel_gain_ci95_pct": [
+                -0.0026,
+                0.4536
+              ],
+              "p_boot_one_sided": 0.0262,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 18,
+                "n_nonzero": 11,
+                "w_plus": 17.0,
+                "w_minus": 49.0,
+                "z_stat": 1.3788,
+                "p_two_sided": 0.16795658423249263
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 7,
+                "ties": 7,
+                "losses": 4
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261126,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 929916.0
+              },
+              "overall": {
+                "candidate_completed": 18,
+                "baseline_completed": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 929916.0
+              },
+              "p_holm_wilcoxon": 1.0
+            },
+            "ours_v2_no_math_tsp_s20261124": {
+              "n_instances": 18,
+              "candidate_mean": 51541.3333,
+              "baseline_mean": 51650.3333,
+              "candidate_total": 927744.0,
+              "baseline_total": 929706.0,
+              "mean_diff_cand_minus_base": -109.0,
+              "rel_gain_vs_baseline_pct": 0.211,
+              "per_instance_mean_rel_gain_pct": 0.0538,
+              "rel_gain_ci95_pct": [
+                -0.0501,
+                0.5679
+              ],
+              "p_boot_one_sided": 0.1613,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 18,
+                "n_nonzero": 8,
+                "w_plus": 12.5,
+                "w_minus": 23.5,
+                "z_stat": 0.701,
+                "p_two_sided": 0.48330324160257043
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 5,
+                "ties": 10,
+                "losses": 3
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261124,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 929706.0
+              },
+              "overall": {
+                "candidate_completed": 18,
+                "baseline_completed": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 929706.0
+              },
+              "p_holm_wilcoxon": 1.0
+            },
+            "ours_v2_no_math_tsp_s20261125": {
+              "n_instances": 18,
+              "candidate_mean": 51541.3333,
+              "baseline_mean": 51653.0556,
+              "candidate_total": 927744.0,
+              "baseline_total": 929755.0,
+              "mean_diff_cand_minus_base": -111.7222,
+              "rel_gain_vs_baseline_pct": 0.2163,
+              "per_instance_mean_rel_gain_pct": 0.1287,
+              "rel_gain_ci95_pct": [
+                0.0012,
+                0.4627
+              ],
+              "p_boot_one_sided": 0.0247,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 18,
+                "n_nonzero": 10,
+                "w_plus": 12.0,
+                "w_minus": 43.0,
+                "z_stat": 1.5289,
+                "p_two_sided": 0.12627892855469786
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 7,
+                "ties": 8,
+                "losses": 3
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261125,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 929755.0
+              },
+              "overall": {
+                "candidate_completed": 18,
+                "baseline_completed": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 929755.0
+              },
+              "p_holm_wilcoxon": 1.0
+            },
+            "ours_v2_no_math_tsp_s20261126": {
+              "n_instances": 18,
+              "candidate_mean": 51541.3333,
+              "baseline_mean": 51628.5,
+              "candidate_total": 927744.0,
+              "baseline_total": 929313.0,
+              "mean_diff_cand_minus_base": -87.1667,
+              "rel_gain_vs_baseline_pct": 0.1688,
+              "per_instance_mean_rel_gain_pct": 0.0857,
+              "rel_gain_ci95_pct": [
+                -0.0962,
+                0.5666
+              ],
+              "p_boot_one_sided": 0.2906,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 18,
+                "n_nonzero": 10,
+                "w_plus": 28.0,
+                "w_minus": 27.0,
+                "z_stat": 0.0,
+                "p_two_sided": 1.0
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 5,
+                "ties": 8,
+                "losses": 5
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261126,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 929313.0
+              },
+              "overall": {
+                "candidate_completed": 18,
+                "baseline_completed": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 929313.0
+              },
+              "p_holm_wilcoxon": 1.0
+            },
+            "theorem_b2_tsp_v2": {
+              "n_instances": 18,
+              "candidate_mean": 51541.3333,
+              "baseline_mean": 51600.8333,
+              "candidate_total": 927744.0,
+              "baseline_total": 928815.0,
+              "mean_diff_cand_minus_base": -59.5,
+              "rel_gain_vs_baseline_pct": 0.1153,
+              "per_instance_mean_rel_gain_pct": 0.0067,
+              "rel_gain_ci95_pct": [
+                -0.1022,
+                0.428
+              ],
+              "p_boot_one_sided": 0.3042,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 18,
+                "n_nonzero": 9,
+                "w_plus": 23.0,
+                "w_minus": 22.0,
+                "z_stat": 0.0,
+                "p_two_sided": 1.0
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 4,
+                "ties": 9,
+                "losses": 5
+              },
+              "seed": 20261124,
+              "baseline_run_seed": null,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 928815.0
+              },
+              "overall": {
+                "candidate_completed": 18,
+                "baseline_completed": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 928815.0
+              },
+              "p_holm_wilcoxon": 1.0
+            },
+            "tsp_nn_2opt": {
+              "n_instances": 18,
+              "candidate_mean": 51541.3333,
+              "baseline_mean": 54830.7222,
+              "candidate_total": 927744.0,
+              "baseline_total": 986953.0,
+              "mean_diff_cand_minus_base": -3289.3889,
+              "rel_gain_vs_baseline_pct": 5.9992,
+              "per_instance_mean_rel_gain_pct": 6.3772,
+              "rel_gain_ci95_pct": [
+                5.122,
+                7.3273
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 18,
+                "n_nonzero": 18,
+                "w_plus": 0.0,
+                "w_minus": 171.0,
+                "z_stat": 3.7018,
+                "p_two_sided": 0.00021409202584601856
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 18,
+                "ties": 0,
+                "losses": 0
+              },
+              "seed": 20261124,
+              "baseline_run_seed": null,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 986953.0
+              },
+              "overall": {
+                "candidate_completed": 18,
+                "baseline_completed": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 986953.0
+              },
+              "p_holm_wilcoxon": 0.00961749
+            },
+            "tsp_repo_best_knn": {
+              "n_instances": 18,
+              "candidate_mean": 51541.3333,
+              "baseline_mean": 52714.7778,
+              "candidate_total": 927744.0,
+              "baseline_total": 948866.0,
+              "mean_diff_cand_minus_base": -1173.4444,
+              "rel_gain_vs_baseline_pct": 2.226,
+              "per_instance_mean_rel_gain_pct": 5.1025,
+              "rel_gain_ci95_pct": [
+                -1.4962,
+                6.5714
+              ],
+              "p_boot_one_sided": 0.1466,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 18,
+                "n_nonzero": 18,
+                "w_plus": 17.0,
+                "w_minus": 154.0,
+                "z_stat": 2.9614,
+                "p_two_sided": 0.0030621987589558083
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 17,
+                "ties": 0,
+                "losses": 1
+              },
+              "seed": 20261124,
+              "baseline_run_seed": null,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 948866.0
+              },
+              "overall": {
+                "candidate_completed": 18,
+                "baseline_completed": 18,
+                "candidate_total": 927744.0,
+                "baseline_total": 948866.0
+              },
+              "p_holm_wilcoxon": 0.10105256
+            }
+          },
+          "baselines_without_common_completed": []
+        }
+      }
+    },
+    "tsp_ext_eohs_128": {
+      "split": "heldout",
+      "role": "external_evaluation",
+      "distance_convention": "euc_2d_float",
+      "iterations": 200,
+      "frozen_baseline": {
+        "path": "experiments/quality_v2/tsp_v2_final_eval.json",
+        "sha256": "522810cad9b4a3a68f5c545300df501e649649e8c0a794cc25017175d6a8b29c",
+        "evaluator_seed": 20261124
+      },
+      "primary_protocol": "registered",
+      "protocols": {
+        "registered": {
+          "fleet_mode": null,
+          "metrics": {
+            "instance_count": 128,
+            "completed_count": 128,
+            "total_objective": 450.57672497793686,
+            "completion_rate": 1.0,
+            "score": 450.57672497793686,
+            "rows": [
+              {
+                "instance_id": "eohs_tsp_clusters3_std003_00_n56",
+                "objective": 1.4304762759024718,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std003_01_n55",
+                "objective": 2.1195879648360165,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std003_02_n152",
+                "objective": 2.8744783052312584,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std003_03_n86",
+                "objective": 1.9141248725560949,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std003_04_n34",
+                "objective": 1.5844044883586326,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std003_05_n98",
+                "objective": 1.8963776377268302,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std003_06_n109",
+                "objective": 2.6331716309743625,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std003_07_n106",
+                "objective": 1.951666931140378,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std003_08_n79",
+                "objective": 2.280630757464402,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std003_09_n176",
+                "objective": 2.5851888441051485,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std003_10_n123",
+                "objective": 2.7280065503065227,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std003_11_n45",
+                "objective": 1.6665433437880153,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std003_12_n39",
+                "objective": 0.685067780869494,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std003_13_n71",
+                "objective": 1.9724147714668983,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std003_14_n97",
+                "objective": 2.0001537335047934,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std003_15_n38",
+                "objective": 1.2409204107484246,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std003_16_n155",
+                "objective": 2.270588761466538,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std003_17_n188",
+                "objective": 2.7792010462044785,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std003_18_n58",
+                "objective": 1.717651384618959,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std003_19_n111",
+                "objective": 2.039471622465538,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std003_20_n187",
+                "objective": 2.739442140539906,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std003_21_n98",
+                "objective": 2.067603951665149,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std003_22_n56",
+                "objective": 1.9495018967175555,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std003_23_n184",
+                "objective": 2.7129286882892916,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std003_24_n16",
+                "objective": 1.3865927329818297,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std003_25_n154",
+                "objective": 2.9276237262744598,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std003_26_n155",
+                "objective": 2.8401677394931175,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std003_27_n196",
+                "objective": 2.8965032786637654,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std003_28_n189",
+                "objective": 2.4681074402156273,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std003_29_n149",
+                "objective": 2.3499546481944393,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std003_30_n42",
+                "objective": 2.074128665383153,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std003_31_n163",
+                "objective": 2.5375837360484352,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std007_00_n182",
+                "objective": 5.031203087031624,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std007_01_n150",
+                "objective": 4.702106598222815,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std007_02_n197",
+                "objective": 5.825493973976548,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std007_03_n142",
+                "objective": 3.89516049072658,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std007_04_n149",
+                "objective": 4.601745001739475,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std007_05_n146",
+                "objective": 3.876842533916978,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std007_06_n35",
+                "objective": 2.7747966608876053,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std007_07_n185",
+                "objective": 5.127157521653159,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std007_08_n131",
+                "objective": 4.418608492664331,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std007_09_n152",
+                "objective": 3.5637752308856347,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std007_10_n84",
+                "objective": 4.02251715634717,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std007_11_n16",
+                "objective": 1.9608035998801996,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std007_12_n179",
+                "objective": 5.139458697028294,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std007_13_n36",
+                "objective": 2.1505770234463575,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std007_14_n117",
+                "objective": 3.324218874161373,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std007_15_n135",
+                "objective": 4.072076562586406,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std007_16_n195",
+                "objective": 5.0106620246847635,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std007_17_n176",
+                "objective": 4.751751673734374,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std007_18_n72",
+                "objective": 3.2652701110241593,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std007_19_n143",
+                "objective": 3.7433323908314997,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std007_20_n141",
+                "objective": 4.577792283747091,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std007_21_n91",
+                "objective": 4.189987951222883,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std007_22_n61",
+                "objective": 2.279806407477459,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std007_23_n73",
+                "objective": 3.209106730860662,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std007_24_n85",
+                "objective": 3.6263213886588863,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std007_25_n13",
+                "objective": 1.4280076234724455,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std007_26_n17",
+                "objective": 2.246840208853748,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std007_27_n184",
+                "objective": 5.081553775854549,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std007_28_n130",
+                "objective": 3.958925704290906,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std007_29_n106",
+                "objective": 3.608620675432865,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std007_30_n186",
+                "objective": 4.475851779315724,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters3_std007_31_n127",
+                "objective": 4.362182302693981,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std003_00_n36",
+                "objective": 2.239891027136398,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std003_01_n195",
+                "objective": 4.032333023359108,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std003_02_n31",
+                "objective": 2.3481895776686046,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std003_03_n193",
+                "objective": 4.314076769056975,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std003_04_n42",
+                "objective": 2.6832482359995002,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std003_05_n33",
+                "objective": 2.1778662358890237,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std003_06_n190",
+                "objective": 3.8563414040234436,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std003_07_n30",
+                "objective": 2.1029367001880765,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std003_08_n83",
+                "objective": 2.8003950487906843,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std003_09_n133",
+                "objective": 3.540534745750999,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std003_10_n195",
+                "objective": 4.00455274033438,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std003_11_n36",
+                "objective": 2.2902274698764735,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std003_12_n66",
+                "objective": 2.4842169208116545,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std003_13_n174",
+                "objective": 4.260253384895431,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std003_14_n135",
+                "objective": 3.288409541453168,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std003_15_n186",
+                "objective": 4.4230830032835495,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std003_16_n87",
+                "objective": 2.8681753752180486,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std003_17_n127",
+                "objective": 3.376752669685379,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std003_18_n72",
+                "objective": 2.9730619046737643,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std003_19_n117",
+                "objective": 3.398675858742282,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std003_20_n161",
+                "objective": 4.223282476433243,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std003_21_n111",
+                "objective": 3.5592570754389445,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std003_22_n115",
+                "objective": 3.5564890063021197,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std003_23_n170",
+                "objective": 4.246642822521265,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std003_24_n177",
+                "objective": 4.6749026242155605,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std003_25_n60",
+                "objective": 2.719770916843084,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std003_26_n166",
+                "objective": 3.6335895063182777,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std003_27_n195",
+                "objective": 4.171364226485713,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std003_28_n53",
+                "objective": 3.1562585723943184,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std003_29_n82",
+                "objective": 3.1309027713266984,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std003_30_n55",
+                "objective": 2.7858525932207185,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std003_31_n167",
+                "objective": 3.9733554602615806,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std007_00_n174",
+                "objective": 7.127907370532491,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std007_01_n151",
+                "objective": 5.453010121470023,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std007_02_n45",
+                "objective": 3.263612994958252,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std007_03_n161",
+                "objective": 6.509094808646089,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std007_04_n18",
+                "objective": 1.957511406723338,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std007_05_n189",
+                "objective": 6.1856409911169665,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std007_06_n125",
+                "objective": 4.733391219479896,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std007_07_n60",
+                "objective": 4.00424763574741,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std007_08_n110",
+                "objective": 5.189404194044362,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std007_09_n126",
+                "objective": 5.1180021411799475,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std007_10_n190",
+                "objective": 6.661555059485609,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std007_11_n179",
+                "objective": 6.690174137746217,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std007_12_n117",
+                "objective": 5.09584952503633,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std007_13_n177",
+                "objective": 7.028151211288133,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std007_14_n51",
+                "objective": 4.057901264876965,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std007_15_n30",
+                "objective": 2.993587978052522,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std007_16_n179",
+                "objective": 6.3386157385354736,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std007_17_n17",
+                "objective": 2.4727036025571665,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std007_18_n37",
+                "objective": 2.6798430836991645,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std007_19_n49",
+                "objective": 3.721863386576671,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std007_20_n66",
+                "objective": 4.270536415636799,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std007_21_n165",
+                "objective": 6.0362796000053365,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std007_22_n119",
+                "objective": 5.184712395050876,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std007_23_n72",
+                "objective": 3.960672831271836,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std007_24_n17",
+                "objective": 2.2571749337951035,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std007_25_n11",
+                "objective": 1.4379418952133234,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std007_26_n180",
+                "objective": 5.811963645611758,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std007_27_n13",
+                "objective": 1.9539000551818217,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std007_28_n99",
+                "objective": 4.61857978892686,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std007_29_n76",
+                "objective": 4.255634058796172,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std007_30_n173",
+                "objective": 5.9260950221701805,
+                "status": "completed"
+              },
+              {
+                "instance_id": "eohs_tsp_clusters10_std007_31_n182",
+                "objective": 6.663456480412766,
+                "status": "completed"
+              }
+            ]
+          },
+          "comparisons": {
+            "classic_tsp_v2": {
+              "n_instances": 128,
+              "candidate_mean": 3.5201,
+              "baseline_mean": 3.5209,
+              "candidate_total": 450.5767,
+              "baseline_total": 450.6775,
+              "mean_diff_cand_minus_base": -0.0008,
+              "rel_gain_vs_baseline_pct": 0.0224,
+              "per_instance_mean_rel_gain_pct": 0.0128,
+              "rel_gain_ci95_pct": [
+                -0.0146,
+                0.0566
+              ],
+              "p_boot_one_sided": 0.1131,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 128,
+                "n_nonzero": 42,
+                "w_plus": 304.0,
+                "w_minus": 599.0,
+                "z_stat": 1.838,
+                "p_two_sided": 0.06605672252110921
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 27,
+                "ties": 86,
+                "losses": 15
+              },
+              "seed": 20261124,
+              "baseline_run_seed": null,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 450.6774678670419
+              },
+              "overall": {
+                "candidate_completed": 128,
+                "baseline_completed": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 450.6774678670419
+              },
+              "p_holm_wilcoxon": 1.0
+            },
+            "native_eoh_tsp_s20261124": {
+              "n_instances": 128,
+              "candidate_mean": 3.5201,
+              "baseline_mean": 3.6571,
+              "candidate_total": 450.5767,
+              "baseline_total": 468.1065,
+              "mean_diff_cand_minus_base": -0.137,
+              "rel_gain_vs_baseline_pct": 3.7448,
+              "per_instance_mean_rel_gain_pct": 3.2801,
+              "rel_gain_ci95_pct": [
+                3.3367,
+                4.1389
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 128,
+                "n_nonzero": 113,
+                "w_plus": 6.0,
+                "w_minus": 6435.0,
+                "z_stat": 9.2076,
+                "p_two_sided": 3.334667137609367e-20
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 112,
+                "ties": 15,
+                "losses": 1
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261124,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 468.10648451741264
+              },
+              "overall": {
+                "candidate_completed": 128,
+                "baseline_completed": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 468.10648451741264
+              },
+              "p_holm_wilcoxon": 0.0
+            },
+            "native_eoh_tsp_s20261125": {
+              "n_instances": 128,
+              "candidate_mean": 3.5201,
+              "baseline_mean": 3.6571,
+              "candidate_total": 450.5767,
+              "baseline_total": 468.1065,
+              "mean_diff_cand_minus_base": -0.137,
+              "rel_gain_vs_baseline_pct": 3.7448,
+              "per_instance_mean_rel_gain_pct": 3.2801,
+              "rel_gain_ci95_pct": [
+                3.3367,
+                4.1389
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 128,
+                "n_nonzero": 113,
+                "w_plus": 6.0,
+                "w_minus": 6435.0,
+                "z_stat": 9.2076,
+                "p_two_sided": 3.334667137609367e-20
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 112,
+                "ties": 15,
+                "losses": 1
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261125,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 468.10648451741264
+              },
+              "overall": {
+                "candidate_completed": 128,
+                "baseline_completed": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 468.10648451741264
+              },
+              "p_holm_wilcoxon": 0.0
+            },
+            "native_eoh_tsp_s20261126": {
+              "n_instances": 128,
+              "candidate_mean": 3.5201,
+              "baseline_mean": 3.6402,
+              "candidate_total": 450.5767,
+              "baseline_total": 465.9486,
+              "mean_diff_cand_minus_base": -0.1201,
+              "rel_gain_vs_baseline_pct": 3.299,
+              "per_instance_mean_rel_gain_pct": 2.8479,
+              "rel_gain_ci95_pct": [
+                2.9252,
+                3.6672
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 128,
+                "n_nonzero": 112,
+                "w_plus": 9.0,
+                "w_minus": 6319.0,
+                "z_stat": 9.1579,
+                "p_two_sided": 5.290912638549638e-20
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 111,
+                "ties": 16,
+                "losses": 1
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261126,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 465.9485753986354
+              },
+              "overall": {
+                "candidate_completed": 128,
+                "baseline_completed": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 465.9485753986354
+              },
+              "p_holm_wilcoxon": 0.0
+            },
+            "native_eohs_tsp_s20261124": {
+              "n_instances": 128,
+              "candidate_mean": 3.5201,
+              "baseline_mean": 3.6735,
+              "candidate_total": 450.5767,
+              "baseline_total": 470.2126,
+              "mean_diff_cand_minus_base": -0.1534,
+              "rel_gain_vs_baseline_pct": 4.176,
+              "per_instance_mean_rel_gain_pct": 3.6858,
+              "rel_gain_ci95_pct": [
+                3.7543,
+                4.5706
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 128,
+                "n_nonzero": 114,
+                "w_plus": 0.0,
+                "w_minus": 6555.0,
+                "z_stat": 9.2654,
+                "p_two_sided": 1.9439403872854685e-20
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 114,
+                "ties": 14,
+                "losses": 0
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261124,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 470.21262285070674
+              },
+              "overall": {
+                "candidate_completed": 128,
+                "baseline_completed": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 470.21262285070674
+              },
+              "p_holm_wilcoxon": 0.0
+            },
+            "native_eohs_tsp_s20261125": {
+              "n_instances": 128,
+              "candidate_mean": 3.5201,
+              "baseline_mean": 3.6772,
+              "candidate_total": 450.5767,
+              "baseline_total": 470.6805,
+              "mean_diff_cand_minus_base": -0.1571,
+              "rel_gain_vs_baseline_pct": 4.2712,
+              "per_instance_mean_rel_gain_pct": 3.7684,
+              "rel_gain_ci95_pct": [
+                3.8375,
+                4.6738
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 128,
+                "n_nonzero": 113,
+                "w_plus": 2.0,
+                "w_minus": 6439.0,
+                "z_stat": 9.2191,
+                "p_two_sided": 2.996897714287578e-20
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 112,
+                "ties": 15,
+                "losses": 1
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261125,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 470.680476794608
+              },
+              "overall": {
+                "candidate_completed": 128,
+                "baseline_completed": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 470.680476794608
+              },
+              "p_holm_wilcoxon": 0.0
+            },
+            "native_eohs_tsp_s20261126": {
+              "n_instances": 128,
+              "candidate_mean": 3.5201,
+              "baseline_mean": 3.6802,
+              "candidate_total": 450.5767,
+              "baseline_total": 471.0612,
+              "mean_diff_cand_minus_base": -0.16,
+              "rel_gain_vs_baseline_pct": 4.3486,
+              "per_instance_mean_rel_gain_pct": 3.838,
+              "rel_gain_ci95_pct": [
+                3.9025,
+                4.7667
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 128,
+                "n_nonzero": 112,
+                "w_plus": 0.0,
+                "w_minus": 6328.0,
+                "z_stat": 9.184,
+                "p_two_sided": 4.151978855940751e-20
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 112,
+                "ties": 16,
+                "losses": 0
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261126,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 471.0612133205814
+              },
+              "overall": {
+                "candidate_completed": 128,
+                "baseline_completed": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 471.0612133205814
+              },
+              "p_holm_wilcoxon": 0.0
+            },
+            "native_raw_gls": {
+              "n_instances": 128,
+              "candidate_mean": 3.5201,
+              "baseline_mean": 3.6571,
+              "candidate_total": 450.5767,
+              "baseline_total": 468.1065,
+              "mean_diff_cand_minus_base": -0.137,
+              "rel_gain_vs_baseline_pct": 3.7448,
+              "per_instance_mean_rel_gain_pct": 3.2801,
+              "rel_gain_ci95_pct": [
+                3.3367,
+                4.1389
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 128,
+                "n_nonzero": 113,
+                "w_plus": 6.0,
+                "w_minus": 6435.0,
+                "z_stat": 9.2076,
+                "p_two_sided": 3.334667137609367e-20
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 112,
+                "ties": 15,
+                "losses": 1
+              },
+              "seed": 20261124,
+              "baseline_run_seed": null,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 468.10648451741264
+              },
+              "overall": {
+                "candidate_completed": 128,
+                "baseline_completed": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 468.10648451741264
+              },
+              "p_holm_wilcoxon": 0.0
+            },
+            "native_reevo_tsp_s20261124": {
+              "n_instances": 128,
+              "candidate_mean": 3.5201,
+              "baseline_mean": 3.6571,
+              "candidate_total": 450.5767,
+              "baseline_total": 468.1065,
+              "mean_diff_cand_minus_base": -0.137,
+              "rel_gain_vs_baseline_pct": 3.7448,
+              "per_instance_mean_rel_gain_pct": 3.2801,
+              "rel_gain_ci95_pct": [
+                3.3367,
+                4.1389
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 128,
+                "n_nonzero": 113,
+                "w_plus": 6.0,
+                "w_minus": 6435.0,
+                "z_stat": 9.2076,
+                "p_two_sided": 3.334667137609367e-20
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 112,
+                "ties": 15,
+                "losses": 1
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261124,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 468.10648451741264
+              },
+              "overall": {
+                "candidate_completed": 128,
+                "baseline_completed": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 468.10648451741264
+              },
+              "p_holm_wilcoxon": 0.0
+            },
+            "native_reevo_tsp_s20261125": {
+              "n_instances": 128,
+              "candidate_mean": 3.5201,
+              "baseline_mean": 3.6571,
+              "candidate_total": 450.5767,
+              "baseline_total": 468.1065,
+              "mean_diff_cand_minus_base": -0.137,
+              "rel_gain_vs_baseline_pct": 3.7448,
+              "per_instance_mean_rel_gain_pct": 3.2801,
+              "rel_gain_ci95_pct": [
+                3.3367,
+                4.1389
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 128,
+                "n_nonzero": 113,
+                "w_plus": 6.0,
+                "w_minus": 6435.0,
+                "z_stat": 9.2076,
+                "p_two_sided": 3.334667137609367e-20
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 112,
+                "ties": 15,
+                "losses": 1
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261125,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 468.10648451741264
+              },
+              "overall": {
+                "candidate_completed": 128,
+                "baseline_completed": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 468.10648451741264
+              },
+              "p_holm_wilcoxon": 0.0
+            },
+            "native_reevo_tsp_s20261126": {
+              "n_instances": 128,
+              "candidate_mean": 3.5201,
+              "baseline_mean": 3.6571,
+              "candidate_total": 450.5767,
+              "baseline_total": 468.1065,
+              "mean_diff_cand_minus_base": -0.137,
+              "rel_gain_vs_baseline_pct": 3.7448,
+              "per_instance_mean_rel_gain_pct": 3.2801,
+              "rel_gain_ci95_pct": [
+                3.3367,
+                4.1389
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 128,
+                "n_nonzero": 113,
+                "w_plus": 6.0,
+                "w_minus": 6435.0,
+                "z_stat": 9.2076,
+                "p_two_sided": 3.334667137609367e-20
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 112,
+                "ties": 15,
+                "losses": 1
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261126,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 468.10648451741264
+              },
+              "overall": {
+                "candidate_completed": 128,
+                "baseline_completed": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 468.10648451741264
+              },
+              "p_holm_wilcoxon": 0.0
+            },
+            "ours_v2_bilevel_racing_tsp_s20261124": {
+              "n_instances": 128,
+              "candidate_mean": 3.5201,
+              "baseline_mean": 3.5217,
+              "candidate_total": 450.5767,
+              "baseline_total": 450.7736,
+              "mean_diff_cand_minus_base": -0.0015,
+              "rel_gain_vs_baseline_pct": 0.0437,
+              "per_instance_mean_rel_gain_pct": 0.0262,
+              "rel_gain_ci95_pct": [
+                -0.0167,
+                0.1179
+              ],
+              "p_boot_one_sided": 0.1007,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 128,
+                "n_nonzero": 44,
+                "w_plus": 449.0,
+                "w_minus": 541.0,
+                "z_stat": 0.531,
+                "p_two_sided": 0.5954231019496095
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 24,
+                "ties": 84,
+                "losses": 20
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261124,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 450.7735532805698
+              },
+              "overall": {
+                "candidate_completed": 128,
+                "baseline_completed": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 450.7735532805698
+              },
+              "p_holm_wilcoxon": 1.0
+            },
+            "ours_v2_bilevel_racing_tsp_s20261125": {
+              "n_instances": 128,
+              "candidate_mean": 3.5201,
+              "baseline_mean": 3.5197,
+              "candidate_total": 450.5767,
+              "baseline_total": 450.5259,
+              "mean_diff_cand_minus_base": 0.0004,
+              "rel_gain_vs_baseline_pct": -0.0113,
+              "per_instance_mean_rel_gain_pct": -0.0197,
+              "rel_gain_ci95_pct": [
+                -0.0864,
+                0.0648
+              ],
+              "p_boot_one_sided": 0.6142,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 128,
+                "n_nonzero": 48,
+                "w_plus": 654.0,
+                "w_minus": 522.0,
+                "z_stat": 0.6718,
+                "p_two_sided": 0.5017086693999784
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 22,
+                "ties": 80,
+                "losses": 26
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261125,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 450.52585362615366
+              },
+              "overall": {
+                "candidate_completed": 128,
+                "baseline_completed": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 450.52585362615366
+              },
+              "p_holm_wilcoxon": 1.0
+            },
+            "ours_v2_bilevel_racing_tsp_s20261126": {
+              "n_instances": 128,
+              "candidate_mean": 3.5201,
+              "baseline_mean": 3.5191,
+              "candidate_total": 450.5767,
+              "baseline_total": 450.4481,
+              "mean_diff_cand_minus_base": 0.001,
+              "rel_gain_vs_baseline_pct": -0.0286,
+              "per_instance_mean_rel_gain_pct": -0.0271,
+              "rel_gain_ci95_pct": [
+                -0.0945,
+                0.0298
+              ],
+              "p_boot_one_sided": 0.8132,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 128,
+                "n_nonzero": 54,
+                "w_plus": 793.0,
+                "w_minus": 692.0,
+                "z_stat": 0.4305,
+                "p_two_sided": 0.6668240395862186
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 27,
+                "ties": 74,
+                "losses": 27
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261126,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 450.44809917752934
+              },
+              "overall": {
+                "candidate_completed": 128,
+                "baseline_completed": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 450.44809917752934
+              },
+              "p_holm_wilcoxon": 1.0
+            },
+            "ours_v2_math_tsp_s20261124": {
+              "n_instances": 128,
+              "candidate_mean": 3.5201,
+              "baseline_mean": 3.5204,
+              "candidate_total": 450.5767,
+              "baseline_total": 450.6169,
+              "mean_diff_cand_minus_base": -0.0003,
+              "rel_gain_vs_baseline_pct": 0.0089,
+              "per_instance_mean_rel_gain_pct": -0.0029,
+              "rel_gain_ci95_pct": [
+                -0.0543,
+                0.0742
+              ],
+              "p_boot_one_sided": 0.4002,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 128,
+                "n_nonzero": 47,
+                "w_plus": 566.0,
+                "w_minus": 562.0,
+                "z_stat": 0.0159,
+                "p_two_sided": 0.9873355202487581
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 23,
+                "ties": 81,
+                "losses": 24
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261124,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 450.6169120623022
+              },
+              "overall": {
+                "candidate_completed": 128,
+                "baseline_completed": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 450.6169120623022
+              },
+              "p_holm_wilcoxon": 1.0
+            },
+            "ours_v2_math_tsp_s20261125": {
+              "n_instances": 128,
+              "candidate_mean": 3.5201,
+              "baseline_mean": 3.5195,
+              "candidate_total": 450.5767,
+              "baseline_total": 450.4963,
+              "mean_diff_cand_minus_base": 0.0006,
+              "rel_gain_vs_baseline_pct": -0.0179,
+              "per_instance_mean_rel_gain_pct": -0.0246,
+              "rel_gain_ci95_pct": [
+                -0.0686,
+                0.0314
+              ],
+              "p_boot_one_sided": 0.7595,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 128,
+                "n_nonzero": 50,
+                "w_plus": 726.0,
+                "w_minus": 549.0,
+                "z_stat": 0.8495,
+                "p_two_sided": 0.39560951361094254
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 24,
+                "ties": 78,
+                "losses": 26
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261125,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 450.49625932161325
+              },
+              "overall": {
+                "candidate_completed": 128,
+                "baseline_completed": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 450.49625932161325
+              },
+              "p_holm_wilcoxon": 1.0
+            },
+            "ours_v2_math_tsp_s20261126": {
+              "n_instances": 128,
+              "candidate_mean": 3.5201,
+              "baseline_mean": 3.5189,
+              "candidate_total": 450.5767,
+              "baseline_total": 450.4167,
+              "mean_diff_cand_minus_base": 0.0013,
+              "rel_gain_vs_baseline_pct": -0.0355,
+              "per_instance_mean_rel_gain_pct": -0.0385,
+              "rel_gain_ci95_pct": [
+                -0.1094,
+                0.0386
+              ],
+              "p_boot_one_sided": 0.8285,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 128,
+                "n_nonzero": 53,
+                "w_plus": 865.0,
+                "w_minus": 566.0,
+                "z_stat": 1.3191,
+                "p_two_sided": 0.18714840964939003
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 24,
+                "ties": 75,
+                "losses": 29
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261126,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 450.4166537652931
+              },
+              "overall": {
+                "candidate_completed": 128,
+                "baseline_completed": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 450.4166537652931
+              },
+              "p_holm_wilcoxon": 1.0
+            },
+            "ours_v2_no_math_tsp_s20261124": {
+              "n_instances": 128,
+              "candidate_mean": 3.5201,
+              "baseline_mean": 3.52,
+              "candidate_total": 450.5767,
+              "baseline_total": 450.5567,
+              "mean_diff_cand_minus_base": 0.0002,
+              "rel_gain_vs_baseline_pct": -0.0044,
+              "per_instance_mean_rel_gain_pct": -0.0096,
+              "rel_gain_ci95_pct": [
+                -0.0415,
+                0.0282
+              ],
+              "p_boot_one_sided": 0.5906,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 128,
+                "n_nonzero": 45,
+                "w_plus": 480.0,
+                "w_minus": 555.0,
+                "z_stat": 0.4176,
+                "p_two_sided": 0.6762107763243715
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 26,
+                "ties": 83,
+                "losses": 19
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261124,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 450.5567205591116
+              },
+              "overall": {
+                "candidate_completed": 128,
+                "baseline_completed": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 450.5567205591116
+              },
+              "p_holm_wilcoxon": 1.0
+            },
+            "ours_v2_no_math_tsp_s20261125": {
+              "n_instances": 128,
+              "candidate_mean": 3.5201,
+              "baseline_mean": 3.5201,
+              "candidate_total": 450.5767,
+              "baseline_total": 450.5729,
+              "mean_diff_cand_minus_base": 0.0,
+              "rel_gain_vs_baseline_pct": -0.0009,
+              "per_instance_mean_rel_gain_pct": -0.0082,
+              "rel_gain_ci95_pct": [
+                -0.046,
+                0.0431
+              ],
+              "p_boot_one_sided": 0.5191,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 128,
+                "n_nonzero": 51,
+                "w_plus": 665.0,
+                "w_minus": 661.0,
+                "z_stat": 0.0141,
+                "p_two_sided": 0.9887819528731445
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 27,
+                "ties": 77,
+                "losses": 24
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261125,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 450.5728719037792
+              },
+              "overall": {
+                "candidate_completed": 128,
+                "baseline_completed": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 450.5728719037792
+              },
+              "p_holm_wilcoxon": 1.0
+            },
+            "ours_v2_no_math_tsp_s20261126": {
+              "n_instances": 128,
+              "candidate_mean": 3.5201,
+              "baseline_mean": 3.5205,
+              "candidate_total": 450.5767,
+              "baseline_total": 450.6271,
+              "mean_diff_cand_minus_base": -0.0004,
+              "rel_gain_vs_baseline_pct": 0.0112,
+              "per_instance_mean_rel_gain_pct": -0.0038,
+              "rel_gain_ci95_pct": [
+                -0.0254,
+                0.0441
+              ],
+              "p_boot_one_sided": 0.2606,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 128,
+                "n_nonzero": 40,
+                "w_plus": 315.0,
+                "w_minus": 505.0,
+                "z_stat": 1.2702,
+                "p_two_sided": 0.20401247328621644
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 26,
+                "ties": 88,
+                "losses": 14
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261126,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 450.62711971011754
+              },
+              "overall": {
+                "candidate_completed": 128,
+                "baseline_completed": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 450.62711971011754
+              },
+              "p_holm_wilcoxon": 1.0
+            },
+            "theorem_b2_tsp_v2": {
+              "n_instances": 128,
+              "candidate_mean": 3.5201,
+              "baseline_mean": 3.5205,
+              "candidate_total": 450.5767,
+              "baseline_total": 450.6194,
+              "mean_diff_cand_minus_base": -0.0003,
+              "rel_gain_vs_baseline_pct": 0.0095,
+              "per_instance_mean_rel_gain_pct": 0.002,
+              "rel_gain_ci95_pct": [
+                -0.0263,
+                0.0417
+              ],
+              "p_boot_one_sided": 0.2821,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 128,
+                "n_nonzero": 44,
+                "w_plus": 375.0,
+                "w_minus": 615.0,
+                "z_stat": 1.3946,
+                "p_two_sided": 0.16314011215105464
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 28,
+                "ties": 84,
+                "losses": 16
+              },
+              "seed": 20261124,
+              "baseline_run_seed": null,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 450.61944087851214
+              },
+              "overall": {
+                "candidate_completed": 128,
+                "baseline_completed": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 450.61944087851214
+              },
+              "p_holm_wilcoxon": 1.0
+            },
+            "tsp_nn_2opt": {
+              "n_instances": 128,
+              "candidate_mean": 3.5201,
+              "baseline_mean": 3.7429,
+              "candidate_total": 450.5767,
+              "baseline_total": 479.0875,
+              "mean_diff_cand_minus_base": -0.2227,
+              "rel_gain_vs_baseline_pct": 5.9511,
+              "per_instance_mean_rel_gain_pct": 5.3566,
+              "rel_gain_ci95_pct": [
+                5.5068,
+                6.3904
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 128,
+                "n_nonzero": 121,
+                "w_plus": 0.0,
+                "w_minus": 7381.0,
+                "z_stat": 9.5446,
+                "p_two_sided": 1.36676811006783e-21
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 121,
+                "ties": 7,
+                "losses": 0
+              },
+              "seed": 20261124,
+              "baseline_run_seed": null,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 479.08753144018874
+              },
+              "overall": {
+                "candidate_completed": 128,
+                "baseline_completed": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 479.08753144018874
+              },
+              "p_holm_wilcoxon": 0.0
+            },
+            "tsp_repo_best_knn": {
+              "n_instances": 128,
+              "candidate_mean": 3.5201,
+              "baseline_mean": 3.6826,
+              "candidate_total": 450.5767,
+              "baseline_total": 471.3737,
+              "mean_diff_cand_minus_base": -0.1625,
+              "rel_gain_vs_baseline_pct": 4.412,
+              "per_instance_mean_rel_gain_pct": 3.848,
+              "rel_gain_ci95_pct": [
+                3.9585,
+                4.8577
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 128,
+                "n_nonzero": 118,
+                "w_plus": 15.0,
+                "w_minus": 7006.0,
+                "z_stat": 9.3856,
+                "p_two_sided": 6.253226289620054e-21
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 117,
+                "ties": 10,
+                "losses": 1
+              },
+              "seed": 20261124,
+              "baseline_run_seed": null,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 471.37365922057734
+              },
+              "overall": {
+                "candidate_completed": 128,
+                "baseline_completed": 128,
+                "candidate_total": 450.57672497793686,
+                "baseline_total": 471.37365922057734
+              },
+              "p_holm_wilcoxon": 0.0
+            }
+          },
+          "baselines_without_common_completed": []
+        }
+      }
+    },
+    "tsp_quality_independent_72": {
+      "split": "heldout",
+      "role": "final_acceptance",
+      "distance_convention": "euc_2d_float",
+      "iterations": 200,
+      "frozen_baseline": {
+        "path": "experiments/quality_v2/tsp_v2_final_eval.json",
+        "sha256": "522810cad9b4a3a68f5c545300df501e649649e8c0a794cc25017175d6a8b29c",
+        "evaluator_seed": 20261124
+      },
+      "primary_protocol": "registered",
+      "protocols": {
+        "registered": {
+          "fleet_mode": null,
+          "metrics": {
+            "instance_count": 72,
+            "completed_count": 72,
+            "total_objective": 710.0233456580625,
+            "completion_rate": 1.0,
+            "score": 710.0233456580625,
+            "rows": [
+              {
+                "instance_id": "tsp_quality_independent_72_uniform_n100_00",
+                "objective": 7.903677622079108,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_uniform_n100_01",
+                "objective": 7.951076795393746,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_uniform_n100_02",
+                "objective": 7.938441526351276,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_uniform_n100_03",
+                "objective": 7.868761378453124,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_uniform_n100_04",
+                "objective": 7.928647682301116,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_uniform_n100_05",
+                "objective": 7.705070362180064,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_uniform_n100_06",
+                "objective": 8.268842671617424,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_uniform_n100_07",
+                "objective": 7.742524660801386,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_clustered_n100_00",
+                "objective": 3.213851095399841,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_clustered_n100_01",
+                "objective": 3.2181506022335657,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_clustered_n100_02",
+                "objective": 3.4688879162792716,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_clustered_n100_03",
+                "objective": 3.3533089290180085,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_clustered_n100_04",
+                "objective": 3.192001211823373,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_clustered_n100_05",
+                "objective": 2.849945051359927,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_clustered_n100_06",
+                "objective": 3.2385283357094985,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_clustered_n100_07",
+                "objective": 3.3768895345422028,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_grid_n100_00",
+                "objective": 9.482332487318716,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_grid_n100_01",
+                "objective": 9.378700800483454,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_grid_n100_02",
+                "objective": 9.51408817211284,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_grid_n100_03",
+                "objective": 9.43509954790605,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_grid_n100_04",
+                "objective": 9.561338625145366,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_grid_n100_05",
+                "objective": 9.512637049048065,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_grid_n100_06",
+                "objective": 9.46047374964926,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_grid_n100_07",
+                "objective": 9.426049417736653,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_uniform_n200_00",
+                "objective": 10.997495139969207,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_uniform_n200_01",
+                "objective": 10.634398612660572,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_uniform_n200_02",
+                "objective": 10.733109465009582,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_uniform_n200_03",
+                "objective": 11.097684566944052,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_uniform_n200_04",
+                "objective": 10.901678600706399,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_uniform_n200_05",
+                "objective": 11.023320216942428,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_uniform_n200_06",
+                "objective": 10.76428440735047,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_uniform_n200_07",
+                "objective": 11.036776004437378,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_clustered_n200_00",
+                "objective": 4.570751235751325,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_clustered_n200_01",
+                "objective": 4.608067699405011,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_clustered_n200_02",
+                "objective": 4.172317728827995,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_clustered_n200_03",
+                "objective": 4.774434748491776,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_clustered_n200_04",
+                "objective": 4.156866350463924,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_clustered_n200_05",
+                "objective": 4.105214900186887,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_clustered_n200_06",
+                "objective": 5.332364262710186,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_clustered_n200_07",
+                "objective": 4.317872509756772,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_grid_n200_00",
+                "objective": 12.987171515578286,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_grid_n200_01",
+                "objective": 13.078840545439283,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_grid_n200_02",
+                "objective": 12.975346243672847,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_grid_n200_03",
+                "objective": 12.982495720289558,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_grid_n200_04",
+                "objective": 12.995463734486739,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_grid_n200_05",
+                "objective": 12.836342393199853,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_grid_n200_06",
+                "objective": 13.05884652594323,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_grid_n200_07",
+                "objective": 13.12916263181313,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_uniform_n400_00",
+                "objective": 14.979619741783969,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_uniform_n400_01",
+                "objective": 15.18906205582066,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_uniform_n400_02",
+                "objective": 15.091061699939504,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_uniform_n400_03",
+                "objective": 15.071779748908424,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_uniform_n400_04",
+                "objective": 15.326316541565882,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_uniform_n400_05",
+                "objective": 14.964999127701171,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_uniform_n400_06",
+                "objective": 14.664253188510786,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_uniform_n400_07",
+                "objective": 15.449367277068385,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_clustered_n400_00",
+                "objective": 6.1742793748208,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_clustered_n400_01",
+                "objective": 6.082649543931265,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_clustered_n400_02",
+                "objective": 5.617010042064784,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_clustered_n400_03",
+                "objective": 5.291749521314166,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_clustered_n400_04",
+                "objective": 5.655805493090707,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_clustered_n400_05",
+                "objective": 5.412485943806939,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_clustered_n400_06",
+                "objective": 5.332356242091534,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_clustered_n400_07",
+                "objective": 6.082039506345964,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_grid_n400_00",
+                "objective": 18.93833872081759,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_grid_n400_01",
+                "objective": 18.81790298361471,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_grid_n400_02",
+                "objective": 18.998904184443155,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_grid_n400_03",
+                "objective": 18.984633079041597,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_grid_n400_04",
+                "objective": 19.01469916220937,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_grid_n400_05",
+                "objective": 18.96285516728252,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_grid_n400_06",
+                "objective": 18.82452581562849,
+                "status": "completed"
+              },
+              {
+                "instance_id": "tsp_quality_independent_72_grid_n400_07",
+                "objective": 18.837020511279828,
+                "status": "completed"
+              }
+            ]
+          },
+          "comparisons": {
+            "classic_tsp_v2": {
+              "n_instances": 72,
+              "candidate_mean": 9.8614,
+              "baseline_mean": 9.8636,
+              "candidate_total": 710.0233,
+              "baseline_total": 710.1804,
+              "mean_diff_cand_minus_base": -0.0022,
+              "rel_gain_vs_baseline_pct": 0.0221,
+              "per_instance_mean_rel_gain_pct": 0.0171,
+              "rel_gain_ci95_pct": [
+                -0.0563,
+                0.1072
+              ],
+              "p_boot_one_sided": 0.2995,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 72,
+                "n_nonzero": 39,
+                "w_plus": 348.0,
+                "w_minus": 432.0,
+                "z_stat": 0.5791,
+                "p_two_sided": 0.5624998304176632
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 20,
+                "ties": 33,
+                "losses": 19
+              },
+              "seed": 20261124,
+              "baseline_run_seed": null,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 710.1803723897409
+              },
+              "overall": {
+                "candidate_completed": 72,
+                "baseline_completed": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 710.1803723897409
+              },
+              "p_holm_wilcoxon": 1.0
+            },
+            "native_eoh_tsp_s20261124": {
+              "n_instances": 72,
+              "candidate_mean": 9.8614,
+              "baseline_mean": 10.1889,
+              "candidate_total": 710.0233,
+              "baseline_total": 733.6037,
+              "mean_diff_cand_minus_base": -0.3275,
+              "rel_gain_vs_baseline_pct": 3.2143,
+              "per_instance_mean_rel_gain_pct": 3.5256,
+              "rel_gain_ci95_pct": [
+                2.7983,
+                3.6755
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 72,
+                "n_nonzero": 72,
+                "w_plus": 0.0,
+                "w_minus": 2628.0,
+                "z_stat": 7.371,
+                "p_two_sided": 1.6940444502440237e-13
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261124,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 733.6037214126652
+              },
+              "overall": {
+                "candidate_completed": 72,
+                "baseline_completed": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 733.6037214126652
+              },
+              "p_holm_wilcoxon": 0.0
+            },
+            "native_eoh_tsp_s20261125": {
+              "n_instances": 72,
+              "candidate_mean": 9.8614,
+              "baseline_mean": 10.1889,
+              "candidate_total": 710.0233,
+              "baseline_total": 733.6037,
+              "mean_diff_cand_minus_base": -0.3275,
+              "rel_gain_vs_baseline_pct": 3.2143,
+              "per_instance_mean_rel_gain_pct": 3.5256,
+              "rel_gain_ci95_pct": [
+                2.7983,
+                3.6755
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 72,
+                "n_nonzero": 72,
+                "w_plus": 0.0,
+                "w_minus": 2628.0,
+                "z_stat": 7.371,
+                "p_two_sided": 1.6940444502440237e-13
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261125,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 733.6037214126652
+              },
+              "overall": {
+                "candidate_completed": 72,
+                "baseline_completed": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 733.6037214126652
+              },
+              "p_holm_wilcoxon": 0.0
+            },
+            "native_eoh_tsp_s20261126": {
+              "n_instances": 72,
+              "candidate_mean": 9.8614,
+              "baseline_mean": 10.1625,
+              "candidate_total": 710.0233,
+              "baseline_total": 731.7008,
+              "mean_diff_cand_minus_base": -0.3011,
+              "rel_gain_vs_baseline_pct": 2.9626,
+              "per_instance_mean_rel_gain_pct": 3.2489,
+              "rel_gain_ci95_pct": [
+                2.5533,
+                3.4126
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 72,
+                "n_nonzero": 72,
+                "w_plus": 3.0,
+                "w_minus": 2625.0,
+                "z_stat": 7.3541,
+                "p_two_sided": 1.9218281907454486e-13
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 71,
+                "ties": 0,
+                "losses": 1
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261126,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 731.7008123733383
+              },
+              "overall": {
+                "candidate_completed": 72,
+                "baseline_completed": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 731.7008123733383
+              },
+              "p_holm_wilcoxon": 0.0
+            },
+            "native_eohs_tsp_s20261124": {
+              "n_instances": 72,
+              "candidate_mean": 9.8614,
+              "baseline_mean": 10.243,
+              "candidate_total": 710.0233,
+              "baseline_total": 737.4953,
+              "mean_diff_cand_minus_base": -0.3816,
+              "rel_gain_vs_baseline_pct": 3.725,
+              "per_instance_mean_rel_gain_pct": 3.9946,
+              "rel_gain_ci95_pct": [
+                3.2507,
+                4.2399
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 72,
+                "n_nonzero": 72,
+                "w_plus": 0.0,
+                "w_minus": 2628.0,
+                "z_stat": 7.371,
+                "p_two_sided": 1.6940444502440237e-13
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261124,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 737.4953423141455
+              },
+              "overall": {
+                "candidate_completed": 72,
+                "baseline_completed": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 737.4953423141455
+              },
+              "p_holm_wilcoxon": 0.0
+            },
+            "native_eohs_tsp_s20261125": {
+              "n_instances": 72,
+              "candidate_mean": 9.8614,
+              "baseline_mean": 10.2405,
+              "candidate_total": 710.0233,
+              "baseline_total": 737.3159,
+              "mean_diff_cand_minus_base": -0.3791,
+              "rel_gain_vs_baseline_pct": 3.7016,
+              "per_instance_mean_rel_gain_pct": 4.0067,
+              "rel_gain_ci95_pct": [
+                3.225,
+                4.2254
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 72,
+                "n_nonzero": 72,
+                "w_plus": 0.0,
+                "w_minus": 2628.0,
+                "z_stat": 7.371,
+                "p_two_sided": 1.6940444502440237e-13
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261125,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 737.3158671415815
+              },
+              "overall": {
+                "candidate_completed": 72,
+                "baseline_completed": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 737.3158671415815
+              },
+              "p_holm_wilcoxon": 0.0
+            },
+            "native_eohs_tsp_s20261126": {
+              "n_instances": 72,
+              "candidate_mean": 9.8614,
+              "baseline_mean": 10.2394,
+              "candidate_total": 710.0233,
+              "baseline_total": 737.2402,
+              "mean_diff_cand_minus_base": -0.378,
+              "rel_gain_vs_baseline_pct": 3.6917,
+              "per_instance_mean_rel_gain_pct": 4.0373,
+              "rel_gain_ci95_pct": [
+                3.2199,
+                4.2027
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 72,
+                "n_nonzero": 72,
+                "w_plus": 0.0,
+                "w_minus": 2628.0,
+                "z_stat": 7.371,
+                "p_two_sided": 1.6940444502440237e-13
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261126,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 737.2401971714748
+              },
+              "overall": {
+                "candidate_completed": 72,
+                "baseline_completed": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 737.2401971714748
+              },
+              "p_holm_wilcoxon": 0.0
+            },
+            "native_raw_gls": {
+              "n_instances": 72,
+              "candidate_mean": 9.8614,
+              "baseline_mean": 10.1889,
+              "candidate_total": 710.0233,
+              "baseline_total": 733.6037,
+              "mean_diff_cand_minus_base": -0.3275,
+              "rel_gain_vs_baseline_pct": 3.2143,
+              "per_instance_mean_rel_gain_pct": 3.5256,
+              "rel_gain_ci95_pct": [
+                2.7983,
+                3.6755
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 72,
+                "n_nonzero": 72,
+                "w_plus": 0.0,
+                "w_minus": 2628.0,
+                "z_stat": 7.371,
+                "p_two_sided": 1.6940444502440237e-13
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "seed": 20261124,
+              "baseline_run_seed": null,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 733.6037214126652
+              },
+              "overall": {
+                "candidate_completed": 72,
+                "baseline_completed": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 733.6037214126652
+              },
+              "p_holm_wilcoxon": 0.0
+            },
+            "native_reevo_tsp_s20261124": {
+              "n_instances": 72,
+              "candidate_mean": 9.8614,
+              "baseline_mean": 10.1889,
+              "candidate_total": 710.0233,
+              "baseline_total": 733.6037,
+              "mean_diff_cand_minus_base": -0.3275,
+              "rel_gain_vs_baseline_pct": 3.2143,
+              "per_instance_mean_rel_gain_pct": 3.5256,
+              "rel_gain_ci95_pct": [
+                2.7983,
+                3.6755
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 72,
+                "n_nonzero": 72,
+                "w_plus": 0.0,
+                "w_minus": 2628.0,
+                "z_stat": 7.371,
+                "p_two_sided": 1.6940444502440237e-13
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261124,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 733.6037214126652
+              },
+              "overall": {
+                "candidate_completed": 72,
+                "baseline_completed": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 733.6037214126652
+              },
+              "p_holm_wilcoxon": 0.0
+            },
+            "native_reevo_tsp_s20261125": {
+              "n_instances": 72,
+              "candidate_mean": 9.8614,
+              "baseline_mean": 10.1889,
+              "candidate_total": 710.0233,
+              "baseline_total": 733.6037,
+              "mean_diff_cand_minus_base": -0.3275,
+              "rel_gain_vs_baseline_pct": 3.2143,
+              "per_instance_mean_rel_gain_pct": 3.5256,
+              "rel_gain_ci95_pct": [
+                2.7983,
+                3.6755
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 72,
+                "n_nonzero": 72,
+                "w_plus": 0.0,
+                "w_minus": 2628.0,
+                "z_stat": 7.371,
+                "p_two_sided": 1.6940444502440237e-13
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261125,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 733.6037214126652
+              },
+              "overall": {
+                "candidate_completed": 72,
+                "baseline_completed": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 733.6037214126652
+              },
+              "p_holm_wilcoxon": 0.0
+            },
+            "native_reevo_tsp_s20261126": {
+              "n_instances": 72,
+              "candidate_mean": 9.8614,
+              "baseline_mean": 10.1889,
+              "candidate_total": 710.0233,
+              "baseline_total": 733.6037,
+              "mean_diff_cand_minus_base": -0.3275,
+              "rel_gain_vs_baseline_pct": 3.2143,
+              "per_instance_mean_rel_gain_pct": 3.5256,
+              "rel_gain_ci95_pct": [
+                2.7983,
+                3.6755
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 72,
+                "n_nonzero": 72,
+                "w_plus": 0.0,
+                "w_minus": 2628.0,
+                "z_stat": 7.371,
+                "p_two_sided": 1.6940444502440237e-13
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261126,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 733.6037214126652
+              },
+              "overall": {
+                "candidate_completed": 72,
+                "baseline_completed": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 733.6037214126652
+              },
+              "p_holm_wilcoxon": 0.0
+            },
+            "ours_v2_bilevel_racing_tsp_s20261124": {
+              "n_instances": 72,
+              "candidate_mean": 9.8614,
+              "baseline_mean": 9.8562,
+              "candidate_total": 710.0233,
+              "baseline_total": 709.6464,
+              "mean_diff_cand_minus_base": 0.0052,
+              "rel_gain_vs_baseline_pct": -0.0531,
+              "per_instance_mean_rel_gain_pct": -0.0478,
+              "rel_gain_ci95_pct": [
+                -0.1479,
+                0.0501
+              ],
+              "p_boot_one_sided": 0.8516,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 72,
+                "n_nonzero": 47,
+                "w_plus": 675.0,
+                "w_minus": 453.0,
+                "z_stat": 1.1693,
+                "p_two_sided": 0.2422712899100872
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 20,
+                "ties": 25,
+                "losses": 27
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261124,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 709.6464455823769
+              },
+              "overall": {
+                "candidate_completed": 72,
+                "baseline_completed": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 709.6464455823769
+              },
+              "p_holm_wilcoxon": 1.0
+            },
+            "ours_v2_bilevel_racing_tsp_s20261125": {
+              "n_instances": 72,
+              "candidate_mean": 9.8614,
+              "baseline_mean": 9.8559,
+              "candidate_total": 710.0233,
+              "baseline_total": 709.6221,
+              "mean_diff_cand_minus_base": 0.0056,
+              "rel_gain_vs_baseline_pct": -0.0565,
+              "per_instance_mean_rel_gain_pct": -0.0573,
+              "rel_gain_ci95_pct": [
+                -0.1484,
+                0.0372
+              ],
+              "p_boot_one_sided": 0.878,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 72,
+                "n_nonzero": 49,
+                "w_plus": 775.0,
+                "w_minus": 450.0,
+                "z_stat": 1.6115,
+                "p_two_sided": 0.10707912214394975
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 20,
+                "ties": 23,
+                "losses": 29
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261125,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 709.622087885496
+              },
+              "overall": {
+                "candidate_completed": 72,
+                "baseline_completed": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 709.622087885496
+              },
+              "p_holm_wilcoxon": 1.0
+            },
+            "ours_v2_bilevel_racing_tsp_s20261126": {
+              "n_instances": 72,
+              "candidate_mean": 9.8614,
+              "baseline_mean": 9.8557,
+              "candidate_total": 710.0233,
+              "baseline_total": 709.6109,
+              "mean_diff_cand_minus_base": 0.0057,
+              "rel_gain_vs_baseline_pct": -0.0581,
+              "per_instance_mean_rel_gain_pct": -0.0438,
+              "rel_gain_ci95_pct": [
+                -0.1489,
+                0.035
+              ],
+              "p_boot_one_sided": 0.8898,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 72,
+                "n_nonzero": 44,
+                "w_plus": 584.0,
+                "w_minus": 406.0,
+                "z_stat": 1.0328,
+                "p_two_sided": 0.30169186703527195
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 21,
+                "ties": 28,
+                "losses": 23
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261126,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 709.6109351461384
+              },
+              "overall": {
+                "candidate_completed": 72,
+                "baseline_completed": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 709.6109351461384
+              },
+              "p_holm_wilcoxon": 1.0
+            },
+            "ours_v2_math_tsp_s20261124": {
+              "n_instances": 72,
+              "candidate_mean": 9.8614,
+              "baseline_mean": 9.8508,
+              "candidate_total": 710.0233,
+              "baseline_total": 709.2554,
+              "mean_diff_cand_minus_base": 0.0107,
+              "rel_gain_vs_baseline_pct": -0.1083,
+              "per_instance_mean_rel_gain_pct": -0.078,
+              "rel_gain_ci95_pct": [
+                -0.2022,
+                -0.0114
+              ],
+              "p_boot_one_sided": 0.9859,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 72,
+                "n_nonzero": 47,
+                "w_plus": 749.0,
+                "w_minus": 379.0,
+                "z_stat": 1.9524,
+                "p_two_sided": 0.05088975064635463
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 19,
+                "ties": 25,
+                "losses": 28
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261124,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 709.2554192160336
+              },
+              "overall": {
+                "candidate_completed": 72,
+                "baseline_completed": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 709.2554192160336
+              },
+              "p_holm_wilcoxon": 1.0
+            },
+            "ours_v2_math_tsp_s20261125": {
+              "n_instances": 72,
+              "candidate_mean": 9.8614,
+              "baseline_mean": 9.8514,
+              "candidate_total": 710.0233,
+              "baseline_total": 709.3021,
+              "mean_diff_cand_minus_base": 0.01,
+              "rel_gain_vs_baseline_pct": -0.1017,
+              "per_instance_mean_rel_gain_pct": -0.098,
+              "rel_gain_ci95_pct": [
+                -0.211,
+                0.0135
+              ],
+              "p_boot_one_sided": 0.9599,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 72,
+                "n_nonzero": 46,
+                "w_plus": 771.0,
+                "w_minus": 310.0,
+                "z_stat": 2.5128,
+                "p_two_sided": 0.011976501084810241
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 14,
+                "ties": 26,
+                "losses": 32
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261125,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 709.3020551866938
+              },
+              "overall": {
+                "candidate_completed": 72,
+                "baseline_completed": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 709.3020551866938
+              },
+              "p_holm_wilcoxon": 0.38324803
+            },
+            "ours_v2_math_tsp_s20261126": {
+              "n_instances": 72,
+              "candidate_mean": 9.8614,
+              "baseline_mean": 9.8558,
+              "candidate_total": 710.0233,
+              "baseline_total": 709.6147,
+              "mean_diff_cand_minus_base": 0.0057,
+              "rel_gain_vs_baseline_pct": -0.0576,
+              "per_instance_mean_rel_gain_pct": -0.0554,
+              "rel_gain_ci95_pct": [
+                -0.171,
+                0.062
+              ],
+              "p_boot_one_sided": 0.8316,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 72,
+                "n_nonzero": 45,
+                "w_plus": 639.0,
+                "w_minus": 396.0,
+                "z_stat": 1.3658,
+                "p_two_sided": 0.17200370740041998
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 17,
+                "ties": 27,
+                "losses": 28
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261126,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 709.6146540808605
+              },
+              "overall": {
+                "candidate_completed": 72,
+                "baseline_completed": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 709.6146540808605
+              },
+              "p_holm_wilcoxon": 1.0
+            },
+            "ours_v2_no_math_tsp_s20261124": {
+              "n_instances": 72,
+              "candidate_mean": 9.8614,
+              "baseline_mean": 9.8601,
+              "candidate_total": 710.0233,
+              "baseline_total": 709.9248,
+              "mean_diff_cand_minus_base": 0.0014,
+              "rel_gain_vs_baseline_pct": -0.0139,
+              "per_instance_mean_rel_gain_pct": -0.0039,
+              "rel_gain_ci95_pct": [
+                -0.106,
+                0.0808
+              ],
+              "p_boot_one_sided": 0.6155,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 72,
+                "n_nonzero": 43,
+                "w_plus": 485.0,
+                "w_minus": 461.0,
+                "z_stat": 0.1389,
+                "p_two_sided": 0.8895592367655603
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 21,
+                "ties": 29,
+                "losses": 22
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261124,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 709.924846068326
+              },
+              "overall": {
+                "candidate_completed": 72,
+                "baseline_completed": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 709.924846068326
+              },
+              "p_holm_wilcoxon": 1.0
+            },
+            "ours_v2_no_math_tsp_s20261125": {
+              "n_instances": 72,
+              "candidate_mean": 9.8614,
+              "baseline_mean": 9.8566,
+              "candidate_total": 710.0233,
+              "baseline_total": 709.673,
+              "mean_diff_cand_minus_base": 0.0049,
+              "rel_gain_vs_baseline_pct": -0.0494,
+              "per_instance_mean_rel_gain_pct": -0.0416,
+              "rel_gain_ci95_pct": [
+                -0.1474,
+                0.0509
+              ],
+              "p_boot_one_sided": 0.8336,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 72,
+                "n_nonzero": 45,
+                "w_plus": 631.0,
+                "w_minus": 404.0,
+                "z_stat": 1.2755,
+                "p_two_sided": 0.2021346797731243
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 19,
+                "ties": 27,
+                "losses": 26
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261125,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 709.6729645368969
+              },
+              "overall": {
+                "candidate_completed": 72,
+                "baseline_completed": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 709.6729645368969
+              },
+              "p_holm_wilcoxon": 1.0
+            },
+            "ours_v2_no_math_tsp_s20261126": {
+              "n_instances": 72,
+              "candidate_mean": 9.8614,
+              "baseline_mean": 9.8673,
+              "candidate_total": 710.0233,
+              "baseline_total": 710.4457,
+              "mean_diff_cand_minus_base": -0.0059,
+              "rel_gain_vs_baseline_pct": 0.0594,
+              "per_instance_mean_rel_gain_pct": 0.0418,
+              "rel_gain_ci95_pct": [
+                0.0086,
+                0.1047
+              ],
+              "p_boot_one_sided": 0.0124,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 72,
+                "n_nonzero": 32,
+                "w_plus": 93.0,
+                "w_minus": 435.0,
+                "z_stat": 3.1882,
+                "p_two_sided": 0.0014317671154769778
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 25,
+                "ties": 40,
+                "losses": 7
+              },
+              "seed": 20261124,
+              "baseline_run_seed": 20261126,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 710.4456701746672
+              },
+              "overall": {
+                "candidate_completed": 72,
+                "baseline_completed": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 710.4456701746672
+              },
+              "p_holm_wilcoxon": 0.04868008
+            },
+            "theorem_b2_tsp_v2": {
+              "n_instances": 72,
+              "candidate_mean": 9.8614,
+              "baseline_mean": 9.8654,
+              "candidate_total": 710.0233,
+              "baseline_total": 710.3075,
+              "mean_diff_cand_minus_base": -0.0039,
+              "rel_gain_vs_baseline_pct": 0.04,
+              "per_instance_mean_rel_gain_pct": 0.0482,
+              "rel_gain_ci95_pct": [
+                -0.0417,
+                0.117
+              ],
+              "p_boot_one_sided": 0.1644,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 72,
+                "n_nonzero": 43,
+                "w_plus": 361.0,
+                "w_minus": 585.0,
+                "z_stat": 1.3464,
+                "p_two_sided": 0.1781873482429328
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 25,
+                "ties": 29,
+                "losses": 18
+              },
+              "seed": 20261124,
+              "baseline_run_seed": null,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 710.3075014002686
+              },
+              "overall": {
+                "candidate_completed": 72,
+                "baseline_completed": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 710.3075014002686
+              },
+              "p_holm_wilcoxon": 1.0
+            },
+            "tsp_nn_2opt": {
+              "n_instances": 72,
+              "candidate_mean": 9.8614,
+              "baseline_mean": 10.4049,
+              "candidate_total": 710.0233,
+              "baseline_total": 749.153,
+              "mean_diff_cand_minus_base": -0.5435,
+              "rel_gain_vs_baseline_pct": 5.2232,
+              "per_instance_mean_rel_gain_pct": 5.4651,
+              "rel_gain_ci95_pct": [
+                4.8167,
+                5.6564
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 72,
+                "n_nonzero": 72,
+                "w_plus": 0.0,
+                "w_minus": 2628.0,
+                "z_stat": 7.371,
+                "p_two_sided": 1.6940444502440237e-13
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "seed": 20261124,
+              "baseline_run_seed": null,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 749.1529725704236
+              },
+              "overall": {
+                "candidate_completed": 72,
+                "baseline_completed": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 749.1529725704236
+              },
+              "p_holm_wilcoxon": 0.0
+            },
+            "tsp_repo_best_knn": {
+              "n_instances": 72,
+              "candidate_mean": 9.8614,
+              "baseline_mean": 10.4061,
+              "candidate_total": 710.0233,
+              "baseline_total": 749.2363,
+              "mean_diff_cand_minus_base": -0.5446,
+              "rel_gain_vs_baseline_pct": 5.2337,
+              "per_instance_mean_rel_gain_pct": 4.9718,
+              "rel_gain_ci95_pct": [
+                4.8933,
+                5.5563
+              ],
+              "p_boot_one_sided": 0.0,
+              "wilcoxon_signed_rank": {
+                "n_pairs": 72,
+                "n_nonzero": 72,
+                "w_plus": 0.0,
+                "w_minus": 2628.0,
+                "z_stat": 7.371,
+                "p_two_sided": 1.6940444502440237e-13
+              },
+              "wtl_candidate_vs_baseline": {
+                "wins": 72,
+                "ties": 0,
+                "losses": 0
+              },
+              "seed": 20261124,
+              "baseline_run_seed": null,
+              "bootstrap_resamples": 10000,
+              "common_completed": {
+                "count": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 749.2363199836007
+              },
+              "overall": {
+                "candidate_completed": 72,
+                "baseline_completed": 72,
+                "candidate_total": 710.0233456580625,
+                "baseline_total": 749.2363199836007
+              },
+              "p_holm_wilcoxon": 0.0
+            }
+          },
+          "baselines_without_common_completed": []
+        }
+      }
+    }
+  }
+}

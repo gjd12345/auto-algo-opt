@@ -1,0 +1,43 @@
+{
+  "id": "bilevel-math-cvrp-feasibility-penalty-interval",
+  "title": "穿越容量壁垒的临界惩罚区间",
+  "type": "evidence",
+  "category": "evidence",
+  "problem_family": "cvrp",
+  "tags": [
+    "bilevel_card:math_structure",
+    "cvrp"
+  ],
+  "summary": "对两步路径的归一化长度 ℓ₀、ℓ₁、ℓ₂，令中间方案的归一化超载量为 h > 0，首尾超载量为零。当 ℓ₁ + λ̄h 同时低于 ℓ₀ 且高于 ℓ₂ 时，两步的惩罚目标严格递减。等价地，(ℓ₂ − ℓ₁)/h < λ̄ < (ℓ₀ − ℓ₁)/h，其中 λ̄ = λQ/R。一个固定车数的构造例给出的临界开区间约为 λ̄ ∈ (1.87, 2.16)。",
+  "status": "reviewed",
+  "source_refs": [
+    "src-bilevel-prior-cards-20261209"
+  ],
+  "evidence_refs": [],
+  "code_refs": [],
+  "relations": {
+    "sources": [
+      "src-bilevel-prior-cards-20261209"
+    ]
+  },
+  "attributes": {
+    "knowledge_tier": "math_observation",
+    "problem_variant": "standard_cvrp",
+    "bilevel_meta": {
+      "card_role": "math_structure",
+      "problem_family": "cvrp",
+      "slot": null,
+      "option_value": null,
+      "evolvable": false,
+      "compat_rules": [
+        "比较路径上的三个状态时使用同一距离尺度与超载定义，并保留最好的可行解。"
+      ],
+      "failure_symptoms": [
+        "tight_capacity_lockin",
+        "feasibility_recovery_failure"
+      ],
+      "prompt_guidance": "从拟议邻域路径的长度与超载差推导上下界，并检查可行终点和回滚条件。"
+    }
+  },
+  "content_sha256": "7e255affa5b9737b000855a6e0b3d483df0e45e26f8e939f47fff89b026205d9"
+}

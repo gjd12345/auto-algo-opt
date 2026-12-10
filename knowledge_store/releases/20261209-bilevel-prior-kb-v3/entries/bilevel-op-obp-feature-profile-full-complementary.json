@@ -1,0 +1,43 @@
+{
+  "id": "bilevel-op-obp-feature-profile-full-complementary",
+  "title": "完整互补特征",
+  "type": "method",
+  "category": "method",
+  "problem_family": "online_bin_packing",
+  "tags": [
+    "bilevel_card:atomic_operator",
+    "online_bin_packing"
+  ],
+  "summary": "组合归一化余量、生存比例、窄宽匹配窗口、潜势增量和前缀分布统计。",
+  "status": "reviewed",
+  "source_refs": [
+    "src-bilevel-prior-cards-20261209"
+  ],
+  "evidence_refs": [],
+  "code_refs": [],
+  "relations": {
+    "sources": [
+      "src-bilevel-prior-cards-20261209"
+    ]
+  },
+  "attributes": {
+    "knowledge_tier": "local_implementation",
+    "problem_variant": "online_bp",
+    "bilevel_meta": {
+      "card_role": "atomic_operator",
+      "problem_family": "online_bin_packing",
+      "slot": "feature_profile",
+      "option_value": "full_complementary",
+      "evolvable": false,
+      "compat_rules": [
+        "特征增量的前后余量共用同一个已观察前缀与边界约定。"
+      ],
+      "failure_symptoms": [
+        "distribution_shift_regression"
+      ],
+      "prompt_guidance": "用相同决策前缀分辨余量、匹配比例和统计矩各自的作用。"
+    },
+    "variant_adaptation_note": "采用同容量箱与不可撤销的逐件放置，特征只依赖当前物品与已观察前缀。"
+  },
+  "content_sha256": "693ce094c9942098345b81d61f60605f2761650c6968e9d7d779e8b6325ca628"
+}

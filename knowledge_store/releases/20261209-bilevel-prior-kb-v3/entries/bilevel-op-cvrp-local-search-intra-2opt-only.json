@@ -1,0 +1,42 @@
+{
+  "id": "bilevel-op-cvrp-local-search-intra-2opt-only",
+  "title": "仅路线内二边交换",
+  "type": "method",
+  "category": "method",
+  "problem_family": "cvrp",
+  "tags": [
+    "bilevel_card:atomic_operator",
+    "cvrp"
+  ],
+  "summary": "在同一路线中切断两条边并翻转中间片段，保持客户所属路线。",
+  "status": "reviewed",
+  "source_refs": [
+    "src-bilevel-prior-cards-20261209"
+  ],
+  "evidence_refs": [],
+  "code_refs": [],
+  "relations": {
+    "sources": [
+      "src-bilevel-prior-cards-20261209"
+    ]
+  },
+  "attributes": {
+    "knowledge_tier": "local_implementation",
+    "problem_variant": "standard_cvrp",
+    "bilevel_meta": {
+      "card_role": "atomic_operator",
+      "problem_family": "cvrp",
+      "slot": "local_search",
+      "option_value": "intra_2opt_only",
+      "evolvable": false,
+      "compat_rules": [
+        "用对称代价计算边界增量，非对称代价还需计入片段内部边。"
+      ],
+      "failure_symptoms": [
+        "stagnation"
+      ],
+      "prompt_guidance": "用路线内边长改善区分顺序问题与客户分配问题。"
+    }
+  },
+  "content_sha256": "93500ec439a1c191d452733860693c2da414435d2de7fa2a33ffca43e0723440"
+}

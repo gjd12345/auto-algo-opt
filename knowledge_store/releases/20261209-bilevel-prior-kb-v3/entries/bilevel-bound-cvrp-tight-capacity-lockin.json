@@ -1,0 +1,43 @@
+{
+  "id": "bilevel-bound-cvrp-tight-capacity-lockin",
+  "title": "紧容量下的可行性锁定",
+  "type": "evidence",
+  "category": "evidence",
+  "problem_family": "cvrp",
+  "tags": [
+    "bilevel_card:boundary_physics",
+    "cvrp"
+  ],
+  "summary": "车辆余量很小时，一次移位或交换可能都超载，即使多步重分配存在更短的可行终点。允许受限的暂态超载或增加保可行的复合邻域，可改变状态可达性。",
+  "status": "reviewed",
+  "source_refs": [
+    "src-bilevel-prior-cards-20261209"
+  ],
+  "evidence_refs": [],
+  "code_refs": [],
+  "relations": {
+    "sources": [
+      "src-bilevel-prior-cards-20261209"
+    ]
+  },
+  "attributes": {
+    "knowledge_tier": "failure_antipattern",
+    "problem_variant": "standard_cvrp",
+    "bilevel_meta": {
+      "card_role": "boundary_physics",
+      "problem_family": "cvrp",
+      "slot": null,
+      "option_value": null,
+      "evolvable": false,
+      "compat_rules": [
+        "暂态超载与最终输出分开校验，并为超载或搜索步数设置退出条件。"
+      ],
+      "failure_symptoms": [
+        "stagnation",
+        "tight_capacity_lockin"
+      ],
+      "prompt_guidance": "用容量拒绝率和跨路线动作的成功率识别锁定，再比较复合动作或有界越界路径。"
+    }
+  },
+  "content_sha256": "a0eb87d776f171f60dc469534cb1c350cbdc50a5ceeed6fd0175e2a4f10b5383"
+}
