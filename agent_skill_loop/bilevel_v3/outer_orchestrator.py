@@ -12,11 +12,16 @@ from pathlib import Path
 
 from agent_skill_loop.client import ProviderFailure, load_local_env
 from agent_skill_loop.file_lock import exclusive_file_lock
+from agent_skill_loop.path_guards import validate_output_path, validate_public_input_path
 
 from .budget_ledger import BilevelBudgetLedger
 from .evaluation_worker import DEFAULT_EVAL_TIMEOUT_S, DevEvaluationWorker, EvaluationTimeout
 from .kb_adapter import (
     DEFAULT_KB_MANIFEST_SHA256, DEFAULT_KB_RELEASE_DIR, DEFAULT_KB_RELEASE_ID, KbAdapter,
+)
+from .obp_dedup import (
+    FIXED_TEMPERATURE, RECENT_SKELETONS, TEMPERATURE_WINDOW,
+    ObpDedupSwitches, adaptive_temperature, select_parents, skeleton,
 )
 from .prompt_safety import contains_frozen_name
 from .program_validation import normalize_cvrp_program
@@ -35,6 +40,22 @@ _EVAL_ERRORS = (ValueError, TypeError, ArithmeticError, RuntimeError, IndexError
 _PROGRAM_ERRORS = (*_EVAL_ERRORS, SyntaxError)
 _FENCE = chr(96) * 3
 _REPAIR_STATUSES = {"compile_error", "runtime_error", "nonfinite_score", "timeout"}
+_RUN_ARTIFACTS = (
+    "bilevel.lock",
+    "checkpoint_state.json", "checkpoint_state.tmp", "archive.json", "archive.tmp",
+    "snapshots.json", "snapshots.tmp", "run_manifest.json", "run_manifest.tmp",
+    "events.jsonl", "kb_events.jsonl", "agent_artifacts", "agent_artifacts/kb_events.jsonl",
+)
+
+
+def guard_run_output_paths(run_dir, *, guard=validate_output_path):
+    run_dir = guard(run_dir)
+    ledger = guard(run_dir / "budget.sqlite3")
+    for suffix in ("-wal", "-shm", "-journal"):
+        guard(ledger.with_name(ledger.name + suffix))
+    for artifact in _RUN_ARTIFACTS:
+        guard(run_dir / artifact)
+    return run_dir
 
 
 def load_dev_suite(task):
@@ -56,6 +77,13 @@ def _json(value):
 
 def archive_sha256(archive):
     return hashlib.sha256(_json(archive).encode("utf-8")).hexdigest()
+
+
+def _finite_score(value):
+    try:
+        return type(value) in (int, float) and math.isfinite(value)
+    except OverflowError:
+        return False
 
 
 def _atomic_json(path, value):
@@ -93,11 +121,11 @@ def _json_reply(content):
     return objects[0]
 
 
-def _live_reply(prompt, seed, key, usage):
+def _live_reply(prompt, seed, key, usage, *, temperature=FIXED_TEMPERATURE):
     from tools.run_quality_evolution import ENDPOINT, MODEL, http_post_with_deadline
 
     payload = {
-        "model": MODEL, "seed": seed, "temperature": 0.7, "max_tokens": 3072,
+        "model": MODEL, "seed": seed, "temperature": temperature, "max_tokens": 3072,
         "thinking": {"type": "disabled"},
         "messages": [{"role": "user", "content": prompt}],
     }
@@ -173,11 +201,13 @@ def _failure(exc):
 
 
 class _Search:
-    def __init__(self, task, suite, run_dir, ledger, kb, identity, eval_workers, reply, model, *, eval_worker):
+    def __init__(self, task, suite, run_dir, ledger, kb, identity, eval_workers, reply, model, *, eval_worker,
+                 obp_dedup=ObpDedupSwitches()):
         self.task, self.suite, self.run_dir = task, suite, run_dir
         self.ledger, self.kb, self.identity = ledger, kb, identity
         self.eval_workers, self.reply, self.model = eval_workers, reply, model
         self.eval_worker = eval_worker
+        self.obp_dedup = obp_dedup
         self.catalog = kb.list_card_catalog(task)
         self.cards = {card["id"]: card for card in self.catalog}
         self.profile = compute_dev_profile(task, suite)
@@ -189,6 +219,14 @@ class _Search:
             snapshots={}, pending_call=None, inner_evaluations=0, last_intervention_attempt=0,
             search_complete=False, archive_sha256=None,
         )
+        if obp_dedup.skeleton_prompt:
+            self.state["obp_skeletons"] = {}
+        if obp_dedup.diversity_parents:
+            self.state["obp_first_charged_b"] = {}
+
+    @property
+    def _formal_budget_required(self):
+        return self.obp_dedup.enabled and not self.identity["mock"]
 
     def _save(self):
         self.state["budget"] = self.ledger.snapshot()
@@ -250,14 +288,28 @@ class _Search:
             ret.value = ast.BinOp(ret.value, ast.Add(), ast.BinOp(ast.Constant(coefficient), ast.Mult(), arg))
         return ast.unparse(tree) + "\n"
 
+    def _request_temperature(self, purpose, previous):
+        expected = FIXED_TEMPERATURE
+        if purpose == "inner_evolve":
+            expected = adaptive_temperature([row["status"] == "duplicate_source"
+                                             for row in self.state["history"][-TEMPERATURE_WINDOW:]])
+        if previous is not None and previous.get("temperature") != expected:
+            raise ValueError("bilevel_pending_temperature_mismatch")
+        return expected
+
     def _request(self, purpose, prompt):
         if contains_frozen_name(prompt):
             self._event("leakage_filtered", field="outbound_prompt", purpose=purpose)
             self._save()
             raise ValueError("frozen_name_in_outbound_prompt")
         before = self.ledger.snapshot()["total_used"]
+        previous = self.state["pending_call"]
         pending = {"purpose": purpose, "attempt": None, "before": before,
                    "status": "inflight", "content": None}
+        if self.obp_dedup.adaptive_temperature:
+            if previous is not None and (previous["purpose"], previous["before"]) != (purpose, before):
+                raise ValueError("bilevel_pending_request_mismatch")
+            pending["temperature"] = self._request_temperature(purpose, previous)
         self.state["pending_call"] = pending
         self._save()
         slot = self.ledger.reserve(purpose=purpose, problem=self.task, attempt=before + 1, model=self.model)
@@ -269,9 +321,10 @@ class _Search:
         self.ledger.mark_sent(slot)
         started = time.perf_counter()
         usage = {}
+        reply_options = {"temperature": pending["temperature"]} if "temperature" in pending else {}
         try:
             content = (self._mock(purpose, slot.index) if self.reply is None else
-                       self.reply(prompt, self.identity["seed"] * 1009 + slot.index, usage))
+                       self.reply(prompt, self.identity["seed"] * 1009 + slot.index, usage, **reply_options))
             if not isinstance(content, str) or not content.strip():
                 raise ValueError("empty_reply")
         except (ProviderFailure, OSError, ValueError, KeyError, IndexError, TypeError) as exc:
@@ -289,6 +342,8 @@ class _Search:
         return pending
 
     def _complete(self, call, **fields):
+        if "temperature" in call:
+            fields["temperature"] = call["temperature"]
         self._event("request_applied", purpose=call["purpose"], attempt=call["attempt"],
                     transport_status=call["status"], **fields)
         self.state["pending_call"] = None
@@ -373,6 +428,10 @@ class _Search:
                 return "duplicate_source"
         rows.append({"solver_config": config.to_dict(), "program": program, "dev_metrics": metrics,
                      "program_sha256": digest, "eval_step": step, "generation_meta": generation_meta})
+        if self.obp_dedup.diversity_parents:
+            slots = self.state["obp_first_charged_b"].setdefault(config.config_id, {})
+            # The search is synchronous, so the evaluation completes in the current charged slot.
+            slots[digest] = self.ledger.snapshot()["total_used"]
         return "ok"
 
     def _sh_round(self, round_number, configs):
@@ -387,7 +446,8 @@ class _Search:
             try:
                 metrics = self._evaluate(config, program, round_number=round_number)
                 if round_number == 2:
-                    self._archive(config, _normalize_program(self.task, program), metrics, 0,
+                    step = 1 if self._formal_budget_required else 0
+                    self._archive(config, _normalize_program(self.task, program), metrics, step,
                                   source="successive_halving")
                 row["dev_metrics"] = metrics
             except _PROGRAM_ERRORS as exc:
@@ -416,6 +476,8 @@ class _Search:
         if winner is None:
             raise RuntimeError("no_valid_evolvable_probe")
         sh.update(complete=True, winner=winner)
+        if self._formal_budget_required:
+            self.state["halving_complete"] = True
         self.state["active_config"] = winner
         self._save()
 
@@ -432,16 +494,32 @@ class _Search:
         card_text = {card["id"]: card["body"] for card in cards}
         signatures = "\n".join(f"def {name}({', '.join(args)}):"
                                for name, args in hook_signatures(self.task).items())
-        elite = sorted(
-            (row for row in self.state["archive"]
-             if row["solver_config"]["config_id"] == config.config_id),
-            key=lambda row: _rank(row["dev_metrics"]),
-        )[:4]
+        dedup = getattr(self, "obp_dedup", None)
+        candidates = [row for row in self.state["archive"]
+                      if row["solver_config"]["config_id"] == config.config_id]
+        if dedup and dedup.diversity_parents:
+            slots = self.state["obp_first_charged_b"].get(config.config_id, {})
+            elite = select_parents(candidates,
+                                   first_charged_b=lambda row: slots[row["program_sha256"]])
+        else:
+            elite = sorted(candidates, key=lambda row: _rank(row["dev_metrics"]))[:4]
         parents = [{"program": row["program"], "dev_metrics": _numeric(row["dev_metrics"])}
                    for row in elite]
         if not parents:
             parents = [{"program": neutral_probe_program(self.task, config), "dev_metrics": None}]
         recent = self.state["history"][-8:]
+        skeleton_context = {}
+        if dedup and dedup.skeleton_prompt:
+            stats = self.state["obp_skeletons"].get(config.config_id, {})
+            skeletons = stats.get("distinct", {})
+            newest = sorted(skeletons, key=lambda digest: skeletons[digest]["first_charged_b"],
+                            reverse=True)[:RECENT_SKELETONS]
+            skeleton_context["obp_skeleton_summary"] = {
+                "instruction": "Generate a structurally distinct skeleton. New numeric coefficients "
+                               "within a known skeleton can still be evaluated.",
+                "recent": [{"skeleton_sha256": digest, "example": skeletons[digest]["example"][:600],
+                            "count": skeletons[digest]["count"]} for digest in newest],
+            }
         directive = tuple(EOH_DIRECTIVES)[len(self.state["history"]) % len(EOH_DIRECTIVES)]
         repair = recent[-1].get("repair_context") if recent else None
         semantics = ["Higher score = preferred for every hook."]
@@ -512,6 +590,7 @@ class _Search:
                 "repair_context": repair,
                 "recent_scores": [row["score"] for row in recent if "score" in row],
                 "recent_failed_attempt_count": sum(row["status"] in _REPAIR_STATUSES for row in recent),
+                **skeleton_context,
                 "activated_cards": [{"id": cid, "body": card_text[cid]}
                                     for cid in self.state["activated_card_ids"] if cid not in operator_ids],
                 "restart_guidance": self.state["restart_guidance"],
@@ -528,9 +607,21 @@ class _Search:
                 self._event("leakage_filtered", field=field, attempt=row["attempt"])
         row["repair_context"] = fields
 
+    def _record_skeleton(self, config_id, row, digest, example, first_charged_b):
+        stats = self.state["obp_skeletons"].setdefault(config_id, {"distinct": {}, "duplicate_count": 0})
+        distinct = stats["distinct"]
+        row["duplicate_skeleton"] = digest in distinct
+        entry = distinct.setdefault(digest, {
+            "example": example, "first_charged_b": first_charged_b, "count": 0,
+        })
+        entry["count"] += 1
+        stats["duplicate_count"] += row["duplicate_skeleton"]
+
     def _inner_result(self, result):
         config = SolverConfig.from_dict(self.state["active_config"])
         row = {"attempt": result["attempt"], "status": "provider_error"}
+        if "temperature" in result:
+            row["temperature"] = result["temperature"]
         if result["status"] == "response":
             try:
                 program = _normalize_program(self.task, result["content"])
@@ -542,22 +633,28 @@ class _Search:
                          if entry["solver_config"]["config_id"] == config.config_id}
                 if contains_frozen_name(program):
                     self._record_failure(row, "compile_error", program, ValueError("frozen_name_in_program"))
-                elif program in known:
-                    row["status"] = "duplicate_source"
                 else:
-                    self.state["inner_evaluations"] += 1
-                    row["eval_step"] = self.state["inner_evaluations"]
-                    try:
-                        metrics = self._evaluate(config, program)
-                    except _EVAL_ERRORS as exc:
-                        self._record_failure(row, _failure(exc), program, exc)
+                    if self.obp_dedup.skeleton_prompt:
+                        digest, example = skeleton(program)
+                        row["skeleton_sha256"] = digest
+                    if program in known:
+                        row["status"] = "duplicate_source"
                     else:
-                        row.update(_numeric(metrics))
-                        row["status"] = self._archive(
-                            config, program, metrics, row["eval_step"],
-                            source=result["purpose"], attempt=result["attempt"],
-                            activated_card_ids=list(self.state["activated_card_ids"]),
-                        )
+                        self.state["inner_evaluations"] += 1
+                        row["eval_step"] = self.state["inner_evaluations"]
+                        try:
+                            metrics = self._evaluate(config, program)
+                        except _EVAL_ERRORS as exc:
+                            self._record_failure(row, _failure(exc), program, exc)
+                        else:
+                            row.update(_numeric(metrics))
+                            row["status"] = self._archive(
+                                config, program, metrics, row["eval_step"],
+                                source=result["purpose"], attempt=result["attempt"],
+                                activated_card_ids=list(self.state["activated_card_ids"]),
+                            )
+                            if self.obp_dedup.skeleton_prompt and row["status"] == "ok":
+                                self._record_skeleton(config.config_id, row, digest, example, result["before"] + 1)
         self.state["history"].append(row)
         self._complete(result, result=row["status"])
 
@@ -571,7 +668,9 @@ class _Search:
             self.task, [baseline, *self.state["history"]], window=_WINDOWS[self.task],
         )
         best_metrics = self._best()["dev_metrics"]
-        first_best = min(row["eval_step"] for row in self.state["archive"]
+        # Halving probes precede the first charged inner evaluation.
+        first_best = min(0 if row["generation_meta"]["source"] == "successive_halving" else row["eval_step"]
+                         for row in self.state["archive"]
                          if row["dev_metrics"]["score"] == best_metrics["score"])
         diagnostics["stagnation_window_length"] = self.state["inner_evaluations"] - first_best
         return {**diagnostics, "best_metrics": _numeric(best_metrics)}
@@ -709,10 +808,23 @@ class _Search:
         if contains_frozen_name(self.state["restart_guidance"]):
             self.state["restart_guidance"] = ""
             self._event("leakage_filtered", field="restart_guidance")
-        if self.state["search_complete"] and self.state["archive_sha256"] != archive_sha256(self.state["archive"]):
-            raise ValueError("archive_sha256_mismatch")
-        self.ledger.reconcile_inflight()
+        if self.state["search_complete"]:
+            expected = self.state["archive_sha256"]
+            if expected != archive_sha256(self.state["archive"]):
+                raise ValueError("archive_sha256_mismatch")
+            archive_path = self.run_dir / "archive.json"
+            if archive_path.exists():
+                try:
+                    persisted = json.loads(archive_path.read_text(encoding="utf-8"))["entries"]
+                    actual = archive_sha256(persisted)
+                except (KeyError, TypeError, ValueError) as exc:
+                    raise ValueError("archive_sha256_mismatch") from exc
+                if actual != expected:
+                    raise ValueError("archive_sha256_mismatch")
         pending = self.state["pending_call"]
+        if pending is not None and self.obp_dedup.adaptive_temperature:
+            self._request_temperature(pending["purpose"], pending)
+        self.ledger.reconcile_inflight()
         if pending is not None and pending["status"] == "inflight":
             used = self.ledger.snapshot()["total_used"]
             slot_index = pending["attempt"]
@@ -731,14 +843,18 @@ class _Search:
                     status = "unknown"
                 pending.update(attempt=slot_index, status=status, content=content)
             elif used == pending["before"]:
-                self.state["pending_call"] = None
+                # An adaptive request interrupted before reservation can reuse its saved temperature.
+                if "temperature" not in pending:
+                    self.state["pending_call"] = None
             else:
                 raise ValueError("bilevel_pending_attempt_missing")
+        if self.state["search_complete"]:
+            self._reconcile_formal_budget()
         self._save()
 
     def _apply_pending(self):
         result = self.state["pending_call"]
-        if result is None:
+        if result is None or result["status"] == "inflight":
             return
         purpose = result["purpose"]
         if purpose.startswith("outer_cold_start"):
@@ -748,13 +864,89 @@ class _Search:
         else:
             self._inner_result(result)
 
+    def _reconcile_formal_budget(self):
+        if not self._formal_budget_required:
+            return
+        charged = self.ledger.charged_attempts()
+        total_used = len(charged)
+        unsettled = sum(status in {"reserved", "sent"} for _, _, _, status in charged)
+        artifacts_match = total_used == 60 and unsettled == 0 and self._formal_artifacts_match(charged)
+        self.state["formal_budget_reconciled"] = artifacts_match
+        if not self.state["formal_budget_reconciled"]:
+            self.state["search_complete"] = False
+            self._save()
+            raise ValueError(f"formal_budget_reconciliation_failed: total_used={total_used}, "
+                             f"unsettled={unsettled}, artifacts_match={artifacts_match}")
+
+    def _formal_artifacts_match(self, charged):
+        applied = [event for event in self.state["events"] if event["event"] == "request_applied"]
+        history = self.state["history"]
+        if self.state["pending_call"] is not None or not history or len(applied) != len(charged):
+            return False
+        if any(type(row.get("attempt")) is not int for row in (*applied, *history)):
+            return False
+        events = {row["attempt"]: row for row in applied}
+        inner_history = {row["attempt"]: row for row in history}
+        inner_slots = {slot for slot, kind, _, _ in charged if kind == "inner"}
+        if (len(events) != len(applied) or len(inner_history) != len(history)
+                or inner_history.keys() != inner_slots):
+            return False
+        inner_purposes = {}
+        for slot, kind, purpose, transport in charged:
+            event = events.get(slot, {})
+            if (kind not in {"outer", "inner"} or not purpose.startswith(f"{kind}_")
+                    or transport not in {"response", "failed", "unknown"}
+                    or (event.get("purpose"), event.get("transport_status")) != (purpose, transport)):
+                return False
+            if kind == "inner":
+                status = inner_history[slot].get("status")
+                permitted = {"ok", "duplicate_source", *_REPAIR_STATUSES} if transport == "response" else {"provider_error"}
+                if status not in permitted or event.get("result") != status:
+                    return False
+                inner_purposes[slot] = purpose
+
+        switches = {(event.get("attempt"), event.get("config_id")) for event in self.state["events"]
+                    if event["event"] == "config_switched"}
+        proposals = {cfg["config_id"] for cfg in self.state["proposals"]}
+        archived_inner = set()
+        for entry in self.state["archive"]:
+            meta = entry["generation_meta"]
+            source, slot = meta.get("source"), meta.get("attempt")
+            step = entry.get("eval_step")
+            metrics = entry.get("dev_metrics")
+            score = metrics.get("score") if isinstance(metrics, dict) else None
+            if source == "successive_halving":
+                if ("attempt" in meta or self.state.get("halving_complete") is not True
+                        or type(step) is not int or step < 1 or not _finite_score(score)
+                        or entry["solver_config"].get("config_id") not in proposals):
+                    return False
+                continue
+            if type(slot) is not int:
+                return False
+            if source == "config_switch":
+                if (events.get(slot, {}).get("purpose") != "outer_stagnation_intervention"
+                        or (slot, entry["solver_config"]["config_id"]) not in switches):
+                    return False
+            else:
+                history_row = inner_history.get(slot, {})
+                history_score, history_step = history_row.get("score"), history_row.get("eval_step")
+                if (slot not in inner_purposes or source != inner_purposes[slot] or slot in archived_inner
+                        or history_row.get("status") != "ok"
+                        or type(step) is not int or step < 1 or type(history_step) is not int or step != history_step
+                        or not _finite_score(score) or not _finite_score(history_score) or score != history_score):
+                    return False
+                archived_inner.add(slot)
+        return archived_inner == {slot for slot, row in inner_history.items() if row["status"] == "ok"}
+
     def run(self, resume):
         if resume:
             self._restore()
-            if self.state["search_complete"]:
-                return self.state
         else:
             self._save()
+        if self.obp_dedup.enabled:
+            _atomic_json(self.run_dir / "run_manifest.json", self.identity)
+        if resume and self.state["search_complete"]:
+            return self.state
         self._apply_pending()
         while not self.state["cold_start_complete"]:
             purpose = "outer_cold_start_retry" if self.state["cold_start_retry"] else "outer_cold_start"
@@ -779,6 +971,7 @@ class _Search:
                 break
             self._inner_result(result)
         self._snapshots()
+        self._reconcile_formal_budget()
         self.state.update(search_complete=True, archive_sha256=archive_sha256(self.state["archive"]))
         self._save()
         return self.state
@@ -790,9 +983,21 @@ def run_bilevel_v3(
     mock=False, resume=False, api_key=None, release_dir=DEFAULT_KB_RELEASE_DIR,
     release_id=DEFAULT_KB_RELEASE_ID, manifest_sha256=DEFAULT_KB_MANIFEST_SHA256,
     eval_timeout_s=DEFAULT_EVAL_TIMEOUT_S,
+    obp_skeleton_prompt=False, obp_diversity_parents=False, obp_adaptive_temperature=False,
+    obp_dedup_all=False, allow_nonstandard_budget=False,
 ):
     """Run or resume a development-only search and return its checkpoint state."""
     task = normalize_problem_family(task)
+    dedup = ObpDedupSwitches.for_task(
+        task, skeleton_prompt=obp_skeleton_prompt, diversity_parents=obp_diversity_parents,
+        adaptive_temperature=obp_adaptive_temperature, dedup_all=obp_dedup_all,
+    )
+    dedup.validate_budget(stage=stage, total_cap=total_cap, outer_cap=outer_cap, inner_cap=inner_cap, mock=mock,
+                          allow_nonstandard_budget=allow_nonstandard_budget)
+    if dedup.enabled and not mock and (release_id, manifest_sha256) != (DEFAULT_KB_RELEASE_ID, DEFAULT_KB_MANIFEST_SHA256):
+        raise ValueError("paid_obp_dedup_requires_pinned_kb_release")
+    release_dir = validate_public_input_path(release_dir)
+    run_dir = guard_run_output_paths(run_dir)
     if type(eval_workers) is not int or eval_workers < 1:
         raise ValueError("eval_workers_must_be_positive")
     if type(seed) is not int or seed < 0:
@@ -807,13 +1012,16 @@ def run_bilevel_v3(
             or suite.get("suite_role") not in {None, "diagnostic_interactive", "dev_search"}
             or not suite.get("instances")):
         raise ValueError("bilevel_search_requires_development_suite")
-    run_dir = Path(run_dir).resolve()
     run_id = run_dir.name if run_id is None else run_id
+    dedup_metadata = dedup.metadata()
     identity = {
         "version": 1, "task": task, "run_id": run_id, "seed": seed, "mock": mock,
         "release_id": release_id, "manifest_sha256": manifest_sha256,
         "dev_suite_sha256": hashlib.sha256(_json(suite).encode("utf-8")).hexdigest(),
+        **dedup_metadata,
     }
+    arm_binding = ({"arm": dedup.arm_tag, "identity_sha256": archive_sha256(identity), **dedup_metadata}
+                   if dedup.enabled else None)
     reply = model = None
     if not mock:
         from tools.run_quality_evolution import MODEL
@@ -823,8 +1031,8 @@ def run_bilevel_v3(
         if not api_key:
             raise ValueError("PARATERA_API_KEY_missing")
 
-        def reply(prompt, call_seed, usage):
-            return _live_reply(prompt, call_seed, api_key, usage)
+        def reply(prompt, call_seed, usage, **options):
+            return _live_reply(prompt, call_seed, api_key, usage, **options)
 
         model = MODEL
     with exclusive_file_lock(run_dir / "bilevel.lock", busy="bilevel_run_already_active"):
@@ -834,14 +1042,22 @@ def run_bilevel_v3(
             raise FileNotFoundError("bilevel_resume_requires_checkpoint_and_ledger")
         if not resume and (checkpoint.exists() or ledger_path.exists()):
             raise ValueError("bilevel_run_exists_use_resume")
+        restore = resume and checkpoint.is_file()
+        if resume and dedup.enabled and not restore:
+            raise FileNotFoundError("bilevel_resume_requires_checkpoint_and_ledger")
+        if restore and json.loads(checkpoint.read_text(encoding="utf-8"))["identity"] != identity:
+            raise ValueError("bilevel_checkpoint_identity_mismatch")
+        ledger_options = dict(run_id=run_id, stage=stage, task=task, outer_cap=outer_cap,
+                              inner_cap=inner_cap, total_cap=total_cap, arm_binding=arm_binding)
+        if resume:
+            ledger = BilevelBudgetLedger(ledger_path, **ledger_options)
         kb = KbAdapter(run_dir, release_dir=release_dir, release_id=release_id,
                        manifest_sha256=manifest_sha256)
-        ledger = BilevelBudgetLedger(ledger_path, run_id=run_id, stage=stage, task=task,
-                                     outer_cap=outer_cap, inner_cap=inner_cap, total_cap=total_cap)
-        restore = resume and checkpoint.is_file()
+        if not resume:
+            ledger = BilevelBudgetLedger(ledger_path, **ledger_options)
         if resume and not restore and ledger.snapshot()["total_used"]:
             raise FileNotFoundError("bilevel_resume_requires_checkpoint_for_spent_budget")
         with DevEvaluationWorker(task, suite, eval_timeout_s, evaluate_dev) as worker:
             search = _Search(task, suite, run_dir, ledger, kb, identity, eval_workers, reply, model,
-                             eval_worker=worker)
+                             eval_worker=worker, obp_dedup=dedup)
             return search.run(restore)

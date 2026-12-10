@@ -1,0 +1,47 @@
+{
+  "protocol": "stage2_randomized_block_ablation",
+  "randomization_seed": 20261210400,
+  "seeds": [
+    20261210401,
+    20261210402,
+    20261210403
+  ],
+  "arms": [
+    "all_off",
+    "skeleton_prompt",
+    "diversity_parents",
+    "adaptive_temperature",
+    "dedup_all"
+  ],
+  "block_launch_orders": {
+    "20261210401": [
+      "all_off",
+      "dedup_all",
+      "adaptive_temperature",
+      "skeleton_prompt",
+      "diversity_parents"
+    ],
+    "20261210402": [
+      "skeleton_prompt",
+      "diversity_parents",
+      "dedup_all",
+      "all_off",
+      "adaptive_temperature"
+    ],
+    "20261210403": [
+      "dedup_all",
+      "skeleton_prompt",
+      "adaptive_temperature",
+      "all_off",
+      "diversity_parents"
+    ]
+  },
+  "budget": {
+    "stage": "stage2_equal_total",
+    "total_cap": 60,
+    "outer_cap": 3
+  },
+  "max_concurrent": 5,
+  "total_runs": 15,
+  "total_calls_budget": 900
+}

@@ -1,0 +1,413 @@
+{
+  "schema_version": "unified_i1_i2_prereg_v1",
+  "base_commit": "bdb84358e4588a326424d63464b3db97a794da86",
+  "immutable_after_freeze": true,
+  "two_by_two": {
+    "sign_convention": "Gamma = J(m1,h1) + J(m0,h0) - J(m1,h0) - J(m0,h1) = G_tr - G_nat; I = -Gamma = G_nat - G_tr (positive I / negative Gamma means h1 gains more in m1 than m0)",
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20261210301,
+    "alpha": 0.05,
+    "per_case_watchdog_seconds": 300,
+    "failure_penalty_formulas": {
+      "cvrp": "1 + 2 * n * D_max",
+      "tsp": "1 + n * D_max",
+      "obp": "n + 1"
+    },
+    "tasks": {
+      "cvrp": {
+        "m1": {
+          "destroy": "string_sisr",
+          "recreate": "regret_blink",
+          "local_search": "full_cross_route",
+          "infeasible_excursion": "adaptive_penalty"
+        },
+        "m0": {
+          "destroy": "string_sisr",
+          "recreate": "regret_blink",
+          "local_search": "intra_2opt_only",
+          "infeasible_excursion": "adaptive_penalty"
+        },
+        "fleet_modes": [
+          "exact_k",
+          "free_fleet"
+        ],
+        "max_iterations": 120,
+        "panel_seed": 20261210101,
+        "panel_count": 80,
+        "solver_seeds": [
+          20261210201,
+          20261210202,
+          20261210203
+        ],
+        "h0": {
+          "name": "cvrp_neutral",
+          "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return radial_norm * 0.0\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.7 * regret2_norm - delta_len_norm",
+          "stripped_sha256": "9c6be381b0f1fa88faee260445dc6817c8ff942e2b6bb67e59431864f01fba85"
+        },
+        "h1_A": {
+          "name": "cvrp_theorem_a2",
+          "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    return removal_saving_norm + 0.5 * route_detour_norm + 0.4 * route_angular_detour_norm + 0.65 * route_shell_excess / (1.0 + 0.05 * scale_m_norm) + 0.20 * (fleet_rho_q - 1.0 + route_slack_norm)\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    return 0.8 * regret2_norm - 0.85 * marginal_detour_norm - 1.8 * radius_increase_norm + 0.06 * after_load_frac - 0.15 * overload_frac - 0.20 * is_new_route",
+          "stripped_sha256": "d610fae34304d06a440ccefa016bb1a402c406268eca60f1b30c03a72329865e"
+        },
+        "h1_B": [
+          {
+            "seed": 20261124,
+            "source_artifact": "experiments/bilevel_v3/stage2/cvrp_s20261124/final_evaluation.json",
+            "selected_config": {
+              "problem_family": "cvrp",
+              "slots": {
+                "destroy": "string_sisr",
+                "recreate": "regret_blink",
+                "local_search": "full_cross_route",
+                "infeasible_excursion": "adaptive_penalty"
+              },
+              "evolvable": true,
+              "config_id": "cvrp__destroy=string_sisr__recreate=regret_blink__local_search=full_cross_route__infeasible_excursion=adaptive_penalty"
+            },
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    a = np.tanh(removal_saving_norm * 2.5 + route_detour_norm)\n    b = np.tanh(route_shell_excess + route_angular_detour_norm * 0.6)\n    c = np.exp(-np.abs(radial_norm - stag_ratio))\n    d = np.tanh(route_slack_norm * scale_m_norm * 0.8)\n    e = np.tanh(fleet_rho_q - iter_frac)\n    f = np.tanh(a + b + c * 0.5)\n    g = np.tanh(d - e * 0.6)\n    return np.tanh(f + g)\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    a = np.tanh(regret2_norm * 2.5 + fleet_slack_frac)\n    b = np.tanh(delta_len_norm + marginal_detour_norm)\n    c = np.tanh(radius_increase_norm + radial_norm * 0.5)\n    d = np.exp(-np.abs(after_load_frac - fleet_slack_frac))\n    e = np.tanh(overload_frac * 2.5)\n    f = np.tanh(is_new_route + fleet_slack_frac * 0.6)\n    g = np.tanh(a - b)\n    h = np.tanh(c + e)\n    return np.tanh(g + d + f) - np.tanh(h)\n",
+            "program_sha256": "896e2d105681929cd7d0f4148680b9e62ece669692b26d6bd63256ab1e5df3ce",
+            "stripped_sha256": "b56afeb4e684dffe266c4ec4af3ba2e6796b7f2c7d5fb32be5570a7c145f4f34",
+            "is_outer_neutral_probe": false
+          },
+          {
+            "seed": 20261125,
+            "source_artifact": "experiments/bilevel_v3/stage2/cvrp_s20261125/final_evaluation.json",
+            "selected_config": {
+              "problem_family": "cvrp",
+              "slots": {
+                "destroy": "string_sisr",
+                "recreate": "regret_blink",
+                "local_search": "full_cross_route",
+                "infeasible_excursion": "adaptive_penalty"
+              },
+              "evolvable": true,
+              "config_id": "cvrp__destroy=string_sisr__recreate=regret_blink__local_search=full_cross_route__infeasible_excursion=adaptive_penalty"
+            },
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    save = 0.6 * removal_saving_norm + 0.45 * route_detour_norm + 0.55 * route_shell_excess\n    geo = 0.35 * radial_norm + 0.2 * route_angular_detour_norm - 0.25 * fleet_rho_q\n    adapt = 0.35 * stag_ratio + 0.15 * scale_m_norm - 0.3 * route_slack_norm\n    score = save + geo + adapt + 0.25 * iter_frac\n    return np.tanh(score)\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    urgency = 0.9 * regret2_norm + 0.35 * fleet_slack_frac\n    travel = 0.55 * delta_len_norm + 0.45 * marginal_detour_norm\n    radial = 0.2 * radius_increase_norm + 0.15 * radial_norm\n    load = 0.3 * after_load_frac + 0.65 * overload_frac\n    score = urgency - travel - radial - load - 0.1 * is_new_route\n    return np.tanh(score)\n",
+            "program_sha256": "1467ddee2ff1ca2f3e972652d4cb1204c39592334273c0c2a019225acb10e2bb",
+            "stripped_sha256": "8b520679151071d1db8264b0b39d4adc0d1897b5c488329c2b2b283a2d4527d6",
+            "is_outer_neutral_probe": false
+          },
+          {
+            "seed": 20261126,
+            "source_artifact": "experiments/bilevel_v3/stage2/cvrp_s20261126/final_evaluation.json",
+            "selected_config": {
+              "problem_family": "cvrp",
+              "slots": {
+                "destroy": "string_sisr",
+                "recreate": "regret_blink",
+                "local_search": "full_cross_route",
+                "infeasible_excursion": "adaptive_penalty"
+              },
+              "evolvable": true,
+              "config_id": "cvrp__destroy=string_sisr__recreate=regret_blink__local_search=full_cross_route__infeasible_excursion=adaptive_penalty"
+            },
+            "program": "def score_ruin_nodes(radial_norm, removal_saving_norm, route_detour_norm, route_angular_detour_norm, route_shell_excess, route_slack_norm, scale_m_norm, fleet_rho_q, iter_frac, stag_ratio):\n    save = removal_saving_norm + 0.57 * route_detour_norm + 0.35 * route_angular_detour_norm\n    shell = 0.48 * route_shell_excess + 0.95 * radial_norm - 0.27 * route_slack_norm\n    ctx = -0.17 * scale_m_norm - 0.22 * fleet_rho_q + 0.31 * stag_ratio\n    gate = 1.0 + 0.45 * iter_frac\n    return np.tanh(save + shell + ctx) * gate\n\ndef score_recreate_action(delta_len_norm, regret2_norm, marginal_detour_norm, radius_increase_norm, radial_norm, after_load_frac, overload_frac, is_new_route, fleet_slack_frac):\n    gain = 1.28 * regret2_norm + 0.26 * radial_norm + 0.19 * fleet_slack_frac\n    cost = 0.74 * delta_len_norm + 0.5 * marginal_detour_norm + 0.38 * radius_increase_norm\n    cost = cost + 0.61 * overload_frac + 0.28 * after_load_frac - 0.38 * is_new_route\n    return np.tanh(gain - cost)\n",
+            "program_sha256": "99924ce8d1050db1d0f79fdb4fe5bc7d6011ce3f9480d939649653b0215c6117",
+            "stripped_sha256": "798785e339cc9c9f131945dcedc7e673b9cdbf7ca71a36c12b66156208e8e4bf",
+            "is_outer_neutral_probe": false
+          }
+        ],
+        "existing_fixed_test_manifests": [
+          "benchmarks/cvrp_workbench/manifests/cvrp_ext_cvrplib_abp_74_heldout.json",
+          "benchmarks/cvrp_workbench/manifests/cvrp_ext_cvrplib_x_100_heldout.json",
+          "benchmarks/cvrp_workbench/manifests/cvrp_ext_eohs_256_heldout.json",
+          "benchmarks/cvrp_workbench/manifests/cvrp_final_accept_120_heldout.json"
+        ]
+      },
+      "tsp": {
+        "m1": {
+          "candidate_graph": "alpha_1tree",
+          "local_search": "two_three_or_opt",
+          "perturbation": "gls_double_bridge"
+        },
+        "m0": {
+          "candidate_graph": "alpha_1tree",
+          "local_search": "two_opt_only",
+          "perturbation": "gls_only"
+        },
+        "max_iterations": 100,
+        "panel_seed": 20261210102,
+        "panel_count": 72,
+        "solver_seeds": [
+          20261210211,
+          20261210212,
+          20261210213
+        ],
+        "h0": {
+          "name": "tsp_neutral",
+          "program": "def score_penalize_edges(edge_len_norm, alpha_norm, alpha_rank_u, alpha_rank_v, dual_gap_norm, penalty_norm, iter_frac, stag_ratio):\n    return edge_len_norm / (1.0 + penalty_norm)",
+          "stripped_sha256": "b475ecbe5124351e7f442b6f3ea5ef886abda3fee7430ad0a95457b5d5ea02f4"
+        },
+        "h1_A": {
+          "name": "tsp_theorem_b2",
+          "program": "def score_penalize_edges(edge_len_norm, alpha_norm, alpha_rank_u, alpha_rank_v, dual_gap_norm, penalty_norm, iter_frac, stag_ratio):\n    edge_priority = edge_len_norm + alpha_norm + np.maximum(alpha_norm - dual_gap_norm, 0.0)\n    return edge_priority / (1.0 + penalty_norm)",
+          "stripped_sha256": "2f5d88421e787ed7793cede83302384e50c4a884de52000f977c0a18bd9f312d"
+        },
+        "h1_B": [
+          {
+            "seed": 20261124,
+            "source_artifact": "experiments/bilevel_v3/stage2/tsp_s20261124/final_evaluation.json",
+            "selected_config": {
+              "problem_family": "tsp",
+              "slots": {
+                "candidate_graph": "alpha_1tree",
+                "local_search": "two_three_or_opt",
+                "perturbation": "gls_double_bridge"
+              },
+              "evolvable": true,
+              "config_id": "tsp__candidate_graph=alpha_1tree__local_search=two_three_or_opt__perturbation=gls_double_bridge"
+            },
+            "program": "def score_penalize_edges(edge_len_norm, alpha_norm, alpha_rank_u, alpha_rank_v, dual_gap_norm, penalty_norm, iter_frac, stag_ratio):\n    rank_lo = np.minimum(alpha_rank_u, alpha_rank_v)\n    rank_hi = np.maximum(alpha_rank_u, alpha_rank_v)\n    gap_gate = np.tanh(dual_gap_norm)\n    alpha_term = alpha_norm * (1.0 + gap_gate)\n    rank_term = rank_lo * (1.0 + rank_hi)\n    base = edge_len_norm + alpha_term + rank_term\n    damp = 1.0 / (1.0 + penalty_norm * (1.0 + iter_frac))\n    stag_term = 1.0 + np.tanh(stag_ratio)\n    return base * damp * stag_term\n",
+            "program_sha256": "4a8ad7ed31e44bcddd4a088d2f433b839bdd3f7378da082ea620b2e90880b8c1",
+            "stripped_sha256": "0108b941a4e3ea7e994fa4b90e00417aed57f66f5a48046b877ce4fcffe9621c",
+            "is_outer_neutral_probe": false
+          },
+          {
+            "seed": 20261125,
+            "source_artifact": "experiments/bilevel_v3/stage2/tsp_s20261125/final_evaluation.json",
+            "selected_config": {
+              "problem_family": "tsp",
+              "slots": {
+                "candidate_graph": "alpha_1tree",
+                "local_search": "two_three_or_opt",
+                "perturbation": "gls_double_bridge"
+              },
+              "evolvable": true,
+              "config_id": "tsp__candidate_graph=alpha_1tree__local_search=two_three_or_opt__perturbation=gls_double_bridge"
+            },
+            "program": "def score_penalize_edges(edge_len_norm, alpha_norm, alpha_rank_u, alpha_rank_v, dual_gap_norm, penalty_norm, iter_frac, stag_ratio):\n    a = np.tanh(alpha_norm)\n    r = np.maximum(alpha_rank_u, alpha_rank_v)\n    g = np.log1p(dual_gap_norm)\n    d = np.sqrt(1.0 + penalty_norm)\n    s = np.tanh(stag_ratio) * (1.0 + iter_frac)\n    base = edge_len_norm * (1.0 + a) * (1.0 + r)\n    return base * (1.0 + g) / d * (1.0 + s)\n",
+            "program_sha256": "1e0f98335be372ac4b85d2b0773779169384058530cb164ea27e9b1e851463bc",
+            "stripped_sha256": "bb47d33760435084bfd6d4c5febcdd251b7ef7acfabce9afdb5a8e3ecf04b3b3",
+            "is_outer_neutral_probe": false
+          },
+          {
+            "seed": 20261126,
+            "source_artifact": "experiments/bilevel_v3/stage2/tsp_s20261126/final_evaluation.json",
+            "selected_config": {
+              "problem_family": "tsp",
+              "slots": {
+                "candidate_graph": "alpha_1tree",
+                "local_search": "two_three_or_opt",
+                "perturbation": "gls_double_bridge"
+              },
+              "evolvable": true,
+              "config_id": "tsp__candidate_graph=alpha_1tree__local_search=two_three_or_opt__perturbation=gls_double_bridge"
+            },
+            "program": "def score_penalize_edges(edge_len_norm, alpha_norm, alpha_rank_u, alpha_rank_v, dual_gap_norm, penalty_norm, iter_frac, stag_ratio):\n    rank_term = np.maximum(alpha_rank_u, alpha_rank_v)\n    low_alpha = np.tanh(1.0 - alpha_norm)\n    gap_term = np.tanh(dual_gap_norm)\n    damp = 1.0 + np.abs(penalty_norm)\n    base = edge_len_norm * (1.0 + low_alpha)\n    boost = 1.0 + rank_term + gap_term\n    raw = boost / damp - base * (1.0 - iter_frac)\n    return np.tanh(raw)\n",
+            "program_sha256": "954c35ba0677c8dfc159e3f912b615744f0ec7e1dd177ce8e9b5b86cf8609bf0",
+            "stripped_sha256": "1db64b3b405323a12d91b9a6afd5a64291f2cda6bc10edafe32367f47207739b",
+            "is_outer_neutral_probe": false
+          }
+        ],
+        "existing_fixed_test_manifests": [
+          "benchmarks/cvrp_workbench/manifests/tsp_ext_tsplib_euc2d_heldout.json",
+          "benchmarks/cvrp_workbench/manifests/tsp_ext_eohs_128_heldout.json"
+        ]
+      },
+      "obp": {
+        "m1": {
+          "action_space": "anyfit",
+          "guard_mode": "none",
+          "feature_profile": "full_complementary"
+        },
+        "m0_open": {
+          "action_space": "open_aware",
+          "guard_mode": "none",
+          "feature_profile": "full_complementary"
+        },
+        "m0_guard": {
+          "action_space": "anyfit",
+          "guard_mode": "relaxed_guard",
+          "feature_profile": "full_complementary"
+        },
+        "dual_m0_policy": "Both m0_open (Plan 4.2.2 action-set expansion) and m0_guard (strict same-action-space 4-condition pair) are co-preregistered and reported side-by-side without post-hoc replacement.",
+        "panel_seed": 20261210103,
+        "panel_count": 96,
+        "solver_seeds": [],
+        "deterministic_replays_per_rule": 1,
+        "h0": {
+          "name": "obp_neutral_bestfit",
+          "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -after_norm",
+          "stripped_sha256": "b128fc2f764dc32c64870278bb89f3a887f5701a3f5eebd9302e3a8b5b6aca17"
+        },
+        "h1_A": {
+          "name": "obp_theorem_c2",
+          "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    return -delta_comp_pot",
+          "stripped_sha256": "72da73944ffee9162697d4e860c2bdddcf46a53e53b09acdb5f9783510477546"
+        },
+        "h1_B": [
+          {
+            "seed": 20261124,
+            "source_artifact": "experiments/bilevel_v3/stage2/obp_s20261124/final_evaluation.json",
+            "selected_config": {
+              "problem_family": "online_bin_packing",
+              "slots": {
+                "action_space": "anyfit",
+                "guard_mode": "none",
+                "feature_profile": "full_complementary"
+              },
+              "evolvable": true,
+              "config_id": "online_bin_packing__action_space=anyfit__guard_mode=none__feature_profile=full_complementary"
+            },
+            "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    exact = after_norm <= 1e-12\n    return np.where(exact, 3.0, -after_norm + 0.35 * match_tight_after + 0.15 * match_wide_after - 0.25 * surv_after)\n",
+            "program_sha256": "5167ee9ccc474c4bb2752ca7969184c686d3bdf92630f1862d1357617d009fda",
+            "stripped_sha256": "16ea549328a5b8141127c4910fdba727b3d9abb66ceeb9d177ccfdd0ada289e7",
+            "is_outer_neutral_probe": true
+          },
+          {
+            "seed": 20261125,
+            "source_artifact": "experiments/bilevel_v3/stage2/obp_s20261125/final_evaluation.json",
+            "selected_config": {
+              "problem_family": "online_bin_packing",
+              "slots": {
+                "action_space": "anyfit",
+                "guard_mode": "none",
+                "feature_profile": "full_complementary"
+              },
+              "evolvable": true,
+              "config_id": "online_bin_packing__action_space=anyfit__guard_mode=none__feature_profile=full_complementary"
+            },
+            "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    exact = after_norm <= 1e-12\n    tight = -np.tanh(np.sqrt(after_norm) * 3.0)\n    comp = 0.6 * np.tanh(match_wide_after + match_tight_after) - 0.4 * np.tanh(match_tight_before)\n    dead = np.where(exact, 0.0, surv_after * np.sqrt(rem_norm) * surv_before)\n    pot = -0.5 * delta_deadzone - 0.5 * delta_comp_pot\n    drift = 0.15 * np.abs(mean_seen - item_norm) + 0.05 * std_seen - 0.2 * frac_large_seen\n    return np.where(exact, 7.0, tight + comp + pot - dead - drift)\n",
+            "program_sha256": "a59730aa4219d3c1d2f1ca6442ce5e5eb04d3aa9b58534e69dc990f18292a6b3",
+            "stripped_sha256": "cf63abffb888a7d1b3896948cc352d22a22b1a45714b31931bdd989607f92c6a",
+            "is_outer_neutral_probe": false
+          },
+          {
+            "seed": 20261126,
+            "source_artifact": "experiments/bilevel_v3/stage2/obp_s20261126/final_evaluation.json",
+            "selected_config": {
+              "problem_family": "online_bin_packing",
+              "slots": {
+                "action_space": "anyfit",
+                "guard_mode": "none",
+                "feature_profile": "full_complementary"
+              },
+              "evolvable": true,
+              "config_id": "online_bin_packing__action_space=anyfit__guard_mode=none__feature_profile=full_complementary"
+            },
+            "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    exact = after_norm <= 1e-12\n    tight = np.minimum(match_tight_after, 1.0)\n    wide = np.minimum(match_wide_after, 1.0)\n    dead = np.clip(surv_after, 0.0, 1.0)\n    pot = np.tanh(delta_comp_pot)\n    scale = np.maximum(std_seen, 1e-06)\n    shift = np.tanh((mean_seen - item_norm) / scale)\n    large = np.tanh(frac_large_seen)\n    base = -after_norm + 0.42 * tight + 0.16 * wide - 0.2 * dead + 0.1 * pot + 0.05 * shift - 0.04 * large\n    return np.where(exact, 3.0, np.nan_to_num(base))\n",
+            "program_sha256": "10e81319a40f8786931ada062ebecff45a6c24de3de1a1d24e1306d78382cb0b",
+            "stripped_sha256": "cc5c9a58940921a22f4e171dca846c10d79d511207a69b7a592a312498eb72d8",
+            "is_outer_neutral_probe": false
+          }
+        ],
+        "existing_fixed_test_manifests": [
+          "benchmarks/cvrp_workbench/manifests/obp_ext_eoh_weibull_heldout.json",
+          "benchmarks/cvrp_workbench/manifests/obp_ext_bpplib_heldout.json"
+        ]
+      }
+    }
+  },
+  "sample_efficiency": {
+    "comparison_claim": "end_to_end_sample_efficiency_same_dev_panel_same_unit_same_call_cap",
+    "eohs_intermediate_policy": "endpoint_b_equals_B_only_no_backfill",
+    "obp_eohs_policy": "omitted_no_committed_live_run",
+    "tasks": {
+      "cvrp": {
+        "budget": 100,
+        "checkpoints": [
+          25,
+          50,
+          75,
+          100
+        ],
+        "tau_primary_classical": 48590.71124200595,
+        "tau_sensitivity_median": 49009.68802492443
+      },
+      "tsp": {
+        "budget": 60,
+        "checkpoints": [
+          15,
+          30,
+          45,
+          60
+        ],
+        "tau_primary_classical": 3066469.3034580075,
+        "tau_sensitivity_median": 3015237.091306596
+      },
+      "obp": {
+        "budget": 60,
+        "checkpoints": [
+          15,
+          30,
+          45,
+          60
+        ],
+        "tau_primary_classical": 10293.0,
+        "tau_sensitivity_median": 10287.666666666666
+      }
+    }
+  },
+  "obp_dedup": {
+    "control_arm": "historical_stage2_equal_total_20261209",
+    "seeds": [
+      20261124,
+      20261125,
+      20261126
+    ],
+    "total_budget_per_seed": 60,
+    "outer_budget_cap_per_seed": 3,
+    "historical_control_metrics": {
+      "20261124": {
+        "inner_calls": 57,
+        "duplicate_source": 30,
+        "dev_best": 10277,
+        "select_bins": 10300,
+        "distinct_inner_skeletons": 17
+      },
+      "20261125": {
+        "inner_calls": 59,
+        "duplicate_source": 30,
+        "dev_best": 10269,
+        "select_bins": 10274,
+        "distinct_inner_skeletons": 19
+      },
+      "20261126": {
+        "inner_calls": 57,
+        "duplicate_source": 31,
+        "dev_best": 10277,
+        "select_bins": 10296,
+        "distinct_inner_skeletons": 23
+      },
+      "pooled_inner_calls": 173,
+      "pooled_duplicate_source": 91,
+      "pooled_duplicate_rate": 0.5260115606936416,
+      "mean_select_bins": 10290.0
+    },
+    "stage2_trigger_gate": {
+      "require_all": true,
+      "c1_full_60_reconciled_zero_unsettled": true,
+      "c2_pooled_duplicate_rate_max": 0.375,
+      "c2_seeds_strictly_lower_min": 2,
+      "c3_seeds_skeleton_gain_ge_3_min": 2,
+      "c3_pooled_executable_novel_min": 82,
+      "c4_dev_best_max_regression_per_seed": 10,
+      "c4_seeds_dev_best_le_hist_min": 2,
+      "c4_mean_select_bins_max": 10300.0
+    },
+    "switches": {
+      "skeleton_prompt": {
+        "recent_distinct_k": 8
+      },
+      "diversity_parents": {
+        "max_parents": 4,
+        "tie_break": [
+          "score",
+          "max_over_bf_deficit",
+          "shift_safety_regression",
+          "first_charged_b",
+          "program_sha256"
+        ]
+      },
+      "adaptive_temperature": {
+        "window_size": 8,
+        "default_temp": 0.7,
+        "low_dup_lt_025": 0.55,
+        "mid_dup_025_to_050": 0.7,
+        "high_dup_ge_050": 0.9,
+        "outer_and_repair_fixed": 0.7
+      }
+    }
+  }
+}

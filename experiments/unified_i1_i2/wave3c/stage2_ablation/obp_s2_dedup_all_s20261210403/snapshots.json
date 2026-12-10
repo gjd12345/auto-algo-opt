@@ -1,0 +1,278 @@
+{
+  "20": {
+    "milestone": 20,
+    "counter": "total",
+    "budget": {
+      "stage": "stage2_equal_total",
+      "outer_used": 1,
+      "inner_used": 19,
+      "total_used": 20,
+      "outer_cap": 3,
+      "inner_cap": 60,
+      "total_cap": 60,
+      "outer_remaining": 2,
+      "inner_remaining": 40,
+      "total_remaining": 40
+    },
+    "best": {
+      "solver_config": {
+        "problem_family": "online_bin_packing",
+        "slots": {
+          "action_space": "anyfit",
+          "guard_mode": "none",
+          "feature_profile": "full_complementary"
+        },
+        "evolvable": true,
+        "config_id": "online_bin_packing__action_space=anyfit__guard_mode=none__feature_profile=full_complementary"
+      },
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    exact = np.where(after_norm <= 1e-12, 1.0, 0.0)\n    tight = np.where(exact > 0.5, 0.0, -np.sqrt(after_norm))\n    comp = 0.5 * match_tight_after + 0.2 * match_wide_after + 0.1 * match_tight_before\n    dead = -0.3 * np.where(exact > 0.5, 0.0, surv_after) - 0.1 * np.where(exact > 0.5, 0.0, surv_before)\n    pot = -0.5 * delta_comp_pot + 0.25 * delta_deadzone\n    drift = -0.15 * np.abs(mean_seen - 0.5) - 0.1 * std_seen + 0.05 * frac_large_seen\n    gate = np.where(exact > 0.5, 4.0, 0.0)\n    return gate + tight + comp + dead + pot + drift\n",
+      "dev_metrics": {
+        "behavioral_fingerprint": "7057f765c1bd7b08047bea6a106f5dc093e9e57c1e90f6e8b29105582512bbb6",
+        "best_fit_score": 10293,
+        "chosen_delta_comp_pot_mean": 0.024029769991552954,
+        "chosen_match_tight_after_mean": 0.06913377051319518,
+        "chosen_match_wide_after_mean": 0.12449761882214123,
+        "chosen_surv_after_mean": 0.6853975860480932,
+        "instance_count": 32,
+        "max_over_bf_deficit": 1,
+        "narrow_std_delta_vs_bf": -10.0,
+        "over_opening_rate": 0.1875,
+        "scale_invariance_violations": 0,
+        "score": 10268.0,
+        "scores": [
+          218,
+          209,
+          212,
+          213,
+          433,
+          433,
+          446,
+          424,
+          176,
+          177,
+          177,
+          179,
+          353,
+          350,
+          352,
+          352,
+          266,
+          278,
+          270,
+          259,
+          526,
+          522,
+          514,
+          520,
+          194,
+          202,
+          200,
+          215,
+          379,
+          397,
+          433,
+          389
+        ],
+        "shift_safety_regression": 0.125,
+        "wide_std_delta_vs_bf": -15.0
+      },
+      "program_sha256": "ce2d29a941ee21c065b88d396fcb6462f27068e9b791c50e020a1cf1d79d6fbd",
+      "eval_step": 12,
+      "generation_meta": {
+        "source": "inner_evolve",
+        "attempt": 15,
+        "activated_card_ids": [
+          "bilevel-math-obp-complementary-potential",
+          "bilevel-math-obp-prefix-dyadic-invariance",
+          "bilevel-bound-obp-absolute-threshold",
+          "bilevel-bound-obp-eager-opening-drift",
+          "bilevel-bound-obp-exact-fit"
+        ]
+      }
+    }
+  },
+  "30": {
+    "milestone": 30,
+    "counter": "total",
+    "budget": {
+      "stage": "stage2_equal_total",
+      "outer_used": 1,
+      "inner_used": 29,
+      "total_used": 30,
+      "outer_cap": 3,
+      "inner_cap": 60,
+      "total_cap": 60,
+      "outer_remaining": 2,
+      "inner_remaining": 30,
+      "total_remaining": 30
+    },
+    "best": {
+      "solver_config": {
+        "problem_family": "online_bin_packing",
+        "slots": {
+          "action_space": "anyfit",
+          "guard_mode": "none",
+          "feature_profile": "full_complementary"
+        },
+        "evolvable": true,
+        "config_id": "online_bin_packing__action_space=anyfit__guard_mode=none__feature_profile=full_complementary"
+      },
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    exact = np.where(after_norm <= 1e-12, 1.0, 0.0)\n    tight = np.where(exact > 0.5, 0.0, -np.sqrt(after_norm))\n    comp = 0.5 * match_tight_after + 0.2 * match_wide_after + 0.1 * match_tight_before\n    dead = -0.3 * np.where(exact > 0.5, 0.0, surv_after) - 0.1 * np.where(exact > 0.5, 0.0, surv_before)\n    pot = -0.5 * delta_comp_pot + 0.25 * delta_deadzone\n    drift = -0.15 * np.abs(mean_seen - 0.5) - 0.1 * std_seen + 0.05 * frac_large_seen\n    gate = np.where(exact > 0.5, 4.0, 0.0)\n    return gate + tight + comp + dead + pot + drift\n",
+      "dev_metrics": {
+        "behavioral_fingerprint": "7057f765c1bd7b08047bea6a106f5dc093e9e57c1e90f6e8b29105582512bbb6",
+        "best_fit_score": 10293,
+        "chosen_delta_comp_pot_mean": 0.024029769991552954,
+        "chosen_match_tight_after_mean": 0.06913377051319518,
+        "chosen_match_wide_after_mean": 0.12449761882214123,
+        "chosen_surv_after_mean": 0.6853975860480932,
+        "instance_count": 32,
+        "max_over_bf_deficit": 1,
+        "narrow_std_delta_vs_bf": -10.0,
+        "over_opening_rate": 0.1875,
+        "scale_invariance_violations": 0,
+        "score": 10268.0,
+        "scores": [
+          218,
+          209,
+          212,
+          213,
+          433,
+          433,
+          446,
+          424,
+          176,
+          177,
+          177,
+          179,
+          353,
+          350,
+          352,
+          352,
+          266,
+          278,
+          270,
+          259,
+          526,
+          522,
+          514,
+          520,
+          194,
+          202,
+          200,
+          215,
+          379,
+          397,
+          433,
+          389
+        ],
+        "shift_safety_regression": 0.125,
+        "wide_std_delta_vs_bf": -15.0
+      },
+      "program_sha256": "ce2d29a941ee21c065b88d396fcb6462f27068e9b791c50e020a1cf1d79d6fbd",
+      "eval_step": 12,
+      "generation_meta": {
+        "source": "inner_evolve",
+        "attempt": 15,
+        "activated_card_ids": [
+          "bilevel-math-obp-complementary-potential",
+          "bilevel-math-obp-prefix-dyadic-invariance",
+          "bilevel-bound-obp-absolute-threshold",
+          "bilevel-bound-obp-eager-opening-drift",
+          "bilevel-bound-obp-exact-fit"
+        ]
+      }
+    }
+  },
+  "60": {
+    "milestone": 60,
+    "counter": "total",
+    "budget": {
+      "stage": "stage2_equal_total",
+      "outer_used": 3,
+      "inner_used": 57,
+      "total_used": 60,
+      "outer_cap": 3,
+      "inner_cap": 60,
+      "total_cap": 60,
+      "outer_remaining": 0,
+      "inner_remaining": 0,
+      "total_remaining": 0
+    },
+    "best": {
+      "solver_config": {
+        "problem_family": "online_bin_packing",
+        "slots": {
+          "action_space": "anyfit",
+          "guard_mode": "none",
+          "feature_profile": "full_complementary"
+        },
+        "evolvable": true,
+        "config_id": "online_bin_packing__action_space=anyfit__guard_mode=none__feature_profile=full_complementary"
+      },
+      "program": "def score_bins(item_norm, rem_norm, after_norm, surv_before, surv_after, delta_deadzone, match_tight_before, match_tight_after, match_wide_after, delta_comp_pot, mean_seen, std_seen, frac_large_seen, is_new_bin):\n    exact = np.where(after_norm <= 1e-12, 1.0, 0.0)\n    tight = np.where(exact > 0.5, 0.0, -np.sqrt(after_norm))\n    comp = 0.5 * match_tight_after + 0.2 * match_wide_after + 0.1 * match_tight_before\n    dead = -0.3 * np.where(exact > 0.5, 0.0, surv_after) - 0.1 * np.where(exact > 0.5, 0.0, surv_before)\n    pot = -0.5 * delta_comp_pot + 0.25 * delta_deadzone\n    drift = -0.15 * np.abs(mean_seen - 0.5) - 0.1 * std_seen + 0.05 * frac_large_seen\n    gate = np.where(exact > 0.5, 4.0, 0.0)\n    return gate + tight + comp + dead + pot + drift\n",
+      "dev_metrics": {
+        "behavioral_fingerprint": "7057f765c1bd7b08047bea6a106f5dc093e9e57c1e90f6e8b29105582512bbb6",
+        "best_fit_score": 10293,
+        "chosen_delta_comp_pot_mean": 0.024029769991552954,
+        "chosen_match_tight_after_mean": 0.06913377051319518,
+        "chosen_match_wide_after_mean": 0.12449761882214123,
+        "chosen_surv_after_mean": 0.6853975860480932,
+        "instance_count": 32,
+        "max_over_bf_deficit": 1,
+        "narrow_std_delta_vs_bf": -10.0,
+        "over_opening_rate": 0.1875,
+        "scale_invariance_violations": 0,
+        "score": 10268.0,
+        "scores": [
+          218,
+          209,
+          212,
+          213,
+          433,
+          433,
+          446,
+          424,
+          176,
+          177,
+          177,
+          179,
+          353,
+          350,
+          352,
+          352,
+          266,
+          278,
+          270,
+          259,
+          526,
+          522,
+          514,
+          520,
+          194,
+          202,
+          200,
+          215,
+          379,
+          397,
+          433,
+          389
+        ],
+        "shift_safety_regression": 0.125,
+        "wide_std_delta_vs_bf": -15.0
+      },
+      "program_sha256": "ce2d29a941ee21c065b88d396fcb6462f27068e9b791c50e020a1cf1d79d6fbd",
+      "eval_step": 12,
+      "generation_meta": {
+        "source": "inner_evolve",
+        "attempt": 15,
+        "activated_card_ids": [
+          "bilevel-math-obp-complementary-potential",
+          "bilevel-math-obp-prefix-dyadic-invariance",
+          "bilevel-bound-obp-absolute-threshold",
+          "bilevel-bound-obp-eager-opening-drift",
+          "bilevel-bound-obp-exact-fit"
+        ]
+      }
+    }
+  }
+}

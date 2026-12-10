@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+from shutil import copyfile
 import sqlite3
+from tempfile import TemporaryDirectory
 import uuid
 from contextlib import closing, contextmanager
 from pathlib import Path
@@ -24,7 +26,7 @@ class BilevelBudgetLedger:
     """
 
     def __init__(self, path, *, run_id, stage, outer_cap=None, inner_cap=None,
-                 total_cap=None, task=None):
+                 total_cap=None, task=None, arm_binding=None):
         if stage not in {STAGE1, STAGE2}:
             raise ValueError(f"unknown bilevel budget stage: {stage!r}")
         if not isinstance(run_id, str) or not run_id:
@@ -54,10 +56,18 @@ class BilevelBudgetLedger:
             raise ValueError("stage2 outer_cap and inner_cap must each be at most total_cap")
 
         self.path = Path(path).resolve()
-        self.path.parent.mkdir(parents=True, exist_ok=True)
         self.run_id, self.stage = run_id, stage
         self.outer_cap, self.inner_cap, self.total_cap = outer_cap, inner_cap, total_cap
         expected = (run_id, stage, outer_cap, inner_cap, total_cap)
+        binding = None if arm_binding is None else json.dumps(arm_binding, sort_keys=True)
+        # Historical all-off runs can resume an empty file left before SQLite initialized it.
+        if self.path.exists() and (binding is not None or self.path.stat().st_size != 0):
+            try:
+                with self._readonly_metadata_connection() as conn:
+                    self._check_metadata(conn, expected, binding)
+            except sqlite3.DatabaseError as exc:
+                raise ValueError("bilevel budget metadata unreadable") from exc
+        self.path.parent.mkdir(parents=True, exist_ok=True)
         with closing(self._connect()) as conn:
             mode = conn.execute("PRAGMA journal_mode=WAL").fetchone()[0]
             if mode != "wal":
@@ -88,8 +98,52 @@ class BilevelBudgetLedger:
                 """).fetchone()
                 if actual is None:
                     conn.execute("INSERT INTO metadata VALUES (1, ?, ?, ?, ?, ?)", expected)
+                    if binding is not None:
+                        conn.execute("""
+                            CREATE TABLE obp_dedup_metadata (
+                                singleton INTEGER PRIMARY KEY CHECK (singleton = 1),
+                                binding TEXT NOT NULL
+                            )
+                        """)
+                        conn.execute("INSERT INTO obp_dedup_metadata VALUES (1, ?)", (binding,))
                 elif actual != expected:
                     raise ValueError(f"bilevel budget metadata mismatch: expected {expected!r}, found {actual!r}")
+                else:
+                    self._check_metadata(conn, expected, binding)
+
+    @contextmanager
+    def _readonly_metadata_connection(self):
+        wal = self.path.with_name(self.path.name + "-wal")
+        if not wal.exists() or wal.stat().st_size == 0:
+            with closing(sqlite3.connect(self.path.as_uri() + "?mode=ro&immutable=1", uri=True)) as conn:
+                yield conn
+            return
+        # The caller holds the run lock. Read the crash WAL from a private copy so
+        # SQLite can rebuild its shared-memory index without touching the source ledger.
+        with TemporaryDirectory(prefix="bilevel-ledger-") as directory:
+            snapshot = Path(directory) / self.path.name
+            copyfile(self.path, snapshot)
+            copyfile(wal, snapshot.with_name(wal.name))
+            with closing(sqlite3.connect(snapshot.as_uri() + "?mode=ro", uri=True)) as conn:
+                yield conn
+
+    @staticmethod
+    def _check_metadata(conn, expected, binding):
+        actual = conn.execute("""
+            SELECT run_id, stage, outer_cap, inner_cap, total_cap FROM metadata WHERE singleton = 1
+        """).fetchone()
+        if actual != expected:
+            raise ValueError(f"bilevel budget metadata mismatch: expected {expected!r}, found {actual!r}")
+        tagged = conn.execute("""
+            SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'obp_dedup_metadata'
+        """).fetchone()
+        actual_binding = conn.execute(
+            "SELECT binding FROM obp_dedup_metadata WHERE singleton = 1"
+        ).fetchone() if tagged else None
+        if (tagged is not None) != (binding is not None) or (
+            binding is not None and actual_binding != (binding,)
+        ):
+            raise ValueError("bilevel budget arm or run identity metadata mismatch")
 
     def _connect(self):
         return sqlite3.connect(self.path, timeout=30.0)
@@ -132,6 +186,13 @@ class BilevelBudgetLedger:
     def snapshot(self):
         with closing(self._connect()) as conn:
             return self._snapshot(conn)
+
+    def charged_attempts(self):
+        with closing(self._connect()) as conn:
+            return conn.execute("""
+                SELECT slot_index, kind, purpose, state FROM attempts
+                WHERE state != 'cancelled' ORDER BY slot_index
+            """).fetchall()
 
     def attempts_used(self, purpose):
         self._kind(purpose)
