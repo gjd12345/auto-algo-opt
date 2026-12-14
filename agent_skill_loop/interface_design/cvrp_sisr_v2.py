@@ -157,7 +157,11 @@ def _recreate(routes, removed, dirty, d, weights, radii, target, penalty, hook, 
         # Penalize incremental overload in the same normalized length units as delta.
         indices = customers[:n_actions]
         added = features_view[:, 6] - np.maximum(0.0, loads[destinations[:n_actions]] - 1.0)
-        selected = int(np.argmax(_stable_scores(scores - penalty * added)))
+        effective = scores - penalty * added
+        selected = int(np.argmax(_stable_scores(effective)))
+        if getattr(hook, "observe_insertion", None) is not None:
+            hook.observe_insertion(features_view.copy(), effective.copy(), selected,
+                                   pending[indices], destinations[:n_actions].copy())
         index, dst = int(indices[selected]), int(destinations[selected])
         u = int(pending[index])
         alive[index] = False
@@ -223,6 +227,7 @@ def _cost(routes, d):
 def run_sisr_v2(
     dmat, demands, capacity, *, program=CLASSIC_SISR_V2_PROGRAM, max_iterations=200,
     fleet_mode="free_fleet", target_k=None, seed=DEFAULT_SEED, time_budget_ms=None,
+    initial_repair=None, on_initial=None,
 ):
     """Return a verified-by-construction feasible incumbent and search diagnostics.
 
@@ -267,13 +272,16 @@ def run_sisr_v2(
                                              time_budget_ms=max(0.0, (deadline - time.perf_counter()) * 1000))
     current = [route[1:-1] for route in initial]
     if exact and len(current) != target:
-        current = repair_exact_k(current, d, demands, capacity, target)
+        repair = repair_exact_k if initial_repair is None else initial_repair
+        current = repair(current, d, demands, capacity, target)
     if _overload(current, weights) > kernels.EPS:
         current = _repair(current, d, weights, demands, capacity, target, None)
         if current is None:
             raise ValueError("initial_exact_capacity_repair_failed")
 
     best, best_cost = current, _cost(current, d)
+    if on_initial is not None:
+        on_initial(current)
     if _expired(deadline):
         return normalize_routes(best), {**stats, "tour_length": _cost(best, raw), "budget_exhausted": True}
     neighbors, adjacent = kernels.build_neighbors(d)
@@ -285,6 +293,23 @@ def run_sisr_v2(
         current = best
     current_cost, current_overload = best_cost, 0.0
     hooks = compile_program(program) if isinstance(program, str) else program
+    policy = hooks.get('_policy') if isinstance(hooks, dict) else None
+    if policy is not None:
+        policy.initial(best_cost*radius)
+    # Restrict only the repeated improvement phase. Preserve the common initial
+    # descent and the ruin order independently of the selected graph.
+    local_neighbors, local_adjacent = neighbors, adjacent
+    k = getattr(policy, "degree", 0)
+    if k and k < neighbors.shape[1]:
+        local_neighbors = np.ascontiguousarray(neighbors[:, :k])
+        local_adjacent = np.zeros_like(adjacent)
+        nodes = np.arange(1, n + 1)[:, None]
+        local_adjacent[nodes, local_neighbors[1:]] = True
+        local_adjacent[local_neighbors[1:], nodes] = True
+    span = getattr(policy, "span", None)
+    compiled = getattr(policy, "compiled", None)
+    alternative = None if exact else getattr(policy, "alternative", None)
+    singleton_order = getattr(policy, "singleton_order", None)
     rng = np.random.default_rng(operator.index(seed))
     q_max = min(48, max(1, int(0.20 * n)), n - 1)
     q_min = min(q_max, max(4, int(0.06 * n)))
@@ -295,19 +320,38 @@ def run_sisr_v2(
         fraction = iteration / max(1, max_iterations - 1)
         state = _route_state(current, d, weights, layers, target, fraction,
                              stagnation / max(1, max_iterations))
+        if policy is not None:
+            hooks = policy.choose(iteration, state.columns, best_cost*radius, stagnation)
         scores = _stable_scores(_hook_scores(hooks[_RUIN.name], state.columns))
         ranking = np.argsort(-scores, kind="stable")
         # Sample uniformly from complete score ties, including the neutral hook.
         rank = int(n * rng.random() ** 3)
         tied = ranking[scores[ranking] == scores[ranking[rank]]]
         anchor = int(tied[int(rng.integers(len(tied)))]) + 1
-        q = int(rng.integers(q_min, q_max + 1))
+        if getattr(hooks[_RUIN.name], "observe_anchor", None) is not None:
+            hooks[_RUIN.name].observe_anchor(state.columns.copy(), scores.copy(), rank, anchor)
+        lo, hi = (q_min, q_max) if span is None else span(n, q_min, q_max, iteration, stagnation)
+        q = int(rng.integers(lo, hi + 1))
         candidate, removed, dirty = _ruin(current, state, anchor, q, neighbors, d, rng)
-        if not _recreate(candidate, removed, dirty, d, weights, layers.radii, target,
-                         lambda_bar, hooks[_RECREATE.name], deadline) or _expired(deadline):
+        fork = None
+        if alternative is not None and iteration in alternative.schedule and policy.generated:
+            fork = ([r[:] for r in candidate], list(removed), set(dirty), lambda_bar)
+        direct = singleton_order(removed, layers.radii, weights, d) if singleton_order and not exact else None
+        if direct is not None:
+            dirty.update(range(len(candidate),len(candidate)+len(removed)))
+            candidate.extend([u] for u in direct)
+        elif compiled is not None and not exact:
+            if _expired(deadline):
+                break
+            compiled(candidate, removed, dirty, d, weights, layers.radii, lambda_bar)
+        elif not _recreate(candidate, removed, dirty, d, weights, layers.radii, target,
+                           lambda_bar, hooks[_RECREATE.name], deadline):
             break
+        if _expired(deadline):
+            break
+        use_full = getattr(policy, 'full', False)
         candidate, excursions = kernels.local_search(
-            candidate, d, weights, neighbors, adjacent, dirty=dirty,
+            candidate, d, weights, neighbors if use_full else local_neighbors, adjacent if use_full else local_adjacent, dirty=dirty,
             exact=exact and len(candidate) == target, limit=kernels.MAX_LOAD, penalty=lambda_bar,
         )
         stats["iterations_completed"] += 1
@@ -335,6 +379,14 @@ def run_sisr_v2(
         proposal = candidate if capacity_ok and fleet_ok else _repair(
             candidate, d, weights, demands, capacity, target, deadline,
         )
+        if fork is not None:
+            threshold_cost = min(best_cost, _cost(proposal, d)) if proposal is not None else best_cost
+            alt = alternative.attempt(iteration,
+                fork, d, weights, demands, capacity, deadline,
+                neighbors if use_full else local_neighbors, adjacent if use_full else local_adjacent,
+                threshold_cost)
+            if alt is not None:
+                proposal = alt
         stagnation += 1
         if proposal is None:
             stats["failed_repairs"] += 1
@@ -344,6 +396,8 @@ def run_sisr_v2(
                 and all(math.fsum(weights[u] for u in r) <= 1.0 + kernels.EPS for r in proposal)
                 and (target is None or len(proposal) == target)):
             best, best_cost = proposal, proposal_cost
+            if policy is not None:
+                policy.update(iteration, best_cost*radius, best)
             if current_cost + lambda_bar * current_overload > best_cost + threshold:
                 current, current_cost, current_overload = best, best_cost, 0.0
             stagnation = 0
