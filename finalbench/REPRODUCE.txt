@@ -1,0 +1,23 @@
+Frozen Git tree b9e1bba734e4c3070e73a70fc9af14bc5a2d3f8c, parent 6292d7f20382c5e029297c90085aeae6cbcc335e.
+All commands at repo root, Python 3.11, no -O. See lock.json for exact versions, URLs and hashes.
+PowerShell (same environment for every process)
+$env:OPENBLAS_NUM_THREADS='1'
+$env:MKL_NUM_THREADS='1'
+$env:OMP_NUM_THREADS='1'
+$env:NUMBA_NUM_THREADS='1'
+py -3.11 -B -m finalbench.fetch
+py -3.11 -B -m finalbench.data
+py -3.11 -B -m finalbench.stats
+fetch writes ../final-bench-evidence and skips existing inputs. If a BKS changes, restore the matching archived file in an isolated copy. stats checks all hashes before regenerating cases.csv, pairs.csv, summary.csv and results.tex. To repeat the timed experiment use a fresh clone of the frozen commit before result files, with dependencies installed and inputs verified. Run concurrently from three shells with the environment above:
+py -3.11 -B -m finalbench.engine classic formal
+py -3.11 -B -m finalbench.engine guided formal
+py -3.11 -B -m finalbench.engine direct3 formal
+The runner exclusively creates formal-ARM.jsonl. Do not replace original outputs. Use stats.py from delivery commit in that copy. Warm JIT not counted. Wall-clock races change iteration counts. Synthetic development pilot commands in a separate scratch copy without output files:
+py -3.11 -B -m finalbench.pilot direct2
+py -3.11 -B -m finalbench.pilot candidate
+Pilot-guided was pre-freeze: first .15 s devC100/devT100 warm and TSP .91 margin, replaced before formal by 2 complete rounds and .96. See generation.txt for version selection and extra incomplete-build trial.
+Evidence map
+- historical quality: experiments/quality_v2/cvrp_v2_final_setx.json, tsp_v2_final_eval.json, docs/heuristic-design-research/01-independent-review/03*. Historical score analysis 03-scoring; 05-budgeted-design/18*,23*,24* for conditional optimization, bound and interpretation.
+- CVRP classic and guided: joint/routing.py candidates, _active, _Policy.choose, solve; agent_skill_loop/bilevel_v3/task_adapters.py run_cvrp_configured; docs/heuristic-design-research/plans/pathwise.json candidate only. 1000 rounds, share .93. joint/finish.py apply size guard; joint/bounded.py not enabled. used counts schedule choices not necessarily completed repairs. calls excludes compiled work. Independent check finalbench/data.py replaces stock float-distance verifier for the benchmark process only.
+- TSP joint/other.py _hooks via scoring/tsp_stage.py, experiments/quality_v2/tsp_live/solvers_eval.json ours_v2_math_tsp_s20261124. agent_skill_loop/interface_design/tsp_v2.py tsp_v2_alpha_gls: engine.py inserts wall check only before full rounds; 1000-round progress denominator preserved. Direct deadline and TSP round-start cutoff .96 of budget; no mid-round interruption. Direct kernels in direct3.py. No cost or tour from a reference file passed to solvers.
+- All outputs JSON lines store solution, validity and timing. Certificate labels TSP zero-based cyclic, CVRP depot 0. Driver retains process across cases, 10 ms Python RSS sampler includes resident code, may miss peaks. No OS memory cap or hard kill. No raw private inputs. SHA256SUMS uses Git blob bytes (LF), computed with git show :path at staging. See verify.py.
