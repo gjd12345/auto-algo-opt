@@ -4,6 +4,12 @@
 
 历史技术索引沿用原始证据目录及命令。逐例数据、运行日志、缓存、个人答辩材料和大型源码快照保存在本地。
 
+## 同期 DeepSeek 双层搜索与完整程序生成
+
+- [同模型 960 次请求的逐轮分析与终评](../../paired/findings.md) · [双层框架执行审查](../../paired/framework.md)
+- [开发轨迹](../../paired/tables/trajectory.csv) · [入选成品](../../paired/tables/selected.csv) · [逐例成本](../../paired/tables/cases.csv) · [配对分析](../../paired/tables/comparisons.csv)
+- 以下早期 Codex 直接生成对照仍按冻结成品比较解释。两批实验的设计条件与算法不同，分开报告。
+
 ## 收束阶段的两项补充实验
 
 - [大规模组合优化求解质量评价](../../finalbench/01.md)

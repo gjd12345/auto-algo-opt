@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh"><meta charset=utf-8><meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>DeepSeek · 逐轮研究记录</title>
+<style>
+body{font:15px/1.6 system-ui;margin:auto;max-width:1400px;padding:24px;color:#142f39;background:#f3f6f6}
+h1,h2,h3{margin:5px 0} small{color:#51646d}section{background:white;padding:18px;border-radius:10px;margin:12px 0}
+main{display:grid;grid-template-columns: minmax(390px,4fr) minmax(400px,6fr);gap:14px}
+button,select,input{padding:7px 10px;border:1px solid #c0cfcf;border-radius:6px;background:white;margin:3px;font-size:14px;cursor:pointer}
+button:hover,tr:hover,.chosen{background:#c2e9de}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospace;max-height:510px;overflow:auto;padding:12px;background:#f4f7f8}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;text-align:left;border-bottom:1px solid #e1e9e9}tr{cursor:pointer}
+th{position:sticky;top:0;background:#ecf2f1}a{color:#075e5b;margin-right:12px}canvas{width:100%;height:165px}
+@media(max-width:900px){main{display:block}}
+</style><body><small>自动算法设计研究　/　开发集记录</small><h1>DeepSeek · 逐轮回放</h1>
+<select id="lane"></select><select id="status"><option value="">所有状态</option></select>
+<label><input type="checkbox" id="wins">仅看首次达标与刷新</label>
+<section><h3 id="overview"></h3><small>纵轴为四例均可行且按时的历轮最佳目标比值均值，越低越好。横轴为实际请求序号。蓝线包含中性结构试算，橙线仅含模型生成候选。缺失表示暂无达标候选。</small><canvas width=1600 height=230 id="curve"></canvas></section>
+<main><section style="max-height:920px;overflow:auto"><table><thead><tr><th>轮次</th><th>用途</th><th>结果</th><th>最优比值</th></tr></thead><tbody id="list"></tbody></table></section>
+<section><button id="prev">上一轮</button><button id="next">下一轮</button><h3 id="head"></h3>
+<div id="links"></div><pre id="detail"></pre><details open><summary>模型实际回复</summary><pre id="reply"></pre></details>
+<details><summary>完整提示与反馈</summary><pre id="prompt"></pre></details></section></main>
+<script>
+const data=/*RECORDS*/[], $=id=>document.getElementById(id), fmt=n=>n==null?'—':n.toFixed(5);
+let rows=[],current=0;
+for(let k of ['lane','status'])for(let x of new Set(data.map(d=>d[k])))$(k).add(new Option(x,x));
+function pick(i){if(i<0||i>=rows.length)return;current=i;let r=rows[i];
+Array.from($('list').children).forEach((t,j)=>t.className=i===j?'chosen':'');
+$('head').textContent='第 '+r.attempt+' 轮 · '+r.purpose;
+$('reply').textContent=r.reply||'无完整回复';$('prompt').textContent=r.prompt;
+$('detail').textContent=['响应状态 '+r.state+' / '+r.status+' / '+r.stop,'模型 '+r.model,'输入 '+r.in_tokens+'　输出 '+r.out_tokens,'请求秒数 '+r.api_s+'　候选评价总秒数 '+r.evaluation_wall.toFixed(3),'候选成本 '+r.costs,'单例时间 '+r.times,'结构 '+r.configs,'本轮计罚比值 '+fmt(r.score)+'　历史最佳 '+fmt(r.full_best),r.failure].join('\n');
+$('links').replaceChildren();for(let path of [r.request,r.response,...r.evaluation.split('|')])if(path){let a=document.createElement('a');a.textContent=path.split('/').at(-1);a.href=path;a.target='_blank';a.rel='noopener';$('links').append(a)}}
+function show(){let all=data.filter(r=>r.lane===$('lane').value);
+rows=all.filter(r=>(!$('status').value||r.status===$('status').value)&&(!$('wins').checked||r.improved));
+$('overview').textContent=all.length+' 次请求　·　显示 '+rows.length+' 轮　·　最佳比值 '+fmt(all.at(-1).full_best);
+$('list').replaceChildren();rows.forEach((r,i)=>{let t=document.createElement('tr');for(let v of [r.attempt,r.purpose,r.status,fmt(r.full_best)]){let td=t.insertCell();td.textContent=v}t.onclick=()=>pick(i);$('list').append(t)});
+for(let id of ['head','links','reply','prompt','detail'])$(id).replaceChildren();pick(0);
+let ctx=$('curve').getContext('2d');ctx.clearRect(0,0,1600,230);
+let vals=all.flatMap(r=>[r.full_best,r.inner_generated_best]).filter(v=>v!=null);if(!vals.length)return;
+let lo=Math.min(...vals),hi=Math.max(...vals),sc=Math.max(.0001,hi-lo);ctx.font='18px system-ui';
+for(let i=0;i<=3;i++){let y=18+i*58;ctx.fillStyle='#364c58';ctx.fillText(fmt(hi-sc*i/3),0,y+6);ctx.fillStyle='#dae4e6';ctx.fillRect(105,y,1480,1)}
+for(let [k,color] of [['full_best','#07639b'],['inner_generated_best','#cc6510']]){
+ctx.strokeStyle=color;ctx.lineWidth=3;ctx.beginPath();all.forEach((r,i)=>{let x=115+1460*i/Math.max(1,all.length-1);if(k==='full_best'&&(i%10===0||i===all.length-1)){ctx.fillStyle='#415c69';ctx.fillText(r.attempt,x-9,225)}if(r[k]!=null){let y=18+(hi-r[k])/sc*174;ctx.lineTo(x,y);ctx.fillStyle=color;ctx.fillRect(x-2,y-2,4,4)}});ctx.stroke()}}
+for(let id of ['lane','status','wins'])$(id).onchange=show;
+$('prev').onclick=()=>pick(current-1);$('next').onclick=()=>pick(current+1);show()
+</script></body></html>
