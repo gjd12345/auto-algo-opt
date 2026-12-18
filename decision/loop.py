@@ -11,6 +11,7 @@ from pathlib import Path
 import time
 
 from agent_skill_loop.bilevel_v3 import outer_orchestrator as base
+from agent_skill_loop.bilevel_v3.budget_ledger import STAGE2
 
 ROOT = Path(__file__).resolve().parents[1]
 OLD = ROOT.parent / 'paired-evidence-960'
@@ -23,17 +24,27 @@ class DecisionSearch(base._Search):
     Explicit opt-in. The caller must give this policy a separate ledger and identity.
     The inherited safety filter, ledger, archive, rank, switches and cooldown still apply.
     """
-    def __init__(self, *args, signature_fn=None, **kwargs):
-        super().__init__(*args, **kwargs)
-        if self.task not in ('cvrp', 'tsp'):
+    def __init__(self, task, suite, run_dir, ledger, kb, identity, eval_workers, reply, model,
+                 *, eval_worker, policy=None, signature_fn=None, **kwargs):
+        if task not in ('cvrp', 'tsp'):
             raise ValueError('Only routing tasks supported')
-        if self.identity.get('policy') != 'decision_clock_1':
+        if policy is None:
+            policy = identity.get('policy')
+        if policy not in ('decision_clock_1', 'decision_clock_2') or identity.get('policy', policy) != policy:
             raise ValueError('New policy needs its own run identity and directory')
+        super().__init__(task, suite, run_dir, ledger, kb, dict(identity, policy=policy),
+                         eval_workers, reply, model, eval_worker=eval_worker, **kwargs)
         if signature_fn is None:
             from .behavior import signature
             signature_fn = signature
         self.signature_fn = signature_fn
         self._digests = {}
+
+    def _intervention(self, diagnostics):
+        # An outer request would consume the last attempt, leaving no adaptation step.
+        if self.ledger.snapshot()['total_remaining'] <= 1:
+            return False
+        return super()._intervention(diagnostics)
 
     def behavior(self, entry):
         cfg = entry['solver_config']
@@ -97,6 +108,31 @@ class DecisionSearch(base._Search):
         return d
 
 
+def run_decision_search(task, *, run_dir, seed, total_cap, outer_cap, reply, model,
+                        policy='decision_clock_2', signature_fn=None):
+    """Start a fresh serial development search with an explicitly supplied provider."""
+    if task not in ('tsp', 'cvrp') or policy not in ('decision_clock_1', 'decision_clock_2'):
+        raise ValueError('Unsupported decision search task or policy')
+    if type(seed) is not int or seed < 0 or not callable(reply) or not model:
+        raise ValueError('Expected a nonnegative seed, reply callable and model name')
+    folder = base.guard_run_output_paths(Path(run_dir))
+    if any(folder.is_relative_to(path.resolve()) for path in (OLD, OUT)):
+        raise ValueError('Historical evidence is read-only')
+    suite = base.load_dev_suite(task)
+    identity = dict(task=task, seed=seed, policy=policy, model=model, mock=False,
+                    run_id=folder.name, dev_suite_sha256=base.archive_sha256(suite),
+                    release_id=base.DEFAULT_KB_RELEASE_ID, manifest_sha256=base.DEFAULT_KB_MANIFEST_SHA256)
+    folder.mkdir(parents=True, exist_ok=False)
+    with base.exclusive_file_lock(folder / 'bilevel.lock'):
+        ledger = base.BilevelBudgetLedger(folder / 'budget.sqlite3', run_id=folder.name,
+                                          stage=STAGE2, task=task, total_cap=total_cap, outer_cap=outer_cap)
+        kb = base.KbAdapter(folder)
+        with base.DevEvaluationWorker(task, suite, base.DEFAULT_EVAL_TIMEOUT_S, base.evaluate_dev) as worker:
+            search = DecisionSearch(task, suite, folder, ledger, kb, identity, 1, reply, model,
+                                    eval_worker=worker, signature_fn=signature_fn)
+            return search.run(resume=False)
+
+
 class _ReadOnlyReplay(DecisionSearch):
     """Reuse the real intervention gate but intercept it before making any request."""
     def __init__(self, task, data, lookup):
@@ -112,7 +148,8 @@ class _ReadOnlyReplay(DecisionSearch):
 
     def snapshot(self):
         remaining = self.counter['total_cap'] - self.pos
-        return dict(outer_remaining=min(self.counter['outer_cap'] - self.cold, remaining))
+        return dict(total_remaining=remaining,
+                    outer_remaining=min(self.counter['outer_cap'] - self.cold, remaining))
 
     def search_boundary_cards(self, *args):
         return []
@@ -126,7 +163,10 @@ class _ReadOnlyReplay(DecisionSearch):
         self.pos, self.cold = pos, cold
         self.reached = False
         diag = self._diagnostics() if new_clock else base._Search._diagnostics(self)
-        self._intervention(diag)
+        if new_clock:
+            self._intervention(diag)
+        else:
+            base._Search._intervention(self, diag)
         return self.reached
 
 

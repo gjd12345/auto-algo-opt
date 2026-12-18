@@ -5,7 +5,6 @@ import ast
 from collections import Counter
 from functools import lru_cache
 import hashlib
-import inspect
 import json
 from pathlib import Path
 import time
@@ -38,7 +37,7 @@ def probabilities(labels):
     return (np.cbrt(end/n) - np.cbrt(labels/n))/(end - labels)
 
 
-def capture():
+def _capture_panel(cvrp_configs, tsp_configs):
     # One fixed short trajectory per size and configuration, without deadline feedback.
     bank = {}
     for n in (74, 128):
@@ -46,12 +45,7 @@ def capture():
         xy = rng.integers(0, 10001, (n+1, 2))
         d = matrix(xy)
         w = np.r_[0, rng.integers(1, 11, n)].astype(float)
-        for j, (strict, greedy) in enumerate([(False, False),(True, False),(True, True)]):
-            cfg = validate_solver_config('cvrp', {
-                **champion_config('cvrp').slots,
-                'recreate':'greedy_best_insert' if greedy else 'regret_blink',
-                'infeasible_excursion':'strict_feasible' if strict else 'adaptive_penalty',
-            })
+        for j, cfg in enumerate(cvrp_configs):
             base = ta.compile_configured_program('cvrp', cfg, neutral_probe_program('cvrp', cfg))
             anchor, insert = [], []
 
@@ -65,38 +59,79 @@ def capture():
                 anchor.append(columns)
                 insert.append([])
 
-            def observe_insertion(columns, effective, selected, customers, destinations):
-                # Take the exact already-computed external charge, including existing route overload.
-                frame = inspect.currentframe().f_back.f_locals
-                charge = frame['penalty'] * frame['added']
-                assert np.array_equal(effective, repair(*columns.T)-charge)
+            def observe_insertion(columns, effective, selected, customers, destinations, charge=None):
+                # Frozen callbacks expose only net scores. Replay the pure neutral
+                # hook to recover the charge up to subtraction roundoff.
+                if charge is None:
+                    charge = repair(*columns.T) - effective
+                if not np.isfinite(charge).all():
+                    raise ValueError('nonfinite insertion charge')
                 insert[-1].append(np.vstack([columns.T, charge]))
 
             remove.observe_anchor = observe_anchor
             repair.observe_insertion = observe_insertion
             _, info = ta.run_cvrp_configured(d, w, 56. if n == 74 else 95., config=cfg,
                     program={R:remove, I:repair}, seed=141, max_iterations=12, time_budget_ms=120000)
-            assert info['iterations_completed'] == 12
+            if info['iterations_completed'] != 12 or len(anchor) != 12:
+                raise RuntimeError('incomplete CVRP probe')
             for k, (x, seq) in enumerate(zip(anchor, insert)):
                 bank[f'r_{j}_{n}_{k}'] = x
                 if seq:
                     for z in sorted({0, len(seq)//2}):
                         bank[f'i_{j}_{n}_{k}_{z}'] = seq[z]
-        for j, graph in enumerate(('alpha_1tree','geometric_knn')):
-            cfg = validate_solver_config('tsp', {**champion_config('tsp').slots, 'candidate_graph':graph})
+        for j, cfg in enumerate(tsp_configs):
             ts = []
             def penalize(*x):
                 ts.append(np.stack(x))
                 return x[0]/(1.+x[5])
             ta.run_tsp_configured(d[1:,1:].copy(), penalize, config=cfg, template_options=dict(seed=141,max_iterations=20))
-            assert len(ts)==20
+            if len(ts) != 20:
+                raise RuntimeError('incomplete TSP probe')
             for k,x in enumerate(ts):
                 bank[f't_{j}_{n}_{k}'] = x
-    np.savez_compressed(STATE, **bank)
+    return bank
+
+
+def _mixed_panel():
+    cvrp = [validate_solver_config('cvrp', {
+        **champion_config('cvrp').slots,
+        'recreate':'greedy_best_insert' if greedy else 'regret_blink',
+        'infeasible_excursion':'strict_feasible' if strict else 'adaptive_penalty',
+    }) for strict, greedy in [(False, False),(True, False),(True, True)]]
+    tsp = [validate_solver_config('tsp', {**champion_config('tsp').slots, 'candidate_graph':graph})
+           for graph in ('alpha_1tree','geometric_knn')]
+    return _capture_panel(cvrp, tsp)
+
+
+def capture():
+    np.savez_compressed(STATE, **_mixed_panel())
+    states.cache_clear()
+
+
+@lru_cache(28)
+def _target_states(cfg):
+    # Every slot, including radial_random, controls the sampled trajectory.
+    bank = _capture_panel([cfg], []) if cfg.problem_family == 'cvrp' else _capture_panel([], [cfg])
+    for x in bank.values():
+        x.setflags(write=False)
+    return tuple(bank.items())
+
+
+def capture_target(task, config):
+    """Return in-memory probes for one exact solver, leaving historical files alone."""
+    if isinstance(config, dict):
+        config = (ta.SolverConfig.from_dict(config) if 'slots' in config
+                  else validate_solver_config(task, config))
+    if (task not in ('tsp','cvrp') or not isinstance(config, ta.SolverConfig)
+            or config.problem_family != task or not config.evolvable):
+        raise ValueError('target probes require a matching evolvable routing configuration')
+    return _target_states(config)
 
 
 @lru_cache(None)
 def states(task):
+    if not STATE.exists():
+        return [(k,x) for k,x in _mixed_panel().items() if (k[0]=='t')==(task=='tsp')]
     with np.load(STATE,allow_pickle=False) as f:
         return [(k, f[k]) for k in f.files if (k[0]=='t')==(task=='tsp')]
 
@@ -124,9 +159,9 @@ def fingerprint(data,scores):
     return digest(action(k,x,s) for (k,x),s in zip(data,scores))
 
 
-def signature(task, program, config=None):
-    """Compare on the same mixed development panel. Pair digest with target structure separately."""
-    data = states(task)
+def signature(task, program, config=None, *, target=False):
+    """Use a shared panel by default, or the exact structure's trajectory on request."""
+    data = capture_target(task, config) if target else states(task)
     return fingerprint(data,score_task(task,program,data))
 
 
@@ -362,6 +397,35 @@ def trajectories(task):
             rec[method]=dict(sol=sol,seconds=time.perf_counter()-start,value=int(value))
         trials.append(rec)
     return trials
+
+
+def detect_common_factor_degeneracy(task, program):
+    """Detect provably order-invariant state-wide offsets or positive factors in a scoring program."""
+    if task not in ('cvrp', 'tsp'):
+        raise ValueError(f'unsupported task: {task!r}')
+    details = {}
+    warnings = []
+    try:
+        tree = ast.parse(program)
+    except SyntaxError as exc:
+        return dict(ok=False, has_degeneracy=False, details={}, warnings=[f'syntax_error: {exc}'])
+    for fn in tree.body:
+        if not isinstance(fn, ast.FunctionDef):
+            continue
+        kind = {R: 'r', I: 'i'}.get(fn.name, 't')
+        try:
+            raw = formula(fn)
+            reduced = order_form(raw, COMMON[kind], kind == 'i')
+        except Exception as exc:
+            details[fn.name] = dict(kind=kind, parsed=False, reason=type(exc).__name__, dropped=[], live=[])
+            continue
+        raw_vars = sorted(variables(raw))
+        live_vars = sorted(variables(reduced))
+        dropped = sorted(set(raw_vars) - set(live_vars))
+        details[fn.name] = dict(kind=kind, parsed=True, dropped=dropped, live=live_vars)
+        if dropped:
+            warnings.append(f"{fn.name}: order-invariant common variables dropped ({', '.join(dropped)})")
+    return dict(ok=True, has_degeneracy=bool(warnings), details=details, warnings=warnings)
 
 
 if __name__=='__main__':

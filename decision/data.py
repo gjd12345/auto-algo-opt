@@ -33,6 +33,36 @@ def cases(task,stage):
             q=[48,160,52,145][mode]
         panel.append((x,w,q,b))
     return panel
+
+
+def balanced_cases(task, stage, seed=None):
+    """Cross environment factors within each size, pairing CVRP customers and demands."""
+    if task not in ('tsp', 'cvrp') or stage not in ('train', 'select', 'confirm'):
+        raise ValueError('Expected a routing task and train/select/confirm stage')
+    if seed is None:
+        seed = (read(OUT / 'lock.json')['seed'] if stage == 'confirm'
+                else {'train': 951270, 'select': 992263}[stage])
+    rng = np.random.default_rng(seed + int(task == 'tsp'))
+    sizes = (140, 195, 310, 540) if stage == 'train' else (150, 200, 500, 1000)
+    times = {'train': (.32, .43, .7, 1.25), 'select': (.42, .55, 1.1, 2.4),
+             'confirm': (.6, .75, 2., 4.)}[stage]
+    panel = []
+    for n, seconds in zip(sizes, times):
+        demands = rng.integers(1, 11, n).tolist() if task == 'cvrp' else None
+        uniform = rng.integers(0, 10001, (n, 2))
+        k = max(6, round(np.sqrt(n) * .6))
+        centers = rng.integers(600, 9400, (k, 2))
+        clustered = centers[rng.integers(k, size=n)] + rng.normal(0, 380, (n, 2))
+        for xy in (uniform, np.clip(np.rint(clustered), 0, 10000).astype(int)):
+            if task == 'tsp':
+                panel.append((xy.tolist(), None, 0, seconds))
+            else:
+                for depot in (5000, 500):
+                    for capacity in (48, 160):
+                        panel.append(([[depot, depot]] + xy.tolist(), [0] + demands, capacity, seconds))
+    return panel
+
+
 def frozen(task):
     items={'classic':{}}
     manifest=read(BASE/'finalists.json')
