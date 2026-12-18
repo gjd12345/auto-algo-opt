@@ -1,0 +1,33 @@
+CVRP deployment note
+====================
+plans() reads candidate.finish from docs/heuristic-design-research/plans/pathwise.json.
+Pass the full serialized plan to evaluate. No read of that file during evaluation.
+All four choices use free-fleet cvrp_sisr_v2, rounded Euclidean costs, its original
+initial descent and strong structure, and joint.fast.fast_recreate. Compiled neutral
+uses zero ruin priority and 0.7 regret minus insertion cost before the common penalty.
+Adaptive uses joint.routing recent: 1.8 saving - 1.1 shell - 1.2 detour, and adds
+1.7 expansion - 0.3 load + 0.4 opening to repair. The first six rounds and the first
+four rounds of each 20-step plateau cycle starting at 20 are eligible before 85%
+of the timed allowance. Pathwise adds the archived conditional terminal tree.
+Pulse_projection also uses joint.routing pulse ruin lengths and allows one bounded
+projection after the tree, with >=12 ms before metric verification and >8 ms after.
+No projection for nonpositive off-diagonal distances or triangle failures. No
+global optimality assertion. Only strict real-distance gains enter the incumbent.
+Neither terminal operation applies beyond 210 customers or to noninteger demands.
+Adaptive and pathwise are identical above 210 except wall-clock variability.
+
+Per-case clock starts before matrix construction, main cutoff 94%, terminal target
+99%. CW and compiled operations can overrun. Fixed rounds use a 1000 s main guard,
+no scoring time cutoff and the largest archived terminal plan if eligible.
+Scoring counts are started decisions (including an interrupted final round), with
+guided repairs separately logged. Rounds count completed iterations. active/calls
+are aliases for guided/started. A fixed 40-customer warm-up excludes JIT from timing.
+
+Windows pilot: ../decision-evidence/vehicle-pilot.jsonl, before adding active/calls
+aliases. For each plans() entry, evaluate with seed 141, rounds=None on
+paired.protocol.panel('cvrp','dev') plus the first case truncated to 160 customers
+and given 0.48 s. Use finalbench.data.check on every solution. The four primary
+cases are 240,420,630,850 customers, hence no terminal mechanisms. Truncation only
+exercises dispatch, not a separate independent observation. All 20 checks passed.
+The 160-customer pulse case failed the metric condition, so no projected move
+was executed. The projection kernel ran on warm-up only. No selection or test data.

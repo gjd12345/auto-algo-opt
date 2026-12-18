@@ -615,6 +615,7 @@ def _branch_pack(
     capacity: float,
     weights: np.ndarray,
     dmat: np.ndarray,
+    *, continue_search=None,
 ) -> list[list[int]] | None:
     """Search residual capacities in deterministic best-fit order when BFD stalls."""
     original_owner = {node: i for i, route in enumerate(routes) for node in route}
@@ -643,7 +644,10 @@ def _branch_pack(
         nonlocal remaining_states
         if index == len(nodes):
             return True
-        if not remaining_states:
+        if continue_search is None:
+            if not remaining_states:
+                return False
+        elif not continue_search(remaining_states):
             return False
         remaining_states -= 1
         state = index, tuple(sorted(free))
@@ -702,6 +706,7 @@ def repair_exact_k(
     demands: np.ndarray,
     capacity: float,
     target_k: int,
+    *, branch_pack=None,
 ) -> list[list[int]]:
     """Repair a feasible route partition, preserving its depot-delimiter style.
 
@@ -734,7 +739,8 @@ def repair_exact_k(
         if condensed is None:
             condensed = _best_fit(nodes, target_k, weights, dmat)
         if condensed is None:
-            condensed = _branch_pack(repaired, target_k, demands, capacity, weights, dmat)
+            pack = _branch_pack if branch_pack is None else branch_pack
+            condensed = pack(repaired, target_k, demands, capacity, weights, dmat)
         if condensed is None:
             raise ValueError(f"exact_k_repair_failed:{target_k}")
         repaired = condensed

@@ -194,6 +194,9 @@ def verify_cvrp_solution(
     for r_idx, raw_route in enumerate(routes):
         if not isinstance(raw_route, Sequence) or len(raw_route) < 3:
             return _fail("invalid_route", f"route {r_idx} has fewer than 3 nodes")
+        if any(isinstance(node, (bool, np.bool_)) or not isinstance(node, (int, np.integer))
+               for node in raw_route):
+            return _fail("invalid_route", f"route {r_idx} contains a non-integer index")
         seq = [int(node) for node in raw_route]
         if seq[0] != 0 or seq[-1] != 0:
             return _fail("invalid_route", f"route {r_idx} must start and end at depot 0")

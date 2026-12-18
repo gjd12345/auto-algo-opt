@@ -145,7 +145,11 @@ def _recreate(routes, removed, dirty, distances, weights, radii, target,
         indices, destinations_view = customers[chosen], destinations[chosen]
         scores = cvrp._hook_scores(hook, columns.T)
         added = columns[:, 6] - np.maximum(0.0, loads[destinations_view] - 1.0)
-        selected = int(np.argmax(cvrp._stable_scores(scores - penalty * added)))
+        effective = scores - penalty * added
+        selected = int(np.argmax(cvrp._stable_scores(effective)))
+        if getattr(hook, "observe_insertion", None) is not None:
+            hook.observe_insertion(columns.copy(), effective.copy(), selected,
+                                   pending[indices], destinations_view.copy())
         index, dst = int(indices[selected]), int(destinations_view[selected])
         node = int(pending[index])
         alive[index] = False
@@ -293,6 +297,9 @@ def run_cvrp_configured(
     current_overload = 0.0
     hooks = cvrp.compile_program(program) if isinstance(program, str) else program
     layers = cvrp._RadialLayers.build(radii / radius, demands, capacity)
+    policy = hooks.get('_policy') if isinstance(hooks, dict) else None
+    if policy is not None:
+        policy.initial(best_cost*radius)
     rng = np.random.default_rng(operator.index(seed))
     q_max = min(48, max(1, int(0.20 * n)), n - 1)
     q_min = min(q_max, max(4, int(0.06 * n)))
@@ -304,11 +311,15 @@ def run_cvrp_configured(
         state = cvrp._route_state(
             current, distances, weights, layers, target, fraction, stagnation / max(1, max_iterations),
         )
+        if policy is not None:
+            hooks = policy.choose(iteration, state.columns, best_cost*radius, stagnation)
         scores = cvrp._stable_scores(cvrp._hook_scores(hooks[cvrp._RUIN.name], state.columns))
         ranking = np.argsort(-scores, kind="stable")
         rank = int(n * rng.random() ** 3)
         tied = ranking[scores[ranking] == scores[ranking[rank]]]
         anchor = int(tied[int(rng.integers(len(tied)))]) + 1
+        if getattr(hooks[cvrp._RUIN.name], "observe_anchor", None) is not None:
+            hooks[cvrp._RUIN.name].observe_anchor(state.columns.copy(), scores.copy(), rank, anchor)
         q = int(rng.integers(q_min, q_max + 1))
         if slots["destroy"] == "string_sisr":
             candidate, removed, dirty = cvrp._ruin(current, state, anchor, q, neighbors, distances, rng)
@@ -359,6 +370,8 @@ def run_cvrp_configured(
         proposal_cost = cost if proposal is candidate else cvrp._cost(proposal, distances)
         if proposal_cost < best_cost - kernels.EPS and _cvrp_feasible(proposal, weights, target):
             best, best_cost = proposal, proposal_cost
+            if policy is not None:
+                policy.update(iteration, best_cost*radius, best)
             if current_cost + penalty * current_overload > best_cost + threshold:
                 current, current_cost, current_overload = best, best_cost, 0.0
             stagnation = 0
