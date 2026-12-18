@@ -105,3 +105,7 @@ py -3.11 -B -m joint solve docs/heuristic-design-research/plans/pathwise.json re
 - [05｜历史迁移与实例条件选择](<05-budgeted-design/reports/05｜历史迁移与实例条件选择.md>)
 - [06｜结构与拆分位置的联合选择](<05-budgeted-design/reports/06｜结构与拆分位置的联合选择.md>)
 - [07｜技术证据与复算入口](<05-budgeted-design/reports/07｜技术证据与复算入口.md>)
+
+## 数学结构与有效决策空间的增量研究
+
+[数学与决策](../../decision/01.md) · [双层选择](../../decision/02.md) · [求解质量](../../decision/03.md) · [论文接入](../../decision/04.md) · [技术证据](../../decision/evidence.md) · [逐轮回放](../../decision/iterations.md)
