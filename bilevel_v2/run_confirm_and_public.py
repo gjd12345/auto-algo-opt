@@ -172,7 +172,7 @@ def paired_stats(costs_a: list[float | None], costs_b: list[float | None]) -> di
     pairs = [(a, b) for a, b in zip(costs_a, costs_b) if a is not None and b is not None and b > 0]
     n = len(pairs)
     if n == 0:
-        return {"n": 0, "eq_pct": None, "tot_pct": None, "w": 0, "t": 0, "l": 0, "ci_lo": None, "ci_hi": None, "p_wilcoxon": None}
+        return {"n": 0, "eq_pct": None, "tot_pct": None, "w": 0, "t": 0, "l": 0, "w_t_l": "0/0/0", "ci_lo": None, "ci_hi": None, "p_wilcoxon": None}
     gains = np.array([(b - a) / b * 100.0 for a, b in pairs], dtype=np.float64)
     eq = float(np.mean(gains))
     tot = float((sum(b for _, b in pairs) - sum(a for a, _ in pairs)) / sum(b for _, b in pairs) * 100.0)
@@ -207,7 +207,7 @@ def apply_holm(rows: list[dict], key: str = "p_wilcoxon") -> None:
     for rank, (idx, p) in enumerate(indexed):
         adj = min(1.0, p * (m - rank))
         running = max(running, adj)
-        rows[idx]["p_holm"] = round(running, 6)
+        rows[idx]["p_holm"] = float(running)
 
 
 def run_synthetic_confirm() -> dict:

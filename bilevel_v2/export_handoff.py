@@ -23,8 +23,9 @@ def collect_efficiency() -> list[dict]:
     # New bilevel_v2 & OBP paired runs
     for label, folder_prefix, base in [
         ("TSP 双层自动设计（升级版）", "tsp-bilevel-v2", V2_BASE),
+        ("CVRP 双层自动设计（编译升级版）", "cvrp-bilevel-v2", V2_BASE),
         ("OBP 直接生成完整求解器", "obp-direct", V2_BASE),
-        ("OBP 双层自动设计", "obp-bilevel_v2", V2_BASE),
+        ("OBP 双层自动设计（Theorem C3 升级版）", "obp-bilevel_v3", V2_BASE),
     ]:
         tot_req = ok = dup = fail = switches = sw_acc = 0
         in_tok = out_tok = trunc = 0
@@ -108,14 +109,19 @@ def main() -> None:
     copies = [
         (V2_BASE / "confirm_synthetic/pairs.csv", DATA_DIR / "routing_confirm_pairs.csv"),
         (V2_BASE / "confirm_synthetic/summary.json", DATA_DIR / "routing_confirm_summary.json"),
+        (V2_BASE / "confirm_synthetic/cvrp_3seeds_pairs.csv", DATA_DIR / "cvrp_3seeds_confirm_pairs.csv"),
         (V2_BASE / "public_large/cases.csv", DATA_DIR / "routing_public_large_cases.csv"),
         (V2_BASE / "public_large/pairs.csv", DATA_DIR / "routing_public_large_pairs.csv"),
         (V2_BASE / "public_large/summary.json", DATA_DIR / "routing_public_large_summary.json"),
-        (V2_BASE / "obp_eval/confirm_cases.csv", DATA_DIR / "obp_confirm_cases.csv"),
-        (V2_BASE / "obp_eval/confirm_pairs.csv", DATA_DIR / "obp_confirm_pairs.csv"),
-        (V2_BASE / "obp_eval/large_scale_cases.csv", DATA_DIR / "obp_large_scale_cases.csv"),
-        (V2_BASE / "obp_eval/large_scale_pairs.csv", DATA_DIR / "obp_large_scale_pairs.csv"),
-        (V2_BASE / "obp_eval/summary.json", DATA_DIR / "obp_summary.json"),
+        (V2_BASE / "public_large/cvrp_3seeds_pairs.csv", DATA_DIR / "cvrp_3seeds_public_pairs.csv"),
+        (V2_BASE / "public_tsplib12/cases.csv", DATA_DIR / "tsplib12_public_cases.csv"),
+        (V2_BASE / "public_tsplib12/pairs.csv", DATA_DIR / "tsplib12_public_pairs.csv"),
+        (V2_BASE / "public_tsplib12/summary.json", DATA_DIR / "tsplib12_public_summary.json"),
+        (V2_BASE / "obp_eval_v3/confirm_cases.csv", DATA_DIR / "obp_v3_confirm_cases.csv"),
+        (V2_BASE / "obp_eval_v3/confirm_pairs.csv", DATA_DIR / "obp_v3_confirm_pairs.csv"),
+        (V2_BASE / "obp_eval_v3/large_scale_cases.csv", DATA_DIR / "obp_v3_large_scale_cases.csv"),
+        (V2_BASE / "obp_eval_v3/large_scale_pairs.csv", DATA_DIR / "obp_v3_large_scale_pairs.csv"),
+        (V2_BASE / "obp_eval_v3/summary.json", DATA_DIR / "obp_v3_summary.json"),
         (V2_BASE / "diagnostics/tsp_diag_summary.json", DATA_DIR / "tsp_diag_summary.json"),
         (V2_BASE / "diagnostics/cvrp_diag_summary.json", DATA_DIR / "cvrp_diag_summary.json"),
     ]

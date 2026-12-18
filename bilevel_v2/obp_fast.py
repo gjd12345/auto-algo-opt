@@ -97,7 +97,7 @@ def _compute_bucket_features(
 
 
 def run_obp_bucketed(
-    items: list[int] | np.ndarray,
+    items: Any,
     capacity: int,
     score_bins: Callable[..., Any],
     *,
@@ -105,6 +105,7 @@ def run_obp_bucketed(
     b0: int = 1,
     eps: float = 0.005,
     time_budget_ms: float | None = None,
+    on_decision: Callable[[int], None] | None = None,
 ) -> tuple[list[int] | None, dict[str, Any]]:
     """Exact lossless residual-bucket online bin packing for integer weights in [1, capacity].
 
@@ -321,7 +322,10 @@ def run_obp_bucketed(
             if new_rem > 0:
                 push_live(chosen_slot, new_rem)
 
-        assignments.append(slot_bid[chosen_slot])
+        bid_out = slot_bid[chosen_slot]
+        assignments.append(bid_out)
+        if on_decision is not None:
+            on_decision(int(bid_out))
 
     elapsed_s = time.perf_counter() - t0
     meta = {

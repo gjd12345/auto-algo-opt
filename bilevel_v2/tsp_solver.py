@@ -55,13 +55,19 @@ def _compute_alpha_graph_scaled(dmat: np.ndarray, k_alpha: int = _K_ALPHA, k_geo
 def _normalize_scores(scores: np.ndarray) -> np.ndarray:
     """Scale-invariant centering so positive scalar factors cannot distort cut sampling."""
     s = np.asarray(scores, dtype=np.float64)
+    if not np.isfinite(s).all():
+        raise ValueError("nonfinite TSP edge scores")
     low = float(np.min(s))
     high = float(np.max(s))
-    center = 0.5 * (low + high)
+    # Split-sum midpoint avoids float64 overflow on extreme positive scaling.
+    center = 0.5 * low + 0.5 * high
     scale = max(high - center, center - low)
-    if scale <= 0.0:
+    if scale <= 0.0 or not np.isfinite(scale):
         return np.zeros_like(s)
-    return np.round((s - center) / scale, 12)
+    z = (s - center) / scale
+    if not np.isfinite(z).all():
+        return np.zeros_like(s)
+    return np.round(z, 12)
 
 
 def _pick_random_cuts(n: int, m: int, rng: np.random.Generator) -> np.ndarray:
@@ -101,9 +107,9 @@ def _pick_guided_cuts(
         return _pick_random_cuts(n, m, rng)
 
     order = np.argsort(-z, kind="stable")
-    # Widen exploration smoothly as stagnation grows
+    # Widen exploration smoothly as stagnation grows; always clamp pool to <= n.
     pool_frac = min(0.50, 0.14 + 0.008 * min(stagnation, 45))
-    top_pool = max(4 * m, min(n, int(n * pool_frac)))
+    top_pool = min(n, max(4 * m, int(n * pool_frac)))
     min_gap = max(2, min(n // (2 * m + 2), 14))
     power = max(1.3, 2.5 - 0.02 * min(stagnation, 50))
 
@@ -114,10 +120,13 @@ def _pick_guided_cuts(
     while len(chosen) < guided_count and attempts < 60:
         attempts += 1
         rank = int(top_pool * (rng.random() ** power))
-        # Edge idx connects tour[idx] -> tour[(idx+1)%n], so cut position is (idx + 1) % n
+        if rank >= n:
+            rank = n - 1
+        # Edge idx connects tour[idx] -> tour[(idx+1)%n], so interior cut position is idx + 1 in [1, n-1].
         pos = int((order[rank] + 1) % n)
         if pos == 0:
-            pos = n - 1
+            # Wrap-around edge (n-1 -> 0) cannot be an interior cut in [1, n-1]; skip cleanly.
+            continue
         if all(min((pos - c) % n, (c - pos) % n) >= min_gap for c in chosen):
             chosen.append(pos)
 
@@ -167,6 +176,18 @@ def solve_tsp_v2(
     tol = scale * 1e-12
     hook = compile_tsp_v2_hook(program)
     rng = np.random.default_rng(int(seed))
+
+    if budget_s is not None and budget_s <= 0.0:
+        fast_tour = tk.nn_tour_from(matrix, 0)
+        fc = float(tk.tour_cost(matrix, fast_tour))
+        return fast_tour.tolist(), {
+            "best_cost": fc, "init_cost": fc, "first_ls_cost": fc,
+            "iterations_completed": 0, "kicks": 0, "ls_moves": 0,
+            "improvements": 0, "three_opt_triggers": 0,
+            "hook_call_count": 0, "informative_hook_calls": 0,
+            "alpha_time_s": 0.0, "init_time_s": float(perf_counter() - t0),
+            "search_time_s": 0.0, "config_id": cfg.config_id,
+        }
 
     # 1. Candidate graph construction
     t_alpha0 = perf_counter()
@@ -477,7 +498,7 @@ def solve_tsp_v2(
 
             iterations_done += 1
             if cost < best_cost - tol:
-                # Full-DLB verification pass on new global incumbent to ensure exact local optimality
+                # Re-activate all cities for a bounded DLB verification pass on the new incumbent.
                 if not expired():
                     active_buf[:] = True
                     mv_v = tk.local_search_dlb(matrix, cand, neighbors, active_buf, tol, use_or_opt, always_three_opt or adaptive_three_opt, 20, k3_lim)

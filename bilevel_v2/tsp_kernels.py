@@ -312,7 +312,8 @@ def _three_opt_at(tour: np.ndarray, pos: np.ndarray, dmat: np.ndarray,
             if w < 0:
                 break
             w_off = (pos[w] - i) % n
-            if w_off < 2 or w_off == n - 1:
+            # Allow w_off == n - 1 because mode 2 uses k = w_off - 1 = n - 2 (valid when j <= n - 4).
+            if w_off < 2:
                 continue
             dbw = dmat[b, w]
             for mode in range(4):
